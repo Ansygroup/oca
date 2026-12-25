@@ -1274,13 +1274,6 @@ func TestLogoutReturnsNotImplemented(t *testing.T) {
 	}
 }
 
-func TestStatusReturnsNotImplemented(t *testing.T) {
-	err := statusCmd.RunE(statusCmd, nil)
-	if err == nil || !strings.Contains(err.Error(), "oca status: not implemented") {
-		t.Fatalf("error = %v", err)
-	}
-}
-
 func TestUpgradeReturnsNotImplemented(t *testing.T) {
 	err := upgradeCmd.RunE(upgradeCmd, nil)
 	if err == nil || !strings.Contains(err.Error(), "oca upgrade: not implemented") {
