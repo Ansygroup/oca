@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "scope_required",
+    "details": {
+      "required_scope": "computer:write"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

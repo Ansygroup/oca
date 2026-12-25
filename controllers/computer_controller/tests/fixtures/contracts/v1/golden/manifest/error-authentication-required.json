@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "authentication_required",
+    "details": {},
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

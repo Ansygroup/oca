@@ -1,0 +1,58 @@
+{
+  "data": {
+    "admitted_at": "2026-01-01T00:00:00.000Z",
+    "base_state_id": "state_synthetic_1",
+    "completed_at": "2026-01-01T00:00:00.000Z",
+    "lane": "semantic",
+    "replayed_result": false,
+    "resource_epochs": [
+      {
+        "after": 0,
+        "before": 0,
+        "mode": "read",
+        "mutation_dispatched": false,
+        "resource_key": "window:synthetic:1"
+      }
+    ],
+    "results": [
+      {
+        "action": "click",
+        "admitted": true,
+        "cleanup": {
+          "attempted": false,
+          "completed_at": "2026-01-01T00:00:00.000Z",
+          "released_buttons": [],
+          "released_keys": [],
+          "status": "completed"
+        },
+        "dispatched": false,
+        "execution": {
+          "lane": "semantic",
+          "native_call_returned": false,
+          "native_call_started": false,
+          "path": "synthetic",
+          "provider": "synthetic",
+          "provider_accepted": false,
+          "status": "not_dispatched",
+          "system_pointer_moved": false
+        },
+        "grounded": true,
+        "index": 0,
+        "resource_epochs": [],
+        "verification": {
+          "baseline_state_ids": [],
+          "evidence": [],
+          "evidence_state_ids": [],
+          "preexisting": false,
+          "status": "not_requested",
+          "trigger": "not_requested"
+        }
+      }
+    ],
+    "stopped_after": 0,
+    "transaction_id": "txn_synthetic"
+  },
+  "ok": true,
+  "request_id": "req_public_action_transaction",
+  "warnings": []
+}

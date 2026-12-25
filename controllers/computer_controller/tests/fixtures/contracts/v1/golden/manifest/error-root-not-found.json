@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "root_not_found",
+    "details": {
+      "root_id": "root_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

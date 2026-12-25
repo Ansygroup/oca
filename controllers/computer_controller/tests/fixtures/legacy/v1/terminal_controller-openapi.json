@@ -1,0 +1,1061 @@
+{
+  "components": {
+    "schemas": {
+      "ActiveOperationsResponse": {
+        "description": "Response model for listing active operations.",
+        "properties": {
+          "count": {
+            "description": "Number of active operations",
+            "title": "Count",
+            "type": "integer"
+          },
+          "operations": {
+            "additionalProperties": true,
+            "description": "Dictionary of active operations",
+            "title": "Operations",
+            "type": "object"
+          }
+        },
+        "required": [
+          "operations",
+          "count"
+        ],
+        "title": "ActiveOperationsResponse",
+        "type": "object"
+      },
+      "AsyncOperationResponse": {
+        "description": "Response model for asynchronous operations.",
+        "properties": {
+          "message": {
+            "description": "Status message",
+            "title": "Message",
+            "type": "string"
+          },
+          "next_steps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Instructions for next steps",
+            "title": "Next Steps"
+          },
+          "operation_id": {
+            "description": "Unique operation identifier",
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "operation_type": {
+            "description": "Type of operation",
+            "title": "Operation Type",
+            "type": "string"
+          },
+          "status": {
+            "description": "Operation status",
+            "title": "Status",
+            "type": "string"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation timeout",
+            "title": "Timeout"
+          }
+        },
+        "required": [
+          "operation_id",
+          "operation_type",
+          "status",
+          "message"
+        ],
+        "title": "AsyncOperationResponse",
+        "type": "object"
+      },
+      "CommandRequest": {
+        "description": "Request model for running terminal commands.",
+        "properties": {
+          "command": {
+            "description": "Command to execute",
+            "title": "Command",
+            "type": "string"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 300,
+            "description": "Timeout in seconds (default: 5 minutes)",
+            "title": "Timeout"
+          },
+          "working_directory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Working directory for command execution",
+            "title": "Working Directory"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "title": "CommandRequest",
+        "type": "object"
+      },
+      "FileReadRequest": {
+        "description": "Request model for reading files.",
+        "properties": {
+          "encoding": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "utf-8",
+            "description": "File encoding",
+            "title": "Encoding"
+          },
+          "path": {
+            "description": "Path to the file to read",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "FileReadRequest",
+        "type": "object"
+      },
+      "FileWriteRequest": {
+        "description": "Request model for writing files.",
+        "properties": {
+          "content": {
+            "description": "Content to write to the file",
+            "title": "Content",
+            "type": "string"
+          },
+          "encoding": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "utf-8",
+            "description": "File encoding",
+            "title": "Encoding"
+          },
+          "path": {
+            "description": "Path to the file to write",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "title": "FileWriteRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "OperationStatusResponse": {
+        "description": "Response model for operation status queries.",
+        "properties": {
+          "command": {
+            "description": "Command being executed",
+            "title": "Command",
+            "type": "string"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Timestamp when operation completed",
+            "title": "Completed At"
+          },
+          "elapsed_time": {
+            "description": "Elapsed time in seconds",
+            "title": "Elapsed Time",
+            "type": "number"
+          },
+          "operation_id": {
+            "description": "Unique operation identifier",
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TerminalResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation result when completed"
+          },
+          "started_at": {
+            "description": "Timestamp when operation started",
+            "title": "Started At",
+            "type": "number"
+          },
+          "status": {
+            "description": "Current status",
+            "title": "Status",
+            "type": "string"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation timeout in seconds",
+            "title": "Timeout"
+          },
+          "working_directory": {
+            "description": "Working directory for the operation",
+            "title": "Working Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id",
+          "command",
+          "status",
+          "started_at",
+          "working_directory",
+          "elapsed_time"
+        ],
+        "title": "OperationStatusResponse",
+        "type": "object"
+      },
+      "PathCheckRequest": {
+        "description": "Request model for checking path properties.",
+        "properties": {
+          "path": {
+            "description": "Path to check",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "PathCheckRequest",
+        "type": "object"
+      },
+      "TerminalResponse": {
+        "description": "Base response model for terminal operations.",
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Error message if operation failed",
+            "title": "Error"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation output",
+            "title": "Output"
+          },
+          "return_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Return code for command operations",
+            "title": "Return Code"
+          },
+          "success": {
+            "default": true,
+            "description": "Whether the operation was successful",
+            "title": "Success",
+            "type": "boolean"
+          },
+          "working_directory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current working directory",
+            "title": "Working Directory"
+          }
+        },
+        "title": "TerminalResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkingDirectoryResponse": {
+        "description": "Response model for working directory queries.",
+        "properties": {
+          "working_directory": {
+            "description": "Current working directory",
+            "title": "Working Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "working_directory"
+        ],
+        "title": "WorkingDirectoryResponse",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "LuminaServiceBearerAuth": {
+        "bearerFormat": "opaque",
+        "description": "Use the per-VM Lumina service token.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "API for executing terminal commands and file operations",
+    "title": "Terminal Use API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Root endpoint with API information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Root"
+      }
+    },
+    "/command/execute": {
+      "post": {
+        "description": "Execute a terminal command synchronously.",
+        "operationId": "execute_command_command_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Execute Command",
+        "tags": [
+          "command"
+        ]
+      }
+    },
+    "/command/execute-async": {
+      "post": {
+        "description": "Start executing a terminal command asynchronously.",
+        "operationId": "execute_command_async_command_execute_async_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsyncOperationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Execute Command Async",
+        "tags": [
+          "command"
+        ]
+      }
+    },
+    "/command/working-directory": {
+      "get": {
+        "description": "Get current working directory.",
+        "operationId": "get_working_directory_command_working_directory_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkingDirectoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Working Directory",
+        "tags": [
+          "command"
+        ]
+      },
+      "post": {
+        "description": "Set working directory.",
+        "operationId": "set_working_directory_command_working_directory_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkingDirectoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Set Working Directory",
+        "tags": [
+          "command"
+        ]
+      }
+    },
+    "/file/exists": {
+      "post": {
+        "description": "Check if a path exists.",
+        "operationId": "exists_file_exists_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Exists",
+        "tags": [
+          "file"
+        ]
+      }
+    },
+    "/file/is-directory": {
+      "post": {
+        "description": "Check if a path is a directory.",
+        "operationId": "is_directory_file_is_directory_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Is Directory",
+        "tags": [
+          "file"
+        ]
+      }
+    },
+    "/file/read": {
+      "post": {
+        "description": "Read content from a file.",
+        "operationId": "read_file_file_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileReadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Read File",
+        "tags": [
+          "file"
+        ]
+      }
+    },
+    "/file/write": {
+      "post": {
+        "description": "Write content to a file.",
+        "operationId": "write_file_file_write_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Write File",
+        "tags": [
+          "file"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Health check endpoint.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Health"
+      }
+    },
+    "/operation/": {
+      "get": {
+        "description": "Get all active operations.",
+        "operationId": "get_active_operations_operation__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveOperationsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Active Operations",
+        "tags": [
+          "operation"
+        ]
+      }
+    },
+    "/operation/cleanup": {
+      "post": {
+        "description": "Clean up any resources and reset the terminal operator.",
+        "operationId": "cleanup_operation_cleanup_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Cleanup",
+        "tags": [
+          "operation"
+        ]
+      }
+    },
+    "/operation/output": {
+      "post": {
+        "description": "Get the latest output from the terminal.",
+        "operationId": "get_output_operation_output_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Output",
+        "tags": [
+          "operation"
+        ]
+      }
+    },
+    "/operation/state": {
+      "post": {
+        "description": "Get the current state of the terminal operator.",
+        "operationId": "get_state_operation_state_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get State",
+        "tags": [
+          "operation"
+        ]
+      }
+    },
+    "/operation/{operation_id}": {
+      "delete": {
+        "description": "Cancel an asynchronous operation.",
+        "operationId": "cancel_operation_operation__operation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operation_id",
+            "required": true,
+            "schema": {
+              "title": "Operation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Cancel Operation",
+        "tags": [
+          "operation"
+        ]
+      },
+      "get": {
+        "description": "Get status of an asynchronous operation.",
+        "operationId": "get_operation_status_operation__operation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operation_id",
+            "required": true,
+            "schema": {
+              "title": "Operation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Operation Status",
+        "tags": [
+          "operation"
+        ]
+      }
+    },
+    "/status": {
+      "get": {
+        "description": "Get overall server and terminal operator status.",
+        "operationId": "get_server_status_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Server Status"
+      }
+    },
+    "/test": {
+      "get": {
+        "description": "Simple test endpoint to verify server is working.",
+        "operationId": "test_test_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Test"
+      }
+    }
+  }
+}

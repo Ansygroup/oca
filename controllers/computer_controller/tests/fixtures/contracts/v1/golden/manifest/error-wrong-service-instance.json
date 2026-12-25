@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "wrong_service_instance",
+    "details": {
+      "current_service_id": "svc_current",
+      "expected_service_id": "svc_expected"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

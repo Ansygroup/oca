@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "verification_timeout",
+    "details": {
+      "effective_timeout_ms": 100
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

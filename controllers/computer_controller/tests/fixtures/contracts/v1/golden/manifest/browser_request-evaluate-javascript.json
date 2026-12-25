@@ -1,0 +1,23 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "binding": {
+    "browser_session_id": "browser-session",
+    "principal_hash": "0000000000000000",
+    "target_generation": 1,
+    "target_id": "browser-target"
+  },
+  "contract_version": 1,
+  "delegated_scopes": [
+    "computer:read"
+  ],
+  "operation": "evaluate_javascript",
+  "payload": {
+    "action_index": 0,
+    "await_promise": true,
+    "result_limit_bytes": 1024,
+    "script": "1+1",
+    "timeout_ms": 1000,
+    "transaction_id": "txn_synthetic"
+  },
+  "request_id": "req_browser_evaluate_javascript"
+}

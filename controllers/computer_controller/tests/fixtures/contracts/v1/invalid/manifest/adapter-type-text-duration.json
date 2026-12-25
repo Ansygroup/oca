@@ -1,0 +1,24 @@
+{
+  "context": {
+    "absolute_deadline_monotonic_ns": 2000000000,
+    "contract_version": 1,
+    "lease_id": "lease_synthetic",
+    "physical_input_token_id": "pit_synthetic",
+    "platform": "linux",
+    "provider": "synthetic",
+    "request_id": "req_synthetic"
+  },
+  "duration_ms": 1,
+  "expected_focus_root_id": "root_synthetic",
+  "interval_ms": 0,
+  "operation": "type_text",
+  "preconditions": [
+    {
+      "kind": "geometry",
+      "phase": "under_input_lock",
+      "required": true,
+      "status": "passed"
+    }
+  ],
+  "text": "synthetic"
+}

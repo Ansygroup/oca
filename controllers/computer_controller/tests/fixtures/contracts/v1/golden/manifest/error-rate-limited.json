@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "rate_limited",
+    "details": {
+      "retry_after_ms": 100
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

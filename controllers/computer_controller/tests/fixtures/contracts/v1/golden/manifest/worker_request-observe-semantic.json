@@ -1,0 +1,25 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "observe_semantic",
+  "contract_version": 1,
+  "payload": {
+    "context_name_limit": 256,
+    "description_limit": 256,
+    "max_depth": 10,
+    "max_nodes": 100,
+    "name_limit": 256,
+    "retain_look": true,
+    "roles": [],
+    "root": {
+      "native_surface_identity": "surface-synthetic",
+      "provider": "synthetic",
+      "provider_generation": 1,
+      "provider_identity": "provider-root-synthetic"
+    },
+    "states": [],
+    "value_limit": 256,
+    "view": "actionable"
+  },
+  "request_id": "req_observe_semantic",
+  "worker_generation": 1
+}

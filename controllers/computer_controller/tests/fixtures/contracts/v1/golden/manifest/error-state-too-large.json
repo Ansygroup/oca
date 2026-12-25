@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "state_too_large",
+    "details": {
+      "configured_ceiling_bytes": 50,
+      "estimated_bytes": 100
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

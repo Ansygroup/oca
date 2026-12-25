@@ -1,0 +1,10 @@
+{
+  "action": "mouse_down",
+  "target": {
+    "point": {
+      "space": "desktop_px",
+      "x": 1,
+      "y": 2
+    }
+  }
+}

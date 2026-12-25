@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "target_gone",
+    "details": {
+      "ref": "@e1",
+      "root_id": "root_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

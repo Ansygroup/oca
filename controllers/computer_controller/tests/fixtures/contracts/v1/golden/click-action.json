@@ -1,0 +1,9 @@
+{
+  "action": "click",
+  "button": "left",
+  "count": 1,
+  "interval_ms": 100,
+  "target": {
+    "ref": "@e1"
+  }
+}

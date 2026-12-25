@@ -1,0 +1,13 @@
+{
+  "command": "release_look",
+  "contract_version": 1,
+  "data": {
+    "already_absent": false,
+    "released": true
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_release_look",
+  "worker_generation": 1
+}

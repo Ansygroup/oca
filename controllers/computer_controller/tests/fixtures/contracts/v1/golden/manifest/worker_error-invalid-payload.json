@@ -1,0 +1,16 @@
+{
+  "command": "probe",
+  "contract_version": 1,
+  "error": {
+    "category": "synthetic",
+    "code": "invalid_payload",
+    "message": "synthetic",
+    "retryable": false,
+    "safe_details": {}
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": false,
+  "request_id": "req_worker_error",
+  "worker_generation": 1
+}

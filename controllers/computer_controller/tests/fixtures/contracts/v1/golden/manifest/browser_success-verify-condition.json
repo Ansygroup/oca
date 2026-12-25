@@ -1,0 +1,14 @@
+{
+  "contract_version": 1,
+  "data": {
+    "evidence": [],
+    "satisfied": true
+  },
+  "ok": true,
+  "operation": "verify_condition",
+  "protocol_accepted": true,
+  "protocol_call_returned": true,
+  "protocol_call_started": true,
+  "request_id": "req_browser_verify_condition",
+  "target_generation": 1
+}

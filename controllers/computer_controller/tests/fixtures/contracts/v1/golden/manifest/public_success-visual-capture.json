@@ -1,0 +1,60 @@
+{
+  "data": {
+    "state": {
+      "capture_backend": "synthetic",
+      "cursor": {
+        "composition_confirmed": true,
+        "cursor_position_desktop_px": {
+          "x": 1,
+          "y": 1
+        },
+        "system_cursor_included": true
+      },
+      "geometry": {
+        "capture_bounds_desktop_px": {
+          "height": 100,
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        "capture_origin_desktop_px": {
+          "x": 0,
+          "y": 0
+        },
+        "capture_to_desktop_transform": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "d": 1.0,
+          "tx": 0.0,
+          "ty": 0.0
+        },
+        "display_scale": 1.0,
+        "image_height_px": 100,
+        "image_width_px": 100,
+        "rounding_rule": "nearest_half_away_from_zero"
+      },
+      "header": {
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "expires_at": "2026-01-01T00:00:30.000Z",
+        "lane": "visual",
+        "resource_epoch": 0,
+        "resource_key": "window:synthetic:1:1",
+        "root_generation": 1,
+        "root_id": "root_synthetic_1",
+        "service_instance_id": "svc_synthetic_1",
+        "state_id": "state_synthetic_1"
+      },
+      "image": {
+        "base64": "c3ludGhldGljLWltYWdl",
+        "decoded_bytes": 15,
+        "disposition": "inline",
+        "media_type": "image/png",
+        "sha256": "6f252e1d85c9df6308cbb574aa764fcb8d35d477e9cca0adfa6257617f1fffd7"
+      }
+    }
+  },
+  "ok": true,
+  "request_id": "req_public_visual_capture",
+  "warnings": []
+}

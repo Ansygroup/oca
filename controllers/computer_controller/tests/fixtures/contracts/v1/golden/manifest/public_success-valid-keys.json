@@ -1,0 +1,17 @@
+{
+  "data": {
+    "keys": [
+      {
+        "aliases": [],
+        "canonical": "a",
+        "modifier": false,
+        "platforms": [
+          "synthetic"
+        ]
+      }
+    ]
+  },
+  "ok": true,
+  "request_id": "req_public_valid_keys",
+  "warnings": []
+}

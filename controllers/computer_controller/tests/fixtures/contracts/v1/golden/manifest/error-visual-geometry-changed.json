@@ -1,0 +1,23 @@
+{
+  "error": {
+    "code": "visual_geometry_changed",
+    "details": {
+      "captured_bounds": {
+        "height": 10,
+        "width": 10,
+        "x": 0,
+        "y": 0
+      },
+      "current_bounds": {
+        "height": 10,
+        "width": 10,
+        "x": 1,
+        "y": 1
+      }
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

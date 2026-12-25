@@ -1,0 +1,5 @@
+-r requirements.txt
+pyinstaller==6.22.3
+# Build against the selected Python, including CI's custom Python 3.11.
+# Newer PyGObject releases require GLib newer than the manylinux_2_34 image.
+PyGObject==3.44.2;platform_system=="Linux"

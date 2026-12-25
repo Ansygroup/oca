@@ -1,0 +1,16 @@
+{
+  "contract_version": 1,
+  "error": {
+    "code": "protocol_error",
+    "message": "synthetic",
+    "retryable": false,
+    "safe_details": {}
+  },
+  "ok": false,
+  "operation": "describe_target",
+  "protocol_accepted": false,
+  "protocol_call_returned": true,
+  "protocol_call_started": true,
+  "request_id": "req_browser_error",
+  "target_generation": 1
+}

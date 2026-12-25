@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "internal_error",
+    "details": {
+      "category": "synthetic",
+      "correlation_id": "corr_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

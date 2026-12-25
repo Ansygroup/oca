@@ -1,0 +1,18 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "binding": {
+    "browser_session_id": "browser-session",
+    "principal_hash": "0000000000000000",
+    "target_generation": 1,
+    "target_id": "browser-target"
+  },
+  "contract_version": 1,
+  "delegated_scopes": [
+    "computer:read"
+  ],
+  "operation": "capture_visual",
+  "payload": {
+    "media_type": "image/png"
+  },
+  "request_id": "req_browser_capture_visual"
+}

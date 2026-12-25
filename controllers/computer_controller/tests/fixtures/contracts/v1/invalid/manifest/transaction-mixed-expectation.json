@@ -1,0 +1,29 @@
+{
+  "actions": [
+    {
+      "action": "press",
+      "expect": {
+        "all": [
+          {
+            "exists": true,
+            "source": "semantic",
+            "type": "root"
+          }
+        ]
+      },
+      "target": {
+        "ref": "@e1"
+      }
+    }
+  ],
+  "expect": {
+    "all": [
+      {
+        "exists": true,
+        "source": "semantic",
+        "type": "root"
+      }
+    ]
+  },
+  "state_id": "state_synthetic"
+}

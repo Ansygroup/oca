@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "invalid_bearer",
+    "details": {},
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "deadline_exceeded",
+    "details": {
+      "deadline_ms": 50,
+      "elapsed_ms": 100
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,97 @@
+{
+  "fixtures": {
+    "action-count-out-of-bounds": {
+      "file": "action-count-out-of-bounds.json",
+      "model": "action"
+    },
+    "action-infinite-coordinate": {
+      "file": "action-infinite-coordinate.json",
+      "model": "action"
+    },
+    "action-invalid-discriminator": {
+      "file": "action-invalid-discriminator.json",
+      "model": "action"
+    },
+    "action-missing-discriminator": {
+      "file": "action-missing-discriminator.json",
+      "model": "action"
+    },
+    "action-multiple-target-keys": {
+      "file": "action-multiple-target-keys.json",
+      "model": "action"
+    },
+    "action-nan-confidence": {
+      "file": "action-nan-confidence.json",
+      "model": "action"
+    },
+    "action-null-confidence": {
+      "file": "action-null-confidence.json",
+      "model": "action"
+    },
+    "action-unknown-field": {
+      "file": "action-unknown-field.json",
+      "model": "action"
+    },
+    "adapter-move-click-count": {
+      "file": "adapter-move-click-count.json",
+      "model": "adapter_pointer"
+    },
+    "adapter-type-text-duration": {
+      "file": "adapter-type-text-duration.json",
+      "model": "adapter_keyboard"
+    },
+    "error-envelope-missing-ok": {
+      "file": "error-envelope-missing-ok.json",
+      "model": "error_envelope"
+    },
+    "error-mismatched-details": {
+      "file": "error-mismatched-details.json",
+      "model": "error"
+    },
+    "semantic-invalid-timestamp": {
+      "file": "semantic-invalid-timestamp.json",
+      "model": "semantic_state"
+    },
+    "semantic-malformed-id": {
+      "file": "semantic-malformed-id.json",
+      "model": "semantic_state"
+    },
+    "semantic-xml-media-mismatch": {
+      "file": "semantic-xml-media-mismatch.json",
+      "model": "semantic_state"
+    },
+    "success-envelope-missing-ok": {
+      "file": "success-envelope-missing-ok.json",
+      "model": "success_envelope"
+    },
+    "transaction-mixed-expectation": {
+      "file": "transaction-mixed-expectation.json",
+      "model": "transaction"
+    },
+    "verification-malformed-re2": {
+      "file": "verification-malformed-re2.json",
+      "model": "verification"
+    },
+    "verification-missing-discriminator": {
+      "file": "verification-missing-discriminator.json",
+      "model": "verification"
+    },
+    "verification-missing-source": {
+      "file": "verification-missing-source.json",
+      "model": "verification"
+    },
+    "verification-wrong-lane": {
+      "file": "verification-wrong-lane.json",
+      "model": "verification"
+    },
+    "worker-request-missing-contract-version": {
+      "file": "worker-request-missing-contract-version.json",
+      "model": "worker_request"
+    },
+    "worker-request-wrong-contract-version": {
+      "file": "worker-request-wrong-contract-version.json",
+      "model": "worker_request"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,10 @@
+fastapi~=0.125.0
+starlette>=0.49.1
+httpx~=0.28.1
+pydantic~=2.11.7
+rfc8785==0.1.4
+google-re2==1.1.20251105
+Pillow>=11.2.1
+comtypes~=1.4.16;platform_system=="Windows"
+hypothesis==6.160.0
+jsonschema~=4.26.0

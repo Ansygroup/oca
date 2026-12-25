@@ -1,0 +1,7 @@
+{
+  "action": "press",
+  "confidence": NaN,
+  "target": {
+    "ref": "@e1"
+  }
+}

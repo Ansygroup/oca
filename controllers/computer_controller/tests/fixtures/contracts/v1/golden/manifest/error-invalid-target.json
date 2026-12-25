@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "invalid_target",
+    "details": {
+      "reason": "synthetic",
+      "target_kind": "semantic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,8 @@
+{
+  "code": "invalid_request",
+  "message": "synthetic",
+  "retryable": false,
+  "details": {
+    "reason": "synthetic"
+  }
+}

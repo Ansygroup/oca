@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_error",
+    "details": {
+      "fields": [
+        "actions[0]"
+      ]
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

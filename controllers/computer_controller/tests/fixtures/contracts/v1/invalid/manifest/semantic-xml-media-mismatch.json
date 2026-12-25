@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "filtered_nodes": 0,
+    "retained_nodes": 0,
+    "returned_nodes": 0,
+    "truncated_nodes": 0
+  },
+  "header": {
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "expires_at": "2026-01-01T00:00:30.000Z",
+    "lane": "semantic",
+    "resource_epoch": 0,
+    "resource_key": "window:synthetic:1",
+    "root_generation": 1,
+    "root_id": "root_synthetic",
+    "service_instance_id": "svc_synthetic",
+    "state_id": "state_synthetic"
+  },
+  "osworld_xml": {
+    "artifact_id": "artifact_synthetic",
+    "decoded_bytes": 1,
+    "disposition": "artifact",
+    "expires_at": "2026-01-01T00:00:30.000Z",
+    "kind": "osworld_xml",
+    "media_type": "image/png",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "outline": [],
+  "retained": true,
+  "truncation": {
+    "frontier_refs": [],
+    "truncated": false
+  },
+  "view": "actionable"
+}

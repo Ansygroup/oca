@@ -1,0 +1,6 @@
+{
+  "name": "role",
+  "selector": "#synthetic",
+  "source": "browser",
+  "type": "attribute"
+}

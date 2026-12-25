@@ -1,0 +1,25 @@
+{
+  "data": {
+    "backend_selection_order": [
+      "synthetic"
+    ],
+    "confidence_verification_threshold": 0.7,
+    "held_button_count": 0,
+    "held_input_owner_count": 0,
+    "held_key_count": 0,
+    "physical_input_lock": {
+      "locked": false,
+      "owner_present": false,
+      "queue_depth": 0
+    },
+    "virtual_screen": {
+      "height": 100,
+      "width": 100,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "ok": true,
+  "request_id": "req_public_input_config",
+  "warnings": []
+}

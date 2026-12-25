@@ -1,0 +1,15 @@
+{
+  "command": "expand_live",
+  "contract_version": 1,
+  "data": {
+    "frontier_indices": [],
+    "nodes": [],
+    "root_indices": [],
+    "truncated": false
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_expand_live",
+  "worker_generation": 1
+}

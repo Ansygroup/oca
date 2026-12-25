@@ -1,0 +1,17 @@
+{
+  "contract_version": 1,
+  "data": {
+    "encoded_bytes": 1,
+    "redacted_in_telemetry": true,
+    "serialized_type": "number",
+    "truncated": false,
+    "value_json_utf8": "2"
+  },
+  "ok": true,
+  "operation": "evaluate_javascript",
+  "protocol_accepted": true,
+  "protocol_call_returned": true,
+  "protocol_call_started": true,
+  "request_id": "req_browser_evaluate_javascript",
+  "target_generation": 1
+}

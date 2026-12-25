@@ -1,0 +1,8 @@
+{
+  "action": "scroll",
+  "amount": 1,
+  "direction": "down",
+  "target": {
+    "ref": "@e1"
+  }
+}

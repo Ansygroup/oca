@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "target_ambiguous",
+    "details": {
+      "candidate_count": 2,
+      "reason": "synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,10 @@
+{
+  "dispatch": {
+    "call_returned": true,
+    "call_started": true,
+    "cleanup_status": "not_needed",
+    "path_name": "synthetic",
+    "provider_accepted": true,
+    "provider_operation": "press"
+  }
+}

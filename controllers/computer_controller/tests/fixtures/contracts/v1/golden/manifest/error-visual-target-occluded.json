@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "visual_target_occluded",
+    "details": {
+      "occluder_class": "window",
+      "root_id": "root_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

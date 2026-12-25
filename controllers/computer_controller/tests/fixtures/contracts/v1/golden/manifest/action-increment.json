@@ -1,0 +1,6 @@
+{
+  "action": "increment",
+  "target": {
+    "ref": "@e1"
+  }
+}

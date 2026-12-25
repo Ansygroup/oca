@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "recording_not_found",
+    "details": {
+      "recording_id": "rec_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

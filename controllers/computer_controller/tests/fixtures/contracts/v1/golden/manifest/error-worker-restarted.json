@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "worker_restarted",
+    "details": {
+      "new_generation": 2,
+      "old_generation": 1,
+      "slot_id": 0
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

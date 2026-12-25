@@ -1,0 +1,31 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "dispatch_semantic",
+  "contract_version": 1,
+  "payload": {
+    "action": {
+      "action": "press",
+      "target": {
+        "ref": "@e1"
+      }
+    },
+    "action_index": 0,
+    "element": {
+      "look_id": "look_synthetic",
+      "native_element_token": "element-synthetic",
+      "provider_node_identity": "node-synthetic"
+    },
+    "owner": {
+      "look_id": "look_synthetic",
+      "owner_slot_id": 0,
+      "owner_worker_generation": 1,
+      "provider_generation": 1,
+      "resource_epoch": 0,
+      "root_generation": 1,
+      "root_id": "root_synthetic"
+    },
+    "transaction_id": "txn_synthetic"
+  },
+  "request_id": "req_dispatch_semantic",
+  "worker_generation": 1
+}

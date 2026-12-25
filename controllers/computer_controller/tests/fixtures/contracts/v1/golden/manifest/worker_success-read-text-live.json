@@ -1,0 +1,18 @@
+{
+  "command": "read_text_live",
+  "contract_version": 1,
+  "data": {
+    "complete": true,
+    "next_offset": 9,
+    "offset": 0,
+    "text": {
+      "status": "present",
+      "value": "synthetic"
+    }
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_read_text_live",
+  "worker_generation": 1
+}

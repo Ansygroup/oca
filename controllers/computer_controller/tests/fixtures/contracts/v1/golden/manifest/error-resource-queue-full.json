@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "resource_queue_full",
+    "details": {
+      "resource_classes": [
+        "physical_input"
+      ],
+      "retry_after_ms": 100
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

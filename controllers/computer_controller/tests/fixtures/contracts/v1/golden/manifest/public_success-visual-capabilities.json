@@ -1,0 +1,33 @@
+{
+  "data": {
+    "capture_backends": [
+      "synthetic"
+    ],
+    "coordinate_spaces": [
+      "desktop_px"
+    ],
+    "input_keyboard_backends": [
+      "synthetic"
+    ],
+    "input_pointer_backends": [
+      "synthetic"
+    ],
+    "max_derived_height": 1,
+    "max_derived_width": 1,
+    "max_inline_image_bytes": 1,
+    "max_visual_bytes": 1,
+    "max_visual_states": 1,
+    "rounding_rule": "nearest_half_away_from_zero",
+    "supported_capture_roots": [
+      "desktop"
+    ],
+    "supported_image_media_types": [
+      "image/png"
+    ],
+    "system_cursor_included_by_default": true,
+    "visual_state_ttl_ms": 1
+  },
+  "ok": true,
+  "request_id": "req_public_visual_capabilities",
+  "warnings": []
+}

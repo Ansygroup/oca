@@ -1,0 +1,18 @@
+{
+  "data": {
+    "base_state_id": "state_synthetic_1",
+    "complete": true,
+    "next_offset": 9,
+    "offset": 0,
+    "ref": "@e1",
+    "result_state_id": "state_synthetic_2",
+    "source": "snapshot",
+    "text": {
+      "status": "present",
+      "value": "synthetic"
+    }
+  },
+  "ok": true,
+  "request_id": "req_public_semantic_read_text",
+  "warnings": []
+}

@@ -1,0 +1,25 @@
+{
+  "data": {
+    "roots": [
+      {
+        "active": true,
+        "capabilities": [
+          "semantic_action",
+          "semantic_observe"
+        ],
+        "discovered_at": "2026-01-01T00:00:00.000Z",
+        "focused": true,
+        "kind": "window",
+        "last_seen_at": "2026-01-01T00:00:00.000Z",
+        "provider": "synthetic",
+        "root_generation": 1,
+        "root_id": "root_synthetic_1",
+        "transient": false
+      }
+    ],
+    "truncated": false
+  },
+  "ok": true,
+  "request_id": "req_public_roots",
+  "warnings": []
+}

@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "browser_target_replaced",
+    "details": {
+      "current_generation": 2,
+      "expected_generation": 1
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

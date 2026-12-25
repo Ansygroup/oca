@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "browser_target_not_found",
+    "details": {
+      "browser_session_id": "session_synthetic",
+      "browser_target_id": "target_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

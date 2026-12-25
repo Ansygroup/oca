@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "root_gone",
+    "details": {
+      "root_generation": 1,
+      "root_id": "root_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

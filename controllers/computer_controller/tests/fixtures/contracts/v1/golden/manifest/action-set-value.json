@@ -1,0 +1,7 @@
+{
+  "action": "set_value",
+  "target": {
+    "ref": "@e1"
+  },
+  "value": 1
+}

@@ -1,0 +1,21 @@
+{
+  "command": "resolve_target",
+  "contract_version": 1,
+  "data": {
+    "advertised_actions": [
+      "press"
+    ],
+    "element": {
+      "look_id": "look_synthetic",
+      "native_element_token": "element-synthetic",
+      "provider_node_identity": "node-synthetic"
+    },
+    "reresolved": false,
+    "resolved": true
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_resolve_target",
+  "worker_generation": 1
+}

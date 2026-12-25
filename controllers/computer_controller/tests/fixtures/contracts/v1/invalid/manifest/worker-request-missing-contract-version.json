@@ -1,0 +1,7 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "probe",
+  "payload": {},
+  "request_id": "req_probe",
+  "worker_generation": 1
+}

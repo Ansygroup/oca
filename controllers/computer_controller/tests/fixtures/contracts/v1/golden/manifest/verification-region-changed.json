@@ -1,0 +1,12 @@
+{
+  "region": {
+    "height": 10,
+    "space": "desktop_px",
+    "width": 10,
+    "x": 0,
+    "y": 0
+  },
+  "source": "visual",
+  "threshold": 0.5,
+  "type": "region_changed"
+}

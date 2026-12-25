@@ -1,0 +1,23 @@
+{
+  "export": {
+    "counts": {
+      "filtered_nodes": 0,
+      "retained_nodes": 0,
+      "returned_nodes": 0,
+      "truncated_nodes": 0
+    },
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "lane": "semantic",
+    "observation_id": "state_synthetic_1",
+    "outline": [],
+    "retained": false,
+    "root_generation": 1,
+    "root_id": "root_synthetic_1",
+    "truncation": {
+      "frontier_refs": [],
+      "truncated": false
+    },
+    "view": "actionable"
+  },
+  "retained": false
+}

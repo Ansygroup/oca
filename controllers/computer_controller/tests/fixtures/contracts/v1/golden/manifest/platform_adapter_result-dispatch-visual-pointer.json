@@ -1,0 +1,11 @@
+{
+  "call_returned": true,
+  "call_started": true,
+  "cleanup_status": "not_needed",
+  "emitted_event_count": 0,
+  "emitted_events": [],
+  "emitted_events_truncated": false,
+  "path_name": "synthetic",
+  "provider_accepted": true,
+  "system_pointer_moved": false
+}

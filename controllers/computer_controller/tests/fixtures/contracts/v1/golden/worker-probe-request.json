@@ -1,0 +1,10 @@
+{
+  "contract_version": 1,
+  "request_id": "req_synthetic",
+  "command": "probe",
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "worker_generation": 1,
+  "payload": {
+    "provider": "synthetic"
+  }
+}

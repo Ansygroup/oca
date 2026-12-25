@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "policy_refused",
+    "details": {
+      "policy_category": "synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

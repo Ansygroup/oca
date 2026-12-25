@@ -1,0 +1,1040 @@
+{
+  "components": {
+    "schemas": {
+      "ClipboardWriteRequest": {
+        "properties": {
+          "text": {
+            "maxLength": 1048576,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ClipboardWriteRequest",
+        "type": "object"
+      },
+      "DragRequest": {
+        "properties": {
+          "duration": {
+            "default": 1.0,
+            "title": "Duration",
+            "type": "number"
+          },
+          "end_x": {
+            "title": "End X",
+            "type": "integer"
+          },
+          "end_y": {
+            "title": "End Y",
+            "type": "integer"
+          },
+          "start_x": {
+            "title": "Start X",
+            "type": "integer"
+          },
+          "start_y": {
+            "title": "Start Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start_x",
+          "start_y",
+          "end_x",
+          "end_y"
+        ],
+        "title": "DragRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HotkeyRequest": {
+        "properties": {
+          "keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Keys",
+            "type": "array"
+          }
+        },
+        "required": [
+          "keys"
+        ],
+        "title": "HotkeyRequest",
+        "type": "object"
+      },
+      "KeyDownUpRequest": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "action"
+        ],
+        "title": "KeyDownUpRequest",
+        "type": "object"
+      },
+      "KeyPressRequest": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "KeyPressRequest",
+        "type": "object"
+      },
+      "MouseScrollRequest": {
+        "description": "A bounded vertical and/or horizontal scroll at an explicit coordinate.",
+        "properties": {
+          "dx": {
+            "default": 0,
+            "maximum": 10000.0,
+            "minimum": -10000.0,
+            "title": "Dx",
+            "type": "integer"
+          },
+          "dy": {
+            "default": 0,
+            "maximum": 10000.0,
+            "minimum": -10000.0,
+            "title": "Dy",
+            "type": "integer"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "MouseScrollRequest",
+        "type": "object"
+      },
+      "Position": {
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "Position",
+        "type": "object"
+      },
+      "ScreenshotZoomRequest": {
+        "additionalProperties": false,
+        "description": "Crop and resize a temporarily retained captured PNG.",
+        "properties": {
+          "height": {
+            "minimum": 1.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "output_width": {
+            "maximum": 4096.0,
+            "minimum": 1.0,
+            "title": "Output Width",
+            "type": "integer"
+          },
+          "screenshot_id": {
+            "maxLength": 37,
+            "minLength": 37,
+            "pattern": "^shot_[0-9a-f]{32}$",
+            "title": "Screenshot Id",
+            "type": "string"
+          },
+          "width": {
+            "minimum": 1.0,
+            "title": "Width",
+            "type": "integer"
+          },
+          "x": {
+            "minimum": 0.0,
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "minimum": 0.0,
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "screenshot_id",
+          "x",
+          "y",
+          "width",
+          "height",
+          "output_width"
+        ],
+        "title": "ScreenshotZoomRequest",
+        "type": "object"
+      },
+      "TypeRequest": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "TypeRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "LuminaServiceBearerAuth": {
+        "bearerFormat": "opaque",
+        "description": "Use the per-VM Lumina service token.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "API for controlling mouse and keyboard operations on the host machine",
+    "title": "Computer Control API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Root endpoint with API information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Root"
+      }
+    },
+    "/clipboard/read": {
+      "post": {
+        "operationId": "read_clipboard_clipboard_read_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Read Clipboard",
+        "tags": [
+          "clipboard"
+        ]
+      }
+    },
+    "/clipboard/write": {
+      "post": {
+        "operationId": "write_clipboard_clipboard_write_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClipboardWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Write Clipboard",
+        "tags": [
+          "clipboard"
+        ]
+      }
+    },
+    "/debug/inputConfig": {
+      "get": {
+        "description": "Get read-only input configuration and lock diagnostics.",
+        "operationId": "get_input_config_debug_inputConfig_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Input Config",
+        "tags": [
+          "debug"
+        ]
+      }
+    },
+    "/debug/runtime": {
+      "get": {
+        "description": "Get runtime diagnostics for desktop-session troubleshooting.",
+        "operationId": "get_runtime_debug_runtime_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Runtime",
+        "tags": [
+          "debug"
+        ]
+      }
+    },
+    "/debug/validKeys": {
+      "get": {
+        "description": "Get the list of valid key names that can be used with PyAutoGUI.",
+        "operationId": "get_valid_keys_debug_validKeys_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Valid Keys",
+        "tags": [
+          "debug"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Probe screen geometry and input backends without emitting input.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/keyboard/hotkey": {
+      "post": {
+        "description": "Press a combination of keys, such as Ctrl+C or Alt+Tab.",
+        "operationId": "hotkey_combination_keyboard_hotkey_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HotkeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Hotkey Combination",
+        "tags": [
+          "keyboard"
+        ]
+      }
+    },
+    "/keyboard/keyDown": {
+      "post": {
+        "description": "Press and hold a key down.",
+        "operationId": "key_down_keyboard_keyDown_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyDownUpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Key Down",
+        "tags": [
+          "keyboard"
+        ]
+      }
+    },
+    "/keyboard/keyDownUp": {
+      "post": {
+        "description": "Press or release a key based on the requested action.",
+        "operationId": "key_down_up_keyboard_keyDownUp_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyDownUpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Key Down Up",
+        "tags": [
+          "keyboard"
+        ]
+      }
+    },
+    "/keyboard/keyPress": {
+      "post": {
+        "description": "Press a single key.",
+        "operationId": "key_press_keyboard_keyPress_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyPressRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Key Press",
+        "tags": [
+          "keyboard"
+        ]
+      }
+    },
+    "/keyboard/keyUp": {
+      "post": {
+        "description": "Release a key that was held down.",
+        "operationId": "key_up_keyboard_keyUp_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyDownUpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Key Up",
+        "tags": [
+          "keyboard"
+        ]
+      }
+    },
+    "/keyboard/type": {
+      "post": {
+        "description": "Type the specified text at the current cursor position.",
+        "operationId": "type_text_keyboard_type_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TypeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Type Text",
+        "tags": [
+          "keyboard"
+        ]
+      }
+    },
+    "/mouse/doubleClick": {
+      "post": {
+        "description": "Perform a double left click at the current cursor position.",
+        "operationId": "double_click_mouse_doubleClick_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Double Click",
+        "tags": [
+          "mouse"
+        ]
+      }
+    },
+    "/mouse/drag": {
+      "post": {
+        "description": "Drag between two explicit pixel positions.",
+        "operationId": "drag_mouse_drag_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DragRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Drag",
+        "tags": [
+          "mouse"
+        ]
+      }
+    },
+    "/mouse/leftClick": {
+      "post": {
+        "description": "Perform a left click at the current cursor position.",
+        "operationId": "left_click_mouse_leftClick_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Left Click",
+        "tags": [
+          "mouse"
+        ]
+      }
+    },
+    "/mouse/moveTo": {
+      "post": {
+        "description": "Move the mouse cursor to the specified position.",
+        "operationId": "move_to_mouse_moveTo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Position"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Move To",
+        "tags": [
+          "mouse"
+        ]
+      }
+    },
+    "/mouse/rightClick": {
+      "post": {
+        "description": "Perform a right click at the current cursor position.",
+        "operationId": "right_click_mouse_rightClick_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Right Click",
+        "tags": [
+          "mouse"
+        ]
+      }
+    },
+    "/mouse/scroll": {
+      "post": {
+        "description": "Scroll horizontally and/or vertically at an explicit coordinate.",
+        "operationId": "scroll_mouse_scroll_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MouseScrollRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Scroll",
+        "tags": [
+          "mouse"
+        ]
+      }
+    },
+    "/screenshot/": {
+      "get": {
+        "description": "Capture the screen and return its base64 PNG and temporary ID.",
+        "operationId": "get_screenshot_screenshot__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Screenshot",
+        "tags": [
+          "screenshot"
+        ]
+      }
+    },
+    "/screenshot/screen": {
+      "get": {
+        "description": "Get the screen size of the main display.",
+        "operationId": "get_screen_size_screenshot_screen_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Screen Size",
+        "tags": [
+          "screenshot"
+        ]
+      }
+    },
+    "/screenshot/zoom": {
+      "post": {
+        "description": "Crop and resize a temporarily retained screenshot by ID.",
+        "operationId": "zoom_screenshot_zoom_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScreenshotZoomRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Zoom",
+        "tags": [
+          "screenshot"
+        ]
+      }
+    }
+  }
+}

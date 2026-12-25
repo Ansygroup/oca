@@ -1,0 +1,9 @@
+{
+  "action": "browser_javascript",
+  "browser_session_id": "browser-session",
+  "script": "1+1",
+  "target": {
+    "root": true
+  },
+  "target_id": "browser-target"
+}

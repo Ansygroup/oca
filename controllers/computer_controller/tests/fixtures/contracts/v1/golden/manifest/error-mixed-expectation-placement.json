@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "mixed_expectation_placement",
+    "details": {},
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

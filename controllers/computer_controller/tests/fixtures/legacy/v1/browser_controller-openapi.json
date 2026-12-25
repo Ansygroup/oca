@@ -1,0 +1,1504 @@
+{
+  "components": {
+    "schemas": {
+      "CloseTabRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "target_id"
+        ],
+        "title": "CloseTabRequest",
+        "type": "object"
+      },
+      "DownloadStatusRequest": {
+        "properties": {
+          "download_id": {
+            "title": "Download Id",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "download_id"
+        ],
+        "title": "DownloadStatusRequest",
+        "type": "object"
+      },
+      "ElementRequest": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "index"
+        ],
+        "title": "ElementRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InputTextRequest": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "index",
+          "text"
+        ],
+        "title": "InputTextRequest",
+        "type": "object"
+      },
+      "NewTabRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "NewTabRequest",
+        "type": "object"
+      },
+      "ScrollRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 0,
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 500,
+            "title": "Y"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ScrollRequest",
+        "type": "object"
+      },
+      "ScrollToTextRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "text"
+        ],
+        "title": "ScrollToTextRequest",
+        "type": "object"
+      },
+      "SelectDropdownOptionRequest": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "option_index": {
+            "title": "Option Index",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "index",
+          "option_index"
+        ],
+        "title": "SelectDropdownOptionRequest",
+        "type": "object"
+      },
+      "SessionInitiateRequest": {
+        "properties": {
+          "browser_args": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Browser Args"
+          }
+        },
+        "title": "SessionInitiateRequest",
+        "type": "object"
+      },
+      "SessionResponse": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "SessionResponse",
+        "type": "object"
+      },
+      "StateRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "StateRequest",
+        "type": "object"
+      },
+      "SwitchTabRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "target_id"
+        ],
+        "title": "SwitchTabRequest",
+        "type": "object"
+      },
+      "URLRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "session_id"
+        ],
+        "title": "URLRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "LuminaServiceBearerAuth": {
+        "bearerFormat": "opaque",
+        "description": "Use the per-VM Lumina service token.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "API for controlling browser operations and web automation",
+    "title": "Browser Use API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Root endpoint with API information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Root"
+      }
+    },
+    "/download/get_all": {
+      "post": {
+        "description": "Get all downloads for a session.",
+        "operationId": "get_all_downloads_download_get_all_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get All Downloads",
+        "tags": [
+          "download"
+        ]
+      }
+    },
+    "/download/get_progress": {
+      "post": {
+        "description": "Get the progress of a specific download.",
+        "operationId": "get_download_progress_download_get_progress_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Download Progress",
+        "tags": [
+          "download"
+        ]
+      }
+    },
+    "/download/get_status": {
+      "post": {
+        "description": "Get the status of a specific download.",
+        "operationId": "get_download_status_download_get_status_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Download Status",
+        "tags": [
+          "download"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Health check endpoint.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Health"
+      }
+    },
+    "/interaction/click_element": {
+      "post": {
+        "description": "Click on an element by its index.",
+        "operationId": "click_element_interaction_click_element_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Click Element",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/clipboard/{session_id}": {
+      "delete": {
+        "description": "Clear the clipboard content.",
+        "operationId": "clear_clipboard_interaction_clipboard__session_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Clear Clipboard",
+        "tags": [
+          "interaction"
+        ]
+      },
+      "get": {
+        "description": "Get current clipboard content.",
+        "operationId": "get_clipboard_interaction_clipboard__session_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Clipboard",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/copy_element_text": {
+      "post": {
+        "description": "Copy text content from an element to clipboard.",
+        "operationId": "copy_element_text_interaction_copy_element_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Copy Element Text",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/get_dropdown_options": {
+      "post": {
+        "description": "Get dropdown options for an element by its index.",
+        "operationId": "get_dropdown_options_interaction_get_dropdown_options_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Dropdown Options",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/input_text": {
+      "post": {
+        "description": "Input text into an element by its index.",
+        "operationId": "input_text_interaction_input_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InputTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Input Text",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/paste_text": {
+      "post": {
+        "description": "Paste previously copied text to an element.",
+        "operationId": "paste_text_interaction_paste_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Paste Text",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/scroll": {
+      "post": {
+        "description": "Scroll the page by specified amount.",
+        "operationId": "scroll_interaction_scroll_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScrollRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Scroll",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/interaction/select_dropdown_option": {
+      "post": {
+        "description": "Select a dropdown option by index.",
+        "operationId": "select_dropdown_option_interaction_select_dropdown_option_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectDropdownOptionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Select Dropdown Option",
+        "tags": [
+          "interaction"
+        ]
+      }
+    },
+    "/navigation/close_tab": {
+      "post": {
+        "description": "Close a specific tab by target ID.",
+        "operationId": "close_tab_navigation_close_tab_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseTabRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Close Tab",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/navigation/create_new_tab": {
+      "post": {
+        "description": "Create a new tab within the current browser session.",
+        "operationId": "create_new_tab_navigation_create_new_tab_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTabRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Create New Tab",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/navigation/go_back": {
+      "post": {
+        "description": "Navigate back in browser history.",
+        "operationId": "go_back_navigation_go_back_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Go Back",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/navigation/go_to_url": {
+      "post": {
+        "description": "Navigate to a specific URL.",
+        "operationId": "go_to_url_navigation_go_to_url_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/URLRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Go To Url",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/navigation/refresh": {
+      "post": {
+        "description": "Refresh the current page.",
+        "operationId": "refresh_navigation_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Refresh",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/navigation/scroll_to_text": {
+      "post": {
+        "description": "Scroll to specific text on the page.",
+        "operationId": "scroll_to_text_navigation_scroll_to_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScrollToTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Scroll To Text",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/navigation/switch_tab": {
+      "post": {
+        "description": "Switch to a specific tab by target ID.",
+        "operationId": "switch_tab_navigation_switch_tab_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchTabRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Switch Tab",
+        "tags": [
+          "navigation"
+        ]
+      }
+    },
+    "/session/cleanup": {
+      "post": {
+        "description": "Clean up a specific browser session.",
+        "operationId": "cleanup_session_session_cleanup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Cleanup Session",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/session/count": {
+      "get": {
+        "description": "Get the number of active sessions.",
+        "operationId": "get_session_count_session_count_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Session Count",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/session/initiate": {
+      "post": {
+        "description": "Initiate a new browser session with optional browser arguments.",
+        "operationId": "initiate_session_session_initiate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionInitiateRequest",
+                "default": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Initiate Session",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/session/list": {
+      "get": {
+        "description": "List all active sessions.",
+        "operationId": "list_sessions_session_list_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "List Sessions",
+        "tags": [
+          "session"
+        ]
+      }
+    },
+    "/state/get_current_state": {
+      "post": {
+        "description": "Get the current state of the browser including URL, title, and screenshot.",
+        "operationId": "get_current_state_state_get_current_state_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Current State",
+        "tags": [
+          "state"
+        ]
+      }
+    },
+    "/state/get_page_content": {
+      "post": {
+        "description": "Get the content of the current page.",
+        "operationId": "get_page_content_state_get_page_content_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Get Page Content",
+        "tags": [
+          "state"
+        ]
+      }
+    },
+    "/test": {
+      "get": {
+        "description": "Simple test endpoint to verify server is working.",
+        "operationId": "test_test_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Test"
+      }
+    },
+    "/test-browser": {
+      "post": {
+        "description": "Simple test endpoint for browser operations.",
+        "operationId": "test_browser_test_browser_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "LuminaServiceBearerAuth": []
+          }
+        ],
+        "summary": "Test Browser"
+      }
+    }
+  }
+}

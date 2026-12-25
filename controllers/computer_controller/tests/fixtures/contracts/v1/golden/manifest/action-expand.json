@@ -1,0 +1,6 @@
+{
+  "action": "expand",
+  "target": {
+    "ref": "@e1"
+  }
+}

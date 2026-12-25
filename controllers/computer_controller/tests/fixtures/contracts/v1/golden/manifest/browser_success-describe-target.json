@@ -1,0 +1,20 @@
+{
+  "contract_version": 1,
+  "data": {
+    "active": true,
+    "binding": {
+      "browser_session_id": "browser-session",
+      "principal_hash": "0000000000000000",
+      "target_generation": 1,
+      "target_id": "browser-target"
+    },
+    "capabilities": []
+  },
+  "ok": true,
+  "operation": "describe_target",
+  "protocol_accepted": true,
+  "protocol_call_returned": true,
+  "protocol_call_started": true,
+  "request_id": "req_browser_describe_target",
+  "target_generation": 1
+}

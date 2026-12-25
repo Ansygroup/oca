@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "resource_busy",
+    "details": {
+      "resource_classes": [
+        "physical_input"
+      ]
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

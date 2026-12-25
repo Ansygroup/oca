@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "native_look_stale",
+    "details": {
+      "current_generation": 2,
+      "expected_generation": 1,
+      "owner_slot_id": 0
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

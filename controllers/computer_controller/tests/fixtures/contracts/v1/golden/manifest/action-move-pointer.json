@@ -1,0 +1,10 @@
+{
+  "action": "move_pointer",
+  "target": {
+    "point": {
+      "space": "desktop_px",
+      "x": 1,
+      "y": 2
+    }
+  }
+}

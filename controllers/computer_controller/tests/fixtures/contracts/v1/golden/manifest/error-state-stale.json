@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "state_stale",
+    "details": {
+      "current_epoch": 2,
+      "resource_key": "window:synthetic",
+      "state_epoch": 1
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

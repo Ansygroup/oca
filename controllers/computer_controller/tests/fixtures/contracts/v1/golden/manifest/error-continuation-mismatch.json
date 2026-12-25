@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "continuation_mismatch",
+    "details": {
+      "changed_fields": [
+        "state_id"
+      ]
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

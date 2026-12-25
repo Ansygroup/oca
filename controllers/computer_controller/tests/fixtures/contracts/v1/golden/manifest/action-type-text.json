@@ -1,0 +1,7 @@
+{
+  "action": "type_text",
+  "target": {
+    "ref": "@e1"
+  },
+  "text": ""
+}

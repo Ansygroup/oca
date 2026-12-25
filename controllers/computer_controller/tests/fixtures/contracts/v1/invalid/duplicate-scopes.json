@@ -1,0 +1,9 @@
+{
+  "principal_id": "synthetic",
+  "principal_hash": "0123456789abcdef",
+  "scopes": [
+    "computer:read",
+    "computer:read"
+  ],
+  "token_fingerprint": "fedcba9876543210"
+}

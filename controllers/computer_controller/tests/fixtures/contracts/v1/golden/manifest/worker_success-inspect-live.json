@@ -1,0 +1,35 @@
+{
+  "command": "inspect_live",
+  "contract_version": 1,
+  "data": {
+    "field_status": {},
+    "node": {
+      "actions": [
+        "press"
+      ],
+      "child_indices": [],
+      "description": {
+        "status": "not_collected"
+      },
+      "name": {
+        "status": "present",
+        "value": "synthetic"
+      },
+      "protected": false,
+      "provider_node_identity": "node-synthetic",
+      "role": "button",
+      "states": [],
+      "text": {
+        "status": "not_collected"
+      },
+      "value": {
+        "status": "not_collected"
+      }
+    }
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_inspect_live",
+  "worker_generation": 1
+}

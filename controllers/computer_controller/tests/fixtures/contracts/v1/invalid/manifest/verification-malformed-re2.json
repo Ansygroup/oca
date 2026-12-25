@@ -1,0 +1,6 @@
+{
+  "match": "regex",
+  "source": "semantic",
+  "type": "text",
+  "value": "(?=synthetic)"
+}

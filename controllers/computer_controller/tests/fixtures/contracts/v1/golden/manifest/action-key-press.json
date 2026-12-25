@@ -1,0 +1,7 @@
+{
+  "action": "key_press",
+  "key": "enter",
+  "target": {
+    "focused": true
+  }
+}

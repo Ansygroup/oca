@@ -1,0 +1,26 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "inspect_live",
+  "contract_version": 1,
+  "payload": {
+    "element": {
+      "look_id": "look_synthetic",
+      "native_element_token": "element-synthetic",
+      "provider_node_identity": "node-synthetic"
+    },
+    "fields": [
+      "name"
+    ],
+    "owner": {
+      "look_id": "look_synthetic",
+      "owner_slot_id": 0,
+      "owner_worker_generation": 1,
+      "provider_generation": 1,
+      "resource_epoch": 0,
+      "root_generation": 1,
+      "root_id": "root_synthetic"
+    }
+  },
+  "request_id": "req_inspect_live",
+  "worker_generation": 1
+}

@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "visual_focus_precondition_failed",
+    "details": {
+      "current_root_id": "root_current",
+      "intended_root_id": "root_intended"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

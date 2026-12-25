@@ -1,0 +1,18 @@
+{
+  "data": {
+    "checked_at": "2026-01-01T00:00:00.000Z",
+    "cleanup_unknown": false,
+    "components": [
+      {
+        "checked_at": "2026-01-01T00:00:00.000Z",
+        "name": "synthetic",
+        "status": "ready"
+      }
+    ],
+    "ready": true,
+    "service_instance_id": "svc_synthetic"
+  },
+  "ok": true,
+  "request_id": "req_public_ready",
+  "warnings": []
+}

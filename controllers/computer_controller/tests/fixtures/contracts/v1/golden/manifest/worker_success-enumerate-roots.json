@@ -1,0 +1,13 @@
+{
+  "command": "enumerate_roots",
+  "contract_version": 1,
+  "data": {
+    "provider_generation": 1,
+    "roots": []
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_enumerate_roots",
+  "worker_generation": 1
+}

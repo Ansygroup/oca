@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "capture_unavailable",
+    "details": {
+      "backend_category": "unavailable"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,11 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "enumerate_roots",
+  "contract_version": 1,
+  "payload": {
+    "include_transient": false,
+    "provider": "synthetic"
+  },
+  "request_id": "req_enumerate_roots",
+  "worker_generation": 1
+}

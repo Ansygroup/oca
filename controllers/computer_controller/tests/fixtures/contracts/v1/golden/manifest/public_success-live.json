@@ -1,0 +1,11 @@
+{
+  "data": {
+    "process_uptime_ms": 1,
+    "service_instance_id": "svc_synthetic",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "status": "live"
+  },
+  "ok": true,
+  "request_id": "req_public_live",
+  "warnings": []
+}

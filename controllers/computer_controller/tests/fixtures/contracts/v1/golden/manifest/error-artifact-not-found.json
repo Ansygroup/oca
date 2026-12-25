@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "artifact_not_found",
+    "details": {
+      "artifact_id": "artifact_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

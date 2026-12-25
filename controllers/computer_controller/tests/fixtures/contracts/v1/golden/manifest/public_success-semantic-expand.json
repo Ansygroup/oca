@@ -1,0 +1,44 @@
+{
+  "data": {
+    "base_state_id": "state_synthetic_1",
+    "nodes": [
+      {
+        "actions": [
+          "press"
+        ],
+        "child_count": 0,
+        "depth": 0,
+        "description": {
+          "status": "not_collected"
+        },
+        "has_retained_children": false,
+        "name": {
+          "status": "present",
+          "value": "synthetic"
+        },
+        "protected": false,
+        "ref": "@e1",
+        "returned_child_refs": [],
+        "role": "button",
+        "states": [
+          "enabled"
+        ],
+        "text": {
+          "status": "not_collected"
+        },
+        "value": {
+          "status": "not_collected"
+        }
+      }
+    ],
+    "page": {
+      "complete": true
+    },
+    "refreshed": false,
+    "result_state_id": "state_synthetic_2",
+    "root_ref": "@e1"
+  },
+  "ok": true,
+  "request_id": "req_public_semantic_expand",
+  "warnings": []
+}

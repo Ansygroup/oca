@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "worker_unavailable",
+    "details": {
+      "configured_count": 1,
+      "provider": "synthetic",
+      "ready_count": 0
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

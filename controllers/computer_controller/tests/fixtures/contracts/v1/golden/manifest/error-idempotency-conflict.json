@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "idempotency_conflict",
+    "details": {
+      "new_request_hash": "1234abcd",
+      "route": "/actions",
+      "stored_request_hash": "abcdef12"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

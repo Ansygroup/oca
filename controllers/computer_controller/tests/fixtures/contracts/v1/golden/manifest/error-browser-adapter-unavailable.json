@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "browser_adapter_unavailable",
+    "details": {
+      "category": "synthetic"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

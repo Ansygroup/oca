@@ -1,0 +1,17 @@
+{
+  "command": "dispatch_semantic",
+  "contract_version": 1,
+  "data": {
+    "call_returned": true,
+    "call_started": true,
+    "cleanup_status": "not_needed",
+    "path_name": "synthetic",
+    "provider_accepted": true,
+    "provider_operation": "press"
+  },
+  "native_call_completed": true,
+  "native_call_started": true,
+  "ok": true,
+  "request_id": "req_dispatch_semantic",
+  "worker_generation": 1
+}

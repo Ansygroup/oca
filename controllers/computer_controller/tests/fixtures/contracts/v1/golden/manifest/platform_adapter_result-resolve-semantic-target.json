@@ -1,0 +1,14 @@
+{
+  "target": {
+    "advertised_actions": [
+      "press"
+    ],
+    "element": {
+      "look_id": "look_synthetic",
+      "native_element_token": "element-synthetic",
+      "provider_node_identity": "node-synthetic"
+    },
+    "reresolved": false,
+    "resolved": true
+  }
+}

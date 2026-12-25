@@ -1,0 +1,6 @@
+{
+  "action": "focus",
+  "target": {
+    "ref": "@e1"
+  }
+}

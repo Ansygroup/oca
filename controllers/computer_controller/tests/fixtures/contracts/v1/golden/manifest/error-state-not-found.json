@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "state_not_found",
+    "details": {
+      "state_id": "state_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

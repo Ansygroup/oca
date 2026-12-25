@@ -1,0 +1,18 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "release_look",
+  "contract_version": 1,
+  "payload": {
+    "owner": {
+      "look_id": "look_synthetic",
+      "owner_slot_id": 0,
+      "owner_worker_generation": 1,
+      "provider_generation": 1,
+      "resource_epoch": 0,
+      "root_generation": 1,
+      "root_id": "root_synthetic"
+    }
+  },
+  "request_id": "req_release_look",
+  "worker_generation": 1
+}

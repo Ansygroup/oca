@@ -1,0 +1,6 @@
+{
+  "action": "click",
+  "target": {
+    "ref": "@e1"
+  }
+}

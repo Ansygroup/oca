@@ -1,0 +1,15 @@
+{
+  "contract_version": 1,
+  "data": {
+    "page_evidence": [],
+    "path_name": "synthetic",
+    "provider_accepted": true
+  },
+  "ok": true,
+  "operation": "dispatch_dom_action",
+  "protocol_accepted": true,
+  "protocol_call_returned": true,
+  "protocol_call_started": true,
+  "request_id": "req_browser_dispatch_dom_action",
+  "target_generation": 1
+}

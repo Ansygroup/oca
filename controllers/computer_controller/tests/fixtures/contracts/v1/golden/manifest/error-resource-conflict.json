@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "resource_conflict",
+    "details": {
+      "resource_keys": [
+        "window:synthetic"
+      ]
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,12 @@
+{
+  "action": "scroll_delta",
+  "delta_x": 0,
+  "delta_y": 1,
+  "target": {
+    "point": {
+      "space": "desktop_px",
+      "x": 1,
+      "y": 2
+    }
+  }
+}

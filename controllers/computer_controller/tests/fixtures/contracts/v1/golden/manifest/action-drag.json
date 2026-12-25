@@ -1,0 +1,17 @@
+{
+  "action": "drag",
+  "from": {
+    "point": {
+      "space": "desktop_px",
+      "x": 1,
+      "y": 2
+    }
+  },
+  "to": {
+    "point": {
+      "space": "desktop_px",
+      "x": 3,
+      "y": 4
+    }
+  }
+}

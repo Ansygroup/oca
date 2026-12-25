@@ -1,0 +1,9 @@
+{
+  "artifact_id": "artifact_synthetic",
+  "decoded_bytes": 15,
+  "disposition": "artifact",
+  "expires_at": "2026-01-01T00:00:30.000Z",
+  "kind": "screenshot",
+  "media_type": "image/png",
+  "sha256": "6f252e1d85c9df6308cbb574aa764fcb8d35d477e9cca0adfa6257617f1fffd7"
+}

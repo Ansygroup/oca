@@ -1,0 +1,14 @@
+{
+  "command": "probe",
+  "contract_version": 1,
+  "data": {
+    "capabilities": [],
+    "provider": "synthetic",
+    "ready": true
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_probe",
+  "worker_generation": 1
+}

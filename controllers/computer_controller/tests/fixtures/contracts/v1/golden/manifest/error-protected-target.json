@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "protected_target",
+    "details": {
+      "target_class": "protected"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,10 @@
+{
+  "absolute_deadline_monotonic_ns": 2000000000,
+  "command": "shutdown",
+  "contract_version": 1,
+  "payload": {
+    "reason": "service_shutdown"
+  },
+  "request_id": "req_shutdown",
+  "worker_generation": 1
+}

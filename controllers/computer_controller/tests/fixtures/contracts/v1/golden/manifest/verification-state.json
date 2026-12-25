@@ -1,0 +1,7 @@
+{
+  "equals": true,
+  "name": "enabled",
+  "ref": "@e1",
+  "source": "semantic",
+  "type": "state"
+}

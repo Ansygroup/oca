@@ -1,0 +1,34 @@
+{
+  "backend": "synthetic",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "cursor": {
+    "composition_confirmed": true,
+    "system_cursor_included": true
+  },
+  "geometry": {
+    "capture_bounds_desktop_px": {
+      "height": 1,
+      "width": 1,
+      "x": 0,
+      "y": 0
+    },
+    "capture_origin_desktop_px": {
+      "x": 0,
+      "y": 0
+    },
+    "capture_to_desktop_transform": {
+      "a": 1.0,
+      "b": 0.0,
+      "c": 0.0,
+      "d": 1.0,
+      "tx": 0.0,
+      "ty": 0.0
+    },
+    "display_scale": 1.0,
+    "image_height_px": 1,
+    "image_width_px": 1,
+    "rounding_rule": "nearest_half_away_from_zero"
+  },
+  "image_bytes": "iVBORw0KGgr/",
+  "media_type": "image/png"
+}

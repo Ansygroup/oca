@@ -1,0 +1,12 @@
+{
+  "action": "clipboard_write_and_paste",
+  "content": {
+    "data": "synthetic",
+    "decoded_bytes": 9,
+    "encoding": "utf8",
+    "media_type": "text/plain"
+  },
+  "target": {
+    "focused": true
+  }
+}

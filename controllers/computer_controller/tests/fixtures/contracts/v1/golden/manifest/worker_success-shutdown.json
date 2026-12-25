@@ -1,0 +1,12 @@
+{
+  "command": "shutdown",
+  "contract_version": 1,
+  "data": {
+    "acknowledged": true
+  },
+  "native_call_completed": false,
+  "native_call_started": false,
+  "ok": true,
+  "request_id": "req_shutdown",
+  "worker_generation": 1
+}

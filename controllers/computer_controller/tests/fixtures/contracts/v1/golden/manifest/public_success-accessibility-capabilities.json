@@ -1,0 +1,36 @@
+{
+  "data": {
+    "configured_worker_count": 1,
+    "live_worker_count": 1,
+    "max_depth": 1,
+    "max_progressive_page_nodes": 1,
+    "max_retained_nodes": 1,
+    "osworld_xml_supported": false,
+    "platform": "synthetic",
+    "protected_field_policy": "redact",
+    "providers": [
+      "synthetic"
+    ],
+    "ready_worker_count": 1,
+    "semantic_actions": [
+      "press"
+    ],
+    "semantic_observe": true,
+    "semantic_state_byte_limit": 1,
+    "semantic_state_ttl_ms": 1,
+    "worker_slots": [
+      {
+        "provider": "synthetic",
+        "queue_depth": 0,
+        "ready": true,
+        "restart_count": 0,
+        "slot_id": 0,
+        "state": "ready",
+        "worker_generation": 1
+      }
+    ]
+  },
+  "ok": true,
+  "request_id": "req_public_accessibility_capabilities",
+  "warnings": []
+}

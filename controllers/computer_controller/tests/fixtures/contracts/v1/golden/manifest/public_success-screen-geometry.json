@@ -1,0 +1,27 @@
+{
+  "data": {
+    "coordinate_unit": "desktop_px",
+    "displays": [
+      {
+        "bounds_desktop_px": {
+          "height": 100,
+          "width": 100,
+          "x": 0,
+          "y": 0
+        },
+        "display_id": "display-synthetic",
+        "primary": true,
+        "scale": 1.0
+      }
+    ],
+    "virtual_screen_bounds_desktop_px": {
+      "height": 100,
+      "width": 100,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "ok": true,
+  "request_id": "req_public_screen_geometry",
+  "warnings": []
+}

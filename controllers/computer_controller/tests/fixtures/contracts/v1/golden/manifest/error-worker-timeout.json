@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "worker_timeout",
+    "details": {
+      "native_call_started": true,
+      "slot_id": 0,
+      "worker_generation": 1
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

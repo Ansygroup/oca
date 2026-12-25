@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "state_expired",
+    "details": {
+      "expired_at": "2026-01-01T00:00:00.000Z",
+      "state_id": "state_synthetic"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

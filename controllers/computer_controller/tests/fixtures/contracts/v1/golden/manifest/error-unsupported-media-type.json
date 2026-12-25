@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "unsupported_media_type",
+    "details": {
+      "accepted_media_types": [
+        "application/json"
+      ],
+      "received_media_type": "text/plain"
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

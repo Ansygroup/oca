@@ -1,0 +1,12 @@
+{
+  "error": {
+    "code": "request_too_large",
+    "details": {
+      "configured_maximum_bytes": 1048576
+    },
+    "message": "synthetic",
+    "retryable": false
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}

@@ -1,0 +1,32 @@
+{
+  "data": {
+    "cache_hits": {},
+    "cache_misses": {},
+    "configured_worker_count": 1,
+    "crash_count": 0,
+    "global_pending_queue_depth": 0,
+    "invalidation_counts": {},
+    "native_look_count_by_slot": {},
+    "oldest_queued_age_ms": 0,
+    "restart_count": 0,
+    "root_generation_changes": 0,
+    "selection_mode": "resource_affinity_then_least_load",
+    "semantic_state_bytes": 0,
+    "semantic_state_count": 0,
+    "slots": [
+      {
+        "provider": "synthetic",
+        "queue_depth": 0,
+        "ready": true,
+        "restart_count": 0,
+        "slot_id": 0,
+        "state": "ready",
+        "worker_generation": 1
+      }
+    ],
+    "timeout_count": 0
+  },
+  "ok": true,
+  "request_id": "req_public_accessibility_diagnostics",
+  "warnings": []
+}

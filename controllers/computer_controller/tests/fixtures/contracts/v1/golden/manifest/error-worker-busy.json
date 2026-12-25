@@ -1,0 +1,13 @@
+{
+  "error": {
+    "code": "worker_busy",
+    "details": {
+      "provider": "synthetic",
+      "queue_category": "semantic"
+    },
+    "message": "synthetic",
+    "retryable": true
+  },
+  "ok": false,
+  "request_id": "req_synthetic"
+}
