@@ -20,7 +20,23 @@ const (
 	ManagedByLabel    = "oca.nvidia.com/managed-by"
 	ManagedByValue    = "oca-cli"
 	InstallationLabel = "oca.nvidia.com/installation-id"
+
+	// Legacy label keys/value from before the OCA rename. Existing sandboxes
+	// carry these; recovery matching accepts them so they stay visible.
+	LegacyManagedByLabel    = "noca.nvidia.com/managed-by"
+	LegacyManagedByValue    = "noca-cli"
+	LegacyInstallationLabel = "noca.nvidia.com/installation-id"
 )
+
+// ManagedByMatches reports whether live labels identify a sandbox managed by
+// this CLI, accepting both current and pre-rename ownership labels.
+func ManagedByMatches(labels map[string]string, installationID string) bool {
+	if labels[ManagedByLabel] == ManagedByValue && labels[InstallationLabel] == installationID {
+		return true
+	}
+	return labels[LegacyManagedByLabel] == LegacyManagedByValue &&
+		labels[LegacyInstallationLabel] == installationID
+}
 
 func InstallationID() (value string, returnErr error) {
 	path := config.InstallationIDPath()

@@ -51,8 +51,7 @@ func sandboxEligibleForRecovery(live liveSandbox, baselineIDs map[string]struct{
 	}
 	return installationErr == nil &&
 		live.Workspace == "default" &&
-		live.Labels[ManagedByLabel] == ManagedByValue &&
-		live.Labels[InstallationLabel] == installationID
+		ManagedByMatches(live.Labels, installationID)
 }
 
 func recoveredSandboxRecord(live liveSandbox, installationID, gatewayName, gatewayEndpoint string, now time.Time, compat openshell.Compatibility) Record {
@@ -61,7 +60,7 @@ func recoveredSandboxRecord(live liveSandbox, installationID, gatewayName, gatew
 		Mode:              "managed",
 		CreatedAt:         now,
 		UpdatedAt:         now,
-		OCAVersion:       compat.OCAVersion,
+		OCAVersion:        compat.OCAVersion,
 		OpenShellVersion:  compat.OpenShellVersion,
 		HostPlatform:      platformForCompat(compat),
 		State:             live.State,
