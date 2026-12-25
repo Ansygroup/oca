@@ -19,7 +19,7 @@ docker ps
 
 For another Docker installation, use its actual socket path. Continue using that engine for sandbox image operations. The gateway persists the selected endpoint; setting a different shell variable later does not reconfigure an existing manifest.
 
-OpenShell does not need a separate installation. Startup resolves exact-version CLI, gateway, and supervisor assets, downloading and checking their release checksums when needed. Cached assets live under `~/.oca/openshell`. The pinned runtime supports Linux amd64/arm64 and macOS arm64.
+OpenShell binaries are operator-supplied: OCA never downloads them. Install OpenShell v0.1.4 yourself and point `OCA_OPENSHELL_BIN`, `OCA_OPENSHELL_GATEWAY_BIN` and `OCA_OPENSHELL_SANDBOX_BIN` at the binaries (or place the CLI and gateway in `~/.local/bin` or on PATH), and set `OCA_OPENSHELL_SUPERVISOR_IMAGE` to a digest-pinned supervisor image in a registry you control. The pinned runtime supports Linux amd64/arm64 and macOS arm64.
 
 ## Start and inspect
 

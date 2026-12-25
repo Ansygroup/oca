@@ -4,15 +4,8 @@
 package openshell
 
 import (
-	"archive/tar"
 	"bytes"
-	"compress/gzip"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
-	"fmt"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -44,42 +37,11 @@ func TestCurrentCompatibilityIsFixedRelease(t *testing.T) {
 	}
 }
 
-func TestFixedReleaseUsesComponentChecksumManifests(t *testing.T) {
-	compat, err := CurrentCompatibility()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.HasSuffix(compat.GatewayChecksumsURL, "/v0.1.4/openshell-gateway-checksums-sha256.txt") || !strings.HasSuffix(compat.SandboxChecksumsURL, "/v0.1.4/openshell-sandbox-checksums-sha256.txt") {
-		t.Fatalf("unexpected checksum URLs: gateway=%q sandbox=%q", compat.GatewayChecksumsURL, compat.SandboxChecksumsURL)
-	}
-	gatewayManifest := []byte("b7760cb752a4363c2f21d32298dd0c683dc438f6edfd16c2e4242bc0baefbb7c  openshell-gateway-x86_64-unknown-linux-gnu.tar.gz\n22b7781249e3487085694d0f0f3797a0e549018b81144cd24b2f1118c730d1c7  openshell-gateway-aarch64-unknown-linux-gnu.tar.gz\nde8f90db9dd0d3b47855b2b6d2542660730917bd1249e53140300990a8690b94  openshell-gateway-aarch64-apple-darwin.tar.gz\n")
-	sandboxManifest := []byte("559b8aaad3a8eeab45c511e7de531d9baa98a311282dcb0c2c5f38cc2d4ca355  openshell-sandbox-x86_64-unknown-linux-musl.tar.gz\n5e5d758d53c6abc6d7a936be907dafa9dfce10423289536f39b50abe294dfafd  openshell-sandbox-aarch64-unknown-linux-musl.tar.gz\n")
-	for platform, want := range map[string]string{"linux-amd64": "b7760cb752a4363c2f21d32298dd0c683dc438f6edfd16c2e4242bc0baefbb7c", "linux-arm64": "22b7781249e3487085694d0f0f3797a0e549018b81144cd24b2f1118c730d1c7", "darwin-arm64": "de8f90db9dd0d3b47855b2b6d2542660730917bd1249e53140300990a8690b94"} {
-		got, err := checksumForFilename(gatewayManifest, compat.GatewayAssets[platform].Filename)
-		if err != nil || got != want {
-			t.Fatalf("gateway checksum %s = %q, %v; want %q", platform, got, err, want)
-		}
-	}
-	for platform, want := range map[string]string{"linux-amd64": "559b8aaad3a8eeab45c511e7de531d9baa98a311282dcb0c2c5f38cc2d4ca355", "linux-arm64": "5e5d758d53c6abc6d7a936be907dafa9dfce10423289536f39b50abe294dfafd"} {
-		got, err := checksumForFilename(sandboxManifest, compat.SandboxAssets[platform].Filename)
-		if err != nil || got != want {
-			t.Fatalf("sandbox checksum %s = %q, %v; want %q", platform, got, err, want)
-		}
-	}
-}
-
-func TestResolveRuntimeRejectsUnsupportedPlatform(t *testing.T) {
-	compat := Compatibility{
-		OpenShellVersion: Version,
-		Assets: map[string]Asset{
-			"linux-amd64": {Platform: "linux-amd64"},
-		},
-	}
-
-	_, err := assetForHost(compat)
-	if runtime.GOOS == "linux" && runtime.GOARCH == "amd64" {
-		if err != nil {
-			t.Fatalf("assetForHost() error = %v", err)
+func TestPlatformForHost(t *testing.T) {
+	platform, err := platformForHost()
+	if supportedPlatform(runtime.GOOS + "-" + runtime.GOARCH) {
+		if err != nil || platform != runtime.GOOS+"-"+runtime.GOARCH {
+			t.Fatalf("platformForHost() = %q, %v", platform, err)
 		}
 		return
 	}
@@ -88,118 +50,85 @@ func TestResolveRuntimeRejectsUnsupportedPlatform(t *testing.T) {
 	}
 }
 
-func TestEnsureBinaryDownloadsVerifiesAndExtracts(t *testing.T) {
+func TestEnsureBinaryFailsClosedWithoutOperatorBinary(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-
-	archive := makeArchive(t, "openshell", versionedScript("printf binary"))
-	checksum := sha256.Sum256(archive)
-	checksumText := fmt.Sprintf("%s  openshell-test.tar.gz\n", hex.EncodeToString(checksum[:]))
-
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case "/archive":
-			if _, err := w.Write(archive); err != nil {
-				t.Fatalf("Write() error = %v", err)
-			}
-		case "/checksums":
-			if _, err := w.Write([]byte(checksumText)); err != nil {
-				t.Fatalf("Write() error = %v", err)
-			}
-		default:
-			http.NotFound(w, r)
-		}
-	}))
-	defer server.Close()
-
-	r := &Runtime{
-		compat: Compatibility{
-			OpenShellVersion: Version,
-			ChecksumsURL:     server.URL + "/checksums",
-		},
-		asset: Asset{
-			Platform: "darwin-arm64",
-			Filename: "openshell-test.tar.gz",
-			URL:      server.URL + "/archive",
-		},
-		httpClient: server.Client(),
-		stdout:     &bytes.Buffer{},
-	}
-
-	path, err := r.EnsureBinary(context.Background())
-	if err != nil {
-		t.Fatalf("EnsureBinary() error = %v", err)
-	}
-
-	bytes, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatalf("ReadFile() error = %v", err)
-	}
-	if !strings.Contains(string(bytes), "printf binary") {
-		t.Fatalf("binary contents = %q", string(bytes))
-	}
-	info, err := os.Stat(path)
-	if err != nil {
-		t.Fatalf("Stat() error = %v", err)
-	}
-	if got := info.Mode().Perm(); got != 0o700 {
-		t.Fatalf("binary permissions = %o, want 700", got)
-	}
-}
-
-func TestEnsureBinaryFailsChecksumMismatch(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
-
-	archive := makeArchive(t, "openshell", versionedScript("printf binary"))
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case "/archive":
-			if _, err := w.Write(archive); err != nil {
-				t.Fatalf("Write() error = %v", err)
-			}
-		case "/checksums":
-			if _, err := w.Write([]byte("deadbeef  openshell-test.tar.gz\n")); err != nil {
-				t.Fatalf("Write() error = %v", err)
-			}
-		default:
-			http.NotFound(w, r)
-		}
-	}))
-	defer server.Close()
-
-	r := &Runtime{
-		compat: Compatibility{
-			OpenShellVersion: Version,
-			ChecksumsURL:     server.URL + "/checksums",
-		},
-		asset: Asset{
-			Platform: "darwin-arm64",
-			Filename: "openshell-test.tar.gz",
-			URL:      server.URL + "/archive",
-		},
-		httpClient: server.Client(),
-		stdout:     &bytes.Buffer{},
-	}
-
+	t.Setenv("OCA_OPENSHELL_BIN", "")
+	t.Setenv("NEMOCLAW_OPENSHELL_BIN", "")
+	t.Setenv("PATH", t.TempDir())
+	r := &Runtime{compat: Compatibility{OpenShellVersion: Version}, platform: "darwin-arm64"}
 	_, err := r.EnsureBinary(context.Background())
-	if err == nil || !strings.Contains(err.Error(), "invalid SHA-256 checksum") {
-		t.Fatalf("error = %v, want invalid checksum", err)
+	if err == nil || !strings.Contains(err.Error(), "OCA_OPENSHELL_BIN") || !strings.Contains(err.Error(), "does not download") {
+		t.Fatalf("EnsureBinary() error = %v, want fail-closed guidance", err)
 	}
 }
 
-func TestEnsureBinaryReusesCachedBinary(t *testing.T) {
+func TestEnsureBinaryExplicitOverrideMustBeUsable(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	dir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64")
+	t.Setenv("OCA_OPENSHELL_BIN", filepath.Join(t.TempDir(), "missing"))
+	r := &Runtime{compat: Compatibility{OpenShellVersion: Version}, platform: "darwin-arm64"}
+	if _, err := r.EnsureBinary(context.Background()); err == nil || !strings.Contains(err.Error(), "OCA_OPENSHELL_BIN") {
+		t.Fatalf("EnsureBinary() error = %v, want explicit override error", err)
+	}
+}
+
+func TestSupervisorImageFromEnv(t *testing.T) {
+	t.Setenv("OCA_OPENSHELL_SUPERVISOR_IMAGE", "")
+	if _, err := SupervisorImageFromEnv(); err == nil || !strings.Contains(err.Error(), "OCA_OPENSHELL_SUPERVISOR_IMAGE") {
+		t.Fatalf("unset error = %v", err)
+	}
+	for _, bad := range []string{
+		"ghcr.io/nvidia/openshell/supervisor@sha256:" + strings.Repeat("a", 64),
+		"ghcr.io/example/supervisor:latest",
+		"ghcr.io/example/supervisor@sha256:xyz",
+	} {
+		t.Setenv("OCA_OPENSHELL_SUPERVISOR_IMAGE", bad)
+		if _, err := SupervisorImageFromEnv(); err == nil {
+			t.Fatalf("SupervisorImageFromEnv(%q) succeeded, want error", bad)
+		}
+	}
+	good := "ghcr.io/example/oca-supervisor@sha256:" + strings.Repeat("b", 64)
+	t.Setenv("OCA_OPENSHELL_SUPERVISOR_IMAGE", good)
+	if got, err := SupervisorImageFromEnv(); err != nil || got != good {
+		t.Fatalf("SupervisorImageFromEnv() = %q, %v", got, err)
+	}
+}
+
+func TestEnsureComponentCrossArchOverrideRecordsHash(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	dir := t.TempDir()
+	supervisor := filepath.Join(dir, "openshell-sandbox")
+	if err := os.WriteFile(supervisor, []byte("fake-linux-binary"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("OCA_OPENSHELL_SANDBOX_BIN", supervisor)
+	r := &Runtime{compat: Compatibility{OpenShellVersion: Version}, platform: "darwin-arm64"}
+	cacheDir := filepath.Join(dir, "cache")
+	if err := os.MkdirAll(cacheDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	path, err := r.ensureComponent(context.Background(), cacheDir, "openshell-sandbox", "OCA_OPENSHELL_SANDBOX_BIN", false)
+	if err != nil {
+		t.Fatalf("ensureComponent() error = %v", err)
+	}
+	if !cachedHashMatches(path) {
+		t.Fatalf("cross-arch override hash was not recorded for %s", path)
+	}
+}
+func TestEnsureBinaryReusesOperatorBinary(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("OCA_OPENSHELL_BIN", "")
+	dir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatalf("MkdirAll() error = %v", err)
 	}
-	path := filepath.Join(dir, "openshell")
-	if err := os.WriteFile(path, []byte(versionedScript("printf cached")), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "openshell"), []byte(versionedScript("printf cached")), 0o755); err != nil {
 		t.Fatalf("WriteFile() error = %v", err)
 	}
+	path := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64", "openshell")
 
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: "darwin-arm64"},
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: "darwin-arm64",
 	}
 
 	got, err := r.EnsureBinary(context.Background())
@@ -213,8 +142,9 @@ func TestEnsureBinaryReusesCachedBinary(t *testing.T) {
 
 func TestEnsureBinaryPreservesCacheWhenVersionProbeTimesOut(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
+	t.Setenv("OCA_OPENSHELL_BIN", "")
 	platform := "probe-timeout"
-	dir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, platform)
+	dir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -226,7 +156,7 @@ func TestEnsureBinaryPreservesCacheWhenVersionProbeTimesOut(t *testing.T) {
 
 	r := &Runtime{
 		compat:              Compatibility{OpenShellVersion: Version},
-		asset:               Asset{Platform: platform},
+		platform:            platform,
 		versionProbeTimeout: 10 * time.Millisecond,
 	}
 	_, err := r.EnsureBinary(context.Background())
@@ -235,10 +165,10 @@ func TestEnsureBinaryPreservesCacheWhenVersionProbeTimesOut(t *testing.T) {
 	}
 	got, readErr := os.ReadFile(path)
 	if readErr != nil {
-		t.Fatalf("cached binary was removed after a timeout: %v", readErr)
+		t.Fatalf("operator binary was removed after a timeout: %v", readErr)
 	}
 	if string(got) != contents {
-		t.Fatalf("cached binary changed after a timeout")
+		t.Fatalf("operator binary changed after a timeout")
 	}
 }
 
@@ -249,7 +179,7 @@ func TestCreateOwnedSandboxExplicitlyUsesDefaultWorkspace(t *testing.T) {
 	t.Setenv("ARGS_FILE", argsPath)
 
 	platform := "test-default-workspace"
-	cacheDir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, platform)
+	cacheDir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(cacheDir, 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -260,8 +190,8 @@ func TestCreateOwnedSandboxExplicitlyUsesDefaultWorkspace(t *testing.T) {
 	}
 
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: platform},
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: platform,
 	}
 	dockerDir := t.TempDir()
 	docker := `#!/bin/sh
@@ -324,7 +254,7 @@ esac
 
 func TestRunStreamsAndCapturesOutput(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	cacheDir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64")
+	cacheDir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		t.Fatalf("MkdirAll() error = %v", err)
 	}
@@ -336,10 +266,10 @@ func TestRunStreamsAndCapturesOutput(t *testing.T) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: "darwin-arm64"},
-		stdout: &stdout,
-		stderr: &stderr,
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: "darwin-arm64",
+		stdout:   &stdout,
+		stderr:   &stderr,
 	}
 
 	result, err := r.Run(context.Background())
@@ -362,7 +292,7 @@ func TestRunStreamsAndCapturesOutput(t *testing.T) {
 
 func TestRunDoesNotAttachStdinForNonInteractiveCommands(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	cacheDir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64")
+	cacheDir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		t.Fatalf("MkdirAll() error = %v", err)
 	}
@@ -374,10 +304,10 @@ func TestRunDoesNotAttachStdinForNonInteractiveCommands(t *testing.T) {
 
 	var stdout bytes.Buffer
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: "darwin-arm64"},
-		stdout: &stdout,
-		stdin:  strings.NewReader("hello\n"),
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: "darwin-arm64",
+		stdout:   &stdout,
+		stdin:    strings.NewReader("hello\n"),
 	}
 
 	result, err := r.Run(context.Background(), "sandbox", "create")
@@ -391,7 +321,7 @@ func TestRunDoesNotAttachStdinForNonInteractiveCommands(t *testing.T) {
 
 func TestRunAttachesStdinForSandboxConnect(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	cacheDir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64")
+	cacheDir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		t.Fatalf("MkdirAll() error = %v", err)
 	}
@@ -403,10 +333,10 @@ func TestRunAttachesStdinForSandboxConnect(t *testing.T) {
 
 	var stdout bytes.Buffer
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: "darwin-arm64"},
-		stdout: &stdout,
-		stdin:  strings.NewReader("hello\n"),
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: "darwin-arm64",
+		stdout:   &stdout,
+		stdin:    strings.NewReader("hello\n"),
 	}
 
 	result, err := r.Run(context.Background(), "sandbox", "connect", "sbx_123")
@@ -420,7 +350,7 @@ func TestRunAttachesStdinForSandboxConnect(t *testing.T) {
 
 func TestIsSandboxReadyUsesQuietStructuredGet(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	cacheDir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64")
+	cacheDir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(cacheDir, 0o755); err != nil {
 		t.Fatalf("MkdirAll() error = %v", err)
 	}
@@ -433,10 +363,10 @@ func TestIsSandboxReadyUsesQuietStructuredGet(t *testing.T) {
 	var stdout recordingWriter
 	var stderr recordingWriter
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: "darwin-arm64"},
-		stdout: &stdout,
-		stderr: &stderr,
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: "darwin-arm64",
+		stdout:   &stdout,
+		stderr:   &stderr,
 	}
 
 	ready, err := r.isSandboxReady(context.Background(), binaryPath, "sbx_123")
@@ -454,28 +384,6 @@ func TestIsSandboxReadyUsesQuietStructuredGet(t *testing.T) {
 	}
 }
 
-func makeArchive(t *testing.T, name, contents string) []byte {
-	t.Helper()
-
-	var compressed bytes.Buffer
-	gzw := gzip.NewWriter(&compressed)
-	tw := tar.NewWriter(gzw)
-	if err := tw.WriteHeader(&tar.Header{Name: name, Mode: 0o755, Size: int64(len(contents))}); err != nil {
-		t.Fatalf("WriteHeader() error = %v", err)
-	}
-	if _, err := tw.Write([]byte(contents)); err != nil {
-		t.Fatalf("Write() error = %v", err)
-	}
-	if err := tw.Close(); err != nil {
-		t.Fatalf("Close() error = %v", err)
-	}
-	if err := gzw.Close(); err != nil {
-		t.Fatalf("Close() error = %v", err)
-	}
-
-	return compressed.Bytes()
-}
-
 func versionedScript(body string) string {
 	return "#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 'openshell 0.1.4'; exit 0; fi\n" + body + "\n"
 }
@@ -489,7 +397,7 @@ func TestDeletionPollingCapturesOutput(t *testing.T) {
 func checkDeletionPollingOutput(t *testing.T, message string) {
 	t.Helper()
 	t.Setenv("HOME", t.TempDir())
-	dir := filepath.Join(os.Getenv("HOME"), ".oca", "openshell", Version, "darwin-arm64")
+	dir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -499,9 +407,9 @@ func checkDeletionPollingOutput(t *testing.T, message string) {
 	}
 	var output bytes.Buffer
 	r := &Runtime{
-		compat: Compatibility{OpenShellVersion: Version},
-		asset:  Asset{Platform: "darwin-arm64"},
-		stdout: &output, stderr: &output,
+		compat:   Compatibility{OpenShellVersion: Version},
+		platform: "darwin-arm64",
+		stdout:   &output, stderr: &output,
 	}
 	err := WaitSandboxDeletion(t.Context(), r, Result{Stdout: "deletion accepted; cleanup is pending"}, "one")
 	if message == "sandbox not found" {
@@ -532,15 +440,5 @@ func TestSandboxEnvArgsReadsPackageEnvironment(t *testing.T) {
 	got := strings.Join(sandboxEnvArgs(dir), " ")
 	if got != "--env HOME=/sandbox" {
 		t.Fatalf("sandboxEnvArgs = %q", got)
-	}
-}
-
-func TestEmbeddedSupervisorPinMatchesRuntime(t *testing.T) {
-	compatibility, err := CurrentCompatibility()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if compatibility.SupervisorImage != SupervisorImage {
-		t.Fatalf("embedded supervisor %q differs from runtime %q", compatibility.SupervisorImage, SupervisorImage)
 	}
 }

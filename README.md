@@ -218,10 +218,14 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and distrib
 
 NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or interacts with external materials.  Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses.  You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
 
-Automatic NVIDIA retrievals include [OpenShell releases](https://github.com/NVIDIA/OpenShell/releases),
-[OCA agent images](https://example.invalid/oca-private/pkgs/container/oca),
-and [OCA services release archives](https://example.invalid/oca-private/releases).
-The agent image build uses `docker.io/library/ubuntu:24.04` from NVIDIA's registry.
+OCA does not download OpenShell and does not pull its supervisor image
+from NVIDIA. Operators supply OpenShell v0.1.4 binaries themselves
+(`OCA_OPENSHELL_BIN`, `OCA_OPENSHELL_GATEWAY_BIN`,
+`OCA_OPENSHELL_SANDBOX_BIN`, or `~/.local/bin` / PATH discovery) and a
+digest-pinned supervisor image from a registry they control
+(`OCA_OPENSHELL_SUPERVISOR_IMAGE`); see
+[docs/oca-migration.md](docs/oca-migration.md). The agent image build
+uses the public `docker.io/library/ubuntu:24.04` base image.
 Configured model providers, MCP servers, and remote services retain their own
 terms. See [agent container publishing evidence](agent/docs/container-publishing.md)
 for the image's base, source delivery, and attribution locations.

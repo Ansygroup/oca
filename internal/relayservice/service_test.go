@@ -110,7 +110,7 @@ func TestServiceInstallAndRemove(t *testing.T) {
 }
 func TestRelayLabelAndLogPath(t *testing.T) {
 	service := Service{Home: t.TempDir(), Target: "sandbox", Instance: "instance"}
-	if !strings.HasPrefix(service.Label(), "com.nvidia.oca.relay.") {
+	if !strings.HasPrefix(service.Label(), "com.oca.relay.") {
 		t.Fatalf("unexpected relay label %q", service.Label())
 	}
 	if want := filepath.Join(service.Home, ".oca", "relay", service.Label()+".log"); service.logPath() != want {

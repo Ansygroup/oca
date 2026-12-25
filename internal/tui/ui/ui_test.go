@@ -249,8 +249,8 @@ func TestFormCyclesAndValidatesOptions(t *testing.T) {
 
 	form, _ = form.Update(tea.KeyMsg{Type: tea.KeyRight})
 	values = form.Values()
-	if values["type"] != "openai" {
-		t.Fatalf("cycled option = %q, want openai", values["type"])
+	if values["type"] != "anthropic" {
+		t.Fatalf("cycled option = %q, want anthropic", values["type"])
 	}
 }
 

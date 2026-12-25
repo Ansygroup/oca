@@ -31,7 +31,7 @@ func TestStoreRoundTrip(t *testing.T) {
 		Mode:               "managed",
 		CreatedAt:          now,
 		UpdatedAt:          now,
-		OCAVersion:        "dev",
+		OCAVersion:         "dev",
 		OpenShellVersion:   "v0.0.25",
 		SandboxPackage:     "oca-ubuntu-24.04",
 		SandboxPackageHash: "abc",
@@ -299,12 +299,9 @@ func TestManagerCreateManagedInvokesOpenShellWithNameAndFrom(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
 			SandboxPackage:   "oca-ubuntu-24.04",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 	}
 	packages := fakePackages{
@@ -342,12 +339,9 @@ func TestManagerCreateManagedRetriesWhenGeneratedNameAlreadyExists(t *testing.T)
 
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
 			SandboxPackage:   "oca-ubuntu-24.04",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 	}
 	packages := fakePackages{
@@ -447,12 +441,9 @@ func TestManagerCreateManagedUsesReadyAwareCreateWhenAvailable(t *testing.T) {
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				OCAVersion:      "dev",
+				OCAVersion:       "dev",
 				OpenShellVersion: "v0.0.25",
 				SandboxPackage:   "oca-ubuntu-24.04",
-				Assets: map[string]openshell.Asset{
-					"darwin-arm64": {Platform: "darwin-arm64"},
-				},
 			},
 		},
 	}
@@ -709,12 +700,9 @@ func TestManagerCreateManagedPersistsManagedMetadata(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
 			SandboxPackage:   "oca-ubuntu-24.04",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 	}
 	packages := fakePackages{
@@ -743,12 +731,9 @@ func TestManagerCreateManagedWithParserPersistsAndRewritesConfig(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
 			SandboxPackage:   "oca-ubuntu-24.04",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 		runFunc: func(args ...string) (openshell.Result, error) {
 			if len(args) >= 2 && args[0] == "sandbox" && args[1] == "create" {
@@ -805,12 +790,9 @@ func TestManagerCreateManagedSynchronizesLocalMCPPolicyAndDiscovery(t *testing.T
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				OCAVersion:      "dev",
+				OCAVersion:       "dev",
 				OpenShellVersion: "v0.0.25",
 				SandboxPackage:   "oca-ubuntu-24.04",
-				Assets: map[string]openshell.Asset{
-					"darwin-arm64": {Platform: "darwin-arm64"},
-				},
 			},
 			runFunc: func(args ...string) (openshell.Result, error) {
 				switch {
@@ -985,12 +967,9 @@ func TestManagerCreateManagedWithParserRewriteFailureSavesParserDisabled(t *test
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
 			SandboxPackage:   "oca-ubuntu-24.04",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 		runFunc: func(args ...string) (openshell.Result, error) {
 			joined := strings.Join(args, " ")
@@ -1062,12 +1041,9 @@ func TestManagerCreateManagedRecordsLiteMetadata(t *testing.T) {
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				OCAVersion:      "dev",
+				OCAVersion:       "dev",
 				OpenShellVersion: "v0.0.25",
 				SandboxPackage:   "oca-ubuntu-24.04",
-				Assets: map[string]openshell.Asset{
-					"darwin-arm64": {Platform: "darwin-arm64"},
-				},
 			},
 		},
 	}
@@ -1243,12 +1219,9 @@ func TestManagerCreateManagedReturnsOpenShellOutputOnFailure(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
 			SandboxPackage:   "oca-ubuntu-24.04",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 		runResult: openshell.Result{Stdout: "gateway needs start\n", Stderr: "daemon missing\n"},
 		runErr:    errors.New("sandbox create failed"),
@@ -1772,7 +1745,7 @@ func TestManagerListUsesOpenShellInventoryAndUpdatesRegistry(t *testing.T) {
 		Mode:               "managed",
 		CreatedAt:          time.Date(2026, 4, 7, 12, 0, 0, 0, time.UTC),
 		UpdatedAt:          time.Date(2026, 4, 7, 12, 0, 0, 0, time.UTC),
-		OCAVersion:        "dev",
+		OCAVersion:         "dev",
 		OpenShellVersion:   "v0.0.25",
 		SandboxPackage:     "oca-ubuntu-24.04",
 		SandboxPackageHash: "pkg-hash",
@@ -1787,11 +1760,8 @@ func TestManagerListUsesOpenShellInventoryAndUpdatesRegistry(t *testing.T) {
 
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 		runResult: openshell.Result{
 			Stdout: `[
@@ -1879,11 +1849,8 @@ func TestManagerListRetainsMissingLocalRecords(t *testing.T) {
 
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.25",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 		runResult: openshell.Result{
 			Stdout: "[]",
@@ -1956,11 +1923,8 @@ func TestManagerListRecoversOnlySandboxOwnedByThisInstallation(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			OCAVersion:      "dev",
+			OCAVersion:       "dev",
 			OpenShellVersion: "v0.0.106",
-			Assets: map[string]openshell.Asset{
-				"darwin-arm64": {Platform: "darwin-arm64"},
-			},
 		},
 		runResults: []openshell.Result{
 			{Stdout: fmt.Sprintf(`[
@@ -2009,7 +1973,7 @@ func TestManagerListMergesConcurrentRegistryMutations(t *testing.T) {
 	inventoryStarted := make(chan struct{})
 	releaseInventory := make(chan struct{})
 	runtime := &fakeRuntime{
-		compat: openshell.Compatibility{OpenShellVersion: "v0.0.106", Assets: map[string]openshell.Asset{"darwin-arm64": {Platform: "darwin-arm64"}}},
+		compat: openshell.Compatibility{OpenShellVersion: "v0.0.106"},
 		runFunc: func(...string) (openshell.Result, error) {
 			close(inventoryStarted)
 			<-releaseInventory
@@ -2435,7 +2399,7 @@ type unownedCreateRuntime struct {
 }
 
 func (*unownedCreateRuntime) CurrentCompatibility() openshell.Compatibility {
-	return openshell.Compatibility{Assets: map[string]openshell.Asset{"darwin-arm64": {Platform: "darwin-arm64"}}}
+	return openshell.Compatibility{}
 }
 
 func (*unownedCreateRuntime) EnsureBinary(context.Context) (string, error) {

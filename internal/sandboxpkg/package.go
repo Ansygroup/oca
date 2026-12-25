@@ -36,7 +36,7 @@ type ExtractedPackage struct {
 // Native and Lite agent images use GHCR; Codex uses a locally built image.
 const (
 	DefaultImageRegistry    = "ghcr.io"
-	DefaultAgentImageRepo   = DefaultImageRegistry + "/nvidia/oca"
+	DefaultAgentImageRepo   = DefaultImageRegistry + "/ansygroup/oca"
 	DefaultSandboxBaseImage = DefaultAgentImageRepo + ":latest"
 
 	CodexSandboxImageRepo = "oca-codex"

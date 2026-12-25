@@ -88,6 +88,8 @@ func (f *fakeStateInspector) Process(pid int) (ProcessState, error) {
 	return process, nil
 }
 
+const testSupervisorImage = "ghcr.io/ansygroup/oca-supervisor@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
 func TestStopReconcilesStoppedManifestAgainstActualService(t *testing.T) {
 	manifest := testOwnedManifest(t, "darwin")
 	manifest.Lifecycle = LifecycleStopped
@@ -297,7 +299,7 @@ func testOwnedManifest(t *testing.T, goos string) Manifest {
 		GatewayBinaryHash:  write(gateway, "gateway"),
 		SupervisorBinary:   supervisor,
 		SupervisorHash:     write(supervisor, "supervisor"),
-		SupervisorImage:    SupervisorImage,
+		SupervisorImage:    testSupervisorImage,
 		DockerHost:         "unix:///var/run/docker.sock",
 		DockerArchitecture: "amd64",
 		ConfigPath:         configPath,
@@ -442,6 +444,7 @@ func TestExistingStableLifecycleManifestsStillRoundTrip(t *testing.T) {
 func TestNewOwnedPersistsProvisioningManifestBeforeCredentialGeneration(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
+	t.Setenv("OCA_OPENSHELL_SUPERVISOR_IMAGE", testSupervisorImage)
 	t.Setenv("DOCKER_HOST", "unix:///tmp/oca-test-docker.sock")
 	binDir := filepath.Join(home, "bin")
 	if err := os.MkdirAll(binDir, 0o700); err != nil {
@@ -497,6 +500,7 @@ func testNewOwnedResumeAfterArtifactInterruption(t *testing.T, failAt int) {
 	t.Helper()
 	home := t.TempDir()
 	t.Setenv("HOME", home)
+	t.Setenv("OCA_OPENSHELL_SUPERVISOR_IMAGE", testSupervisorImage)
 	t.Setenv("DOCKER_HOST", "unix:///tmp/oca-test-docker.sock")
 	runtime := artifactInterruptionRuntime(t, home)
 	inspector := &fakeStateInspector{alive: map[int]bool{}, processes: map[int]ProcessState{}}
@@ -659,7 +663,7 @@ func TestDeterministicServiceIdentityUsesGatewayRootHash(t *testing.T) {
 }
 
 func TestParseLaunchctlPrintCapturesProgramPIDAndEnvironment(t *testing.T) {
-	raw := `path = /Users/test/Library/LaunchAgents/com.nvidia.oca.openshell.test.plist
+	raw := `path = /Users/test/Library/LaunchAgents/com.oca.openshell.test.plist
 state = running
 program = /Users/test/.oca/openshell/openshell-gateway
 environment = {
@@ -668,7 +672,7 @@ environment = {
 }
 pid = 1234
 `
-	state := parseLaunchctlPrint("com.nvidia.oca.openshell.test", raw)
+	state := parseLaunchctlPrint("com.oca.openshell.test", raw)
 	if !state.Loaded || !state.Running || state.PID != 1234 || state.Program != "/Users/test/.oca/openshell/openshell-gateway" {
 		t.Fatalf("parsed launchd state = %+v", state)
 	}
@@ -1606,9 +1610,9 @@ func TestStartRefusesProvisioningRendererDrift(t *testing.T) {
 
 func TestRenderTOMLUsesAuthenticatedV014Contract(t *testing.T) {
 	root := filepath.Join(t.TempDir(), "gateway")
-	v := Manifest{Name: "oca-test", Port: 8080, TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "tls", "jwt"), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorImage: SupervisorImage}
+	v := Manifest{Name: "oca-test", Port: 8080, TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "tls", "jwt"), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorImage: testSupervisorImage}
 	got := renderTOML(v)
-	for _, want := range []string{"disable_tls = false", "version = 2", `compute_driver = "docker"`, "allow_unauthenticated_users = false", `image_pull_policy = "if_not_present"`, `grpc_endpoint = "https://127.0.0.1:8080"`, SupervisorImage} {
+	for _, want := range []string{"disable_tls = false", "version = 2", `compute_driver = "docker"`, "allow_unauthenticated_users = false", `image_pull_policy = "if_not_present"`, `grpc_endpoint = "https://127.0.0.1:8080"`, testSupervisorImage} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("gateway TOML missing %q:\n%s", want, got)
 		}
@@ -1647,7 +1651,7 @@ func TestRenderLaunchdServiceEscapesXMLValues(t *testing.T) {
 		DataDir:       filepath.Join(root, `data & state`),
 		Port:          8080,
 	}
-	data, err := renderLaunchdService(v, "com.nvidia.oca.openshell.test")
+	data, err := renderLaunchdService(v, "com.oca.openshell.test")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1749,7 +1753,7 @@ func TestManifestRejectsUnknownFieldsAndEscapingOwnedPaths(t *testing.T) {
 		t.Fatalf("Load() error = %v, want unknown-field rejection", err)
 	}
 	now := time.Now().UTC()
-	v := Manifest{SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleRunning, OpenShellVersion: openshell.Version, Name: "oca-test", Endpoint: "https://127.0.0.1:8080", Port: 8080, CLIPath: "/tmp/openshell", CLIHash: strings.Repeat("a", 64), GatewayBinary: "/tmp/gateway", GatewayBinaryHash: strings.Repeat("b", 64), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorHash: strings.Repeat("e", 64), SupervisorImage: SupervisorImage, DockerHost: "unix:///var/run/docker.sock", DockerArchitecture: "amd64", ServiceManager: "launchd", ServiceIdentity: "com.nvidia.oca.openshell.test", ServiceFile: filepath.Join(root, "service", "gateway.plist"), ConfigPath: "/tmp/escape.toml", ConfigHash: strings.Repeat("c", 64), EnvPath: filepath.Join(root, "gateway.env"), EnvHash: strings.Repeat("d", 64), DataDir: filepath.Join(root, "data"), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
+	v := Manifest{SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleRunning, OpenShellVersion: openshell.Version, Name: "oca-test", Endpoint: "https://127.0.0.1:8080", Port: 8080, CLIPath: "/tmp/openshell", CLIHash: strings.Repeat("a", 64), GatewayBinary: "/tmp/gateway", GatewayBinaryHash: strings.Repeat("b", 64), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorHash: strings.Repeat("e", 64), SupervisorImage: testSupervisorImage, DockerHost: "unix:///var/run/docker.sock", DockerArchitecture: "amd64", ServiceManager: "launchd", ServiceIdentity: "com.oca.openshell.test", ServiceFile: filepath.Join(root, "service", "gateway.plist"), ConfigPath: "/tmp/escape.toml", ConfigHash: strings.Repeat("c", 64), EnvPath: filepath.Join(root, "gateway.env"), EnvHash: strings.Repeat("d", 64), DataDir: filepath.Join(root, "data"), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
 	if err := v.ValidateCompatible(); err == nil || !strings.Contains(err.Error(), "escapes") {
 		t.Fatalf("Validate() error = %v, want containment failure", err)
 	}
@@ -1766,7 +1770,7 @@ func TestManifestRejectsIdentityDatabaseAndServiceHashDrift(t *testing.T) {
 	manifest := testOwnedManifest(t, "darwin")
 
 	identityDrift := manifest
-	identityDrift.ServiceIdentity = "com.nvidia.oca.openshell.deadbeefdead"
+	identityDrift.ServiceIdentity = "com.oca.openshell.deadbeefdead"
 	if err := identityDrift.Validate(); err == nil || !strings.Contains(err.Error(), "does not match") {
 		t.Fatalf("identity drift error = %v", err)
 	}

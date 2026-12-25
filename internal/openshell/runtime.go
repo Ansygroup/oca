@@ -4,9 +4,7 @@
 package openshell
 
 import (
-	"archive/tar"
 	"bytes"
-	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	_ "embed" // Enables the go:embed directive for compatibility.json.
@@ -15,7 +13,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -34,8 +31,10 @@ import (
 var compatibilityJSON []byte
 
 const (
+	// Version is the OpenShell release OCA is compatible with. It is a
+	// compatibility contract only: OCA never downloads OpenShell.
+	// Operators supply the binaries themselves (see EnsureBinary).
 	Version                          = "v0.1.4"
-	SupervisorImage                  = "ghcr.io/nvidia/openshell/supervisor@sha256:aa681d8264af6ee860e38349ed3c76609a51778eb6d0f02743df03787b80a290"
 	defaultBinaryVersionProbeTimeout = 10 * time.Second
 	linuxAMD64Platform               = "linux-amd64"
 	linuxARM64Platform               = "linux-arm64"
@@ -44,39 +43,19 @@ const (
 )
 
 type manifest struct {
-	SchemaVersion       int              `json:"schema_version"`
-	OpenShellVersion    string           `json:"openshell_version"`
-	ChecksumsURL        string           `json:"checksums_url"`
-	GatewayChecksumsURL string           `json:"gateway_checksums_url"`
-	SandboxChecksumsURL string           `json:"sandbox_checksums_url"`
-	SandboxPackage      string           `json:"sandbox_package"`
-	HostAlias           string           `json:"host_alias"`
-	PolicyReadMode      string           `json:"policy_read_mode"`
-	SupervisorImage     string           `json:"supervisor_image"`
-	Assets              map[string]Asset `json:"assets"`
-	GatewayAssets       map[string]Asset `json:"gateway_assets"`
-	SandboxAssets       map[string]Asset `json:"sandbox_assets"`
+	SchemaVersion    int    `json:"schema_version"`
+	OpenShellVersion string `json:"openshell_version"`
+	SandboxPackage   string `json:"sandbox_package"`
+	HostAlias        string `json:"host_alias"`
+	PolicyReadMode   string `json:"policy_read_mode"`
 }
 
 type Compatibility struct {
-	OCAVersion         string           `json:"oca_version"`
-	OpenShellVersion    string           `json:"openshell_version"`
-	ChecksumsURL        string           `json:"checksums_url"`
-	SandboxPackage      string           `json:"sandbox_package"`
-	Assets              map[string]Asset `json:"assets"`
-	GatewayChecksumsURL string           `json:"gateway_checksums_url,omitempty"`
-	SandboxChecksumsURL string           `json:"sandbox_checksums_url,omitempty"`
-	GatewayAssets       map[string]Asset `json:"gateway_assets,omitempty"`
-	SandboxAssets       map[string]Asset `json:"sandbox_assets,omitempty"`
-	HostAlias           string           `json:"host_alias,omitempty"`
-	PolicyReadMode      string           `json:"policy_read_mode,omitempty"`
-	SupervisorImage     string           `json:"supervisor_image,omitempty"`
-}
-
-type Asset struct {
-	Platform string `json:"platform"`
-	Filename string `json:"filename"`
-	URL      string `json:"url"`
+	OCAVersion       string `json:"oca_version"`
+	OpenShellVersion string `json:"openshell_version"`
+	SandboxPackage   string `json:"sandbox_package"`
+	HostAlias        string `json:"host_alias,omitempty"`
+	PolicyReadMode   string `json:"policy_read_mode,omitempty"`
 }
 
 type Result struct {
@@ -87,8 +66,7 @@ type Result struct {
 
 type Runtime struct {
 	compat     Compatibility
-	asset      Asset
-	httpClient *http.Client
+	platform   string
 	stdout     io.Writer
 	stderr     io.Writer
 	stdin      io.Reader
@@ -112,18 +90,17 @@ func ResolveRuntimeWithWriters(stdout, stderr io.Writer) (*Runtime, error) {
 		return nil, err
 	}
 
-	asset, err := assetForHost(compat)
+	platform, err := platformForHost()
 	if err != nil {
 		return nil, err
 	}
 
 	return &Runtime{
-		compat:     compat,
-		asset:      asset,
-		httpClient: http.DefaultClient,
-		stdout:     stdout,
-		stderr:     stderr,
-		stdin:      os.Stdin,
+		compat:   compat,
+		platform: platform,
+		stdout:   stdout,
+		stderr:   stderr,
+		stdin:    os.Stdin,
 	}, nil
 }
 
@@ -131,26 +108,41 @@ func (r *Runtime) CurrentCompatibility() Compatibility {
 	return r.compat
 }
 
+// EnsureBinary resolves the operator-supplied OpenShell CLI. OCA never
+// downloads OpenShell: the binary must already exist on this machine,
+// either pointed to by OCA_OPENSHELL_BIN (legacy NEMOCLAW_OPENSHELL_BIN
+// is also read) or discoverable in ~/.local/bin, $XDG_BIN_HOME, or
+// PATH, and must report exactly Version. A regular file left in the
+// cache by a pre-detachment download is not reused silently; point
+// OCA_OPENSHELL_BIN at it to adopt it explicitly.
 func (r *Runtime) EnsureBinary(ctx context.Context) (string, error) {
 	cacheDir, binaryPath, err := r.prepareBinaryCache()
 	if err != nil {
 		return "", err
 	}
-	if ready, err := r.reuseBinary(ctx, cacheDir, binaryPath); ready || err != nil {
-		return pathIfReady(binaryPath, ready), err
-	}
-	if err := r.downloadBinary(ctx, cacheDir); err != nil {
+	candidate, err := discoverExternalBinary(ctx, r.compat.OpenShellVersion, binaryPath, r.binaryVersionProbeTimeout())
+	if err != nil {
 		return "", err
 	}
-	if err := binaryReportsVersionWithTimeout(ctx, binaryPath, r.compat.OpenShellVersion, r.binaryVersionProbeTimeout()); err != nil {
-		return "", err
+	if candidate == "" {
+		hint := ""
+		if info, statErr := os.Lstat(binaryPath); statErr == nil && info.Mode().IsRegular() {
+			hint = fmt.Sprintf(" A previously downloaded binary exists at %s; set OCA_OPENSHELL_BIN to that path to adopt it explicitly.", binaryPath)
+		}
+		return "", fmt.Errorf("OpenShell %s binary not found: OCA does not download OpenShell; install it yourself and set OCA_OPENSHELL_BIN to its absolute path, or place it in ~/.local/bin or on PATH.%s", r.compat.OpenShellVersion, hint)
 	}
-
+	if candidate != binaryPath {
+		if current, _ := filepath.EvalSymlinks(binaryPath); current != candidate {
+			if err := installCacheSymlink(cacheDir, binaryPath, candidate); err != nil {
+				return "", err
+			}
+		}
+	}
 	return binaryPath, nil
 }
 
 func (r *Runtime) prepareBinaryCache() (string, string, error) {
-	cacheDir, err := config.EnsureDir(config.OpenShellCacheDir(r.compat.OpenShellVersion, r.asset.Platform))
+	cacheDir, err := config.EnsureDir(config.OpenShellCacheDir(r.compat.OpenShellVersion, r.platform))
 	if err != nil {
 		return "", "", err
 	}
@@ -160,86 +152,34 @@ func (r *Runtime) prepareBinaryCache() (string, string, error) {
 	return cacheDir, filepath.Join(cacheDir, "openshell"), nil
 }
 
-func (r *Runtime) reuseBinary(ctx context.Context, cacheDir, binaryPath string) (bool, error) {
-	candidate := discoverExternalBinary(ctx, r.compat.OpenShellVersion, binaryPath, r.binaryVersionProbeTimeout())
-	if candidate != "" {
-		current, _ := filepath.EvalSymlinks(binaryPath)
-		if current != candidate {
-			if err := installCacheSymlink(cacheDir, binaryPath, candidate); err != nil {
-				return false, err
-			}
-		}
-		return true, nil
-	}
-	if info, err := os.Stat(binaryPath); err == nil && info.Mode().IsRegular() {
-		probeErr := binaryReportsVersionWithTimeout(ctx, binaryPath, r.compat.OpenShellVersion, r.binaryVersionProbeTimeout())
-		if probeErr == nil {
-			return true, nil
-		}
-		if !isConfirmedVersionMismatch(probeErr) {
-			return false, fmt.Errorf("validate cached OpenShell binary without replacing it: %w", probeErr)
-		}
-	}
-	if _, err := os.Lstat(binaryPath); err == nil {
-		if err := os.Remove(binaryPath); err != nil {
-			return false, fmt.Errorf("remove stale OpenShell cache entry: %w", err)
-		}
-	}
-	return false, nil
-}
-
-func (r *Runtime) downloadBinary(ctx context.Context, cacheDir string) error {
-	if r.stdout != nil {
-		if _, err := fmt.Fprintf(r.stdout, "pulling pinned OpenShell %s for %s\n", r.compat.OpenShellVersion, r.asset.Platform); err != nil {
-			return fmt.Errorf("announce OpenShell download: %w", err)
-		}
-	}
-	archiveBytes, err := r.download(ctx, r.asset.URL)
-	if err != nil {
-		return fmt.Errorf("download OpenShell archive: %w", err)
-	}
-	checksumsBytes, err := r.download(ctx, r.compat.ChecksumsURL)
-	if err != nil {
-		return fmt.Errorf("download OpenShell checksums: %w", err)
-	}
-	wantChecksum, err := checksumForFilename(checksumsBytes, r.asset.Filename)
-	if err != nil {
-		return err
-	}
-	gotChecksum := sha256.Sum256(archiveBytes)
-	if hex.EncodeToString(gotChecksum[:]) != wantChecksum {
-		return fmt.Errorf("OpenShell archive checksum mismatch for %s", r.asset.Filename)
-	}
-	if err := extractBinary(archiveBytes, cacheDir); err != nil {
-		return err
-	}
-	if err := os.Chmod(filepath.Join(cacheDir, "openshell"), 0o700); err != nil {
-		return fmt.Errorf("chmod OpenShell binary: %w", err)
-	}
-	return nil
-}
-
-// EnsureGatewayBinary resolves the fixed host gateway executable. Compatible
-// externally installed binaries may be reused through a cache symlink and are
-// never modified.
+// EnsureGatewayBinary resolves the operator-supplied host gateway
+// executable. OCA never downloads it: set OCA_OPENSHELL_GATEWAY_BIN
+// (legacy NEMOCLAW_OPENSHELL_GATEWAY_BIN is also read) or place
+// openshell-gateway in ~/.local/bin or on PATH. It must report
+// exactly Version and is reused through a cache symlink, never
+// modified.
 func (r *Runtime) EnsureGatewayBinary(ctx context.Context) (string, error) {
-	asset, ok := r.compat.GatewayAssets[runtime.GOOS+"-"+runtime.GOARCH]
-	if !ok {
-		return "", fmt.Errorf("OpenShell gateway %s is unsupported on %s-%s", Version, runtime.GOOS, runtime.GOARCH)
+	platform := runtime.GOOS + "-" + runtime.GOARCH
+	if !supportedPlatform(platform) {
+		return "", fmt.Errorf("OpenShell gateway %s is unsupported on %s", Version, platform)
 	}
-	cacheDir, err := config.EnsureDir(config.OpenShellCacheDir(Version, asset.Platform))
+	cacheDir, err := config.EnsureDir(config.OpenShellCacheDir(Version, platform))
 	if err != nil {
 		return "", err
 	}
-	return r.ensureComponent(ctx, asset, r.compat.GatewayChecksumsURL, cacheDir, "openshell-gateway", "OCA_OPENSHELL_GATEWAY_BIN", true)
+	return r.ensureComponent(ctx, cacheDir, "openshell-gateway", "OCA_OPENSHELL_GATEWAY_BIN", true)
 }
 
-// EnsureSandboxBinary downloads the Linux supervisor matching the Docker
-// daemon architecture, which can differ from the host architecture on macOS.
+// EnsureSandboxBinary resolves the operator-supplied Linux supervisor
+// matching the Docker daemon architecture, which can differ from the
+// host architecture on macOS. OCA never downloads it: set
+// OCA_OPENSHELL_SANDBOX_BIN (legacy NEMOCLAW_OPENSHELL_SANDBOX_BIN is
+// also read) to its absolute path. When it cannot be executed on this
+// host its version cannot be probed; it is pinned by recorded SHA-256
+// instead, and that limit is documented in docs/oca-migration.md.
 func (r *Runtime) EnsureSandboxBinary(ctx context.Context, dockerArch string) (string, error) {
 	platform := "linux-" + normalizeArch(dockerArch)
-	asset, ok := r.compat.SandboxAssets[platform]
-	if !ok {
+	if platform != linuxAMD64Platform && platform != linuxARM64Platform {
 		return "", fmt.Errorf("OpenShell sandbox %s is unsupported for Docker architecture %q", Version, dockerArch)
 	}
 	cacheDir, err := config.EnsureDir(filepath.Join(config.OpenShellRootDir(), Version, "supervisor", platform))
@@ -247,7 +187,7 @@ func (r *Runtime) EnsureSandboxBinary(ctx context.Context, dockerArch string) (s
 		return "", err
 	}
 	probeOnHost := runtime.GOOS == "linux" && normalizeArch(runtime.GOARCH) == normalizeArch(dockerArch)
-	return r.ensureComponent(ctx, asset, r.compat.SandboxChecksumsURL, cacheDir, "openshell-sandbox", "OCA_OPENSHELL_SANDBOX_BIN", probeOnHost)
+	return r.ensureComponent(ctx, cacheDir, "openshell-sandbox", "OCA_OPENSHELL_SANDBOX_BIN", probeOnHost)
 }
 
 func normalizeArch(value string) string {
@@ -261,21 +201,29 @@ func normalizeArch(value string) string {
 	}
 }
 
-func (r *Runtime) ensureComponent(ctx context.Context, asset Asset, checksumsURL, cacheDir, binaryName, overrideEnv string, probeOnHost bool) (string, error) {
+func (r *Runtime) ensureComponent(ctx context.Context, cacheDir, binaryName, overrideEnv string, probeOnHost bool) (string, error) {
 	path := filepath.Join(cacheDir, binaryName)
-	if ready, err := r.installComponentOverride(ctx, cacheDir, path, overrideEnv, probeOnHost); ready || err != nil {
+	if ready, err := r.installComponentOverride(ctx, cacheDir, path, binaryName, overrideEnv, probeOnHost); ready || err != nil {
 		return pathIfReady(path, ready), err
+	}
+	if probeOnHost {
+		if candidate, err := discoverNamedBinary(ctx, binaryName, path, r.binaryVersionProbeTimeout()); err != nil {
+			return "", err
+		} else if candidate != "" {
+			if err := installCacheSymlink(cacheDir, path, candidate); err != nil {
+				return "", err
+			}
+			return path, nil
+		}
 	}
 	if ready, err := r.validateCachedComponent(ctx, path, binaryName, probeOnHost); ready || err != nil {
 		return pathIfReady(path, ready), err
 	}
-	if err := r.downloadAndExtractComponent(ctx, asset, checksumsURL, cacheDir, binaryName); err != nil {
-		return "", err
+	hint := ""
+	if info, err := os.Lstat(path); err == nil && info.Mode().IsRegular() {
+		hint = fmt.Sprintf(" A previously downloaded binary exists at %s; set %s to that path to adopt it explicitly.", path, overrideEnv)
 	}
-	if err := r.verifyAndRecordComponent(ctx, path, binaryName, probeOnHost); err != nil {
-		return "", err
-	}
-	return path, nil
+	return "", fmt.Errorf("%s %s not found: OCA does not download OpenShell; install it yourself and set %s to its absolute path.%s", binaryName, Version, overrideEnv, hint)
 }
 
 func pathIfReady(path string, ready bool) string {
@@ -285,24 +233,56 @@ func pathIfReady(path string, ready bool) string {
 	return ""
 }
 
-func (r *Runtime) installComponentOverride(ctx context.Context, cacheDir, path, overrideEnv string, probeOnHost bool) (bool, error) {
-	override := strings.TrimSpace(os.Getenv(overrideEnv))
-	if !probeOnHost || !filepath.IsAbs(override) {
+// overrideValue reads an OCA_OPENSHELL_* override, falling back to the
+// pre-detachment NEMOCLAW_* spelling.
+func overrideValue(overrideEnv string) string {
+	if value := strings.TrimSpace(os.Getenv(overrideEnv)); value != "" {
+		return value
+	}
+	return strings.TrimSpace(os.Getenv(strings.Replace(overrideEnv, "OCA_", "NEMOCLAW_", 1)))
+}
+
+func (r *Runtime) installComponentOverride(ctx context.Context, cacheDir, path, binaryName, overrideEnv string, probeOnHost bool) (bool, error) {
+	override := overrideValue(overrideEnv)
+	if override == "" {
 		return false, nil
+	}
+	if !filepath.IsAbs(override) {
+		return false, fmt.Errorf("%s must be an absolute path, got %q", overrideEnv, override)
 	}
 	resolved, err := filepath.EvalSymlinks(override)
-	if err != nil || binaryReportsVersionWithTimeout(ctx, resolved, Version, r.binaryVersionProbeTimeout()) != nil {
-		return false, nil
+	if err != nil {
+		return false, fmt.Errorf("%s points at %q, which cannot be resolved: %w", overrideEnv, override, err)
 	}
-	if err := installCacheSymlink(cacheDir, path, resolved); err != nil {
+	info, err := os.Stat(resolved)
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0o111 == 0 {
+		return false, fmt.Errorf("%s points at %q, which is not an executable file", overrideEnv, override)
+	}
+	if resolved != path {
+		if err := installCacheSymlink(cacheDir, path, resolved); err != nil {
+			return false, err
+		}
+	}
+	if err := r.verifyAndRecordComponent(ctx, path, binaryName, probeOnHost); err != nil {
 		return false, err
 	}
 	return true, nil
 }
 
+// validateCachedComponent accepts only a cache symlink to an
+// operator-supplied binary. A regular file in the cache (downloaded
+// by a pre-detachment version) is never reused silently.
 func (r *Runtime) validateCachedComponent(ctx context.Context, path, binaryName string, probeOnHost bool) (bool, error) {
-	info, err := os.Stat(path)
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0o111 == 0 {
+	info, err := os.Lstat(path)
+	if err != nil || info.Mode()&os.ModeSymlink == 0 {
+		return false, nil
+	}
+	target, err := filepath.EvalSymlinks(path)
+	if err != nil {
+		return false, nil
+	}
+	stat, err := os.Stat(target)
+	if err != nil || !stat.Mode().IsRegular() || stat.Mode().Perm()&0o111 == 0 {
 		return false, nil
 	}
 	if probeOnHost {
@@ -313,36 +293,9 @@ func (r *Runtime) validateCachedComponent(ctx context.Context, path, binaryName 
 		if !isConfirmedVersionMismatch(probeErr) {
 			return false, fmt.Errorf("validate cached %s without replacing it: %w", binaryName, probeErr)
 		}
-	} else if cachedHashMatches(path) {
-		return true, nil
+		return false, nil
 	}
-	if err := os.Remove(path); err != nil {
-		return false, fmt.Errorf("remove mismatched cached %s: %w", binaryName, err)
-	}
-	return false, nil
-}
-
-func (r *Runtime) downloadAndExtractComponent(ctx context.Context, asset Asset, checksumsURL, cacheDir, binaryName string) error {
-	archive, err := r.download(ctx, asset.URL)
-	if err != nil {
-		return fmt.Errorf("download %s: %w", binaryName, err)
-	}
-	checksums, err := r.download(ctx, checksumsURL)
-	if err != nil {
-		return fmt.Errorf("download %s checksums: %w", binaryName, err)
-	}
-	want, err := checksumForFilename(checksums, asset.Filename)
-	if err != nil {
-		return err
-	}
-	got := sha256.Sum256(archive)
-	if hex.EncodeToString(got[:]) != want {
-		return fmt.Errorf("OpenShell archive checksum mismatch for %s", asset.Filename)
-	}
-	if err := extractNamedBinary(archive, cacheDir, binaryName); err != nil {
-		return err
-	}
-	return nil
+	return cachedHashMatches(path), nil
 }
 
 func (r *Runtime) verifyAndRecordComponent(ctx context.Context, path, binaryName string, probeOnHost bool) error {
@@ -351,7 +304,7 @@ func (r *Runtime) verifyAndRecordComponent(ctx context.Context, path, binaryName
 			if isConfirmedVersionMismatch(err) {
 				_ = os.Remove(path)
 			}
-			return fmt.Errorf("verify downloaded %s: %w", binaryName, err)
+			return fmt.Errorf("verify operator-supplied %s: %w", binaryName, err)
 		}
 	}
 	binaryHash, err := hashFile(path)
@@ -449,21 +402,47 @@ func installCacheSymlink(cacheDir, binaryPath, target string) error {
 	return dir.Sync()
 }
 
-func discoverExternalBinary(ctx context.Context, version, cachePath string, probeTimeout time.Duration) string {
-	var candidates []string
-	if explicit := strings.TrimSpace(os.Getenv("OCA_OPENSHELL_BIN")); filepath.IsAbs(explicit) {
-		candidates = append(candidates, explicit)
+// discoverExternalBinary finds the operator-supplied openshell CLI.
+// An explicit OCA_OPENSHELL_BIN (or legacy NEMOCLAW_OPENSHELL_BIN)
+// that is set but unusable is a hard error, never a silent fallthrough
+// to another binary. Discovered candidates that report the wrong
+// version are skipped; an inconclusive probe is surfaced.
+func discoverExternalBinary(ctx context.Context, version, cachePath string, probeTimeout time.Duration) (string, error) {
+	if explicit := overrideValue("OCA_OPENSHELL_BIN"); explicit != "" {
+		if !filepath.IsAbs(explicit) {
+			return "", fmt.Errorf("OCA_OPENSHELL_BIN must be an absolute path, got %q", explicit)
+		}
+		resolved, err := filepath.EvalSymlinks(explicit)
+		if err != nil {
+			return "", fmt.Errorf("OCA_OPENSHELL_BIN points at %q, which cannot be resolved: %w", explicit, err)
+		}
+		info, err := os.Stat(resolved)
+		if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0o111 == 0 {
+			return "", fmt.Errorf("OCA_OPENSHELL_BIN points at %q, which is not an executable file", explicit)
+		}
+		if err := binaryReportsVersionWithTimeout(ctx, resolved, version, probeTimeout); err != nil {
+			return "", err
+		}
+		return resolved, nil
 	}
+	return discoverNamedBinary(ctx, "openshell", cachePath, probeTimeout)
+}
+
+// discoverNamedBinary searches ~/.local/bin, $XDG_BIN_HOME, PATH and
+// the usual install prefixes for an operator-supplied binary that
+// reports exactly Version.
+func discoverNamedBinary(ctx context.Context, name, cachePath string, probeTimeout time.Duration) (string, error) {
+	var candidates []string
 	if home, err := os.UserHomeDir(); err == nil {
-		candidates = append(candidates, filepath.Join(home, ".local", "bin", "openshell"))
+		candidates = append(candidates, filepath.Join(home, ".local", "bin", name))
 	}
 	if xdgBin := strings.TrimSpace(os.Getenv("XDG_BIN_HOME")); filepath.IsAbs(xdgBin) {
-		candidates = append(candidates, filepath.Join(xdgBin, "openshell"))
+		candidates = append(candidates, filepath.Join(xdgBin, name))
 	}
-	if path, err := exec.LookPath("openshell"); err == nil {
+	if path, err := exec.LookPath(name); err == nil {
 		candidates = append(candidates, path)
 	}
-	candidates = append(candidates, "/opt/homebrew/bin/openshell", "/usr/local/bin/openshell", "/usr/bin/openshell")
+	candidates = append(candidates, "/opt/homebrew/bin/"+name, "/usr/local/bin/"+name, "/usr/bin/"+name)
 
 	seen := map[string]bool{}
 	for _, candidate := range candidates {
@@ -476,12 +455,65 @@ func discoverExternalBinary(ctx context.Context, version, cachePath string, prob
 		if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0o111 == 0 {
 			continue
 		}
-		err = binaryReportsVersionWithTimeout(ctx, resolved, version, probeTimeout)
+		err = binaryReportsVersionWithTimeout(ctx, resolved, Version, probeTimeout)
 		if err == nil {
-			return resolved
+			return resolved, nil
+		}
+		if !isConfirmedVersionMismatch(err) {
+			return "", err
 		}
 	}
-	return ""
+	return "", nil
+}
+
+func supportedPlatform(platform string) bool {
+	switch platform {
+	case "darwin-arm64", linuxAMD64Platform, linuxARM64Platform:
+		return true
+	default:
+		return false
+	}
+}
+
+func platformForHost() (string, error) {
+	platform := runtime.GOOS + "-" + runtime.GOARCH
+	if !supportedPlatform(platform) {
+		return "", fmt.Errorf(
+			"OpenShell %s is not supported on host platform %s; OCA sandbox management is unavailable on this platform",
+			Version,
+			platform,
+		)
+	}
+	return platform, nil
+}
+
+// SupervisorImageFromEnv resolves the operator-supplied supervisor
+// image. OCA ships no default and never pulls one from NVIDIA: the
+// operator builds or mirrors the OpenShell supervisor into a registry
+// they control and pins it here by digest.
+func SupervisorImageFromEnv() (string, error) {
+	image := strings.TrimSpace(os.Getenv("OCA_OPENSHELL_SUPERVISOR_IMAGE"))
+	if image == "" {
+		return "", errors.New("OCA_OPENSHELL_SUPERVISOR_IMAGE is not set: OCA does not pull the OpenShell supervisor image from NVIDIA; build or mirror it into a registry you control and set OCA_OPENSHELL_SUPERVISOR_IMAGE to its digest-pinned reference (name@sha256:<digest>)")
+	}
+	if err := ValidateSupervisorImage(image); err != nil {
+		return "", err
+	}
+	return image, nil
+}
+
+// ValidateSupervisorImage accepts only a digest-pinned image outside
+// NVIDIA's registry, so no code path can pull the supervisor from
+// ghcr.io/nvidia.
+func ValidateSupervisorImage(image string) error {
+	if strings.HasPrefix(strings.ToLower(image), "ghcr.io/nvidia/") {
+		return fmt.Errorf("supervisor image %q is in NVIDIA's registry; mirror it into a registry you control and pin that reference instead", image)
+	}
+	name, digest, ok := strings.Cut(image, "@sha256:")
+	if !ok || name == "" || !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(digest) {
+		return fmt.Errorf("supervisor image %q must be digest-pinned as name@sha256:<64 hex digest>", image)
+	}
+	return nil
 }
 
 func binaryReportsVersionWithTimeout(ctx context.Context, path, version string, timeout time.Duration) error {
@@ -673,218 +705,20 @@ func loadCompatibility() (Compatibility, error) {
 	decoder := json.NewDecoder(bytes.NewReader(compatibilityJSON))
 	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(&data); err != nil {
-		return Compatibility{}, fmt.Errorf("decode OpenShell release manifest: %w", err)
+		return Compatibility{}, fmt.Errorf("decode OpenShell compatibility manifest: %w", err)
 	}
 	if err := decoder.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
-		return Compatibility{}, errors.New("decode OpenShell release manifest: trailing data")
+		return Compatibility{}, errors.New("decode OpenShell compatibility manifest: trailing data")
 	}
-	if data.SchemaVersion != 1 || data.OpenShellVersion != Version || data.HostAlias != "host.openshell.internal" || data.PolicyReadMode != "base" {
-		return Compatibility{}, errors.New("invalid embedded OpenShell v0.1.4 release manifest")
-	}
-	if !strings.Contains(data.SupervisorImage, "@sha256:") {
-		return Compatibility{}, errors.New("OpenShell supervisor image must be digest-pinned")
-	}
-	if err := validateAssetSet(data.Assets, []string{"darwin-arm64", linuxAMD64Platform, linuxARM64Platform}); err != nil {
-		return Compatibility{}, fmt.Errorf("CLI assets: %w", err)
-	}
-	if err := validateAssetSet(data.GatewayAssets, []string{"darwin-arm64", linuxAMD64Platform, linuxARM64Platform}); err != nil {
-		return Compatibility{}, fmt.Errorf("gateway assets: %w", err)
-	}
-	if err := validateAssetSet(data.SandboxAssets, []string{linuxAMD64Platform, linuxARM64Platform}); err != nil {
-		return Compatibility{}, fmt.Errorf("sandbox assets: %w", err)
+	if data.SchemaVersion != 1 || data.OpenShellVersion != Version || data.HostAlias != "host.openshell.internal" || data.PolicyReadMode != "base" || data.SandboxPackage == "" {
+		return Compatibility{}, errors.New("invalid embedded OpenShell v0.1.4 compatibility manifest")
 	}
 	return Compatibility{
 		OCAVersion: buildinfo.Version, OpenShellVersion: data.OpenShellVersion,
-		ChecksumsURL: data.ChecksumsURL, SandboxPackage: data.SandboxPackage, Assets: data.Assets,
-		GatewayChecksumsURL: data.GatewayChecksumsURL, SandboxChecksumsURL: data.SandboxChecksumsURL,
-		GatewayAssets: data.GatewayAssets, SandboxAssets: data.SandboxAssets,
+		SandboxPackage: data.SandboxPackage,
 		HostAlias:      data.HostAlias,
-		PolicyReadMode: data.PolicyReadMode, SupervisorImage: data.SupervisorImage,
+		PolicyReadMode: data.PolicyReadMode,
 	}, nil
-}
-
-func validateAssetSet(assets map[string]Asset, platforms []string) error {
-	if len(assets) != len(platforms) {
-		return fmt.Errorf("want exactly %d platform assets", len(platforms))
-	}
-	for _, platform := range platforms {
-		asset, ok := assets[platform]
-		if !ok || asset.Platform != platform || asset.Filename == "" || !strings.HasPrefix(asset.URL, "https://github.com/NVIDIA/OpenShell/releases/download/v0.1.4/") {
-			return fmt.Errorf("invalid asset for %s", platform)
-		}
-	}
-	return nil
-}
-
-func assetForHost(compat Compatibility) (Asset, error) {
-	key := runtime.GOOS + "-" + runtime.GOARCH
-	asset, ok := compat.Assets[key]
-	if !ok {
-		return Asset{}, fmt.Errorf(
-			"OpenShell %s is not supported on host platform %s; OCA sandbox management is unavailable on this platform",
-			compat.OpenShellVersion,
-			key,
-		)
-	}
-
-	return asset, nil
-}
-
-func (r *Runtime) download(ctx context.Context, url string) ([]byte, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	resp, err := r.httpClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	defer func() {
-		_ = resp.Body.Close()
-	}()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected status %d for %s", resp.StatusCode, url)
-	}
-
-	const maxDownload = 256 << 20
-	data, err := io.ReadAll(io.LimitReader(resp.Body, maxDownload+1))
-	if err != nil {
-		return nil, err
-	}
-	if len(data) > maxDownload {
-		return nil, fmt.Errorf("download from %s exceeds 256 MiB", url)
-	}
-	return data, nil
-}
-
-func checksumForFilename(checksums []byte, filename string) (string, error) {
-	if len(checksums) > 1<<20 {
-		return "", errors.New("OpenShell checksum manifest exceeds 1 MiB")
-	}
-	want := ""
-	checksumPattern := regexp.MustCompile(`^[0-9a-f]{64}$`)
-	for _, line := range strings.Split(string(checksums), "\n") {
-		fields := strings.Fields(line)
-		if len(fields) != 2 {
-			continue
-		}
-		candidate := strings.TrimPrefix(fields[1], "*")
-		if candidate == filename {
-			if want != "" {
-				return "", fmt.Errorf("duplicate checksum for %s", filename)
-			}
-			if !checksumPattern.MatchString(fields[0]) {
-				return "", fmt.Errorf("invalid SHA-256 checksum for %s", filename)
-			}
-			want = fields[0]
-		}
-	}
-	if want == "" {
-		return "", fmt.Errorf("checksum for %s not found in OpenShell checksums", filename)
-	}
-	return want, nil
-}
-
-func extractBinary(archiveBytes []byte, dstDir string) error {
-	return extractNamedBinary(archiveBytes, dstDir, "openshell")
-}
-
-func extractNamedBinary(archiveBytes []byte, dstDir, binaryName string) error {
-	gzr, err := gzip.NewReader(bytes.NewReader(archiveBytes))
-	if err != nil {
-		return fmt.Errorf("open OpenShell archive: %w", err)
-	}
-	defer func() {
-		_ = gzr.Close()
-	}()
-
-	tmp, err := extractNamedBinaryTemp(tar.NewReader(gzr), dstDir, binaryName)
-	if err != nil {
-		return err
-	}
-	defer func() {
-		if tmp != "" {
-			_ = os.Remove(tmp)
-		}
-	}()
-	if err := os.Rename(tmp, filepath.Join(dstDir, binaryName)); err != nil {
-		return fmt.Errorf("install OpenShell binary: %w", err)
-	}
-	tmp = ""
-	return syncDirectory(dstDir)
-}
-
-func extractNamedBinaryTemp(tr *tar.Reader, dstDir, binaryName string) (tmp string, resultErr error) {
-	defer func() {
-		if resultErr != nil && tmp != "" {
-			_ = os.Remove(tmp)
-		}
-	}()
-	for {
-		hdr, err := tr.Next()
-		if errors.Is(err, io.EOF) {
-			break
-		}
-		if err != nil {
-			return tmp, fmt.Errorf("read OpenShell archive: %w", err)
-		}
-		tmp, err = extractArchiveEntry(tr, hdr, dstDir, binaryName, tmp)
-		if err != nil {
-			return tmp, err
-		}
-	}
-	if tmp == "" {
-		return "", fmt.Errorf("OpenShell archive did not contain %s", binaryName)
-	}
-	return tmp, nil
-}
-
-func extractArchiveEntry(reader io.Reader, header *tar.Header, dstDir, binaryName, currentTemp string) (string, error) {
-	if filepath.Base(header.Name) != binaryName {
-		return currentTemp, nil
-	}
-	if currentTemp != "" {
-		return currentTemp, fmt.Errorf("OpenShell archive contains duplicate %s entries", binaryName)
-	}
-	if !header.FileInfo().Mode().IsRegular() {
-		return currentTemp, fmt.Errorf("OpenShell archive entry %s is not a regular file", header.Name)
-	}
-	return writeArchiveBinary(reader, dstDir)
-}
-
-func writeArchiveBinary(reader io.Reader, dstDir string) (string, error) {
-	file, err := os.CreateTemp(dstDir, ".openshell-component-*")
-	if err != nil {
-		return "", fmt.Errorf("create OpenShell binary: %w", err)
-	}
-	tmp := file.Name()
-	if err := file.Chmod(0o755); err != nil {
-		_ = file.Close()
-		return tmp, err
-	}
-	if _, err := io.Copy(file, reader); err != nil {
-		_ = file.Close()
-		return tmp, fmt.Errorf("write OpenShell binary: %w", err)
-	}
-	if err := file.Sync(); err != nil {
-		_ = file.Close()
-		return tmp, fmt.Errorf("sync OpenShell binary: %w", err)
-	}
-	if err := file.Close(); err != nil {
-		return tmp, fmt.Errorf("close OpenShell binary: %w", err)
-	}
-	return tmp, nil
-}
-
-func syncDirectory(path string) error {
-	dir, err := os.Open(path)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = dir.Close() }()
-	return dir.Sync()
 }
 
 func (r *Runtime) runCommand(ctx context.Context, binary string, args ...string) (Result, error) {

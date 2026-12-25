@@ -47,7 +47,6 @@ const (
 	DestroyStageService      = "service"
 	DestroyStageRegistration = "registration"
 	DestroyStageState        = "state"
-	SupervisorImage          = openshell.SupervisorImage
 	caCertificateFilename    = "ca.crt"
 	launchdPlistSuffix       = ".plist"
 	serverSANFlag            = "--server-san"
@@ -322,7 +321,10 @@ func (m Manifest) validateOwnedArtifacts() error {
 	if !filepath.IsAbs(m.CLIPath) || !validHash(m.CLIHash) || !filepath.IsAbs(m.TLSDir) {
 		return errors.New("invalid gateway binary or TLS metadata")
 	}
-	if m.SupervisorImage != SupervisorImage || !filepath.IsAbs(m.GatewayBinary) || !validHash(m.GatewayBinaryHash) || !filepath.IsAbs(m.SupervisorBinary) || !validHash(m.SupervisorHash) || !filepath.IsAbs(m.ConfigPath) || !validHash(m.ConfigHash) || !filepath.IsAbs(m.EnvPath) || !validHash(m.EnvHash) || !filepath.IsAbs(m.DataDir) || !filepath.IsAbs(m.JWTDir) {
+	if err := openshell.ValidateSupervisorImage(m.SupervisorImage); err != nil {
+		return fmt.Errorf("gateway supervisor image is not an operator-supplied digest-pinned image outside NVIDIA's registry; destroy this gateway with the previous OCA version and recreate it: %w", err)
+	}
+	if !filepath.IsAbs(m.GatewayBinary) || !validHash(m.GatewayBinaryHash) || !filepath.IsAbs(m.SupervisorBinary) || !validHash(m.SupervisorHash) || !filepath.IsAbs(m.ConfigPath) || !validHash(m.ConfigHash) || !filepath.IsAbs(m.EnvPath) || !validHash(m.EnvHash) || !filepath.IsAbs(m.DataDir) || !filepath.IsAbs(m.JWTDir) {
 		return errors.New("incomplete OCA-owned gateway manifest")
 	}
 	if m.ServiceManager != "launchd" && m.ServiceManager != systemdUserManager && m.ServiceManager != "standalone" {
@@ -686,6 +688,10 @@ func randomSuffix() (string, error) {
 
 func (m *Manager) NewOwned(ctx context.Context, rt Runtime) (Manifest, error) {
 	m.defaults()
+	supervisorImage, err := openshell.SupervisorImageFromEnv()
+	if err != nil {
+		return Manifest{}, err
+	}
 	cli, err := rt.EnsureBinary(ctx)
 	if err != nil {
 		return Manifest{}, err
@@ -724,7 +730,7 @@ func (m *Manager) NewOwned(ctx context.Context, rt Runtime) (Manifest, error) {
 		return Manifest{}, err
 	}
 	now := m.Now().UTC()
-	value := Manifest{CallbackHost: callbackHost, SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleProvisioning, OpenShellVersion: openshell.Version, Name: "oca-" + suffix, Endpoint: fmt.Sprintf("https://127.0.0.1:%d", port), Port: port, CLIPath: cli, GatewayBinary: gateway, SupervisorBinary: supervisor, SupervisorImage: SupervisorImage, DockerHost: dockerHost, DockerArchitecture: arch, ConfigPath: filepath.Join(root, "gateway.toml"), EnvPath: filepath.Join(root, "gateway.env"), DataDir: filepath.Join(root, "data"), DatabasePath: filepath.Join(root, "data", gatewayDatabaseFilename), GatewayRootHash: hashString(root), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
+	value := Manifest{CallbackHost: callbackHost, SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleProvisioning, OpenShellVersion: openshell.Version, Name: "oca-" + suffix, Endpoint: fmt.Sprintf("https://127.0.0.1:%d", port), Port: port, CLIPath: cli, GatewayBinary: gateway, SupervisorBinary: supervisor, SupervisorImage: supervisorImage, DockerHost: dockerHost, DockerArchitecture: arch, ConfigPath: filepath.Join(root, "gateway.toml"), EnvPath: filepath.Join(root, "gateway.env"), DataDir: filepath.Join(root, "data"), DatabasePath: filepath.Join(root, "data", gatewayDatabaseFilename), GatewayRootHash: hashString(root), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
 	if err := hashOwnedGatewayBinaries(&value); err != nil {
 		return Manifest{}, err
 	}

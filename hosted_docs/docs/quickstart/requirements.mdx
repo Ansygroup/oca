@@ -31,7 +31,7 @@ On a Linux operator host, VM registration stores credentials through a protected
 
 ### OpenShell runtime
 
-**OpenShell is used by every managed agent sandbox, including Lite.** `oca gateway start` resolves the pinned **v0.1.4** runtime, prepares its CLI/gateway/supervisor components, and starts the managed user service. A separate OpenShell installation is unnecessary. An existing exact-version binary can be reused; otherwise OCA downloads and checksums the required assets into its versioned cache.
+**OpenShell is used by every managed agent sandbox, including Lite.** `oca gateway start` resolves the pinned **v0.1.4** runtime from operator-supplied binaries and starts the managed user service. OCA never downloads OpenShell: install v0.1.4 yourself and set `OCA_OPENSHELL_BIN`, `OCA_OPENSHELL_GATEWAY_BIN`, `OCA_OPENSHELL_SANDBOX_BIN` and `OCA_OPENSHELL_SUPERVISOR_IMAGE` (digest-pinned, from a registry you control).
 
 Allow outbound HTTPS for runtime downloads and container-image pulls. The selected agent image and its signature repository must be reachable during verified creation, including when image layers are already cached. Configure private-image credentials as described in [Image registry access](/docs/docs/managed#image-registry-access). Target controller downloads and package installation have their own network requirements below.
 

@@ -63,3 +63,44 @@ in a later cleanup; nothing in OCA references them.
 - **Scripts and wrappers** that call `noca`, `noca-agent`, or the
   `3p_agents/codex/bin/noca-*` helpers must switch to the `oca`
   names; the old helper paths are stubs that exit with an error.
+
+## OpenShell is operator-supplied
+
+OCA does not download OpenShell and does not pull its supervisor image
+from NVIDIA. Before the first sandbox or gateway start, install
+OpenShell **v0.1.4** yourself (exactly that version; other versions
+are rejected) and tell OCA where it is:
+
+- `OCA_OPENSHELL_BIN` — the `openshell` CLI (or place it in
+  `~/.local/bin` or on PATH for discovery).
+- `OCA_OPENSHELL_GATEWAY_BIN` — `openshell-gateway` (discovery in
+  `~/.local/bin` / PATH also works).
+- `OCA_OPENSHELL_SANDBOX_BIN` — the Linux `openshell-sandbox`
+  supervisor binary for your Docker architecture. On macOS it cannot
+  be executed on the host, so its version cannot be probed there; OCA
+  pins it by recorded SHA-256 instead. That is a real limit: verify
+  the binary's provenance yourself before pointing OCA at it.
+- `OCA_OPENSHELL_SUPERVISOR_IMAGE` — a digest-pinned supervisor image
+  (`name@sha256:<digest>`) in a registry you control. Images in
+  `ghcr.io/nvidia/` are refused. OCA ships no default because it
+  publishes no supervisor image of its own yet; building or mirroring
+  one is the operator's step until OCA publishes its own.
+
+The pre-detachment `NEMOCLAW_OPENSHELL_*_BIN` spellings are still read
+as a fallback. An explicitly set variable that points at a missing or
+wrong-version binary is a hard error, never a silent fallthrough.
+
+Upgrading an existing install:
+
+- A binary previously downloaded into `~/.oca/openshell/…` is **not**
+  reused silently. Point the matching `OCA_OPENSHELL_*_BIN` variable
+  at that file to adopt it explicitly, or install OpenShell yourself
+  and point at that instead.
+- A gateway created before detachment records NVIDIA's supervisor
+  image and is refused by the new validation, including for destroy.
+  Destroy it with the previous OCA version first, then recreate it
+  with `OCA_OPENSHELL_SUPERVISOR_IMAGE` set. Sandboxes inside it are
+  recreated with the gateway.
+- New launchd services are created as `com.oca.openshell.…`;
+  pre-detachment `com.nvidia.oca.openshell.…` services are still
+  recognised when inspecting, so they can be seen and destroyed.

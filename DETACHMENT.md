@@ -1,62 +1,58 @@
-# Detachment from NVIDIA — private working copy
+# Detachment from NVIDIA — status
 
-Status: batch 1 done 2026-12-25. Local only. Nothing here is pushed,
-published, or sent upstream. This copy has no git remote to NVIDIA, so
-modifications cannot go to them.
+OCA is a detached fork of NVIDIA/NOCA (Apache-2.0). `LICENSE`,
+`NOTICE`, third-party notices and per-file copyright headers stay
+verbatim; detachment is branding, registries, endpoints and
+dependencies — not attribution. Nothing is ever pushed, PR'd or
+commented upstream to NVIDIA.
 
-## Origin and licence (unchanged, by law)
+Origin: https://github.com/NVIDIA/NOCA at commit
+0807956d52a0da2664259973ceb5d1e9122dd00f (2026-12-23).
 
-- Source: https://github.com/NVIDIA/NOCA at commit
-  0807956d52a0da2664259973ceb5d1e9122dd00f (2026-12-23), downloaded
-  2026-12-25 into `../upstream` as a read-only reference.
-- Licence: Apache-2.0. `LICENSE`, `NOTICE`, third-party notices and the
-  per-file copyright headers (1,199 files) stay verbatim. Detachment is
-  branding, registries, endpoints and dependencies — not attribution.
-- No upstream code was run, installed, built or tested locally.
-  Changes are written from reading only; verification is the owner's
-  run or CI on a private repo, later.
+## Done
 
-## Batch 1 — done (243 files, 591 replacements, mechanical)
+- Go module `ansy/oca`; agent image namespace `ghcr.io/ansygroup/oca`
+  (placeholder, nothing published); base image
+  `docker.io/library/ubuntu:24.04` (own digest pin still TODO).
+- NVIDIA telemetry upload policy removed from the sandbox policy.
+- NVIDIA marketing assets (demo videos, whitepaper, demo photo)
+  removed.
+- Apple-style dashboard UI; agent cursor overlay layer.
+- CLI renamed to `oca`, config directory `~/.oca` (legacy `~/.noca`
+  read as fallback).
+- Model provider types `nvidia` and `nvcf` removed, including the
+  default `integrate.api.nvidia.com` endpoint and `NVIDIA_API_KEY`
+  defaults. The `parser` capability runs on `openai`/`local` with an
+  explicit base URL. Remaining `NVIDIA_API_KEY` strings are the
+  variable name the NeMo Guardrails container itself expects inside
+  the container, plus tests asserting the secret is not leaked.
+- Internal identifiers renamed: `oca_agent` package, `oca-agent`,
+  `oca-cli` skill, `OCA_*` environment variables (legacy `NOCA_*`
+  copied at startup), `oca/…` route names, sandbox paths. Old file
+  paths remain only as tombstone stubs. See `docs/oca-migration.md`.
+- OpenShell runtime contact cut: OCA never downloads OpenShell
+  binaries and never pulls the supervisor image from NVIDIA.
+  Operators supply OpenShell v0.1.4 binaries and a digest-pinned
+  supervisor image from their own registry; see
+  `docs/oca-migration.md`. The openshell package has no network code.
 
-- Go module `github.com/NVIDIA/NOCA` -> `ansy/oca` everywhere
-  (imports, go.mod, goreleaser ldflags, test repository URL now
-  `https://example.invalid/oca-private` placeholder).
-- Agent image `ghcr.io/nvidia/noca` -> `ghcr.io/ansygroup/oca`
-  (placeholder namespace; nothing published).
-- Base image `nvcr.io/nvidia/base/ubuntu:24.04` (pinned digest) ->
-  `docker.io/library/ubuntu:24.04`. TODO: pin our own digest once we
-  build the image ourselves.
-- Product name in README/pyproject/SVG titles:
-  "NVIDIA-Labs Open Computer Agent (NOCA)" -> "Open Computer Agent
-  (OCA)". Working name only; rename is a later find/replace.
+## Remaining coupling, honestly
 
-## Remaining coupling, in order of depth
-
-1. **OpenShell sandbox** (118 files, ~1,700 mentions): the agent runs
-   inside NVIDIA OpenShell; the CLI pulls
-   `ghcr.io/nvidia/openshell/supervisor` at runtime
-   (`internal/openshell/runtime.go`, `compatibility.json`) and OpenShell
-   releases. This is the real detachment work: fork/build OpenShell
-   ourselves under our registry, or replace the sandbox layer.
-   Renaming the image string alone would break it, so it stays until
-   that decision.
-2. **`nvidia` model provider type**: default endpoint
-   `integrate.api.nvidia.com` + `NVIDIA_API_KEY` (18 files). Only used
-   if that provider is chosen; remove the provider type in a later
-   batch with its config parsing and tests.
-3. **Identifiers**: Python package `noca_agent`, `NOCA_*` env vars,
-   CLI name `noca`, image/skill names. Mechanical rename batch later;
-   env vars are a breaking change for existing configs, so they need a
-   migration note.
-4. **GitHub workflows** (12): inert locally; release/publish/docs
-   workflows point at NVIDIA registries and must be rewritten or
-   deleted before this ever lands in a private repo.
-5. **Docs and history**: hosted_docs, whitepaper, CHANGELOG and
-   security assessments still describe the NVIDIA project; rewrite or
-   drop when the product direction is set. Copyright headers stay.
-
-## Rules for this copy
-
-- Never push, PR, issue or comment upstream to NVIDIA.
-- Never run this code locally; reading and text edits only.
-- Keep LICENSE/NOTICE/attribution verbatim in every batch.
+1. **OpenShell itself.** OCA still runs the agent inside OpenShell
+   (design, protocol, `host.openshell.internal`, policy format) —
+   it just no longer fetches it from NVIDIA. Building and publishing
+   our own OpenShell binaries and supervisor image is future work;
+   until then operators supply them, and where an operator obtains
+   them is the operator's choice.
+2. **Workflows.** The 12 `.github/workflows/*` files still reference
+   the old project and cannot be written by the GitHub App used for
+   pushes; they are not present on the public repository and must be
+   rewritten or deleted by the owner before CI is enabled there.
+3. **History and docs.** `CHANGELOG.md`, security assessments and
+   the paper citation still describe the NVIDIA project; they are
+   kept as history. Hosted docs were updated for the provider and
+   OpenShell changes but have not had a full rewrite.
+4. **Binary assets.** Snapshot pushes cannot carry binary files, so
+   renamed PNG/MP4 assets exist locally but are not on the public
+   repository; old paths there are tombstone stubs scheduled for a
+   later deletion cleanup.

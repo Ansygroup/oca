@@ -32,7 +32,7 @@ type Record struct {
 	Mode               string                 `yaml:"mode"`
 	CreatedAt          time.Time              `yaml:"created_at"`
 	UpdatedAt          time.Time              `yaml:"updated_at"`
-	OCAVersion        string                 `yaml:"oca_version"`
+	OCAVersion         string                 `yaml:"oca_version"`
 	OpenShellVersion   string                 `yaml:"openshell_version"`
 	SandboxPackage     string                 `yaml:"sandbox_package"`
 	SandboxPackageHash string                 `yaml:"sandbox_package_hash"`
@@ -908,12 +908,8 @@ func isMissingSandbox(err error, result openshell.Result) bool {
 		strings.Contains(combined, "no sandbox")
 }
 
-func platformForCompat(compat openshell.Compatibility) string {
-	host := runtime.GOOS + "-" + runtime.GOARCH
-	if _, ok := compat.Assets[host]; ok {
-		return host
-	}
-	return host
+func platformForCompat(_ openshell.Compatibility) string {
+	return runtime.GOOS + "-" + runtime.GOARCH
 }
 
 func combineOpenShellOutput(result openshell.Result) string {

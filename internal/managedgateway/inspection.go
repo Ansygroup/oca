@@ -19,9 +19,17 @@ import (
 )
 
 const (
-	managedServicePrefix = "com.nvidia.oca.openshell."
-	linuxServicePrefix   = "oca-openshell-"
+	managedServicePrefix = "com.oca.openshell."
+	// legacyManagedServicePrefix is recognised when inspecting so
+	// pre-detachment services are still seen (and can be destroyed);
+	// new services are created under managedServicePrefix only.
+	legacyManagedServicePrefix = "com.nvidia.oca.openshell."
+	linuxServicePrefix         = "oca-openshell-"
 )
+
+func hasManagedServicePrefix(identity string) bool {
+	return strings.HasPrefix(identity, managedServicePrefix) || strings.HasPrefix(identity, legacyManagedServicePrefix)
+}
 
 // ServiceState is a read-only observation from launchd, systemd, or the
 // standalone fallback. Ownership is established separately from these fields.
@@ -95,7 +103,7 @@ func (s systemStateInspector) launchdServices(ctx context.Context, uid int) ([]S
 			continue
 		}
 		identity := fields[len(fields)-1]
-		if strings.HasPrefix(identity, managedServicePrefix) {
+		if hasManagedServicePrefix(identity) {
 			identities = append(identities, identity)
 		}
 	}
@@ -136,7 +144,7 @@ func installedLaunchdServices(uid int, seen map[string]struct{}) ([]ServiceState
 	var states []ServiceState
 	for _, entry := range entries {
 		name := entry.Name()
-		if !strings.HasPrefix(name, managedServicePrefix) || !strings.HasSuffix(name, launchdPlistSuffix) {
+		if !hasManagedServicePrefix(name) || !strings.HasSuffix(name, launchdPlistSuffix) {
 			continue
 		}
 		identity := strings.TrimSuffix(name, launchdPlistSuffix)
