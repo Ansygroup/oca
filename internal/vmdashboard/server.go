@@ -34,6 +34,7 @@ type Server struct {
 	ln             net.Listener
 	bootstrapToken string
 	sessions       map[string]struct{}
+	cursorSource   CursorSource
 	err            error
 	mu             sync.Mutex
 }
@@ -54,6 +55,7 @@ func (s *Server) routes() {
 	s.mux.Handle("/", s.handleAssets())
 	s.mux.HandleFunc("/api/vms", s.handleVMs)
 	s.mux.HandleFunc("/api/vm-desktop-password", s.handleVMDesktopPassword)
+	s.mux.HandleFunc("/api/vm-cursor-events", s.handleVMCursorEvents)
 	s.mux.Handle("/ws/vm", s.proxy.Handler(s.store))
 }
 

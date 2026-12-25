@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const views = { idle: document.getElementById("view-idle"), all: document.getElementById("view-all"), live: document.getElementById("view-live") };
-  const state = { vms: [], view: "idle", connection: null, liveId: null, nonce: 0 };
+  const state = { vms: [], view: "idle", connection: null, liveId: null, nonce: 0, cursorEvents: null };
 
   function stripBootstrapTokenFromAddressBar() {
     const current = new URL(globalThis.location.href);
@@ -85,24 +85,26 @@
 
   // Agent cursor overlay.
   //
-  // Honest limit: the dashboard API today (/api/vms + /ws/vm) carries no
-  // pointer-position events. The VNC stream can carry the cursor *shape*
-  // (rendered as your local cursor) and some servers draw the remote
-  // cursor into the framebuffer, but neither gives this page a labelled
-  // agent position. The agent itself records structured action points
-  // (interaction_models: capture_px/model_px/desktop_px/display_px);
-  // wiring those task events into the dashboard is a later batch.
+  // Real events only, never invented motion. While a desktop is live
+  // the page subscribes to /api/vm-cursor-events (SSE); the server
+  // extracts pointer positions from the linked sandbox task's
+  // persisted events (controller execution.desktop_coordinates and
+  // screenshot cursor positions), so a point appears exactly when the
+  // agent acted, with a click ring for click/press actions. No linked
+  // sandbox, no active task, or no pointer action means no cursor.
   //
-  // Until then this layer only consumes real point events delivered to
-  // the page, and never invents motion:
+  // Points arrive as desktop_px. They are mapped onto the VNC
+  // framebuffer (canvas.width/height are framebuffer pixels) when the
+  // point lies inside it; otherwise the event's frame bounds (virtual
+  // screen or capture bounds) normalize it, and a point outside both
+  // is dropped rather than clamped into a false position. The manual
+  // entry points remain for local checks:
   //   window.dispatchEvent(new CustomEvent("oca:agent-cursor", {
   //     detail: { x, y, space: "desktop_px", width, height, action: "click" }
   //   }))
   //   window.OCACursor.show({ x: 0.5, y: 0.5, space: "normalized" })
-  // Spaces: "normalized" (0-1 fractions), or a *_px space with the
-  // frame width/height the point was measured in. The cursor hides
-  // itself after a few seconds without events so a stale position is
-  // never presented as live.
+  // The cursor hides itself after a few seconds without events so a
+  // stale position is never presented as live.
   const cursorEl = document.getElementById("agent-cursor");
   const cursorState = { timer: 0, point: null };
 
@@ -118,6 +120,32 @@
     if (space === "normalized" || space === "fraction") {
       fx = x;
       fy = y;
+    } else if (space === "desktop_px") {
+      // Prefer the framebuffer actually on screen: its pixel size is
+      // the desktop the viewer sees. A point outside it (multi-display
+      // offset, stale geometry) falls back to the event's frame
+      // bounds, and is dropped if it fits neither.
+      const canvas = document.querySelector("#live-surface canvas");
+      if (canvas && canvas.width > 0 && canvas.height > 0
+          && x >= 0 && x <= canvas.width && y >= 0 && y <= canvas.height) {
+        fx = x / canvas.width;
+        fy = y / canvas.height;
+      } else if (detail.frame && typeof detail.frame === "object") {
+        const frame = detail.frame;
+        const fw = Number(frame.width);
+        const fh = Number(frame.height);
+        if (!Number.isFinite(fw) || !Number.isFinite(fh) || fw <= 0 || fh <= 0) return null;
+        fx = (x - Number(frame.x || 0)) / fw;
+        fy = (y - Number(frame.y || 0)) / fh;
+        if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return null;
+      } else {
+        const width = Number(detail.width || detail.frameWidth || src.width);
+        const height = Number(detail.height || detail.frameHeight || src.height);
+        if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return null;
+        fx = x / width;
+        fy = y / height;
+        if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return null;
+      }
     } else {
       const width = Number(detail.width || detail.frameWidth || src.width);
       const height = Number(detail.height || detail.frameHeight || src.height);
@@ -178,8 +206,30 @@
     hide: hideAgentCursor,
   };
 
+  function disconnectCursorEvents() {
+    if (state.cursorEvents) state.cursorEvents.close();
+    state.cursorEvents = null;
+  }
+
+  function connectCursorEvents(vmId) {
+    disconnectCursorEvents();
+    if (typeof globalThis.EventSource !== "function" || !vmId) return;
+    const source = new globalThis.EventSource(`/api/vm-cursor-events?id=${encodeURIComponent(vmId)}`);
+    state.cursorEvents = source;
+    source.onmessage = (event) => {
+      if (state.cursorEvents !== source || state.liveId !== vmId) return;
+      let message;
+      try { message = JSON.parse(event.data); } catch { return; }
+      if (message && message.type === "cursor") showAgentCursor(message);
+    };
+    // EventSource reconnects on its own; a hard failure just leaves
+    // the overlay without events, which is the honest idle state.
+    source.onerror = () => {};
+  }
+
   function disconnect() {
     hideAgentCursor();
+    disconnectCursorEvents();
     if (state.connection && typeof state.connection.disconnect === "function") state.connection.disconnect();
     state.connection = null;
     state.liveId = null;
@@ -230,12 +280,15 @@
     const target = vm || state.vms.find(needsYou) || state.vms[0];
     setView("live");
     if (!target) {
+      disconnect();
       document.getElementById("live-title").textContent = "Desktop";
       document.getElementById("live-status").textContent = "No desktops registered yet.";
       return;
     }
     document.getElementById("live-title").textContent = target.displayName || target.id;
     document.getElementById("live-addr").textContent = `${target.desktopHost || ""}${target.desktopPort ? ":" + target.desktopPort : ""}`;
+    state.liveId = target.id;
+    connectCursorEvents(target.id);
     void connectViewer(target, state.nonce);
   }
 

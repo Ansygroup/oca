@@ -569,9 +569,9 @@ var newVMPrompter = func(in io.Reader, out io.Writer) vmPrompter {
 }
 
 var newVMDashboardServer = func() vmDashboardServer {
-	return &cobraVMDashboardServer{
-		server: vmdashboard.New(vm.NewStore(config.VMsPath()), nil),
-	}
+	server := vmdashboard.New(vm.NewStore(config.VMsPath()), nil)
+	server.SetCursorSource(newVMCursorSource())
+	return &cobraVMDashboardServer{server: server}
 }
 
 type cobraVMDashboardServer struct {
