@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# NOCA Controllers Setup Script
+# OCA Controllers Setup Script
 # This script installs all requirements for browser_controller, computer_controller, and terminal_controller services
 
 set -e  # Exit on error
 
 echo "======================================"
-echo "NOCA Controllers Setup Script"
+echo "OCA Controllers Setup Script"
 echo "======================================"
 echo ""
 
@@ -33,7 +33,7 @@ echo "Working directory: $SCRIPT_DIR"
 # Verify service directories exist
 if [ ! -d "browser_controller" ] || [ ! -d "computer_controller" ] || [ ! -d "terminal_controller" ]; then
     echo "ERROR: Service directories not found!"
-    echo "Make sure you're running this from the noca-services directory"
+    echo "Make sure you're running this from the oca-services directory"
     exit 1
 fi
 
@@ -653,7 +653,7 @@ install_linux_browser_dependencies() {
 # host-provisioned browsers only.
 if [ -n "${SKIP_PLAYWRIGHT_BROWSER_INSTALL:-}" ]; then
     echo ""
-    echo "Skipping Playwright browser install; packaged Linux hosts use noca-host-setup.sh for Chromium."
+    echo "Skipping Playwright browser install; packaged Linux hosts use oca-host-setup.sh for Chromium."
 else
 echo ""
 echo "Installing Playwright browsers..."

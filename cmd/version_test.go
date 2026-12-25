@@ -35,7 +35,7 @@ func TestVersionCommandPrintsBuildInfo(t *testing.T) {
 	}
 
 	got := strings.TrimSpace(stdout.String())
-	want := "noca 1.2.3 (commit: abc1234, built: 2026-05-18T12:34:56Z)"
+	want := "oca 1.2.3 (commit: abc1234, built: 2026-05-18T12:34:56Z)"
 	if got != want {
 		t.Fatalf("stdout = %q, want %q", got, want)
 	}

@@ -11,16 +11,16 @@ for env_file in .env config.env config.env.macos; do
     if [[ -f "$env_file" ]]; then set -a; source "$env_file"; set +a; break; fi
 done
 export COMPUTER_INTERACTION_PORT=8000
-export NOCA_SERVICE_AUTH_TOKEN_FILE="${NOCA_SERVICE_AUTH_TOKEN_FILE:-$ROOT/service-auth-token}"
-export NOCA_SERVICE_TLS_CERT_FILE="${NOCA_SERVICE_TLS_CERT_FILE:-$ROOT/service-tls/server-cert.pem}"
-export NOCA_SERVICE_TLS_KEY_FILE="${NOCA_SERVICE_TLS_KEY_FILE:-$ROOT/service-tls/server-key.pem}"
-CA_FILE="${NOCA_SERVICE_TLS_CA_FILE:-$ROOT/service-tls/ca.pem}"
-HEALTH_HOST="${NOCA_SERVICE_HEALTH_HOST:-localhost}"
+export OCA_SERVICE_AUTH_TOKEN_FILE="${OCA_SERVICE_AUTH_TOKEN_FILE:-$ROOT/service-auth-token}"
+export OCA_SERVICE_TLS_CERT_FILE="${OCA_SERVICE_TLS_CERT_FILE:-$ROOT/service-tls/server-cert.pem}"
+export OCA_SERVICE_TLS_KEY_FILE="${OCA_SERVICE_TLS_KEY_FILE:-$ROOT/service-tls/server-key.pem}"
+CA_FILE="${OCA_SERVICE_TLS_CA_FILE:-$ROOT/service-tls/ca.pem}"
+HEALTH_HOST="${OCA_SERVICE_HEALTH_HOST:-localhost}"
 LOG_DIR="$ROOT/logs"
 mkdir -p "$LOG_DIR"
 umask 077
 DOMAIN="gui/$(id -u)"
-LABEL_PREFIX="com.noca.services.$(printf '%s' "$ROOT" | shasum -a 256 | cut -c1-12)"
+LABEL_PREFIX="com.oca.services.$(printf '%s' "$ROOT" | shasum -a 256 | cut -c1-12)"
 KEYS=(computer_controller browser_controller terminal_controller)
 NAMES=(computer_controller browser_controller terminal_controller)
 PORTS=(8000 8001 8002)
@@ -79,7 +79,7 @@ start_one() {
         printf '<key>RunAtLoad</key><true/><key>ProcessType</key><string>Interactive</string>\n'
         printf '<key>LimitLoadToSessionType</key><string>Aqua</string>\n'
         printf '<key>EnvironmentVariables</key><dict>\n'
-        for variable in HOME PATH TMPDIR ${!BROWSER_@} ${!NOCA_@} ${!COMPUTER_INTERACTION_@}; do
+        for variable in HOME PATH TMPDIR ${!BROWSER_@} ${!OCA_@} ${!COMPUTER_INTERACTION_@}; do
             printf '<key>%s</key><string>%s</string>\n' "$(xml "$variable")" "$(xml "${!variable}")"
         done
         printf '</dict></dict></plist>\n'
@@ -120,11 +120,11 @@ if [[ "$ACTION" == stop ]]; then
     exit "$result"
 fi
 
-for file in "$NOCA_SERVICE_AUTH_TOKEN_FILE" "$NOCA_SERVICE_TLS_CERT_FILE" "$NOCA_SERVICE_TLS_KEY_FILE" "$CA_FILE"; do
+for file in "$OCA_SERVICE_AUTH_TOKEN_FILE" "$OCA_SERVICE_TLS_CERT_FILE" "$OCA_SERVICE_TLS_KEY_FILE" "$CA_FILE"; do
     [[ -s "$file" && -r "$file" ]] || { echo "Missing or unreadable credential: $file" >&2; exit 1; }
 done
 HEADER="$(mktemp "$LOG_DIR/.macos-auth.XXXXXX")"
-token="$(awk 'NF {print $1; exit}' "$NOCA_SERVICE_AUTH_TOKEN_FILE")"
+token="$(awk 'NF {print $1; exit}' "$OCA_SERVICE_AUTH_TOKEN_FILE")"
 [[ -n "$token" ]] || { echo "Empty service token." >&2; exit 1; }
 printf 'Authorization: Bearer %s\n' "$token" > "$HEADER"
 unset token
@@ -158,8 +158,8 @@ if [[ "$ACTION" == start ]]; then
         fi
         [[ -x "${BROWSER_EXECUTABLE_PATH:-}" ]] || { echo "Install Chrome/Chromium or set BROWSER_EXECUTABLE_PATH." >&2; exit 1; }
     fi
-    export NOCA_BROWSER_ROOT="${NOCA_BROWSER_ROOT:-$ROOT/logs/macos-browser}"
-    export BROWSER_USER_DATA_DIR="${BROWSER_USER_DATA_DIR:-$NOCA_BROWSER_ROOT/profile}"
+    export OCA_BROWSER_ROOT="${OCA_BROWSER_ROOT:-$ROOT/logs/macos-browser}"
+    export BROWSER_USER_DATA_DIR="${BROWSER_USER_DATA_DIR:-$OCA_BROWSER_ROOT/profile}"
     for i in 0 1 2; do
         pid="$(cat "$LOG_DIR/${KEYS[$i]}.pid" 2>/dev/null || true)"
         if owned_pid "$pid" "${EXECS[$i]}"; then continue; fi

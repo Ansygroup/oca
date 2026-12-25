@@ -30,6 +30,7 @@ var rootCmd = &cobra.Command{
 }
 
 func Execute() {
+	config.ApplyLegacyEnv()
 	if err := rootCmd.Execute(); err != nil {
 		os.Exit(1)
 	}
@@ -38,7 +39,7 @@ func Execute() {
 func init() {
 	cobra.OnInitialize(initConfig)
 
-	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default ~/.noca/config.yaml)")
+	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default ~/.oca/config.yaml)")
 	rootCmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose output")
 	rootCmd.PersistentFlags().StringVarP(&output, "output", "o", "text", "output format (text|json)")
 }

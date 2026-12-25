@@ -39,8 +39,8 @@ from pathlib import Path
 import ssl
 import httpx
 
-trust = ssl.create_default_context(cafile=os.environ["NOCA_SERVICE_TLS_CA_FILE"])
-token = Path(os.environ["NOCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
+trust = ssl.create_default_context(cafile=os.environ["OCA_SERVICE_TLS_CA_FILE"])
+token = Path(os.environ["OCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
 
 with httpx.Client(base_url="https://localhost:8000", verify=trust,
                   headers={"Authorization": "Bearer " + token}, timeout=45) as client:
@@ -176,8 +176,8 @@ import uuid
 from pathlib import Path
 import httpx
 
-trust = ssl.create_default_context(cafile=os.environ["NOCA_SERVICE_TLS_CA_FILE"])
-token = Path(os.environ["NOCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
+trust = ssl.create_default_context(cafile=os.environ["OCA_SERVICE_TLS_CA_FILE"])
+token = Path(os.environ["OCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
 app_name = os.environ["CONTROLLER_APP_NAME"]
 field_query = os.environ["CONTROLLER_FIELD_QUERY"]
 

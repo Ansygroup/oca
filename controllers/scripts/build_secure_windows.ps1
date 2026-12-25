@@ -47,7 +47,7 @@ $nativeBuild = Join-Path $repoRoot 'build\windows-native'
 Invoke-Checked $buildPython @('scripts\build_secure_windows.py', $nativeBuild)
 
 $env:PATH = "$(Split-Path $python);$(Join-Path $runtime 'python\Scripts');$env:PATH"
-$env:NOCA_NATIVE_PREFIX = Join-Path $nativeBuild 'native'
+$env:OCA_NATIVE_PREFIX = Join-Path $nativeBuild 'native'
 $env:PYTHONPATH = "$(Join-Path $nativeBuild 'stdlib');$env:PYTHONPATH"
 $env:PIP_CONSTRAINT = Join-Path $nativeBuild 'constraints.txt'
 $env:SKIP_PLAYWRIGHT_BROWSER_INSTALL = '1'

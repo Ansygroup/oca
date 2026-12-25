@@ -13,7 +13,7 @@ var upgradeCmd = &cobra.Command{
 	Use:   "upgrade",
 	Short: "Self-update to latest version",
 	RunE: func(cmd *cobra.Command, args []string) error {
-		return errors.New("noca upgrade: not implemented")
+		return errors.New("oca upgrade: not implemented")
 	},
 }
 

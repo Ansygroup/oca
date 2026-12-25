@@ -550,7 +550,7 @@ class HttpAdmissionTests(unittest.TestCase):
     def test_verifier_credentials_preserve_scopes_and_reject_legacy_in_strict_mode(self):
         token="synthetic-verifier-admission"
         self.token_file.write_text("sha256:"+hashlib.sha256(token.encode()).hexdigest()+"\tcomputer.observe.semantic\n")
-        with mock.patch.dict(os.environ,{"NOCA_SERVICE_CREDENTIAL_FORMAT":"sha256-v1"}),TestClient(app) as client:
+        with mock.patch.dict(os.environ,{"OCA_SERVICE_CREDENTIAL_FORMAT":"sha256-v1"}),TestClient(app) as client:
             accepted=client.get("/health/live",headers={"Authorization":"Bearer "+token})
             self.assertEqual(accepted.status_code,200)
             denied=client.get("/health/live",headers={"Authorization":"Bearer wrong"})
@@ -569,8 +569,8 @@ class HttpAdmissionTests(unittest.TestCase):
         self.environment = mock.patch.dict(
             os.environ,
             {
-                "NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
-                "NOCA_SERVICE_AUTH_PUBLIC_DOCS": "true",
+                "OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
+                "OCA_SERVICE_AUTH_PUBLIC_DOCS": "true",
             },
             clear=False,
         )
@@ -608,7 +608,7 @@ class HttpAdmissionTests(unittest.TestCase):
         with (
             mock.patch.dict(
                 os.environ,
-                {"NOCA_SERVICE_AUTH_TOKEN_FILE": str(scoped_file)},
+                {"OCA_SERVICE_AUTH_TOKEN_FILE": str(scoped_file)},
                 clear=False,
             ),
             TestClient(app) as client,

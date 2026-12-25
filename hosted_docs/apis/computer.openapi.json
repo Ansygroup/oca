@@ -9059,7 +9059,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"action\": {\n    \"action\": \"click\",\n    \"target\": {\n      \"ref\": \"@e1\"\n    }\n  }\n}' \\\n  https://controller.example.com/accessibility/action"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"action\": {\n    \"action\": \"click\",\n    \"target\": {\n      \"ref\": \"@e1\"\n    }\n  }\n}' \\\n  https://controller.example.com/accessibility/action"
           }
         ],
         "x-fern-slug": "post-accessibility-action"
@@ -9224,7 +9224,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/capabilities"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/capabilities"
           }
         ],
         "x-fern-slug": "get-accessibility-capabilities"
@@ -9389,7 +9389,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/diagnostics"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/diagnostics"
           }
         ],
         "x-fern-slug": "get-accessibility-diagnostics"
@@ -9564,7 +9564,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"ref\": \"@e1\"\n}' \\\n  https://controller.example.com/accessibility/expand"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"ref\": \"@e1\"\n}' \\\n  https://controller.example.com/accessibility/expand"
           }
         ],
         "x-fern-slug": "post-accessibility-expand"
@@ -9739,7 +9739,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"ref\": \"@e1\",\n  \"fields\": [\n    \"name\"\n  ]\n}' \\\n  https://controller.example.com/accessibility/inspect"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"ref\": \"@e1\",\n  \"fields\": [\n    \"name\"\n  ]\n}' \\\n  https://controller.example.com/accessibility/inspect"
           }
         ],
         "x-fern-slug": "post-accessibility-inspect"
@@ -9914,7 +9914,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"ref\": \"@e1\"\n}' \\\n  https://controller.example.com/accessibility/read-text"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"ref\": \"@e1\"\n}' \\\n  https://controller.example.com/accessibility/read-text"
           }
         ],
         "x-fern-slug": "post-accessibility-read-text"
@@ -10190,7 +10190,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/roots"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/roots"
           }
         ],
         "x-fern-slug": "get-accessibility-roots"
@@ -10365,7 +10365,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"query\": \"example\"\n}' \\\n  https://controller.example.com/accessibility/search"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"query\": \"example\"\n}' \\\n  https://controller.example.com/accessibility/search"
           }
         ],
         "x-fern-slug": "post-accessibility-search"
@@ -10540,7 +10540,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"scope\": {\n    \"type\": \"active_window\"\n  }\n}' \\\n  https://controller.example.com/accessibility/snapshot"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"scope\": {\n    \"type\": \"active_window\"\n  }\n}' \\\n  https://controller.example.com/accessibility/snapshot"
           }
         ],
         "x-fern-slug": "post-accessibility-snapshot"
@@ -10800,7 +10800,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/windows"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/accessibility/windows"
           }
         ],
         "x-fern-slug": "get-accessibility-windows"
@@ -10975,7 +10975,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"actions\": [\n    {\n      \"action\": \"click\",\n      \"target\": {\n        \"ref\": \"@e1\"\n      }\n    }\n  ]\n}' \\\n  https://controller.example.com/actions"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"actions\": [\n    {\n      \"action\": \"click\",\n      \"target\": {\n        \"ref\": \"@e1\"\n      }\n    }\n  ]\n}' \\\n  https://controller.example.com/actions"
           }
         ],
         "x-fern-slug": "post-actions"
@@ -11161,7 +11161,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/artifacts/artifact_example \\\n  --output screenshot.png"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/artifacts/artifact_example \\\n  --output screenshot.png"
           }
         ],
         "x-fern-slug": "get-artifacts-artifact_id"
@@ -11326,7 +11326,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/debug/inputConfig"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/debug/inputConfig"
           }
         ],
         "x-fern-slug": "get-debug-inputConfig"
@@ -11491,7 +11491,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/debug/validKeys"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/debug/validKeys"
           }
         ],
         "x-fern-slug": "get-debug-validKeys"
@@ -11656,7 +11656,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health/live"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health/live"
           }
         ],
         "x-fern-slug": "get-health-live"
@@ -11821,7 +11821,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health/ready"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health/ready"
           }
         ],
         "x-fern-slug": "get-health-ready"
@@ -11996,7 +11996,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"keys\": [\n    \"ctrl\",\n    \"c\"\n  ]\n}' \\\n  https://controller.example.com/keyboard/hotkey"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"keys\": [\n    \"ctrl\",\n    \"c\"\n  ]\n}' \\\n  https://controller.example.com/keyboard/hotkey"
           }
         ],
         "x-fern-slug": "post-keyboard-hotkey"
@@ -12171,7 +12171,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"key\": \"enter\",\n  \"duration_ms\": 1\n}' \\\n  https://controller.example.com/keyboard/keyDownUp"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"key\": \"enter\",\n  \"duration_ms\": 1\n}' \\\n  https://controller.example.com/keyboard/keyDownUp"
           }
         ],
         "x-fern-slug": "post-keyboard-keyDownUp"
@@ -12346,7 +12346,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"key\": \"enter\"\n}' \\\n  https://controller.example.com/keyboard/keyPress"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"key\": \"enter\"\n}' \\\n  https://controller.example.com/keyboard/keyPress"
           }
         ],
         "x-fern-slug": "post-keyboard-keyPress"
@@ -12521,7 +12521,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"text\": \"Example text\"\n}' \\\n  https://controller.example.com/keyboard/type"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"focused\": true\n  },\n  \"text\": \"Example text\"\n}' \\\n  https://controller.example.com/keyboard/type"
           }
         ],
         "x-fern-slug": "post-keyboard-type"
@@ -12696,7 +12696,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"ref\": \"@e1\"\n  }\n}' \\\n  https://controller.example.com/mouse/click"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"ref\": \"@e1\"\n  }\n}' \\\n  https://controller.example.com/mouse/click"
           }
         ],
         "x-fern-slug": "post-mouse-click"
@@ -12871,7 +12871,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"from\": {\n    \"point\": {\n      \"space\": \"capture_px\",\n      \"x\": 1,\n      \"y\": 1\n    }\n  },\n  \"to\": {\n    \"point\": {\n      \"space\": \"capture_px\",\n      \"x\": 1,\n      \"y\": 1\n    }\n  }\n}' \\\n  https://controller.example.com/mouse/drag"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"from\": {\n    \"point\": {\n      \"space\": \"capture_px\",\n      \"x\": 1,\n      \"y\": 1\n    }\n  },\n  \"to\": {\n    \"point\": {\n      \"space\": \"capture_px\",\n      \"x\": 1,\n      \"y\": 1\n    }\n  }\n}' \\\n  https://controller.example.com/mouse/drag"
           }
         ],
         "x-fern-slug": "post-mouse-drag"
@@ -13046,7 +13046,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"point\": {\n      \"space\": \"capture_px\",\n      \"x\": 1,\n      \"y\": 1\n    }\n  }\n}' \\\n  https://controller.example.com/mouse/moveTo"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"point\": {\n      \"space\": \"capture_px\",\n      \"x\": 1,\n      \"y\": 1\n    }\n  }\n}' \\\n  https://controller.example.com/mouse/moveTo"
           }
         ],
         "x-fern-slug": "post-mouse-moveTo"
@@ -13221,7 +13221,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"ref\": \"@e1\"\n  },\n  \"direction\": \"up\",\n  \"amount\": 1\n}' \\\n  https://controller.example.com/mouse/scroll"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"state_id\": \"state_example\",\n  \"target\": {\n    \"ref\": \"@e1\"\n  },\n  \"direction\": \"up\",\n  \"amount\": 1\n}' \\\n  https://controller.example.com/mouse/scroll"
           }
         ],
         "x-fern-slug": "post-mouse-scroll"
@@ -13469,7 +13469,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/screenshot/"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/screenshot/"
           }
         ],
         "x-fern-slug": "get-screenshot"
@@ -13634,7 +13634,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/screenshot/capabilities"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/screenshot/capabilities"
           }
         ],
         "x-fern-slug": "get-screenshot-capabilities"
@@ -13799,7 +13799,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/screenshot/screen"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/screenshot/screen"
           }
         ],
         "x-fern-slug": "get-screenshot-screen"

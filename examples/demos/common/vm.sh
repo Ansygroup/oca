@@ -4,9 +4,9 @@
 #
 # Helpers shared by the demo setup scripts. Source this file; do not run it.
 #
-# The demos target a VM made by `noca vm create`: a local Multipass instance
+# The demos target a VM made by `oca vm create`: a local Multipass instance
 # running Ubuntu 24.04 with an Xfce desktop on display :1, owned by the user
-# `ubuntu`. The VM name NOCA prints (vm-<number>) is also the Multipass
+# `ubuntu`. The VM name OCA prints (vm-<number>) is also the Multipass
 # instance name, so these helpers reach the VM with the `multipass` command.
 
 set -euo pipefail
@@ -19,15 +19,15 @@ VM_DISPLAY="${VM_DISPLAY:-:1}"
 
 demo_require_vm() {
   if [ "$#" -lt 1 ] || [ -z "${1:-}" ]; then
-    echo "usage: $(basename "$0") <vm-name>   (see: noca vm list)" >&2
+    echo "usage: $(basename "$0") <vm-name>   (see: oca vm list)" >&2
     exit 2
   fi
   if ! command -v multipass >/dev/null 2>&1; then
-    echo "multipass is not installed; these scripts only support VMs from 'noca vm create'" >&2
+    echo "multipass is not installed; these scripts only support VMs from 'oca vm create'" >&2
     exit 1
   fi
   if ! multipass info "$1" >/dev/null 2>&1; then
-    echo "no Multipass instance named '$1' (see: noca vm list)" >&2
+    echo "no Multipass instance named '$1' (see: oca vm list)" >&2
     exit 1
   fi
 }
@@ -70,8 +70,8 @@ vm_start_site() (
   vm="$1"
   dir="$2"
   shift 2
-  stage="$(multipass exec "$vm" -- mktemp -d /tmp/noca-site.XXXXXXXXXX)"
-  if [[ ! "$stage" =~ ^/tmp/noca-site\.[[:alnum:]]{10}$ ]]; then
+  stage="$(multipass exec "$vm" -- mktemp -d /tmp/oca-site.XXXXXXXXXX)"
+  if [[ ! "$stage" =~ ^/tmp/oca-site\.[[:alnum:]]{10}$ ]]; then
     echo "Could not create the demo staging directory" >&2
     exit 1
   fi
@@ -82,5 +82,5 @@ vm_start_site() (
   multipass exec "$vm" -- sudo chown -R -- "$VM_USER" "$stage"
   # --close keeps the long-running server from inheriting the setup lock.
   multipass exec "$vm" -- sudo -u "$VM_USER" -H \
-    flock --close "$VM_HOME/.noca-${dir##*/}.lock" bash "$stage/start-site-on-vm.sh" "$stage"
+    flock --close "$VM_HOME/.oca-${dir##*/}.lock" bash "$stage/start-site-on-vm.sh" "$stage"
 )

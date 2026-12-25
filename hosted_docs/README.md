@@ -1,6 +1,6 @@
-# NOCA CLI operator handbook
+# OCA CLI operator handbook
 
-The handbook uses Fern 5.168.0. Pages are MDX in `docs/`, navigation is in `docs/index.yml`, media is in `assets/`, and hosting/theme settings are in `fern/`. The CLI guide is the first entry under Using NOCA; the generated command catalogue is under Reference.
+The handbook uses Fern 5.168.0. Pages are MDX in `docs/`, navigation is in `docs/index.yml`, media is in `assets/`, and hosting/theme settings are in `fern/`. The CLI guide is the first entry under Using OCA; the generated command catalogue is under Reference.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ After installing Git LFS, hydrate the demo from the repository root:
 
 ```bash
 git lfs install --local
-git lfs pull --include="hosted_docs/assets/videos/noca.mp4"
+git lfs pull --include="hosted_docs/assets/videos/oca.mp4"
 ```
 
 ## Local preview
@@ -34,7 +34,7 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:3000/noca`. Stop the preview with Ctrl+C. If the article refreshes but navigation stays cached after editing `docs/index.yml`, restart the preview.
+Open `http://localhost:3000/oca`. Stop the preview with Ctrl+C. If the article refreshes but navigation stays cached after editing `docs/index.yml`, restart the preview.
 
 The configuration selects the shared NVIDIA theme. Use `npx fern login` with an authorized NVIDIA account or provide `FERN_TOKEN` from your credential environment to load it. Without access, the preview uses the configured local NVIDIA-color fallback. Published redirect-history checks also need authentication.
 
@@ -65,8 +65,8 @@ Publishing requires the NVIDIA organization's `FERN_TOKEN`. Configure production
 Build the intended CLI revision from the repository root. From `hosted_docs`, run:
 
 ```bash
-python3 scripts/render_cli_reference.py --binary /absolute/path/to/noca
-python3 scripts/render_cli_reference.py --binary /absolute/path/to/noca --check
+python3 scripts/render_cli_reference.py --binary /absolute/path/to/oca
+python3 scripts/render_cli_reference.py --binary /absolute/path/to/oca --check
 ```
 
 Go CI checks the reference against its compiled CLI. Home-relative defaults render as `~` for reproducibility; the raw capture retains actual output. Keep semantic notes in the renderer; verify runtime behavior against command handlers as well as generated help.

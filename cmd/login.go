@@ -14,7 +14,7 @@ var loginCmd = &cobra.Command{
 	Short:  "Authenticate with the platform",
 	Hidden: true,
 	RunE: func(cmd *cobra.Command, args []string) error {
-		return errors.New("noca login: not implemented")
+		return errors.New("oca login: not implemented")
 	},
 }
 

@@ -17,7 +17,7 @@ func TestVMAddLocalOptions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if opts.Kind != vm.KindLocal || opts.DisplayName != "my-machine" || opts.Address != "192.0.2.10" || opts.Password != "" || opts.NOCAServicesVersion != "0.0.60" {
+	if opts.Kind != vm.KindLocal || opts.DisplayName != "my-machine" || opts.Address != "192.0.2.10" || opts.Password != "" || opts.OCAServicesVersion != "0.0.60" {
 		t.Fatalf("options = %#v", opts)
 	}
 	found, _, err := vmAddCmd.Find([]string{"local"})

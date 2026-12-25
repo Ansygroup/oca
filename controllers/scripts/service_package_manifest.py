@@ -22,7 +22,7 @@ from typing import Any
 
 
 SCHEMA_VERSION = 1
-MANIFEST_TYPE = "noca-service-package-manifest+jws"
+MANIFEST_TYPE = "oca-service-package-manifest+jws"
 ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
 ED25519_SPKI_LENGTH = 44
 

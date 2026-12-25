@@ -83,7 +83,7 @@ Expat backend to retain font support without importing an unapproved libxml2
 ABI; archive checks verify the rebuilt hash and reject unapproved XML libraries.
 Build evidence, including logs and security inventories, is retained by CI. A version string alone is insufficient to identify a patched native library.
 
-Local builders include `scripts/build_executables.sh`, `scripts/build_executables.bat`, the secure-runtime scripts, and `scripts/package_macos.sh`. `NOCA_BUILD_VENV` selects a prepared environment; `NOCA_SKIP_BUILD_INSTALL=1` skips installation only when the caller has prepared compatible dependencies. Ad-hoc macOS development signing is not notarization.
+Local builders include `scripts/build_executables.sh`, `scripts/build_executables.bat`, the secure-runtime scripts, and `scripts/package_macos.sh`. `OCA_BUILD_VENV` selects a prepared environment; `OCA_SKIP_BUILD_INSTALL=1` skips installation only when the caller has prepared compatible dependencies. Ad-hoc macOS development signing is not notarization.
 
 ## Local native builds
 
@@ -97,7 +97,7 @@ From `controllers/`, the Unix bundle builder recognizes `venv`, `.venv`, or an
 explicit environment:
 
 ```bash
-NOCA_BUILD_VENV="$PWD/.venv" ./scripts/build_executables.sh
+OCA_BUILD_VENV="$PWD/.venv" ./scripts/build_executables.sh
 ```
 
 The Windows bundle builder expects `venv` created by `setup.bat`:
@@ -131,12 +131,12 @@ platform qualification.
 After a native Mac bundle build, package it locally:
 
 ```bash
-NOCA_BUILD_VENV="$PWD/.venv" NOCA_PACKAGE_TAG=v0.0.0-dev-macos \
+OCA_BUILD_VENV="$PWD/.venv" OCA_PACKAGE_TAG=v0.0.0-dev-macos \
   ./scripts/package_macos.sh
 ```
 
 The helper checks Mach-O architecture and code signatures, stages notices, and
-writes `dist/noca-controllers-macos-<arch>-<tag>.tar.gz`. It does not upload or
+writes `dist/oca-controllers-macos-<arch>-<tag>.tar.gz`. It does not upload or
 add a trusted release manifest. Run an individual `dist/<controller>` binary with
 the standalone credential environment, or use the bundle runners described in
 [deployment](deployment.md#packaged-launchers). Keep the native package directory
@@ -147,10 +147,10 @@ package installer additionally requires a trusted signed manifest.
 
 | Target | Archive |
 | --- | --- |
-| Linux AMD64 | `noca-controllers-linux-x86_64-v<version>.tar.gz` |
-| Linux ARM64 | `noca-controllers-linux-arm64-v<version>.tar.gz` |
-| Windows AMD64 | `noca-controllers-windows-v<version>.zip` |
-| macOS ARM64 | `noca-controllers-macos-arm64-v<version>.tar.gz` |
+| Linux AMD64 | `oca-controllers-linux-x86_64-v<version>.tar.gz` |
+| Linux ARM64 | `oca-controllers-linux-arm64-v<version>.tar.gz` |
+| Windows AMD64 | `oca-controllers-windows-v<version>.zip` |
+| macOS ARM64 | `oca-controllers-macos-arm64-v<version>.tar.gz` |
 
 Controller-only releases use `services-v<version>`; CLI releases use `v<version>`. The release workflow builds all required targets and only signs after its required build dependencies succeed. `scripts/controller_release.py` requires exactly the four controller archives before signing. It writes one Ed25519-signed `.manifest.json` per archive and `controller-checksums.txt`.
 

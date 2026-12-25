@@ -14,7 +14,7 @@ import (
 
 var tuiCmd = &cobra.Command{
 	Use:   "tui",
-	Short: "Launch the NOCA operator TUI",
+	Short: "Launch the OCA operator TUI",
 	Long:  "Interactive terminal UI for sandboxes, VMs, tasks, inference routing, logs, and settings.",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		if output != "text" {
@@ -22,7 +22,7 @@ var tuiCmd = &cobra.Command{
 		}
 		binary, err := os.Executable()
 		if err != nil {
-			return fmt.Errorf("resolve noca binary: %w", err)
+			return fmt.Errorf("resolve oca binary: %w", err)
 		}
 		return tui.Run(cmd.Context(), tui.Options{
 			Binary:   binary,

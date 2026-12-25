@@ -28,7 +28,7 @@ CDP endpoint. For example on Linux, in one terminal:
 
 ```bash
 chromium --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 \
-  --user-data-dir="$HOME/.noca-browser-demo" --headless=new about:blank
+  --user-data-dir="$HOME/.oca-browser-demo" --headless=new about:blank
 ```
 
 In the controller terminal, use `BROWSER_CDP_URL=http://127.0.0.1:9222` instead of
@@ -47,7 +47,7 @@ Browser service startup does not load `.env`; export configuration explicitly.
 ## Direct authenticated client
 
 This example uses the single-token credential environment from the deployment
-guide. It does not use the NOCA CLI or an agent. The `httpx` dependency is
+guide. It does not use the OCA CLI or an agent. The `httpx` dependency is
 included in the controller environment:
 
 ```python
@@ -56,8 +56,8 @@ from pathlib import Path
 import ssl
 import httpx
 
-trust = ssl.create_default_context(cafile=os.environ["NOCA_SERVICE_TLS_CA_FILE"])
-token = Path(os.environ["NOCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
+trust = ssl.create_default_context(cafile=os.environ["OCA_SERVICE_TLS_CA_FILE"])
+token = Path(os.environ["OCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
 
 with httpx.Client(base_url="https://localhost:8001", verify=trust,
                   headers={"Authorization": "Bearer " + token}, timeout=60) as client:
@@ -99,7 +99,7 @@ Configuration can select a host executable, a CDP URL, or a WebSocket URL. Envir
 
 If Linux shared Chromium is unavailable, the controller probes `/json/version`, locates `launch-persistent-chromium.sh`, starts it with the host subprocess environment, and polls for readiness. Recovery discards a stale browser object and target binding. Recovery logs are written under the configured log directory.
 
-Outside that mode, the default profile is under `NOCA_BROWSER_ROOT/profile/default`, overridable with `BROWSER_USER_DATA_DIR`. The default download path is beneath that profile unless explicitly configured. Sessions are not separate security principals or guaranteed isolated browser profiles. Configure a dedicated automation profile and avoid assuming each API session has independent cookies or storage.
+Outside that mode, the default profile is under `OCA_BROWSER_ROOT/profile/default`, overridable with `BROWSER_USER_DATA_DIR`. The default download path is beneath that profile unless explicitly configured. Sessions are not separate security principals or guaranteed isolated browser profiles. Configure a dedicated automation profile and avoid assuming each API session has independent cookies or storage.
 
 ## Navigation and indexed interaction
 
@@ -232,7 +232,7 @@ element indices rather than assuming the interrupted page was restored.
 Recovery requires the configured CDP endpoint and a discoverable
 `launch-persistent-chromium.sh`. If that launcher is absent or Chromium cannot
 become ready, the operation fails. Inspect `chromium-recovery.log` under
-`NOCA_LOG_DIR` or the package's default log directory.
+`OCA_LOG_DIR` or the package's default log directory.
 
 `/session/cleanup` removes the registry entry after attempting resource cleanup.
 In Linux shared-CDP mode, it attempts to close the currently recorded session tab

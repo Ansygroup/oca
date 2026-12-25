@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Prepare a NOCA VM for the colour grading demo: install GIMP and Darktable,
+# Prepare a OCA VM for the colour grading demo: install GIMP and Darktable,
 # put the three photos in ~/Pictures and open the photo to edit in GIMP.
 # Run ./fetch-inputs.sh first.
 #

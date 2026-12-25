@@ -1,6 +1,6 @@
 # Deployment and authentication
 
-Deploy each controller on the computer that owns its resources and connect with an HTTPS client. Source entrypoints and native executables run independently of the NOCA CLI and agent. Use the intended desktop user for computer and graphical browser operation; a standalone terminal service needs only its shell and filesystem access. A client in a container or sandbox must use a reachable target address, because its `localhost` refers to itself.
+Deploy each controller on the computer that owns its resources and connect with an HTTPS client. Source entrypoints and native executables run independently of the OCA CLI and agent. Use the intended desktop user for computer and graphical browser operation; a standalone terminal service needs only its shell and filesystem access. A client in a container or sandbox must use a reachable target address, because its `localhost` refers to itself.
 
 ## Platform requirements
 
@@ -26,7 +26,7 @@ An invalid explicit address fails rather than silently selecting another session
 
 ## Standalone credentials and TLS
 
-Every source/executable entrypoint requires `NOCA_SERVICE_TLS_CERT_FILE` and `NOCA_SERVICE_TLS_KEY_FILE`. Set `NOCA_SERVICE_AUTH_TOKEN_FILE` to a private file containing one opaque token per line. Use the same token at the client, without including `Bearer ` in the file. For computer-only clients, token lines can additionally specify scopes as described in [computer authentication](computer.md#authentication-and-limits).
+Every source/executable entrypoint requires `OCA_SERVICE_TLS_CERT_FILE` and `OCA_SERVICE_TLS_KEY_FILE`. Set `OCA_SERVICE_AUTH_TOKEN_FILE` to a private file containing one opaque token per line. Use the same token at the client, without including `Bearer ` in the file. For computer-only clients, token lines can additionally specify scopes as described in [computer authentication](computer.md#authentication-and-limits).
 
 For a localhost development instance, the following Bash commands use OpenSSL 3 and Python to create a short-lived self-signed server certificate and a random token in a new private temporary directory. The certificate itself is the client's trust anchor for this example:
 
@@ -52,11 +52,11 @@ path.write_text(secrets.token_urlsafe(32) + "\n", encoding="utf-8")
 path.chmod(0o600)
 TOKEN
 )
-export NOCA_SERVICE_AUTH_TOKEN_FILE="$CONTROLLER_CREDENTIAL_DIR/service-auth-token"
-export NOCA_SERVICE_TLS_CERT_FILE="$CONTROLLER_CREDENTIAL_DIR/server-cert.pem"
-export NOCA_SERVICE_TLS_KEY_FILE="$CONTROLLER_CREDENTIAL_DIR/server-key.pem"
-export NOCA_SERVICE_TLS_CA_FILE="$CONTROLLER_CREDENTIAL_DIR/server-cert.pem"
-export NOCA_SERVICE_AUTH_PUBLIC_DOCS=false
+export OCA_SERVICE_AUTH_TOKEN_FILE="$CONTROLLER_CREDENTIAL_DIR/service-auth-token"
+export OCA_SERVICE_TLS_CERT_FILE="$CONTROLLER_CREDENTIAL_DIR/server-cert.pem"
+export OCA_SERVICE_TLS_KEY_FILE="$CONTROLLER_CREDENTIAL_DIR/server-key.pem"
+export OCA_SERVICE_TLS_CA_FILE="$CONTROLLER_CREDENTIAL_DIR/server-cert.pem"
+export OCA_SERVICE_AUTH_PUBLIC_DOCS=false
 ```
 
 Keep this shell's environment for a source launch, or export the resulting absolute paths in another terminal. Stop all clients and servers before deleting the development directory. For a remote deployment, use a certificate whose SANs cover the actual target DNS name/IP and give clients the issuing CA bundle. The localhost example will fail hostname verification when accessed through a different address. Do not copy the private key to clients.
@@ -78,11 +78,11 @@ TERMINAL_USE_RELOAD=false python terminal_controller/run_server.py
 PowerShell equivalent, with your credential paths:
 
 ```powershell
-$env:NOCA_SERVICE_AUTH_TOKEN_FILE = 'C:\controller-credentials\service-auth-token'
-$env:NOCA_SERVICE_TLS_CERT_FILE = 'C:\controller-credentials\server-cert.pem'
-$env:NOCA_SERVICE_TLS_KEY_FILE = 'C:\controller-credentials\server-key.pem'
-$env:NOCA_SERVICE_TLS_CA_FILE = 'C:\controller-credentials\ca.pem'
-$env:NOCA_SERVICE_AUTH_PUBLIC_DOCS = 'false'
+$env:OCA_SERVICE_AUTH_TOKEN_FILE = 'C:\controller-credentials\service-auth-token'
+$env:OCA_SERVICE_TLS_CERT_FILE = 'C:\controller-credentials\server-cert.pem'
+$env:OCA_SERVICE_TLS_KEY_FILE = 'C:\controller-credentials\server-key.pem'
+$env:OCA_SERVICE_TLS_CA_FILE = 'C:\controller-credentials\ca.pem'
+$env:OCA_SERVICE_AUTH_PUBLIC_DOCS = 'false'
 $env:PYTHONPATH = (Get-Location).Path
 $env:TERMINAL_USE_RELOAD = 'false'
 # Choose one per terminal:
@@ -103,11 +103,11 @@ Ctrl-C stops a foreground server and runs its lifespan cleanup. For unattended p
 
 The token file contains nonempty token lines. Browser and terminal compare the supplied `Authorization: Bearer <token>` against these values on each request. Missing configuration returns 503, missing authorization 401, and a mismatched token 403. Computer admission uses structured error envelopes and additionally supports scoped token lines; see [computer authentication](computer.md#authentication-and-limits).
 
-`NOCA_SERVICE_AUTH_PUBLIC_DOCS` controls access to `/docs`, `/redoc`, `/docs/oauth2-redirect`, and `/openapi.json`. Its default is false for computer and true for browser/terminal. Set it explicitly to `false` for consistent authentication across all three documentation surfaces. It does not make operational routes public.
+`OCA_SERVICE_AUTH_PUBLIC_DOCS` controls access to `/docs`, `/redoc`, `/docs/oauth2-redirect`, and `/openapi.json`. Its default is false for computer and true for browser/terminal. Set it explicitly to `false` for consistent authentication across all three documentation surfaces. It does not make operational routes public.
 
 ## Packaged launchers
 
-Linux archives include `noca-host-setup.sh` for privileged host prerequisite setup. Run it once with the required privilege, then use `run_executables.sh` as the desktop user. The runner prepares display/session variables, launches persistent Chromium, starts controllers, and records logs/PIDs.
+Linux archives include `oca-host-setup.sh` for privileged host prerequisite setup. Run it once with the required privilege, then use `run_executables.sh` as the desktop user. The runner prepares display/session variables, launches persistent Chromium, starts controllers, and records logs/PIDs.
 
 On macOS, `run_executables.sh` delegates to `run_macos.sh`. It manages user launchd jobs in `gui/<uid>`, checks authenticated HTTPS endpoints, refuses conflicting listeners, and rolls back newly started jobs on failure. Jobs persist for the current login session; this does not install boot/login persistence. Package job definitions and logs live under `logs/`. An interrupted launcher can leave `logs/macos-launcher.lock`; inspect whether a launch is still active before removing that empty lock.
 
@@ -121,7 +121,7 @@ From the extracted package directory, provision host prerequisites once, then
 start the bundle with the credential environment as the desktop user:
 
 ```bash
-sudo -E ./noca-host-setup.sh
+sudo -E ./oca-host-setup.sh
 ./run_executables.sh
 ```
 
@@ -158,9 +158,9 @@ service-tls/
   server-key.pem
 ```
 
-Explicit `NOCA_SERVICE_AUTH_TOKEN_FILE`, `NOCA_SERVICE_TLS_CERT_FILE`,
-`NOCA_SERVICE_TLS_KEY_FILE`, and `NOCA_SERVICE_TLS_CA_FILE` override those
-paths. `NOCA_SERVICE_HEALTH_HOST` defaults to `localhost`; the certificate
+Explicit `OCA_SERVICE_AUTH_TOKEN_FILE`, `OCA_SERVICE_TLS_CERT_FILE`,
+`OCA_SERVICE_TLS_KEY_FILE`, and `OCA_SERVICE_TLS_CA_FILE` override those
+paths. `OCA_SERVICE_HEALTH_HOST` defaults to `localhost`; the certificate
 must cover that name. The macOS runner loads the first existing `.env`,
 `config.env`, or `config.env.macos` file in its package directory.
 
@@ -172,7 +172,7 @@ must cover that name. The macOS runner loads the first existing `.env`,
 
 Run without sudo in the logged-in user's Aqua session. The launchd jobs carry
 selected environment variables explicitly because launchd does not inherit a
-shell environment. The runner forwards browser, NOCA, and computer-listener
+shell environment. The runner forwards browser, OCA, and computer-listener
 settings; it does not forward arbitrary terminal-specific environment variables.
 Use the terminal's configuration file for the settings consumed by its lifespan,
 or use the source runner for configurable listener host/port. Job definitions are `logs/<controller>.plist`, with launcher
@@ -188,7 +188,7 @@ computer executable and restart it after permission changes.
 
 Run `run_executables.bat` from the extracted package with the credential paths
 configured. The runner starts the executables minimized, sets hidden-console
-flags, and obtains cached Chromium beneath `C:\noca-browsers\chromium` when
+flags, and obtains cached Chromium beneath `C:\oca-browsers\chromium` when
 needed. It selects that host browser through `BROWSER_EXECUTABLE_PATH`; Chromium
 is not embedded in the controller executables. Keep an interactive user desktop
 available for computer actions and visible browser operation.
@@ -200,21 +200,21 @@ package. All use the same mandatory TLS/token environment. Stop the process you
 started through its console or owning process manager; service health and native
 input permissions remain separate checks.
 
-## Optional NOCA CLI deployment
+## Optional OCA CLI deployment
 
 The host CLI downloads or reuses a signed controller archive, verifies its manifest, provisions target authentication and TLS, and starts the bundle:
 
 ```bash
-noca vm add local --name workstation
-noca vm services status workstation
-noca vm services stop workstation
-noca vm services start workstation
-noca vm services restart workstation
+oca vm add local --name workstation
+oca vm services status workstation
+oca vm services stop workstation
+oca vm services start workstation
+oca vm services restart workstation
 ```
 
-Use `noca vm add` for an SSH-accessible target. Local registration bypasses SSH. `--service-tag` selects an explicit release; default resolution follows host configuration. The package version and available platform assets must match the target.
+Use `oca vm add` for an SSH-accessible target. Local registration bypasses SSH. `--service-tag` selects an explicit release; default resolution follows host configuration. The package version and available platform assets must match the target.
 
-Link a sandbox with `noca sandbox link <sandbox> <target>`. Linking configures service endpoints, bearer authentication, CA trust, and sandbox network policy. `vm services status` reports process ownership and authenticated health; a live computer service may still lack desktop readiness.
+Link a sandbox with `oca sandbox link <sandbox> <target>`. Linking configures service endpoints, bearer authentication, CA trust, and sandbox network policy. `vm services status` reports process ownership and authenticated health; a live computer service may still lack desktop readiness.
 
 ## Secure Linux package compatibility
 

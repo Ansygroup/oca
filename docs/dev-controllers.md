@@ -33,7 +33,7 @@ Wait for the **entire workflow** to succeed. Find downloads under the run's **Ar
 Run from the repository root on your operator machine:
 
 ```bash
-go build -o noca .
+go build -o oca .
 gh auth login
 ```
 
@@ -42,33 +42,33 @@ Actions artifact downloads require GitHub authentication even for public reposit
 Choose one target:
 
 ```bash
-# Create a new local VM (requires Multipass; prepares/reuses noca-vm-base).
-./noca vm create --service-tag 'dev-<version>'
+# Create a new local VM (requires Multipass; prepares/reuses oca-vm-base).
+./oca vm create --service-tag 'dev-<version>'
 
 # Install on an existing Linux machine over SSH; replace host and username.
 printf 'SSH password: '
 read -rs VM_SSH_PASSWORD
 printf '\n'
-printf '%s\n' "$VM_SSH_PASSWORD" | ./noca vm add \
+printf '%s\n' "$VM_SSH_PASSWORD" | ./oca vm add \
   --kind byovm --name linux-dev --host 192.0.2.10 --user ubuntu \
   --os ubuntu-24.04 --password-stdin --service-tag 'dev-<version>'
 unset VM_SSH_PASSWORD
 
 # Or install directly on this machine, without SSH.
-./noca vm add local --name local-dev --service-tag 'dev-<version>'
+./oca vm add local --name local-dev --service-tag 'dev-<version>'
 ```
 
 The CLI selects the target platform, downloads the archive and manifest, verifies signatures/checksums and build provenance, then installs the controllers. Dev tags replace existing controllers. Use `--kind byovm` to deploy services on an existing remote machine; `vm add --kind multipass` only provisions desktop access.
 
-Use a **new tag for every changed build**: verified packages are cached under `~/.noca/cache/services`. Normal release tags such as `v0.0.6` continue to use Releases; dev tags use Actions.
+Use a **new tag for every changed build**: verified packages are cached under `~/.oca/cache/services`. Normal release tags such as `v0.0.6` continue to use Releases; dev tags use Actions.
 
 ## Verify and test
 
 Use the registered name (`linux-dev` below, or the name printed by `vm create`):
 
 ```bash
-./noca vm test linux-dev
-./noca vm services status linux-dev
+./oca vm test linux-dev
+./oca vm services status linux-dev
 ```
 
 Expect version `dev-<version>` and computer, browser, and terminal services all live and ready. These commands check connectivity and health; they do not exercise desktop input.
@@ -77,8 +77,8 @@ For a Linux desktop smoke test, copy [smoke_live_service.py](../controllers/comp
 
 ```bash
 python3 smoke_live_service.py --desktop-input \
-  --token-file '/opt/noca/services/dev-<version>/service-auth-token' \
-  --ca-file '/opt/noca/services/dev-<version>/service-tls/ca.pem'
+  --token-file '/opt/oca/services/dev-<version>/service-auth-token' \
+  --ca-file '/opt/oca/services/dev-<version>/service-tls/ca.pem'
 ```
 
 This tests TLS/authentication, screenshots, mouse input, accessibility, typing, replay, and keyboard shortcuts using a disposable window. Keep the desktop unlocked: health can report ready while the lock screen prevents input. For browser/terminal and sandbox testing, see the [controller APIs](controllers.md) and [Lite request workflow](cli-protocol-spec.md).

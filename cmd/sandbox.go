@@ -37,7 +37,7 @@ var sandboxCmd = &cobra.Command{
 
 var gatewayCmd = &cobra.Command{
 	Use:   "gateway",
-	Short: "Manage the OpenShell gateway used by NOCA",
+	Short: "Manage the OpenShell gateway used by OCA",
 }
 
 var gatewayStatusCmd = &cobra.Command{
@@ -58,7 +58,7 @@ var gatewayStartCmd = &cobra.Command{
 
 var gatewayStopCmd = &cobra.Command{
 	Use:   "stop",
-	Short: "Stop the NOCA-managed OpenShell gateway",
+	Short: "Stop the OCA-managed OpenShell gateway",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runGatewayStop(cmd.Context(), cmd.OutOrStdout())
 	},
@@ -66,7 +66,7 @@ var gatewayStopCmd = &cobra.Command{
 
 var gatewayDestroyCmd = &cobra.Command{
 	Use:   "destroy",
-	Short: "Destroy the NOCA-managed OpenShell gateway",
+	Short: "Destroy the OCA-managed OpenShell gateway",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runGatewayDestroy(cmd.Context(), cmd.OutOrStdout(), mustGetBool(cmd, "yes"))
 	},
@@ -285,15 +285,15 @@ func sandboxAgentLabel(record sandbox.Record) string {
 	// The interface column marks Lite sandboxes. Lite sandboxes without a runtime
 	// predate Lite on the native agent and are unsupported; recreate them.
 	if record.Lite && strings.TrimSpace(record.AgentRuntime) == "" {
-		return "noca (recreate required)"
+		return "oca (recreate required)"
 	}
 	if record.AgentRuntime == sandboxpkg.RuntimeNative {
-		return "noca-agent"
+		return "oca-agent"
 	}
 	if strings.TrimSpace(record.AgentRuntime) == "codex" {
 		return "codex"
 	}
-	return "noca"
+	return "oca"
 }
 
 func sandboxInterfaceLabel(record sandbox.Record) string {
@@ -428,7 +428,7 @@ var resolveGatewayRuntime = func(stdout io.Writer) (gatewayCommandRunner, error)
 func resolveManifestBoundRuntime(stdout, stderr io.Writer) (*managedgateway.BoundRuntime, error) {
 	manifest, _, err := loadGatewayLifecycleState()
 	if os.IsNotExist(err) {
-		return nil, errors.New("no NOCA-managed gateway is configured; run `noca gateway start`")
+		return nil, errors.New("no OCA-managed gateway is configured; run `oca gateway start`")
 	}
 	if err != nil {
 		return nil, err
@@ -449,7 +449,7 @@ func resolveManifestBoundRuntime(stdout, stderr io.Writer) (*managedgateway.Boun
 func resolveManifestScopedCommandRuntime(stdout io.Writer) (gatewayCommandRunner, error) {
 	manifest, _, err := loadGatewayLifecycleState()
 	if os.IsNotExist(err) {
-		return nil, errors.New("no NOCA-managed gateway is configured; run `noca gateway start`")
+		return nil, errors.New("no OCA-managed gateway is configured; run `oca gateway start`")
 	}
 	if err != nil {
 		return nil, err
@@ -469,7 +469,7 @@ func resolveManifestScopedCommandRuntime(stdout io.Writer) (gatewayCommandRunner
 func resolveRuntimeForSandboxRecord(record sandbox.Record, stdout io.Writer) (gatewayCommandRunner, error) {
 	manifest, _, err := loadGatewayLifecycleState()
 	if os.IsNotExist(err) {
-		return nil, errors.New("no NOCA-managed gateway is configured; run `noca gateway start`")
+		return nil, errors.New("no OCA-managed gateway is configured; run `oca gateway start`")
 	}
 	if err != nil {
 		return nil, err
@@ -594,7 +594,7 @@ func init() {
 	sandboxCreateCmd.Flags().String("byovm", "", "SSH target for Bring Your Own VM mode (user@host)")
 	sandboxCreateCmd.Flags().Bool("codex", false, "Use the Codex sandbox image")
 	sandboxCreateCmd.Flags().String("base-tag", "", "Agent image tag; defaults to latest")
-	sandboxCreateCmd.Flags().String("agent-image", "", "NOCA agent image repository or full tag/digest reference")
+	sandboxCreateCmd.Flags().String("agent-image", "", "OCA agent image repository or full tag/digest reference")
 	sandboxCreateCmd.Flags().String("pull-policy", "", "Sandbox image pull policy: always, missing, or never (default: always for latest, missing for versioned tags)")
 	sandboxCreateCmd.Flags().Bool("skip-image-verification", false, "Skip agent image signature verification for this creation (allows unsigned development images)")
 	sandboxCreateCmd.Flags().Bool("lite", false, "Create a Lite sandbox for direct service requests (task view, send and session)")
@@ -712,7 +712,7 @@ func renderSandboxCreateResult(ctx context.Context, stdout io.Writer, view sandb
 		if _, writeErr := fmt.Fprintf(stdout, "Sandbox %s was created successfully but is still unlinked because VM linking failed. It was not destroyed.\n", view.Record.ID); writeErr != nil {
 			return err
 		}
-		if _, writeErr := fmt.Fprintf(stdout, "Finish setup with `noca sandbox link %s <vm>`.\n", view.Record.ID); writeErr != nil {
+		if _, writeErr := fmt.Fprintf(stdout, "Finish setup with `oca sandbox link %s <vm>`.\n", view.Record.ID); writeErr != nil {
 			return err
 		}
 		return err
@@ -737,7 +737,7 @@ func parserEditFlag(cmd *cobra.Command) (bool, bool, error) {
 
 func validateSandboxEditModeFlags(liteChanged bool) error {
 	if liteChanged {
-		return errors.New("sandbox edit cannot change --lite after creation: runtime conversion is not implemented; create a replacement with `noca sandbox create --lite`")
+		return errors.New("sandbox edit cannot change --lite after creation: runtime conversion is not implemented; create a replacement with `oca sandbox create --lite`")
 	}
 	return nil
 }
@@ -897,7 +897,7 @@ func renderSandboxCore(stdout io.Writer, view sandbox.View) error {
 	if _, err := fmt.Fprintf(stdout, "state: %s\n", view.Record.State); err != nil {
 		return err
 	}
-	if _, err := fmt.Fprintf(stdout, "noca_version: %s\n", view.Record.NOCAVersion); err != nil {
+	if _, err := fmt.Fprintf(stdout, "oca_version: %s\n", view.Record.OCAVersion); err != nil {
 		return err
 	}
 	if _, err := fmt.Fprintf(stdout, "openshell_version: %s\n", view.Record.OpenShellVersion); err != nil {
@@ -1020,7 +1020,7 @@ func maybePromptSandboxVMLink(ctx context.Context, stdout io.Writer, sandboxID s
 		return err
 	}
 	if !isInteractiveSession(stdout) {
-		_, err := fmt.Fprintf(stdout, "sandbox %s is not linked to a VM; use `noca sandbox link %s <vm>`\n", sandboxID, sandboxID)
+		_, err := fmt.Fprintf(stdout, "sandbox %s is not linked to a VM; use `oca sandbox link %s <vm>`\n", sandboxID, sandboxID)
 		return err
 	}
 
@@ -1034,7 +1034,7 @@ func maybePromptSandboxVMLink(ctx context.Context, stdout io.Writer, sandboxID s
 		return err
 	}
 	if !confirmed {
-		_, err := fmt.Fprintf(stdout, "sandbox %s is not linked to a VM; use `noca sandbox link %s <vm>`\n", sandboxID, sandboxID)
+		_, err := fmt.Fprintf(stdout, "sandbox %s is not linked to a VM; use `oca sandbox link %s <vm>`\n", sandboxID, sandboxID)
 		return err
 	}
 
@@ -1058,10 +1058,10 @@ func reportVMLinkSuggestionError(stdout io.Writer, sandboxID string, err error) 
 	if _, writeErr := fmt.Fprintln(stdout, "No available VMs for linking."); writeErr != nil {
 		return writeErr
 	}
-	if _, writeErr := fmt.Fprintln(stdout, "Create one with `noca vm create` or `noca vm add`, or unlink an existing sandbox first."); writeErr != nil {
+	if _, writeErr := fmt.Fprintln(stdout, "Create one with `oca vm create` or `oca vm add`, or unlink an existing sandbox first."); writeErr != nil {
 		return writeErr
 	}
-	_, writeErr := fmt.Fprintf(stdout, "Later link with `noca sandbox link %s <vm>`.\n", sandboxID)
+	_, writeErr := fmt.Fprintf(stdout, "Later link with `oca sandbox link %s <vm>`.\n", sandboxID)
 	return writeErr
 }
 

@@ -16,7 +16,7 @@ var versionCmd = &cobra.Command{
 	Short: "Print CLI version",
 	Args:  cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
-		_, err := fmt.Fprintf(cmd.OutOrStdout(), "noca %s (commit: %s, built: %s)\n", buildinfo.Version, buildinfo.Commit, buildinfo.Date)
+		_, err := fmt.Fprintf(cmd.OutOrStdout(), "oca %s (commit: %s, built: %s)\n", buildinfo.Version, buildinfo.Commit, buildinfo.Date)
 		return err
 	},
 }

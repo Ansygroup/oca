@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableDelayedExpansion
 
-rem Build script for compiling NOCA Controllers to executables
+rem Build script for compiling OCA Controllers to executables
 echo ======================================
-echo NOCA Controllers Executable Builder
+echo OCA Controllers Executable Builder
 echo ======================================
 echo.
 

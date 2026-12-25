@@ -88,7 +88,7 @@ func (options *mcpAddOptions) run(cmd *cobra.Command, args []string) error {
 	if err := localmcp.SaveRegistry(path, registry); err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(cmd.OutOrStdout(), "MCP server %q registered. Run noca sandbox mcp sync <target> for an existing sandbox.\n", args[0])
+	_, err = fmt.Fprintf(cmd.OutOrStdout(), "MCP server %q registered. Run oca sandbox mcp sync <target> for an existing sandbox.\n", args[0])
 	return err
 }
 
@@ -165,7 +165,7 @@ func init() {
 	mcpCmd.AddCommand(newMCPRelayCommand())
 	// Each command can select its own registry path.
 	for _, command := range []*cobra.Command{newMCPAddCommand(), newMCPListCommand(), newMCPRemoveCommand(), newMCPCheckCommand(), newMCPLoginCommand(), newMCPLogoutCommand()} {
-		command.Flags().String("registry", "", "Registry path (defaults to ~/.noca/mcp/servers.yaml)")
+		command.Flags().String("registry", "", "Registry path (defaults to ~/.oca/mcp/servers.yaml)")
 		mcpCmd.AddCommand(command)
 	}
 }

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" role="img" aria-labelledby="title description">
-  <title id="title">Implemented NOCA CLI architecture</title>
-  <desc id="description">Operators and automation invoke the CLI with arguments. The CLI manages OpenShell sandboxes and provisions VMs over SSH. A sandbox calls linked VM tool services over HTTPS, and reaches inference providers through OpenShell and the NOCA router. Optional NeMo Guardrails checks input through a separate safety model.</desc>
+  <title id="title">Implemented OCA CLI architecture</title>
+  <desc id="description">Operators and automation invoke the CLI with arguments. The CLI manages OpenShell sandboxes and provisions VMs over SSH. A sandbox calls linked VM tool services over HTTPS, and reaches inference providers through OpenShell and the OCA router. Optional NeMo Guardrails checks input through a separate safety model.</desc>
   <defs>
     <style>
       text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172236; }
@@ -14,17 +14,17 @@
     <marker id="arrowhead" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M1 1 L10 5.5 L1 10" fill="none" stroke="#446084" stroke-width="2"/></marker>
   </defs>
   <rect width="1600" height="840" fill="#f8fafd"/>
-  <text class="title" x="46" y="53">NOCA command and runtime paths</text>
+  <text class="title" x="46" y="53">OCA command and runtime paths</text>
 
   <rect class="box" x="45" y="95" width="325" height="135" fill="#eaf3ff"/>
   <text class="label" x="68" y="137">Operator / automation</text>
-  <text class="body" x="68" y="170">Invokes noca commands</text>
+  <text class="body" x="68" y="170">Invokes oca commands</text>
   <text class="note" x="68" y="198">Human or external harness</text>
 
   <rect class="box" x="455" y="95" width="505" height="135" fill="#e7efff"/>
-  <text class="label" x="478" y="137">NOCA CLI (Go / Cobra)</text>
+  <text class="label" x="478" y="137">OCA CLI (Go / Cobra)</text>
   <text class="body" x="478" y="170">Task, sandbox, VM, gateway, router commands</text>
-  <text class="note" x="478" y="198">Local registry and configuration under ~/.noca</text>
+  <text class="note" x="478" y="198">Local registry and configuration under ~/.oca</text>
 
   <path class="arrow" d="M371 144 H450"/>
   <path class="arrow" d="M454 184 H375"/>
@@ -60,7 +60,7 @@
   <text class="note" x="70" y="733">Sandbox network policy</text>
 
   <rect class="box" x="435" y="630" width="330" height="130" fill="#e7efff"/>
-  <text class="label" x="460" y="673">NOCA router</text>
+  <text class="label" x="460" y="673">OCA router</text>
   <text class="body" x="460" y="706">Model aliases and providers</text>
   <text class="note" x="460" y="733">Port 8090 with optional input checks</text>
 

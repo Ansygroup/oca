@@ -23,8 +23,8 @@ from computer_controller.contracts.errors import (
 from computer_controller.core.identities import identity_authority
 
 
-TOKEN_FILE_ENV = "NOCA_SERVICE_AUTH_TOKEN_FILE"
-PUBLIC_DOCS_ENV = "NOCA_SERVICE_AUTH_PUBLIC_DOCS"
+TOKEN_FILE_ENV = "OCA_SERVICE_AUTH_TOKEN_FILE"
+PUBLIC_DOCS_ENV = "OCA_SERVICE_AUTH_PUBLIC_DOCS"
 DOCS_PATHS = {
     "/docs",
     "/docs/oauth2-redirect",
@@ -95,7 +95,7 @@ def _matches_token(candidate: str, stored: str) -> bool:
     if stored.startswith("sha256:") and len(stored) == 71:
         digest = hashlib.sha256(candidate.encode("utf-8")).hexdigest()
         return hmac.compare_digest(digest, stored[7:])
-    if os.getenv("NOCA_SERVICE_CREDENTIAL_FORMAT") == "sha256-v1":
+    if os.getenv("OCA_SERVICE_CREDENTIAL_FORMAT") == "sha256-v1":
         return False
     return hmac.compare_digest(candidate, stored)
 

@@ -48,7 +48,7 @@ func TestRootHelpHidesCompatibilityCommands(t *testing.T) {
 		t.Fatalf("Help() error = %v", err)
 	}
 	help := stdout.String()
-	if !strings.Contains(help, "\n  noca [command]\n") {
+	if !strings.Contains(help, "\n  oca [command]\n") {
 		t.Fatalf("root help has incorrect command name:\n%s", help)
 	}
 	for _, command := range []string{"completion", "login", "logout"} {
@@ -176,7 +176,7 @@ func TestDefaultAPIKeyEnv(t *testing.T) {
 	}
 }
 
-func TestInitConfigReadsNOCAHome(t *testing.T) {
+func TestInitConfigReadsOCAHome(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
@@ -185,12 +185,12 @@ func TestInitConfigReadsNOCAHome(t *testing.T) {
 	viper.Reset()
 	t.Cleanup(func() { cfgFile = oldCfgFile; viper.Reset() })
 
-	dir := filepath.Join(home, ".noca")
+	dir := filepath.Join(home, ".oca")
 	if err := os.Mkdir(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}
 	path := filepath.Join(dir, "config.yaml")
-	if err := os.WriteFile(path, []byte("noca_services_version: 0.0.66\n"), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte("oca_services_version: 0.0.66\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	initConfig()
@@ -199,17 +199,17 @@ func TestInitConfigReadsNOCAHome(t *testing.T) {
 	}
 }
 
-func TestNOCAServicesVersionEnvironmentOverridesConfig(t *testing.T) {
+func TestOCAServicesVersionEnvironmentOverridesConfig(t *testing.T) {
 	oldCfgFile := cfgFile
 	cfgFile = filepath.Join(t.TempDir(), "config.yaml")
 	viper.Reset()
-	t.Setenv("NOCA_SERVICES_VERSION", "")
+	t.Setenv("OCA_SERVICES_VERSION", "")
 	t.Cleanup(func() {
 		cfgFile = oldCfgFile
 		viper.Reset()
 	})
 
-	if err := os.WriteFile(cfgFile, []byte("noca_services_version: 0.0.66\n"), 0600); err != nil {
+	if err := os.WriteFile(cfgFile, []byte("oca_services_version: 0.0.66\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	initConfig()
@@ -218,7 +218,7 @@ func TestNOCAServicesVersionEnvironmentOverridesConfig(t *testing.T) {
 	if got := vmServiceVersionFromFlagOrConfig(cmd); got != "0.0.66" {
 		t.Fatalf("configured service version = %q, want 0.0.66", got)
 	}
-	t.Setenv("NOCA_SERVICES_VERSION", "0.0.77")
+	t.Setenv("OCA_SERVICES_VERSION", "0.0.77")
 	if got := vmServiceVersionFromFlagOrConfig(cmd); got != "0.0.77" {
 		t.Fatalf("service version with environment override = %q, want 0.0.77", got)
 	}
@@ -253,7 +253,7 @@ func TestInitConfigReadsGitHubReleaseAndBothS3EnvironmentNames(t *testing.T) {
 			viper.Reset()
 			t.Cleanup(func() { cfgFile = oldCfgFile; viper.Reset() })
 			t.Setenv("SERVICE_RELEASE_API_URL", "https://mirror.example/releases")
-			t.Setenv("NOCA_SERVICE_PACKAGE_S3_BASE_URI", tc.current)
+			t.Setenv("OCA_SERVICE_PACKAGE_S3_BASE_URI", tc.current)
 			t.Setenv("SERVICE_PACKAGE_S3_BASE_URI", tc.legacy)
 			initConfig()
 			if got := viper.GetString("service_release_api_url"); got != "https://mirror.example/releases" {
@@ -266,16 +266,16 @@ func TestInitConfigReadsGitHubReleaseAndBothS3EnvironmentNames(t *testing.T) {
 	}
 }
 
-func TestReadmeMentionsNOCAServicesVersionForBYOVM(t *testing.T) {
+func TestReadmeMentionsOCAServicesVersionForBYOVM(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "docs", "cli", "README.md"))
 	if err != nil {
 		t.Fatalf("ReadFile() error = %v", err)
 	}
 	text := string(data)
 	for _, fragment := range []string{
-		"noca_services_version",
-		"unset, `noca vm add` resolves the latest compatible published service release",
-		"~/.noca/cache/services/",
+		"oca_services_version",
+		"unset, `oca vm add` resolves the latest compatible published service release",
+		"~/.oca/cache/services/",
 		"starts the packaged service binaries directly",
 	} {
 		if !strings.Contains(text, fragment) {

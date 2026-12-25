@@ -57,7 +57,7 @@ def fingerprint(data):
 
 
 def verify_patch_evidence(inventory):
-    prefix = Path(os.environ['NOCA_NATIVE_PREFIX']).resolve()
+    prefix = Path(os.environ['OCA_NATIVE_PREFIX']).resolve()
     evidence = json.loads((prefix / 'build-evidence.json').read_text())
     manifest = Path(__file__).resolve().parents[1] / 'security/native-sources.json'
     if evidence['sources'] != json.loads(manifest.read_text()):

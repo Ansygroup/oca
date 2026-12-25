@@ -65,7 +65,7 @@ async def exercise():
         original = module.ClickElementEvent
         module.ClickElementEvent = lambda node: SimpleNamespace(event_result=current.timed_out)
         try:
-            for download, partial in (('noca-probe.txt', False), ('x.crdownload', True), (None, True)):
+            for download, partial in (('oca-probe.txt', False), ('x.crdownload', True), (None, True)):
                 current = browser_for(download)
                 service = SimpleNamespace(lock=asyncio.Lock(), session_id='s', _ensure_browser=AsyncMock(return_value=current))
                 result = await BrowserUseUtil.click_element(service, 5)
@@ -74,7 +74,7 @@ async def exercise():
                     assert result.error and 'timed out' in result.error, result
                 else:
                     assert not result.error, result
-                    assert result.output.endswith(str(Path(folder, 'noca-probe.txt'))), result
+                    assert result.output.endswith(str(Path(folder, 'oca-probe.txt'))), result
         finally:
             module.ClickElementEvent = original
 asyncio.run(exercise())

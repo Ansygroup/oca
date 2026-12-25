@@ -41,12 +41,12 @@ def main():
             current_dir = Path(__file__).parent
             sys.path.insert(0, str(current_dir))
 
-        browser_root = os.getenv("NOCA_BROWSER_ROOT") or (
-            r"C:\noca-browsers"
+        browser_root = os.getenv("OCA_BROWSER_ROOT") or (
+            r"C:\oca-browsers"
             if sys.platform == "win32"
-            else os.path.expanduser("~/.noca-browsers")
+            else os.path.expanduser("~/.oca-browsers")
         )
-        os.environ.setdefault("NOCA_BROWSER_ROOT", browser_root)
+        os.environ.setdefault("OCA_BROWSER_ROOT", browser_root)
         os.environ.setdefault(
             "BROWSER_USER_DATA_DIR",
             os.path.join(browser_root, "profile", "default"),

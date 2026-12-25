@@ -25,8 +25,8 @@ import (
 func setupModelConfig(t *testing.T) (*fakeGatewayRuntime, string) {
 	t.Helper()
 	seedRouterConfig(t, map[string]router.Route{
-		"noca/general":   {Provider: "openai", Model: "qwen4-35b-a3b", Capability: router.CapabilityChat, Timeout: 60},
-		"noca/unrelated": {Provider: "openai", Model: "unused-route", Capability: router.CapabilityChat, Timeout: 60},
+		"oca/general":   {Provider: "openai", Model: "qwen4-35b-a3b", Capability: router.CapabilityChat, Timeout: 60},
+		"oca/unrelated": {Provider: "openai", Model: "unused-route", Capability: router.CapabilityChat, Timeout: 60},
 	})
 	stubManagedGatewayManifest(t)
 	runtime := &fakeGatewayRuntime{currentAgent: true}
@@ -63,7 +63,7 @@ func modelConfigRunner(t *testing.T, stored *string) func([]string) (openshell.R
 		case strings.HasSuffix(command, " list"):
 			return openshell.Result{Stdout: `{"tasks":[]}`}, nil
 		case strings.Contains(command, "config --model-settings"):
-			return openshell.Result{Stdout: `{"default":{"model":"noca/general","profile_model":"openai:qwen4-35b-a3b","effective":{"flat_actions":false}}}`}, nil
+			return openshell.Result{Stdout: `{"default":{"model":"oca/general","profile_model":"openai:qwen4-35b-a3b","effective":{"flat_actions":false}}}`}, nil
 		case strings.Contains(command, "cat /app/config/config.toml"):
 			return openshell.Result{Stdout: *stored}, nil
 		case strings.Contains(command, "os.replace(name,p)"):
@@ -78,7 +78,7 @@ func modelConfigRunner(t *testing.T, stored *string) func([]string) (openshell.R
 
 func TestSandboxConfigSetViewReset(t *testing.T) {
 	runtime, file := setupModelConfig(t)
-	stored := "[models.default]\nmodel='noca/general'\nbase_url='http://host.openshell.internal:8090/v1'\n"
+	stored := "[models.default]\nmodel='oca/general'\nbase_url='http://host.openshell.internal:8090/v1'\n"
 	runtime.runFn = modelConfigRunner(t, &stored)
 	if _, err := runModelConfig(t, "set", "desktop", "--file", file); err != nil {
 		t.Fatal(err)
@@ -104,7 +104,7 @@ func TestSandboxConfigSetViewReset(t *testing.T) {
 	if _, err := runModelConfig(t, "reset", "desktop"); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(stored, "flat_actions") || !strings.Contains(stored, "noca/general") {
+	if strings.Contains(stored, "flat_actions") || !strings.Contains(stored, "oca/general") {
 		t.Fatalf("unexpected reset: %s", stored)
 	}
 }

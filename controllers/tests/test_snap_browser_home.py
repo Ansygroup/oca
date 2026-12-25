@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-HOST_SETUP = Path(__file__).resolve().parents[1] / "noca-host-setup.sh"
+HOST_SETUP = Path(__file__).resolve().parents[1] / "oca-host-setup.sh"
 
 
 # Bash on Windows does not make native tempfile paths POSIX-compatible.

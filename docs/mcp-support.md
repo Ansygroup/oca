@@ -6,20 +6,20 @@ The CLI does not bundle provider-specific MCP servers. Run an external server
 and register its endpoint or stdio command through this same interface.
 
 ```sh
-noca mcp add docs --url https://docs.example.com/mcp \
+oca mcp add docs --url https://docs.example.com/mcp \
   --summary 'Search documentation and read documents by identifier' \
   --header-env Authorization=DOCS_AUTH_HEADER
 
-noca mcp add filesystem --command npx \
+oca mcp add filesystem --command npx \
   --summary 'Read and search files in the configured workspace' \
   -- -y @modelcontextprotocol/server-filesystem /workspace
 
-noca mcp list
-noca mcp remove docs
-noca sandbox mcp sync <target>
+oca mcp list
+oca mcp remove docs
+oca sandbox mcp sync <target>
 ```
 
-Registrations are saved in `~/.noca/mcp/servers.yaml` with `0600` permissions.
+Registrations are saved in `~/.oca/mcp/servers.yaml` with `0600` permissions.
 The add/list/remove commands accept `--registry <path>` for an alternate registry.
 Use `mcp add --replace` to update a registration. Adding a server does not contact
 it or start an executable. `list` displays name, transport and summary without
@@ -28,11 +28,11 @@ printing authentication settings.
 Check a connection and fetch its tool list before starting a model task:
 
 ```sh
-noca mcp check docs
-noca mcp check docs --sandbox <target>
+oca mcp check docs
+oca mcp check docs --sandbox <target>
 ```
 
-The CLI runs local checks directly in Go. No host installation of `noca-agent`
+The CLI runs local checks directly in Go. No host installation of `oca-agent`
 is required. A sandbox check uses the native agent and registry installed there,
 so deploy the updated sandbox agent before using it. Checks initialize only the
 selected server and return its transport and tool count. They create no task,
@@ -57,7 +57,7 @@ host-held credentials independently of this client.
 Native sandbox images start with an empty registry. Sync writes `servers: {}`
 when no servers are registered, clearing stale registrations before removing
 their network permissions. Configured agent registry paths must exist, so a
-missing sandbox registry requires another `noca sandbox mcp sync <target>`.
+missing sandbox registry requires another `oca sandbox mcp sync <target>`.
 
 ## OAuth login on the host
 
@@ -68,9 +68,9 @@ It uses the MCP SDK's discovery, authorization-code flow
 with PKCE, and token refresh. No model is involved and no MCP tool is called.
 
 ```sh
-noca mcp login docs
-noca mcp check docs
-noca mcp logout docs
+oca mcp login docs
+oca mcp check docs
+oca mcp logout docs
 ```
 
 Login enables OAuth for an existing HTTP registration and saves only public
@@ -107,7 +107,7 @@ at the authorization server. Changing the URL, client ID or scopes selects a
 separate credential binding, so an old login is not silently reused.
 
 The Go CLI uses its own encrypted cache under `auth/go-<binding>`. If you used
-the earlier Python host relay, run `noca mcp login <name>` once to sign in
+the earlier Python host relay, run `oca mcp login <name>` once to sign in
 for the Go CLI. Existing Python credentials remain unchanged. CLI logout clears
 only the selected Go credential binding; it does not clear the Python cache.
 
@@ -122,7 +122,7 @@ are synchronized.
 
 Use a protected sandbox image with a matching agent built for this CLI. The Go
 CLI owns host authentication, upstream MCP sessions, approvals and the SSH relay.
-No host installation of `noca-agent` or Python is required. The sandbox agent
+No host installation of `oca-agent` or Python is required. The sandbox agent
 still provides the protected runtime and socket listener. The CLI host can run
 macOS, Linux or Windows. OpenSSH and access to the managed Docker compute plane
 must be available there; the protected helper
@@ -132,22 +132,22 @@ with an upgrade instruction; the sandbox cannot attest to its own protection.
 
 ```sh
 # Authenticate with mcp login when the registration uses OAuth.
-noca sandbox mcp sync <sandbox>
+oca sandbox mcp sync <sandbox>
 # Linking starts the managed relay automatically on macOS/Linux.
-noca sandbox link <sandbox> <vm>
-noca mcp check docs --sandbox <sandbox>
-noca task start <sandbox> --task-id docs-demo \
+oca sandbox link <sandbox> <vm>
+oca mcp check docs --sandbox <sandbox>
+oca task start <sandbox> --task-id docs-demo \
   --query 'Search the docs MCP catalog and read the requested document.'
 # Inspect each proposed call, approve through this host CLI, then resume.
-noca task status <sandbox> --task-id docs-demo -o json
-noca task respond <sandbox> --task-id docs-demo \
+oca task status <sandbox> --task-id docs-demo -o json
+oca task respond <sandbox> --task-id docs-demo \
   --request-id <request-id> --decision approve
-noca task start <sandbox> --task-id docs-demo
-noca mcp audit <sandbox> --task-id docs-demo -o json
+oca task start <sandbox> --task-id docs-demo
+oca mcp audit <sandbox> --task-id docs-demo -o json
 ```
 
-For MCP discovery in an unlinked sandbox, run `noca mcp relay <sandbox>`
-in a separate terminal, then use `noca mcp check docs --sandbox <sandbox>`.
+For MCP discovery in an unlinked sandbox, run `oca mcp relay <sandbox>`
+in a separate terminal, then use `oca mcp check docs --sandbox <sandbox>`.
 The foreground relay inherits that terminal's environment. Managed relays use
 the service manager's environment, so shell-only `--header-env` or `--env-var`
 values are not automatically available to them. Persisted OAuth login sessions
@@ -268,7 +268,7 @@ synced registry path only when it supports `--mcp-registry`, including for exist
 agent configuration files. This capability check is cached per sandbox for the
 client's lifetime. Older agent packages retain the original native command arguments;
 MCP connection checks require an updated agent and return an upgrade message otherwise.
-Deploy an updated `noca-agent` image to use MCP discovery. Existing running tasks take configuration from their
+Deploy an updated `oca-agent` image to use MCP discovery. Existing running tasks take configuration from their
 current process; new task/resume commands load the current registry. A changed
 registry can invalidate a saved continuation through its configuration fingerprint.
 
@@ -311,25 +311,25 @@ directory, register its sandbox launch command and synchronize the registry:
 
 ```sh
 openshell sandbox upload <sandbox> mcp_server.py /app/workspace
-noca mcp add localdemo --command python3 --cwd /app/workspace \
+oca mcp add localdemo --command python3 --cwd /app/workspace \
   --summary 'Add integers with a verifiable server receipt and provide demo weather forecasts.' \
   -- -m mcp_server --receipt /app/workspace/mcp-localdemo/receipts.jsonl
-noca sandbox mcp sync <sandbox>
+oca sandbox mcp sync <sandbox>
 
-noca task start <sandbox> --task-id mcp-demo \
+oca task start <sandbox> --task-id mcp-demo \
   --query 'Find localdemo add_numbers using search_tools and add 19 and 23. Preserve its server_receipt. Then use the linked VM terminal to run hostname. Report both observed results.'
-noca task status <sandbox> --task-id mcp-demo
+oca task status <sandbox> --task-id mcp-demo
 ```
 
 When status shows a tool approval request, inspect its arguments, approve the
 requested call and resume:
 
 ```sh
-noca task respond <sandbox> --task-id mcp-demo --request-id <id> --decision approve
-noca task start <sandbox> --task-id mcp-demo
-noca task result <sandbox> --task-id mcp-demo
-noca task events <sandbox> --task-id mcp-demo
-noca task logs <sandbox> --task-id mcp-demo
+oca task respond <sandbox> --task-id mcp-demo --request-id <id> --decision approve
+oca task start <sandbox> --task-id mcp-demo
+oca task result <sandbox> --task-id mcp-demo
+oca task events <sandbox> --task-id mcp-demo
+oca task logs <sandbox> --task-id mcp-demo
 ```
 
 Repeat approval and resume if another authorized call needs approval.

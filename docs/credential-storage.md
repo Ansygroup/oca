@@ -1,6 +1,6 @@
 # Linux credential storage
 
-Linux saves NOCA credentials in an operating-system protected backend. Secret Service uses the desktop user's default login collection over the session bus. An explicitly selected `systemd` backend uses `systemd-creds` and OS-managed keys for headless processes. Locked, unavailable, denied, or unsupported backends fail without an unlock prompt or plaintext fallback.
+Linux saves OCA credentials in an operating-system protected backend. Secret Service uses the desktop user's default login collection over the session bus. An explicitly selected `systemd` backend uses `systemd-creds` and OS-managed keys for headless processes. Locked, unavailable, denied, or unsupported backends fail without an unlock prompt or plaintext fallback.
 
 ```text
 CLI / trusted host agent
@@ -11,7 +11,7 @@ CLI / trusted host agent
           |                              +--> configuration / recovery journal
           +--> Secret Service item
           +--> systemd-creds ciphertext (explicit backend)
-                           OS key remains outside NOCA's directory
+                           OS key remains outside OCA's directory
 ```
 
 References contain no secret or resource name. Normal metadata, lists, health responses, journals, and errors exclude secret values. `credentials read <reference> --raw` and `vm credentials <name>` explicitly reveal credentials.
@@ -19,26 +19,26 @@ References contain no secret or resource name. Normal metadata, lists, health re
 ## Configure
 
 ```sh
-noca credentials configure --backend secret-service
-noca credentials doctor
+oca credentials configure --backend secret-service
+oca credentials doctor
 ```
 
-Create/unlock the default collection through the desktop's own controls. NOCA never invokes Secret Service unlock/prompt operations.
+Create/unlock the default collection through the desktop's own controls. OCA never invokes Secret Service unlock/prompt operations.
 
 For an explicitly managed headless account, select `--backend systemd`. Root uses the system host key. Unprivileged use requires a systemd version and configuration supporting user credentials. `doctor` performs an actual encryption/decryption round trip and fails when unsupported. Backend selection cannot silently switch. A metadata backup alone cannot recover OS-encrypted secrets on another machine.
 
-The default metadata root is `~/.noca`. `--root` and `NOCA_CREDENTIAL_ROOT` select an absolute root. The trusted Python host adapter uses the same root and an installed `noca` command, or the absolute `NOCA_CREDENTIAL_COMMAND` override. Do not expose the host vault or command to a sandbox.
+The default metadata root is `~/.oca`. `--root` and `OCA_CREDENTIAL_ROOT` select an absolute root. The trusted Python host adapter uses the same root and an installed `oca` command, or the absolute `OCA_CREDENTIAL_COMMAND` override. Do not expose the host vault or command to a sandbox.
 
 ### Headless Linux systems
 
 On headless Linux systems without a desktop Secret Service, update systemd and TPM libraries using your distribution's package manager, then select the `systemd` credential backend:
 
 ```sh
-noca credentials configure --backend systemd
-noca credentials doctor
+oca credentials configure --backend systemd
+oca credentials doctor
 ```
 
-Run the NOCA commands without `sudo`. The host must support `systemd-creds --user`; verify readiness with `doctor` before creating a VM.
+Run the OCA commands without `sudo`. The host must support `systemd-creds --user`; verify readiness with `doctor` before creating a VM.
 
 ## Saved sources
 
@@ -56,10 +56,10 @@ External environment sources and user-managed SSH identity files remain under th
 ## Migration and recovery
 
 ```sh
-noca credentials migrate --dry-run --agent-config /absolute/path/config.toml
-noca credentials migrate --agent-config /absolute/path/config.toml
-noca credentials inspect --agent-config /absolute/path/config.toml
-noca credentials generations
+oca credentials migrate --dry-run --agent-config /absolute/path/config.toml
+oca credentials migrate --agent-config /absolute/path/config.toml
+oca credentials inspect --agent-config /absolute/path/config.toml
+oca credentials generations
 ```
 
 Pass every separately owned agent configuration explicitly. Migration handles known application fields, legacy VM files, Guardrails, MCP keys, and the owned gateway. It preserves passwords, encryption keys, and signing identity, and does not revoke remote clients.
@@ -106,14 +106,14 @@ Secure Linux deployment requires a signed package with `credential-contract.json
 
 The target requires systemd 250 or newer, `systemd-creds`, Bash, curl, GNU coreutils, and noninteractive sudo. Credential installation, rotation, and lifecycle checks do not require a target Python interpreter. The Go CLI validates JSON contracts and hashes tokens; Bash handles private file replacement and stdin delivery, and curl verifies HTTPS readiness using the deployment CA. Python-based agents, source launches, and desktop tools such as websockify have their own runtime requirements.
 
-The secure launcher uses `NOCA_SECURE_CREDENTIALS=1`, `NOCA_SERVICE_CREDENTIAL_FORMAT=sha256-v1`, and `NOCA_SERVICE_*` authentication/TLS paths. Matching services must use these environment-variable names.
+The secure launcher uses `OCA_SECURE_CREDENTIALS=1`, `OCA_SERVICE_CREDENTIAL_FORMAT=sha256-v1`, and `OCA_SERVICE_*` authentication/TLS paths. Matching services must use these environment-variable names.
 
 These requirements are enforced by the CLI installer. The controller Linux package builder includes `credential-contract.json`, and its middleware supports SHA-256 verifier files in strict mode. Older packages without that contract fail secure installation preflight. See [controller package compatibility](../controllers/docs/deployment.md#secure-linux-package-compatibility). Host credential conversion does not establish cleanup of remote installation copies or change Windows persistence.
 
 Rotation creates a new generation, updates/verifies clients, then retires the old generation. Linux service verifiers admit both generations during transition. After all clients are updated:
 
 ```sh
-noca credentials retire-service-tokens <vm> --clients-updated
+oca credentials retire-service-tokens <vm> --clients-updated
 ```
 
 This verifies the active token over TLS before removing previous remote verifiers. VM removal commits metadata first and retains a cleanup queue if the backend is unavailable. Gateway destruction retires keys after its service and registration are removed.

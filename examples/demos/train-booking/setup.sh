@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Prepare a NOCA VM for the train booking demo: run the mock Trippza booking
+# Prepare a OCA VM for the train booking demo: run the mock Trippza booking
 # site inside the VM on http://localhost:3000, put the travellers' details and
 # the rail map on the Desktop.
 # Run ./fetch-inputs.sh first. Running this again resets the site: all bookings

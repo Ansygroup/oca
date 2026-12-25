@@ -82,13 +82,13 @@ def smoke_test(
     environment = os.environ.copy()
     environment["COMPUTER_INTERACTION_HOST"] = "127.0.0.1"
     environment["COMPUTER_INTERACTION_PORT"] = str(port)
-    environment["NOCA_SERVICE_TLS_CERT_FILE"] = str(tls_cert_file.resolve())
-    environment["NOCA_SERVICE_TLS_KEY_FILE"] = str(tls_key_file.resolve())
+    environment["OCA_SERVICE_TLS_CERT_FILE"] = str(tls_cert_file.resolve())
+    environment["OCA_SERVICE_TLS_KEY_FILE"] = str(tls_key_file.resolve())
     tls_context = ssl.create_default_context(cafile=str(tls_ca_file.resolve()))
     with tempfile.TemporaryDirectory() as temp_dir:
         token_file = Path(temp_dir) / "service-auth-token"
         token_file.write_text(AUTH_TOKEN + "\n", encoding="utf-8")
-        environment["NOCA_SERVICE_AUTH_TOKEN_FILE"] = str(token_file)
+        environment["OCA_SERVICE_AUTH_TOKEN_FILE"] = str(token_file)
         with tempfile.TemporaryFile(mode="w+", errors="replace") as startup_log:
             process = subprocess.Popen(
                 [str(artifact.resolve())],

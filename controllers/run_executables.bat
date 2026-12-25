@@ -2,7 +2,7 @@
 setlocal EnableDelayedExpansion
 
 echo ======================================
-echo NOCA Controllers Executable Runner
+echo OCA Controllers Executable Runner
 echo ======================================
 echo.
 
@@ -54,21 +54,21 @@ echo Found computer_controller.exe at: %COMPUTER_EXEC%
 echo Found terminal_controller.exe at: %TERMINAL_EXEC%
 echo.
 
-if "%NOCA_BROWSER_ROOT%"=="" set "NOCA_BROWSER_ROOT=C:\noca-browsers"
-if "%NOCA_CHROMIUM_URL%"=="" set "NOCA_CHROMIUM_URL=https://download-chromium.appspot.com/dl/Win_x64?type=snapshots"
-set "NOCA_CHROMIUM_INSTALLER=%SCRIPT_DIR%install-noca-chromium.ps1"
-if "%BROWSER_USER_DATA_DIR%"=="" set "BROWSER_USER_DATA_DIR=%NOCA_BROWSER_ROOT%\profile\default"
+if "%OCA_BROWSER_ROOT%"=="" set "OCA_BROWSER_ROOT=C:\oca-browsers"
+if "%OCA_CHROMIUM_URL%"=="" set "OCA_CHROMIUM_URL=https://download-chromium.appspot.com/dl/Win_x64?type=snapshots"
+set "OCA_CHROMIUM_INSTALLER=%SCRIPT_DIR%install-oca-chromium.ps1"
+if "%BROWSER_USER_DATA_DIR%"=="" set "BROWSER_USER_DATA_DIR=%OCA_BROWSER_ROOT%\profile\default"
 
 if defined BROWSER_EXECUTABLE_PATH if exist "%BROWSER_EXECUTABLE_PATH%" goto browser_ready
-set "BROWSER_EXECUTABLE_PATH=%NOCA_BROWSER_ROOT%\chromium\chrome-win\chrome.exe"
+set "BROWSER_EXECUTABLE_PATH=%OCA_BROWSER_ROOT%\chromium\chrome-win\chrome.exe"
 
-if not exist "%NOCA_CHROMIUM_INSTALLER%" (
-    echo ERROR: Chromium installer not found at %NOCA_CHROMIUM_INSTALLER%
+if not exist "%OCA_CHROMIUM_INSTALLER%" (
+    echo ERROR: Chromium installer not found at %OCA_CHROMIUM_INSTALLER%
     exit /b 1
 )
 
 echo Provisioning Chromium for browser service...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%NOCA_CHROMIUM_INSTALLER%"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%OCA_CHROMIUM_INSTALLER%"
 if !errorlevel! neq 0 (
     echo ERROR: Chromium provisioning failed.
     exit /b 1
@@ -87,14 +87,14 @@ echo Browser profile:    %BROWSER_USER_DATA_DIR%
 echo.
 
 if not exist "logs" mkdir logs
-if "%NOCA_SERVICE_AUTH_TOKEN_FILE%"=="" set "NOCA_SERVICE_AUTH_TOKEN_FILE=%SCRIPT_DIR%service-auth-token"
+if "%OCA_SERVICE_AUTH_TOKEN_FILE%"=="" set "OCA_SERVICE_AUTH_TOKEN_FILE=%SCRIPT_DIR%service-auth-token"
 set "SERVICE_TLS_SCHEME=https"
-if "%NOCA_SERVICE_TLS_CERT_FILE%"=="" (
-    echo ERROR: NOCA_SERVICE_TLS_CERT_FILE and NOCA_SERVICE_TLS_KEY_FILE are required.
+if "%OCA_SERVICE_TLS_CERT_FILE%"=="" (
+    echo ERROR: OCA_SERVICE_TLS_CERT_FILE and OCA_SERVICE_TLS_KEY_FILE are required.
     exit /b 1
 )
-if "%NOCA_SERVICE_TLS_KEY_FILE%"=="" (
-    echo ERROR: NOCA_SERVICE_TLS_CERT_FILE and NOCA_SERVICE_TLS_KEY_FILE are required.
+if "%OCA_SERVICE_TLS_KEY_FILE%"=="" (
+    echo ERROR: OCA_SERVICE_TLS_CERT_FILE and OCA_SERVICE_TLS_KEY_FILE are required.
     exit /b 1
 )
 

@@ -127,7 +127,7 @@ fi
     def test_supports_background_start_mode_with_logs_and_pid_files(self):
         setup_contents = START_SH.read_text(encoding="utf-8")
 
-        self.assertIn('NOCA_START_MODE:-terminal', setup_contents)
+        self.assertIn('OCA_START_MODE:-terminal', setup_contents)
         self.assertIn('logs/${service_dir}.log', setup_contents)
         self.assertIn('logs/${service_dir}.pid', setup_contents)
         self.assertIn('echo $! > "$SCRIPT_DIR/logs/${service_dir}.pid"', setup_contents)
@@ -219,7 +219,7 @@ fi
         for forbidden in (
             "browser_use",
             "playwright",
-            "noca_recording",
+            "oca_recording",
             "pyautogui",
             "pynput",
             "pyscreeze",
@@ -235,7 +235,7 @@ fi
             (artifact_dir / "browser_controller").write_text("binary\n")
             (artifact_dir / "computer_controller").write_text("binary\n")
             (artifact_dir / "terminal_controller").write_text("binary\n")
-            (artifact_dir / "noca-host-setup.sh").write_text("host setup\n")
+            (artifact_dir / "oca-host-setup.sh").write_text("host setup\n")
             (artifact_dir / "run_executables.sh").write_text("runner\n")
             (artifact_dir / "service-transport.json").write_bytes((REPO_ROOT / "service-transport.json").read_bytes())
 
@@ -290,7 +290,7 @@ fi
                 "computer_controller.exe",
                 "terminal_controller.exe",
                 "run_executables.bat",
-                "install-noca-chromium.ps1",
+                "install-oca-chromium.ps1",
                 "service-transport.json",
             ),
             "artifacts-linux": (
@@ -298,7 +298,7 @@ fi
                 "computer_controller",
                 "terminal_controller",
                 "run_executables.sh",
-                "noca-host-setup.sh",
+                "oca-host-setup.sh",
                 "service-transport.json",
             ),
         }

@@ -123,8 +123,8 @@ func TestVMAddReporterRendersByteProgressAsTTYProgressBar(t *testing.T) {
 		tty:    true,
 	}
 
-	reporter.Handle("  - Uploaded NOCA services archive: 5.0 MiB / 266.6 MiB (2%)")
-	reporter.Handle("  - Uploaded NOCA services archive: 266.6 MiB / 266.6 MiB (100%)")
+	reporter.Handle("  - Uploaded OCA services archive: 5.0 MiB / 266.6 MiB (2%)")
+	reporter.Handle("  - Uploaded OCA services archive: 266.6 MiB / 266.6 MiB (100%)")
 
 	got := errOut.String()
 	if strings.Contains(got, "(2%)\n") {
@@ -134,7 +134,7 @@ func TestVMAddReporterRendersByteProgressAsTTYProgressBar(t *testing.T) {
 		t.Fatalf("stderr = %q, want one finalized progress line", got)
 	}
 	for _, want := range []string{
-		"\r  - Uploaded NOCA services archive [",
+		"\r  - Uploaded OCA services archive [",
 		"266.6 MiB / 266.6 MiB 100%",
 	} {
 		if !strings.Contains(got, want) {
@@ -150,11 +150,11 @@ func TestVMAddReporterFlushesProgressBarBeforeNormalMessage(t *testing.T) {
 		tty:    true,
 	}
 
-	reporter.Handle("  - Uploaded NOCA services archive: 5.0 MiB / 266.6 MiB (2%)")
-	reporter.Handle("  - Extracting NOCA services archive in C:/Temp/noca-services/0.0.60")
+	reporter.Handle("  - Uploaded OCA services archive: 5.0 MiB / 266.6 MiB (2%)")
+	reporter.Handle("  - Extracting OCA services archive in C:/Temp/oca-services/0.0.60")
 
 	got := errOut.String()
-	if !strings.Contains(got, "\n  - Extracting NOCA services archive") {
+	if !strings.Contains(got, "\n  - Extracting OCA services archive") {
 		t.Fatalf("stderr = %q, want normal message on a new line", got)
 	}
 }

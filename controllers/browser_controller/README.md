@@ -3,14 +3,14 @@
 An independent FastAPI service for Chrome/Chromium automation through browser-use
 and CDP. It manages sessions, navigation, indexed page interaction, tabs,
 clipboard operations, page text/screenshots, and download tracking on HTTPS 8001.
-A direct HTTP client can use it without an agent, model provider, or NOCA CLI.
+A direct HTTP client can use it without an agent, model provider, or OCA CLI.
 
 The [technical architecture guide](../docs/browser-architecture.md) traces the
 implementation through its source files, runtime state, execution, and cleanup.
 
 ## Install and start
 
-Run from `NOCA/controllers/`, not this subdirectory:
+Run from `OCA/controllers/`, not this subdirectory:
 
 ```bash
 python3.12 -m venv .venv
@@ -48,7 +48,7 @@ not source `.env` automatically.
 | `BROWSER_USER_DATA_DIR` | Automation profile; external Chromium owns the profile in Linux shared-CDP mode |
 | `BROWSER_DOWNLOADS_PATH` | Target-side download directory |
 | `MAX_SESSIONS` | Session registry capacity, default 5; oldest session is cleaned up at capacity |
-| `NOCA_BROWSER_ROOT` | Launcher profile/cache root |
+| `OCA_BROWSER_ROOT` | Launcher profile/cache root |
 
 `BROWSER_KEEP_ALIVE` is parsed but is not copied into the effective browser
 profile arguments. See [configuration](../docs/configuration.md#browser-configuration)
@@ -67,8 +67,8 @@ from pathlib import Path
 import ssl
 import httpx
 
-trust = ssl.create_default_context(cafile=os.environ["NOCA_SERVICE_TLS_CA_FILE"])
-token = Path(os.environ["NOCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
+trust = ssl.create_default_context(cafile=os.environ["OCA_SERVICE_TLS_CA_FILE"])
+token = Path(os.environ["OCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
 
 with httpx.Client(base_url="https://localhost:8001", verify=trust,
                   headers={"Authorization": "Bearer " + token}, timeout=60) as client:
@@ -112,7 +112,7 @@ or Lite session ID.
 
 See the [complete route table and execution details](../docs/browser.md).
 Schemas are served at `https://localhost:8001/openapi.json`, with interactive
-API docs at `/docs`. Set `NOCA_SERVICE_AUTH_PUBLIC_DOCS=false` to require
+API docs at `/docs`. Set `OCA_SERVICE_AUTH_PUBLIC_DOCS=false` to require
 bearer authentication for those documentation endpoints too.
 
 Stop a foreground process with Ctrl-C. Application shutdown cleans up its

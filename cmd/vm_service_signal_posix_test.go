@@ -19,7 +19,7 @@ import (
 )
 
 func TestVMServiceInterruptCancelsOperation(t *testing.T) {
-	if os.Getenv("NOCA_TEST_SERVICE_INTERRUPT") == "1" {
+	if os.Getenv("OCA_TEST_SERVICE_INTERRUPT") == "1" {
 		newVMManager = func() vmManager {
 			return &fakeVMManager{servicesStatusFn: func(ctx context.Context, _ string) (vm.ServiceLifecycleStatus, error) {
 				if _, err := fmt.Fprintln(os.Stdout, "ready"); err != nil {
@@ -41,7 +41,7 @@ func TestVMServiceInterruptCancelsOperation(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	child := exec.CommandContext(ctx, executable, "-test.run=^TestVMServiceInterruptCancelsOperation$")
-	child.Env = append(os.Environ(), "NOCA_TEST_SERVICE_INTERRUPT=1")
+	child.Env = append(os.Environ(), "OCA_TEST_SERVICE_INTERRUPT=1")
 	child.Stderr = os.Stderr
 	stdout, err := child.StdoutPipe()
 	if err != nil {

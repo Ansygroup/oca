@@ -25,7 +25,7 @@ Do the one-time steps in [Before you start](../README.md#before-you-start). Then
 ```bash
 cd examples/demos/photo-geolocation
 ./setup.sh <vm-name>
-noca task start demo --task-id photo-1 --approve-tools --query "$(cat prompt.txt)"
+oca task start demo --task-id photo-1 --approve-tools --query "$(cat prompt.txt)"
 ```
 
 Expect about 30 minutes. The run does not tell you when it finishes or pauses, so [follow it and answer anything it is waiting for](../README.md#follow-the-run).

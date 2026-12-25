@@ -476,8 +476,8 @@
     "http_auth/middleware.py": "c289583669692a82155e061256e8c60bb36f48b33e2667ead20669f7b60e7dbe",
     "http_auth/openapi.py": "286266f57dcae3dd6b9faf2e286c6357c96f003f1d515fc368512e0089d01a5f",
     "index.html": "0178d16d3878a4eb829fb7cc2ffd6ac03131656165a7743f3c72d4eefd38c09e",
-    "install-nemocua-chromium.ps1": "5b473da1078905f27fdeeb9ed394fd730537c535e9c21d5bfabd9cf494fd706e",
-    "nemocua-host-setup.sh": "9a5f4f64c4236d8d064be5ca449d4006ea9c9d8c1f111cba6f233cfc325f71cc",
+    "install-oca-chromium.ps1": "5b473da1078905f27fdeeb9ed394fd730537c535e9c21d5bfabd9cf494fd706e",
+    "oca-host-setup.sh": "9a5f4f64c4236d8d064be5ca449d4006ea9c9d8c1f111cba6f233cfc325f71cc",
     "requirements-build.txt": "87bcbc4db9d14c0a4d1fbde83f1984b0e14c59d6eb8d7b539410c6187deb2393",
     "requirements.txt": "f77297e7071a02524e6d51cd6f62c514941d229c5d37af8e205c236fcb286ced",
     "run_executables.bat": "5dfc79fe24bb6da0bef4b86d837213383464c5de613c5d567b11884ab33cd8e1",
@@ -1057,8 +1057,8 @@
     "http_auth/middleware.py": "http_auth/middleware.py",
     "http_auth/openapi.py": "http_auth/openapi.py",
     "index.html": "index.html",
-    "install-nemocua-chromium.ps1": "install-noca-chromium.ps1",
-    "nemocua-host-setup.sh": "noca-host-setup.sh",
+    "install-oca-chromium.ps1": "install-oca-chromium.ps1",
+    "oca-host-setup.sh": "oca-host-setup.sh",
     "requirements-build.txt": "requirements-build.txt",
     "requirements.txt": "requirements.txt",
     "run_executables.bat": "run_executables.bat",
@@ -1140,5 +1140,5 @@
   },
   "source_branch": "main-ax",
   "source_commit": "207603560390a17e18597ca8d32ab836ab57c7d2",
-  "source_project": "nemocua-services"
+  "source_project": "oca-services"
 }

@@ -70,12 +70,12 @@ class MacOSDeploymentTests(unittest.TestCase):
                 path.write_text("#!/bin/sh\n" + body + "\n")
                 path.chmod(0o755)
             environment = dict(os.environ, PATH=f"{tools}:{os.environ['PATH']}", PYTHONPATH=str(site_packages),
-                               NOCA_BUILD_PYTHON=os.sys.executable,
-                               NOCA_PACKAGE_TAG="v1.2.3")
+                               OCA_BUILD_PYTHON=os.sys.executable,
+                               OCA_PACKAGE_TAG="v1.2.3")
             result = subprocess.run(["bash", str(root / "scripts/package_macos.sh")],
                                     env=environment, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            with tarfile.open(root / "dist/noca-controllers-macos-arm64-v1.2.3.tar.gz") as archive:
+            with tarfile.open(root / "dist/oca-controllers-macos-arm64-v1.2.3.tar.gz") as archive:
                 members = {name.removeprefix("./"): name for name in archive.getnames()}
                 self.assertTrue({"LICENSE", "NOTICE", "THIRD-PARTY.txt", "THIRD_PARTY_NOTICES.md",
                                  "third_party/SUMMARY.csv", "third_party/LICENSE_SOURCES.json"} <= members.keys())
@@ -101,7 +101,7 @@ class MacOSDeploymentTests(unittest.TestCase):
                 file = commands / name
                 file.write_text("#!/bin/sh\n" + body + "\n")
                 file.chmod(0o755)
-            env = {key: value for key, value in os.environ.items() if not key.startswith("NOCA_")}
+            env = {key: value for key, value in os.environ.items() if not key.startswith("OCA_")}
             env.update(PATH=f"{commands}:{env['PATH']}", LAUNCH_CALLS=str(root / "calls"))
             result = subprocess.run(["bash", str(root / "run_macos.sh"), "start"], env=env, text=True, capture_output=True)
             self.assertNotEqual(result.returncode, 0)

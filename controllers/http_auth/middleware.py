@@ -13,8 +13,8 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 
 
-TOKEN_FILE_ENV = "NOCA_SERVICE_AUTH_TOKEN_FILE"
-PUBLIC_DOCS_ENV = "NOCA_SERVICE_AUTH_PUBLIC_DOCS"
+TOKEN_FILE_ENV = "OCA_SERVICE_AUTH_TOKEN_FILE"
+PUBLIC_DOCS_ENV = "OCA_SERVICE_AUTH_PUBLIC_DOCS"
 AUTH_HEADER = "authorization"
 BEARER_PREFIX = "Bearer "
 DOCS_PATHS = {
@@ -47,7 +47,7 @@ def _load_tokens() -> list[str]:
 
 def _matches_any(candidate: str, tokens: Iterable[str]) -> bool:
     digest = hashlib.sha256(candidate.encode("utf-8")).hexdigest()
-    strict = os.environ.get("NOCA_SERVICE_CREDENTIAL_FORMAT") == "sha256-v1"
+    strict = os.environ.get("OCA_SERVICE_CREDENTIAL_FORMAT") == "sha256-v1"
     for token in tokens:
         if re.fullmatch(r"sha256:[a-f0-9]{64}", token):
             if hmac.compare_digest(digest, token[7:]):

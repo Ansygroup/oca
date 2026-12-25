@@ -1,6 +1,6 @@
 # Controller architecture
 
-The controllers expose desktop, browser, shell, and file resources through three independent FastAPI applications. Each runs as a source process or native executable and accepts authenticated HTTPS requests from any compatible client. A Python script, another application, or an agent can choose operations and interpret results. The controller processes do not require each other, model inference, the NOCA CLI, or OpenShell.
+The controllers expose desktop, browser, shell, and file resources through three independent FastAPI applications. Each runs as a source process or native executable and accepts authenticated HTTPS requests from any compatible client. A Python script, another application, or an agent can choose operations and interpret results. The controller processes do not require each other, model inference, the OCA CLI, or OpenShell.
 
 ```mermaid
 flowchart LR
@@ -283,7 +283,7 @@ termination can bypass these lifespans.
 
 The Go CLI selects a signed package, verifies its manifest and archive, installs it on the target, provisions credentials and certificates, and starts the controller processes. Linking writes endpoint and trust configuration into the sandbox and updates its network policy. Controller traffic then goes directly from sandbox to target; it does not travel through the model router.
 
-The router handles inference separately. The host MCP relay handles registered MCP calls and artifact transfers separately. A terminal path names a target file; a task workspace path names a sandbox file. The native NOCA integration offers a host-mediated transfer workflow. Standalone clients can use their own file transport; these HTTP APIs do not provide a general binary upload/download service.
+The router handles inference separately. The host MCP relay handles registered MCP calls and artifact transfers separately. A terminal path names a target file; a task workspace path names a sandbox file. The native OCA integration offers a host-mediated transfer workflow. Standalone clients can use their own file transport; these HTTP APIs do not provide a general binary upload/download service.
 
 ## Availability and evidence
 

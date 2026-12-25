@@ -30,7 +30,7 @@ func stubManagedGatewayManifest(t *testing.T) {
 	t.Helper()
 	original := loadGatewayManifest
 	loadGatewayManifest = func() (managedgateway.Manifest, error) {
-		return managedgateway.Manifest{Name: "noca-test", Endpoint: "https://127.0.0.1:8080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}, nil
+		return managedgateway.Manifest{Name: "oca-test", Endpoint: "https://127.0.0.1:8080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}, nil
 	}
 	t.Cleanup(func() { loadGatewayManifest = original })
 }
@@ -172,7 +172,7 @@ func TestRunSandboxLogViewerUsesManagedManifestScopeForEveryLoad(t *testing.T) {
 	if err := runSandboxLogViewer("logs"); err != nil {
 		t.Fatal(err)
 	}
-	wantPrefix := []string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "other"}
+	wantPrefix := []string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "other"}
 	if len(fake.argsHistory) != 2 {
 		t.Fatalf("calls = %#v", fake.argsHistory)
 	}
@@ -350,7 +350,7 @@ func TestSandboxMCPSyncReportsRestartFailure(t *testing.T) {
 	}
 }
 
-func TestSandboxToolsRunsNOCAAgentCatalogForFullSandbox(t *testing.T) {
+func TestSandboxToolsRunsOCAAgentCatalogForFullSandbox(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	stubManagedGatewayManifest(t)
@@ -377,7 +377,7 @@ func TestSandboxToolsRunsNOCAAgentCatalogForFullSandbox(t *testing.T) {
 		t.Fatalf("runSandboxTools() error = %v", err)
 	}
 
-	wantArgs := []string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default", "sandbox", "exec", "-n", "sbx_full", "--no-tty", "--timeout", "60", "--", "sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native", "python3", "/app/run_with_harness.py", "--config", "/app/config/config.toml", "--state-dir", "/app/.noca_runs", "tools"}
+	wantArgs := []string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default", "sandbox", "exec", "-n", "sbx_full", "--no-tty", "--timeout", "60", "--", "sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native", "python3", "/app/run_with_harness.py", "--config", "/app/config/config.toml", "--state-dir", "/app/.oca_runs", "tools"}
 	if strings.Join(runtime.args, "\x00") != strings.Join(wantArgs, "\x00") {
 		t.Fatalf("last args = %#v, want %#v", runtime.args, wantArgs)
 	}
@@ -401,7 +401,7 @@ func TestSandboxToolsRunsNOCAAgentCatalogForFullSandbox(t *testing.T) {
 	}
 }
 
-func TestSandboxToolsRunsNOCAAgentCatalogForLiteSandbox(t *testing.T) {
+func TestSandboxToolsRunsOCAAgentCatalogForLiteSandbox(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	stubManagedGatewayManifest(t)
@@ -420,7 +420,7 @@ func TestSandboxToolsRunsNOCAAgentCatalogForLiteSandbox(t *testing.T) {
 		t.Fatalf("runSandboxTools() error = %v", err)
 	}
 
-	wantArgs := []string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default", "sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "30", "--", "sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native", "python3", "-m", "noca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", "/app/.noca_runs", "lite-tools"}
+	wantArgs := []string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default", "sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "30", "--", "sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native", "python3", "-m", "oca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", "/app/.oca_runs", "lite-tools"}
 	if strings.Join(runtime.args, "\x00") != strings.Join(wantArgs, "\x00") {
 		t.Fatalf("args = %#v, want %#v", runtime.args, wantArgs)
 	}
@@ -445,7 +445,7 @@ func TestSandboxCreateUsesLifecycleManager(t *testing.T) {
 		createView: sandbox.View{Record: sandbox.Record{
 			ID:               "sbx_123",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 		}},
 	}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -554,7 +554,7 @@ func TestSandboxCreateJSONKeepsOperationalOutputOnStderr(t *testing.T) {
 				ImageVerificationSkipped: true,
 				State:                    "created",
 				OpenShellVersion:         "v0.0.106",
-				SandboxPackage:           "noca-ubuntu-24.04",
+				SandboxPackage:           "oca-ubuntu-24.04",
 			}},
 		}, nil
 	}
@@ -588,14 +588,14 @@ func TestSandboxCreateJSONKeepsOperationalOutputOnStderr(t *testing.T) {
 	}
 }
 
-func TestSandboxCoreDisplaysNOCAVersion(t *testing.T) {
+func TestSandboxCoreDisplaysOCAVersion(t *testing.T) {
 	var stdout bytes.Buffer
-	view := sandbox.View{Record: sandbox.Record{NOCAVersion: "1.2.3"}}
+	view := sandbox.View{Record: sandbox.Record{OCAVersion: "1.2.3"}}
 	if err := renderSandboxCore(&stdout, view); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(stdout.String(), "noca_version: 1.2.3\n") {
-		t.Fatalf("missing NOCA version in sandbox details: %s", stdout.String())
+	if !strings.Contains(stdout.String(), "oca_version: 1.2.3\n") {
+		t.Fatalf("missing OCA version in sandbox details: %s", stdout.String())
 	}
 }
 
@@ -618,10 +618,10 @@ func TestSandboxStatusAndInfoHonorJSONOutput(t *testing.T) {
 		Lite:              true,
 		OpenShellObjectID: "obj-json",
 		Workspace:         "default",
-		GatewayName:       "noca-test",
+		GatewayName:       "oca-test",
 		GatewayEndpoint:   "https://127.0.0.1:8080",
 		OpenShellVersion:  "v0.0.106",
-		SandboxPackage:    "noca-ubuntu-24.04",
+		SandboxPackage:    "oca-ubuntu-24.04",
 	}}
 	newSandboxLifecycleManager = func(io.Writer) (sandboxLifecycleManager, error) {
 		return &fakeLifecycleManager{statusView: view, infoView: view}, nil
@@ -645,7 +645,7 @@ func TestSandboxStatusAndInfoHonorJSONOutput(t *testing.T) {
 		if err := json.Unmarshal(stdout.Bytes(), &payload); err != nil {
 			t.Fatalf("%s stdout is not JSON: %v; stdout=%q", name, err, stdout.String())
 		}
-		if payload.Sandbox.ID != "sbx-json" || payload.Sandbox.ObjectID != "obj-json" || payload.Sandbox.Workspace != "default" || payload.Sandbox.Gateway != "noca-test" {
+		if payload.Sandbox.ID != "sbx-json" || payload.Sandbox.ObjectID != "obj-json" || payload.Sandbox.Workspace != "default" || payload.Sandbox.Gateway != "oca-test" {
 			t.Fatalf("%s payload = %#v", name, payload.Sandbox)
 		}
 		if payload.Sandbox.Interface != "lite" {
@@ -716,7 +716,7 @@ func TestSandboxCreatePassesParserFlagToLifecycleManager(t *testing.T) {
 		createView: sandbox.View{Record: sandbox.Record{
 			ID:               "sbx_parser",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			ParserEnabled:    true,
 		}},
 	}
@@ -744,7 +744,7 @@ func TestSandboxCreatePassesCodexFlagToLifecycleManager(t *testing.T) {
 		createView: sandbox.View{Record: sandbox.Record{
 			ID:               "sbx_codex",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 		}},
 	}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -771,7 +771,7 @@ func TestSandboxCreatePassesBaseTagToLifecycleManager(t *testing.T) {
 		createView: sandbox.View{Record: sandbox.Record{
 			ID:               "sbx_base_tag",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 		}},
 	}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -799,7 +799,7 @@ func TestSandboxCreatePassesPullPolicyToLifecycleManager(t *testing.T) {
 		createView: sandbox.View{Record: sandbox.Record{
 			ID:               "sbx_pull_policy",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 		}},
 	}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -834,11 +834,11 @@ func TestSandboxCreateSkipVerificationFlagReachesLifecycleManager(t *testing.T) 
 	}
 	command.SetOut(io.Discard)
 	command.SetErr(io.Discard)
-	command.SetArgs([]string{"--agent-image", "noca-agent:relay-fix", "--pull-policy", "never", "--skip-image-verification"})
+	command.SetArgs([]string{"--agent-image", "oca-agent:relay-fix", "--pull-policy", "never", "--skip-image-verification"})
 	if err := command.ExecuteContext(t.Context()); err != nil {
 		t.Fatal(err)
 	}
-	if !fake.createOpts.SkipImageVerification || fake.createOpts.AgentImage != "noca-agent:relay-fix" || fake.createOpts.PullPolicy != sandboxpkg.PullPolicyNever {
+	if !fake.createOpts.SkipImageVerification || fake.createOpts.AgentImage != "oca-agent:relay-fix" || fake.createOpts.PullPolicy != sandboxpkg.PullPolicyNever {
 		t.Fatalf("local image options: %+v", fake.createOpts)
 	}
 	if flag := sandboxCreateCmd.Flags().Lookup("skip-image-verification"); flag.DefValue != "false" {
@@ -870,7 +870,7 @@ func TestSandboxCreateEnablesAWSModeOnlyWhenAWSEnvIsOne(t *testing.T) {
 		createView: sandbox.View{Record: sandbox.Record{
 			ID:               "sbx_aws",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 		}},
 	}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -996,8 +996,8 @@ func TestSandboxListShowsLinkedVMColumn(t *testing.T) {
 
 	fake := &fakeLifecycleManager{
 		listViews: []sandbox.View{
-			{Record: sandbox.Record{ID: "sbx_1", State: "ready", LinkedVM: "vm-alpha", ParserEnabled: true, OpenShellVersion: "v0.0.25", SandboxPackage: "noca-ubuntu-24.04", SandboxBaseImage: "ghcr.io/ansygroup/oca:v0.0.1"}},
-			{Record: sandbox.Record{ID: "sbx_2", State: "running", Lite: true, OpenShellVersion: "v0.0.26", AgentRuntime: "codex", SandboxPackage: "noca-ubuntu-24.04"}},
+			{Record: sandbox.Record{ID: "sbx_1", State: "ready", LinkedVM: "vm-alpha", ParserEnabled: true, OpenShellVersion: "v0.0.25", SandboxPackage: "oca-ubuntu-24.04", SandboxBaseImage: "ghcr.io/ansygroup/oca:v0.0.1"}},
+			{Record: sandbox.Record{ID: "sbx_2", State: "running", Lite: true, OpenShellVersion: "v0.0.26", AgentRuntime: "codex", SandboxPackage: "oca-ubuntu-24.04"}},
 		},
 	}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -1019,7 +1019,7 @@ func TestSandboxListShowsLinkedVMColumn(t *testing.T) {
 	if !strings.Contains(output, "INTERFACE") || !strings.Contains(output, "regular") || !strings.Contains(output, "lite") {
 		t.Fatalf("stdout = %q", output)
 	}
-	if !strings.Contains(output, "AGENT") || !strings.Contains(output, "noca") || !strings.Contains(output, "codex") {
+	if !strings.Contains(output, "AGENT") || !strings.Contains(output, "oca") || !strings.Contains(output, "codex") {
 		t.Fatalf("stdout = %q", output)
 	}
 	if !strings.Contains(output, "PARSER") || !strings.Contains(output, "true") {
@@ -1108,7 +1108,7 @@ func (f *fakeGatewayRuntime) Run(_ context.Context, args ...string) (result open
 
 	f.args = append([]string(nil), args...)
 	f.argsHistory = append(f.argsHistory, append([]string(nil), args...))
-	if f.currentAgent && strings.HasSuffix(strings.Join(args, " "), "noca_agent --help") {
+	if f.currentAgent && strings.HasSuffix(strings.Join(args, " "), "oca_agent --help") {
 		return openshell.Result{Stdout: "--mcp-registry PATH"}, nil
 	}
 	if f.runFn != nil {
@@ -1222,7 +1222,7 @@ func TestSandboxCreateAllowsAgentImageWithLiteAndCodex(t *testing.T) {
 	if err := validateSandboxCreateFlags(sandboxCreateFlags{codex: true, agentImage: sandboxpkg.CodexSandboxBaseImage}); err != nil {
 		t.Fatalf("local Codex image rejected: %v", err)
 	}
-	for _, image := range []string{"ghcr.io/nvidia/nemocua:v0.1.0-dev-codex-v1", "ghcr.io/ansygroup/oca:v0.0.1-codex-v1", "registry.example/agent:v1", "custom-codex:local"} {
+	for _, image := range []string{"ghcr.io/ansygroup/oca:v0.1.0-dev-codex-v1", "ghcr.io/ansygroup/oca:v0.0.1-codex-v1", "registry.example/agent:v1", "custom-codex:local"} {
 		if err := validateSandboxCreateFlags(sandboxCreateFlags{codex: true, agentImage: image}); err == nil || !strings.Contains(err.Error(), "only supports the local image") {
 			t.Fatalf("image=%q: expected local-only rejection, got %v", image, err)
 		}
@@ -1251,7 +1251,7 @@ func TestSandboxCreateAllowsLiteAndRunsVMLinkPrompt(t *testing.T) {
 	fake := &fakeLifecycleManager{createView: sandbox.View{Record: sandbox.Record{
 		ID:               "sbx_lite",
 		OpenShellVersion: "v0.0.25",
-		SandboxPackage:   "noca-ubuntu-24.04",
+		SandboxPackage:   "oca-ubuntu-24.04",
 		Lite:             true,
 	}}}
 	newSandboxLifecycleManager = func(stdout io.Writer) (sandboxLifecycleManager, error) {
@@ -1303,7 +1303,7 @@ func TestSandboxCreatePrintsLinkGuidanceWhenNotInteractive(t *testing.T) {
 			createView: sandbox.View{Record: sandbox.Record{
 				ID:               "sbx_123",
 				OpenShellVersion: "v0.0.25",
-				SandboxPackage:   "noca-ubuntu-24.04",
+				SandboxPackage:   "oca-ubuntu-24.04",
 			}},
 		}, nil
 	}
@@ -1317,7 +1317,7 @@ func TestSandboxCreatePrintsLinkGuidanceWhenNotInteractive(t *testing.T) {
 		t.Fatalf("runSandboxCreate() error = %v", err)
 	}
 	output := stdout.String()
-	if !strings.Contains(output, "sandbox sbx_123 is not linked to a VM; use `noca sandbox link sbx_123 <vm>`") {
+	if !strings.Contains(output, "sandbox sbx_123 is not linked to a VM; use `oca sandbox link sbx_123 <vm>`") {
 		t.Fatalf("stdout = %q", output)
 	}
 }
@@ -1341,7 +1341,7 @@ func TestMaybePromptSandboxVMLinkShowsFriendlyGuidanceWhenNoVMsRegistered(t *tes
 	if !strings.Contains(output, "No available VMs for linking.") {
 		t.Fatalf("stdout = %q", output)
 	}
-	if !strings.Contains(output, "Later link with `noca sandbox link sbx_123 <vm>`.") {
+	if !strings.Contains(output, "Later link with `oca sandbox link sbx_123 <vm>`.") {
 		t.Fatalf("stdout = %q", output)
 	}
 	if strings.Contains(output, "Unable to suggest a VM for linking:") {
@@ -1368,7 +1368,7 @@ func TestMaybePromptSandboxVMLinkShowsFriendlyGuidanceWhenAllVMsOccupied(t *test
 	if !strings.Contains(output, "No available VMs for linking.") {
 		t.Fatalf("stdout = %q", output)
 	}
-	if !strings.Contains(output, "Create one with `noca vm create` or `noca vm add`, or unlink an existing sandbox first.") {
+	if !strings.Contains(output, "Create one with `oca vm create` or `oca vm add`, or unlink an existing sandbox first.") {
 		t.Fatalf("stdout = %q", output)
 	}
 	if strings.Contains(output, "Unable to suggest a VM for linking:") {
@@ -1445,7 +1445,7 @@ func TestSandboxCreateNotesSandboxSurvivesLinkFailure(t *testing.T) {
 			createView: sandbox.View{Record: sandbox.Record{
 				ID:               "sbx_123",
 				OpenShellVersion: "v0.0.25",
-				SandboxPackage:   "noca-ubuntu-24.04",
+				SandboxPackage:   "oca-ubuntu-24.04",
 			}},
 		}, nil
 	}
@@ -1465,7 +1465,7 @@ func TestSandboxCreateNotesSandboxSurvivesLinkFailure(t *testing.T) {
 	if !strings.Contains(output, "Sandbox sbx_123 was created successfully but is still unlinked because VM linking failed. It was not destroyed.") {
 		t.Fatalf("stdout = %q", output)
 	}
-	if !strings.Contains(output, "Finish setup with `noca sandbox link sbx_123 <vm>`.") {
+	if !strings.Contains(output, "Finish setup with `oca sandbox link sbx_123 <vm>`.") {
 		t.Fatalf("stdout = %q", output)
 	}
 }
@@ -1559,7 +1559,7 @@ func TestProductionSandboxLinkerResolvesRecordWorkspaceScope(t *testing.T) {
 	if _, err := runtime.Run(t.Context(), "policy", "get", record.ID); err != nil {
 		t.Fatal(err)
 	}
-	wantPrefix := []string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "other"}
+	wantPrefix := []string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "other"}
 	if len(fake.args) < len(wantPrefix) || strings.Join(fake.args[:len(wantPrefix)], "\x00") != strings.Join(wantPrefix, "\x00") {
 		t.Fatalf("linker args = %#v", fake.args)
 	}
@@ -1696,9 +1696,9 @@ func TestSandboxAgentLabelMarksLiteSandboxes(t *testing.T) {
 		record sandbox.Record
 		want   string
 	}{
-		{sandbox.Record{AgentRuntime: sandboxpkg.RuntimeNative}, "noca-agent"},
-		{sandbox.Record{AgentRuntime: sandboxpkg.RuntimeNative, Lite: true}, "noca-agent"},
-		{sandbox.Record{Lite: true}, "noca (recreate required)"},
+		{sandbox.Record{AgentRuntime: sandboxpkg.RuntimeNative}, "oca-agent"},
+		{sandbox.Record{AgentRuntime: sandboxpkg.RuntimeNative, Lite: true}, "oca-agent"},
+		{sandbox.Record{Lite: true}, "oca (recreate required)"},
 		{sandbox.Record{AgentRuntime: "codex"}, "codex"},
 	} {
 		if got := sandboxAgentLabel(test.record); got != test.want {

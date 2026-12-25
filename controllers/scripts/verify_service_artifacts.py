@@ -40,7 +40,7 @@ REQUIRED_HELPER_FILES = {
         "computer_controller.exe",
         "terminal_controller.exe",
         "run_executables.bat",
-        "install-noca-chromium.ps1",
+        "install-oca-chromium.ps1",
         "service-transport.json",
     ),
     "linux": (
@@ -48,7 +48,7 @@ REQUIRED_HELPER_FILES = {
         "computer_controller",
         "terminal_controller",
         "run_executables.sh",
-        "noca-host-setup.sh",
+        "oca-host-setup.sh",
         "service-transport.json",
     ),
 }
@@ -69,7 +69,7 @@ def required_helper_files(artifact_dir: Path) -> tuple[str, ...]:
     is_windows = (
         "windows" in artifact_dir.name.lower()
         or (artifact_dir / "run_executables.bat").exists()
-        or (artifact_dir / "install-noca-chromium.ps1").exists()
+        or (artifact_dir / "install-oca-chromium.ps1").exists()
         or any(artifact_dir.glob("*.exe"))
     )
     platform_name = "windows" if is_windows else "linux"

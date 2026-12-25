@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# NOCA Controllers Stop Script
+# OCA Controllers Stop Script
 # This script stops all running services including those in terminal windows
 
 echo "======================================"
-echo "NOCA Controllers Stop Script"
+echo "OCA Controllers Stop Script"
 echo "======================================"
 echo ""
 

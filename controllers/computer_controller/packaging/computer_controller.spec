@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 repo_root = Path.cwd().resolve()
-native_prefix = os.environ.get('NOCA_NATIVE_PREFIX') if sys.platform == 'win32' else None
+native_prefix = os.environ.get('OCA_NATIVE_PREFIX') if sys.platform == 'win32' else None
 native_overlay = Path(native_prefix).parent / 'stdlib' if native_prefix else None
 patched_native_binaries = [(str(path), '.') for path in native_overlay.glob('*.pyd')] if native_overlay else []
 windows_manifest = (

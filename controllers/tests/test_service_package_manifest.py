@@ -28,7 +28,7 @@ class ServicePackageManifestTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.directory = Path(self.temporary.name)
-        self.artifact = self.directory / "noca-controllers-linux-x86_64-v1.2.3.tar.gz"
+        self.artifact = self.directory / "oca-controllers-linux-x86_64-v1.2.3.tar.gz"
         self.artifact.write_bytes(b"synthetic service archive\n")
         self.private_key = self.directory / "private.pem"
         self.public_key = self.directory / "public.pem"
@@ -82,7 +82,7 @@ class ServicePackageManifestTests(unittest.TestCase):
             architecture="x86_64",
             media_type="application/gzip",
             project_id="188422",
-            project_path="NVIDIA/NOCA",
+            project_path="NVIDIA/OCA",
             source_commit="0123456789abcdef0123456789abcdef01234567",
             source_ref="v1.2.3",
             pipeline_id="66257266",
@@ -225,7 +225,7 @@ class ServicePackageManifestTests(unittest.TestCase):
                 architecture="x86_64",
                 media_type="application/gzip",
                 project_id="188422",
-                project_path="NVIDIA/NOCA",
+                project_path="NVIDIA/OCA",
                 source_commit="0123456789abcdef0123456789abcdef01234567",
                 source_ref="v1.2.3",
                 pipeline_id="66257266",

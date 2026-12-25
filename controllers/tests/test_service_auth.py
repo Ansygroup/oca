@@ -38,7 +38,7 @@ class ServiceAuthTests(unittest.TestCase):
             path = Path(directory) / "verifiers"
             marker = "synthetic-verifier-token"
             path.write_text("sha256:" + hashlib.sha256(marker.encode()).hexdigest() + "\n")
-            with patch.dict(os.environ, {"NOCA_SERVICE_AUTH_TOKEN_FILE": str(path), "NOCA_SERVICE_CREDENTIAL_FORMAT": "sha256-v1"}, clear=True):
+            with patch.dict(os.environ, {"OCA_SERVICE_AUTH_TOKEN_FILE": str(path), "OCA_SERVICE_CREDENTIAL_FORMAT": "sha256-v1"}, clear=True):
                 client = TestClient(auth_test_app())
                 self.assertEqual(client.get("/health", headers={"Authorization": "Bearer " + marker}).status_code, 200)
                 self.assertEqual(client.get("/health", headers={"Authorization": "Bearer wrong"}).status_code, 403)
@@ -67,8 +67,8 @@ class ServiceAuthTests(unittest.TestCase):
             with patch.dict(
                 os.environ,
                 {
-                    "NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
-                    "NOCA_SERVICE_AUTH_PUBLIC_DOCS": "0",
+                    "OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
+                    "OCA_SERVICE_AUTH_PUBLIC_DOCS": "0",
                 },
                 clear=True,
             ):
@@ -83,7 +83,7 @@ class ServiceAuthTests(unittest.TestCase):
             token_file.write_text("secret-token\n", encoding="utf-8")
             with patch.dict(
                 os.environ,
-                {"NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file)},
+                {"OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file)},
                 clear=True,
             ):
                 client = TestClient(auth_test_app())
@@ -101,7 +101,7 @@ class ServiceAuthTests(unittest.TestCase):
             token_file.write_text("\nsecret-token\n", encoding="utf-8")
             with patch.dict(
                 os.environ,
-                {"NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file)},
+                {"OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file)},
                 clear=True,
             ):
                 response = TestClient(auth_test_app()).get(
@@ -118,8 +118,8 @@ class ServiceAuthTests(unittest.TestCase):
             with patch.dict(
                 os.environ,
                 {
-                    "NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
-                    "NOCA_SERVICE_AUTH_PUBLIC_DOCS": "1",
+                    "OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
+                    "OCA_SERVICE_AUTH_PUBLIC_DOCS": "1",
                 },
                 clear=True,
             ):
@@ -136,8 +136,8 @@ class ServiceAuthTests(unittest.TestCase):
             with patch.dict(
                 os.environ,
                 {
-                    "NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
-                    "NOCA_SERVICE_AUTH_PUBLIC_DOCS": "1",
+                    "OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
+                    "OCA_SERVICE_AUTH_PUBLIC_DOCS": "1",
                 },
                 clear=True,
             ):

@@ -207,7 +207,7 @@ func testSandboxUpload(t *testing.T, tc sandboxUploadCase) {
 func nativeSkillsProbeFixture(t *testing.T, layout string) (string, string) {
 	t.Helper()
 	root := t.TempDir()
-	pkg := filepath.Join(root, "noca_agent")
+	pkg := filepath.Join(root, "oca_agent")
 	if err := os.MkdirAll(pkg, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -225,8 +225,8 @@ func nativeSkillsProbeFixture(t *testing.T, layout string) (string, string) {
 		// The bundled constant intentionally differs from the active upload path.
 		// This catches probes that ignore the loader's environment override.
 		expected = filepath.Join(root, "external-skills")
-		t.Setenv("NOCA_SKILLS_DIR", expected)
-		loader := "from pathlib import Path\nimport os\nSKILLS_DIR = Path(__file__).parent / 'skills'\ndef skills_directory():\n    return Path(os.environ.get('NOCA_SKILLS_DIR', SKILLS_DIR))\n"
+		t.Setenv("OCA_SKILLS_DIR", expected)
+		loader := "from pathlib import Path\nimport os\nSKILLS_DIR = Path(__file__).parent / 'skills'\ndef skills_directory():\n    return Path(os.environ.get('OCA_SKILLS_DIR', SKILLS_DIR))\n"
 		if err := os.WriteFile(filepath.Join(pkg, "skill_library.py"), []byte(loader), 0644); err != nil {
 			t.Fatal(err)
 		}
@@ -266,7 +266,7 @@ func testNativeSkillsProbeLayout(t *testing.T, python, layout string) {
 
 func TestReservedCodexSkillRejectedBeforeRuntime(t *testing.T) {
 	installTaskSandboxRecord(t, sandbox.Record{ID: "upload-test", Mode: "managed", AgentRuntime: "codex"})
-	source := filepath.Join(t.TempDir(), "noca-runtime")
+	source := filepath.Join(t.TempDir(), "oca-runtime")
 	if err := os.Mkdir(source, 0755); err != nil {
 		t.Fatal(err)
 	}
@@ -352,11 +352,11 @@ func TestUploadCollisionErrorIsConcise(t *testing.T) {
 }
 
 func TestNativeSkillMayUseRuntimeName(t *testing.T) {
-	source := filepath.Join(t.TempDir(), "noca-runtime")
+	source := filepath.Join(t.TempDir(), "oca-runtime")
 	if err := os.Mkdir(source, 0755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(source, "SKILL.md"), []byte("---\nname: noca-runtime\ndescription: Native skill\n---\n"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(source, "SKILL.md"), []byte("---\nname: oca-runtime\ndescription: Native skill\n---\n"), 0644); err != nil {
 		t.Fatal(err)
 	}
 	if err := validateUploadTarget(sandbox.Record{AgentRuntime: "native"}, source, true); err != nil {

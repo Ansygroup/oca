@@ -93,9 +93,9 @@
     }
   },
   "archive_sha256": {
-    "nemocua-services-linux-arm64-v0.1.0.tar.gz": "22fcf462b5275eb62c330a9773504f374d309bea15d222d5d5e9d50111ff1f74",
-    "nemocua-services-linux-x86_64-v0.1.0.tar.gz": "da9a28a75915227a885aab865bf47890f1c97e1bfdd2f9a906f89a20cfc8081c",
-    "nemocua-services-windows-v0.1.0.zip": "002c842241204af5936357e71609f1141b7fcceefd654c1acecabb7903b29f83"
+    "oca-services-linux-arm64-v0.1.0.tar.gz": "22fcf462b5275eb62c330a9773504f374d309bea15d222d5d5e9d50111ff1f74",
+    "oca-services-linux-x86_64-v0.1.0.tar.gz": "da9a28a75915227a885aab865bf47890f1c97e1bfdd2f9a906f89a20cfc8081c",
+    "oca-services-windows-v0.1.0.zip": "002c842241204af5936357e71609f1141b7fcceefd654c1acecabb7903b29f83"
   },
   "verified_linux_library_hashes": {
     "linux-arm64": {

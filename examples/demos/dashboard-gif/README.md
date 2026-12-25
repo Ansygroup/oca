@@ -38,7 +38,7 @@ From the repository root:
 cd examples/demos/dashboard-gif
 ./fetch-inputs.sh
 ./setup.sh <vm-name>
-noca task start demo --task-id gif-1 --approve-tools --query "$(cat prompt.txt)"
+oca task start demo --task-id gif-1 --approve-tools --query "$(cat prompt.txt)"
 ```
 
 Expect 25 to 40 minutes. The run does not tell you when it finishes or pauses, so [follow it and answer anything it is waiting for](../README.md#follow-the-run).
@@ -60,5 +60,5 @@ A good result shows all seven pages, only the web page (no taskbar or other wind
 - The agent installs software with `sudo` on the VM. Use a VM you are happy to throw away.
 - Which recorder it picks, and whether that recorder works on the VM's desktop, varies. A failed install can cost a lot of steps.
 - Getting under 1 MiB at full resolution usually means fewer colours and frames, so the GIF can look rough.
-- A run can stall after the GIF is already saved, as our test did. Check the Desktop for `promo.gif` before assuming nothing was produced, and end the run with `noca task stop`.
+- A run can stall after the GIF is already saved, as our test did. Check the Desktop for `promo.gif` before assuming nothing was produced, and end the run with `oca task stop`.
 - The agent's own check is the only verification. Play the GIF yourself.

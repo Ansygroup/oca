@@ -1,6 +1,6 @@
 # Open Computer Agent (OCA) — controllers
 
-Three independent FastAPI services expose computer, browser, and terminal operations over authenticated HTTPS. Run any controller directly from Python or as a native executable, and call it from your own HTTP client. The controllers do not require the NOCA Go CLI, an agent process, OpenShell, or a model provider. Each process owns its own state; start only the services your application needs.
+Three independent FastAPI services expose computer, browser, and terminal operations over authenticated HTTPS. Run any controller directly from Python or as a native executable, and call it from your own HTTP client. The controllers do not require the OCA Go CLI, an agent process, OpenShell, or a model provider. Each process owns its own state; start only the services your application needs.
 
 | Service | Port | Responsibility |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ Use Python 3.12 to match source CI; controller dependencies require Python 3.11 
 
 ```bash
 git clone https://example.invalid/oca-private.git
-cd NOCA/controllers
+cd OCA/controllers
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -119,11 +119,11 @@ The convenience scripts `./setup.sh` and `setup.bat` create `venv`, install Pyth
 Follow [standalone credentials and TLS](docs/deployment.md#standalone-credentials-and-tls) to prepare credentials, including a complete localhost development example. Export these variables in each service terminal, using absolute paths:
 
 ```bash
-export NOCA_SERVICE_AUTH_TOKEN_FILE=/absolute/path/service-auth-token
-export NOCA_SERVICE_TLS_CERT_FILE=/absolute/path/server-cert.pem
-export NOCA_SERVICE_TLS_KEY_FILE=/absolute/path/server-key.pem
-export NOCA_SERVICE_TLS_CA_FILE=/absolute/path/ca.pem
-export NOCA_SERVICE_AUTH_PUBLIC_DOCS=false
+export OCA_SERVICE_AUTH_TOKEN_FILE=/absolute/path/service-auth-token
+export OCA_SERVICE_TLS_CERT_FILE=/absolute/path/server-cert.pem
+export OCA_SERVICE_TLS_KEY_FILE=/absolute/path/server-key.pem
+export OCA_SERVICE_TLS_CA_FILE=/absolute/path/ca.pem
+export OCA_SERVICE_AUTH_PUBLIC_DOCS=false
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
@@ -171,13 +171,13 @@ Start with the individual READMEs for complete authenticated examples:
 
 All examples trust the configured server certificate and send a bearer token. The services have different response envelopes: computer uses `ok/data`, browser returns route-specific values such as `session_id` or `result`, and terminal returns command fields such as `success`, `output`, and `return_code`.
 
-Interactive documentation is served at `https://localhost:8000/docs`, `:8001/docs`, and `:8002/docs`, with schemas at `/openapi.json`. Computer docs require authentication by default; browser and terminal default to public documentation. Setting `NOCA_SERVICE_AUTH_PUBLIC_DOCS=false` makes all three consistent. Fetch protected schemas with an authenticated client; a browser address-bar request does not add a bearer header.
+Interactive documentation is served at `https://localhost:8000/docs`, `:8001/docs`, and `:8002/docs`, with schemas at `/openapi.json`. Computer docs require authentication by default; browser and terminal default to public documentation. Setting `OCA_SERVICE_AUTH_PUBLIC_DOCS=false` makes all three consistent. Fetch protected schemas with an authenticated client; a browser address-bar request does not add a bearer header.
 
 ## Native executables and remote hosts
 
 Native packages contain `computer_controller`, `browser_controller`, and `terminal_controller` (`.exe` on Windows), shared launch helpers, configuration, and notices. A target running these binaries does not need the Python source environment. Chrome/Chromium remains a separately provisioned runtime.
 
-You can launch an individual executable with the same TLS/token environment, or use the bundle runners for all services. On Linux, `noca-host-setup.sh` provisions host prerequisites and `run_executables.sh` starts the bundle as the desktop user; on macOS the runner delegates to `run_macos.sh`; Windows uses `run_executables.bat`. See [packaged launchers](docs/deployment.md#packaged-launchers), [SSH setup](README_SSH.md), and [native builds](docs/development.md#native-artifacts).
+You can launch an individual executable with the same TLS/token environment, or use the bundle runners for all services. On Linux, `oca-host-setup.sh` provisions host prerequisites and `run_executables.sh` starts the bundle as the desktop user; on macOS the runner delegates to `run_macos.sh`; Windows uses `run_executables.bat`. See [packaged launchers](docs/deployment.md#packaged-launchers), [SSH setup](README_SSH.md), and [native builds](docs/development.md#native-artifacts).
 
 ### Build locally
 
@@ -187,7 +187,7 @@ after preparing the native toolchain and dependencies described in
 
 ```bash
 # Linux/macOS, using the environment created above:
-NOCA_BUILD_VENV="$PWD/.venv" ./scripts/build_executables.sh
+OCA_BUILD_VENV="$PWD/.venv" ./scripts/build_executables.sh
 ```
 
 ```batch
@@ -209,7 +209,7 @@ Run from the extracted package directory with credentials configured:
 
 ```bash
 # Linux: privileged prerequisite installation, then launch as the desktop user.
-sudo -E ./noca-host-setup.sh
+sudo -E ./oca-host-setup.sh
 ./run_executables.sh
 ```
 
@@ -351,17 +351,17 @@ Restart loses retained observations, browser sessions, operation records, and
 idempotency results; clients must obtain fresh identifiers and inspect uncertain
 effects before retrying actions.
 
-## Optional NOCA CLI integration
+## Optional OCA CLI integration
 
 The Go CLI can download signed packages, provision TLS/authentication, register a target, and connect an agent sandbox to the services:
 
 ```bash
-noca vm add local --name workstation
-noca vm services status workstation
-noca sandbox link my-sandbox workstation
+oca vm add local --name workstation
+oca vm services status workstation
+oca sandbox link my-sandbox workstation
 ```
 
-Use `noca vm add` for an SSH-accessible target. Registration and sandbox linking are orchestration features; direct HTTP clients do not need them. The [deployment guide](docs/deployment.md#secure-linux-package-compatibility) describes the secure Linux installer compatibility boundary.
+Use `oca vm add` for an SSH-accessible target. Registration and sandbox linking are orchestration features; direct HTTP clients do not need them. The [deployment guide](docs/deployment.md#secure-linux-package-compatibility) describes the secure Linux installer compatibility boundary.
 
 ## Observe before computer input
 

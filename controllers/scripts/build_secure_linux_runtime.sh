@@ -3,10 +3,10 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BUILD_ROOT="${NOCA_NATIVE_BUILD_ROOT:-/tmp/noca-native-build}"
-PREFIX="${NOCA_NATIVE_PREFIX:-/opt/noca-native}"
-JOBS="${NOCA_BUILD_JOBS:-$(nproc)}"
-BOOTSTRAP_PYTHON="${NOCA_BOOTSTRAP_PYTHON:-/opt/python/cp311-cp311/bin/python}"
+BUILD_ROOT="${OCA_NATIVE_BUILD_ROOT:-/tmp/oca-native-build}"
+PREFIX="${OCA_NATIVE_PREFIX:-/opt/oca-native}"
+JOBS="${OCA_BUILD_JOBS:-$(nproc)}"
+BOOTSTRAP_PYTHON="${OCA_BOOTSTRAP_PYTHON:-/opt/python/cp311-cp311/bin/python}"
 BUILD_LOG="$REPO_ROOT/build/logs/linux-native-build.log"
 mkdir -p "$(dirname "$BUILD_LOG")"
 # Keep verbose compiler/install output out of the CI job trace.
@@ -73,7 +73,7 @@ cmake -S expat -B secure-build -DCMAKE_BUILD_TYPE=Release \
 cmake --build secure-build --parallel "$JOBS"
 ctest --test-dir secure-build --output-on-failure
 cmake --install secure-build
-NOCA_NATIVE_PREFIX="$PREFIX" "$BOOTSTRAP_PYTHON" \
+OCA_NATIVE_PREFIX="$PREFIX" "$BOOTSTRAP_PYTHON" \
     -m unittest discover -s "$REPO_ROOT/tests" -p test_build_security.py -k NativeExpatTests -v
 
 unpack openssl
@@ -111,7 +111,7 @@ unpack fontconfig
 "$MESON" test -C secure-build --print-errorlogs \
     test_name_parse test_family_matching test_bz89617 test_bz106618
 "$MESON" install -C secure-build
-NOCA_NATIVE_PREFIX="$PREFIX" "$BOOTSTRAP_PYTHON" \
+OCA_NATIVE_PREFIX="$PREFIX" "$BOOTSTRAP_PYTHON" \
     -m unittest discover -s "$REPO_ROOT/tests" -p test_build_security.py -k NativeFontconfigTests -v
 
 unpack libxml2
@@ -139,12 +139,12 @@ unpack util-linux
     --disable-nls --without-python --without-systemd
 make -j"$JOBS"
 make install
-NOCA_NATIVE_PREFIX="$PREFIX" "${NOCA_BOOTSTRAP_PYTHON:-/opt/python/cp311-cp311/bin/python}" \
+OCA_NATIVE_PREFIX="$PREFIX" "${OCA_BOOTSTRAP_PYTHON:-/opt/python/cp311-cp311/bin/python}" \
     -m unittest discover -s "$REPO_ROOT/tests" -p test_build_security.py -k NativeBlockidTests -v
 
 unpack python
 python_options=()
-if [ "${NOCA_PYTHON_OPTIMIZATIONS:-1}" = 1 ]; then
+if [ "${OCA_PYTHON_OPTIMIZATIONS:-1}" = 1 ]; then
     python_options+=(--enable-optimizations)
 fi
 ./configure --enable-shared "${python_options[@]}" --prefix=/usr/local \
@@ -153,7 +153,7 @@ make -j"$JOBS"
 make altinstall
 # Native libraries use build rpaths and the application's explicit environment.
 # Do not redirect system tools such as dnf to these private library versions.
-rm -f /etc/ld.so.conf.d/noca-native.conf
+rm -f /etc/ld.so.conf.d/oca-native.conf
 echo /usr/local/lib > /etc/ld.so.conf.d/python311.conf
 ldconfig
 ln -sf /usr/local/bin/python3.11 /usr/local/bin/python3

@@ -101,7 +101,7 @@ class WindowsSourceBuildTests(unittest.TestCase):
                     with self.subTest(spec=relative, platform=platform), \
                             patch.object(sys, 'platform', platform), \
                             patch.object(sys, 'path', list(sys.path)), \
-                            patch.dict(os.environ, NOCA_NATIVE_PREFIX=str(root / 'native')):
+                            patch.dict(os.environ, OCA_NATIVE_PREFIX=str(root / 'native')):
                         namespace = dict(os=os, sys=sys, Path=Path, SPECPATH=str(spec.parent),
                                          repo_root=ROOT, native_binaries=[], node_executables=[])
                         exec(compile(ast.Module(body=setup, type_ignores=[]), str(spec), 'exec'), namespace)
@@ -346,7 +346,7 @@ class WindowsSourceBuildTests(unittest.TestCase):
             zlib_dll.write_bytes(b'patched shared zlib')
             evidence['dlls'] = {'zlib1.dll': hashlib.sha256(zlib_dll.read_bytes()).hexdigest()}
             (prefix / 'build-evidence.json').write_text(json.dumps(evidence))
-            with patch.dict(os.environ, NOCA_NATIVE_PREFIX=str(prefix)), \
+            with patch.dict(os.environ, OCA_NATIVE_PREFIX=str(prefix)), \
                     patch.object(security, 'find_spec', return_value=SimpleNamespace(origin=str(extension))):
                 self.assertEqual(security.verify_windows_patch_evidence({}), evidence)
                 zlib_dll.write_bytes(b'old shared zlib')

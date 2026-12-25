@@ -120,7 +120,7 @@ The config singleton reads TOML and supported environment overrides once.
 `_ensure_browser()` then builds the actual browser profile. These are distinct
 steps: a parsed setting is not necessarily passed to browser-use.
 
-Default profile storage is under `NOCA_BROWSER_ROOT/profile/default`, and the
+Default profile storage is under `OCA_BROWSER_ROOT/profile/default`, and the
 default downloads folder is beneath that profile. Effective config overrides
 include executable, CDP/WSS connection, headless/security flags, download path,
 and extra Chromium arguments. Session arguments are appended. `extra_chromium_args`
@@ -155,7 +155,7 @@ the process-global Chromium-start lock and probes again before launching recover
 then `launch-persistent-chromium.sh` under the executable/source working root or
 its browser subdirectory. Recovery starts that launcher in a new process session,
 passes debug address/port arguments, restores the host child environment, and
-writes `chromium-recovery.log` beneath `NOCA_LOG_DIR` or the default logs root.
+writes `chromium-recovery.log` beneath `OCA_LOG_DIR` or the default logs root.
 It polls readiness up to 30 times with one-second sleeps. This is a local recovery
 attempt, not a remote Chromium orchestration protocol for arbitrary CDP hosts.
 

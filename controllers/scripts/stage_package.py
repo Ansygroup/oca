@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LEGAL = re.compile(r"^(license|licence|copying|copyright|notice|authors|patents)([._-].*)?$", re.I)
 BINARIES = ("browser_controller", "computer_controller", "terminal_controller")
 HELPERS = {
-    "linux": ("run_executables.sh", "noca-host-setup.sh", "browser_controller/launch-persistent-chromium.sh", "credential-contract.json"),
-    "windows": ("run_executables.bat", "install-noca-chromium.ps1"),
+    "linux": ("run_executables.sh", "oca-host-setup.sh", "browser_controller/launch-persistent-chromium.sh", "credential-contract.json"),
+    "windows": ("run_executables.bat", "install-oca-chromium.ps1"),
     "macos": ("run_executables.sh", "run_macos.sh"),
 }
 # These PyPI releases omit the license text from their distributions. The
@@ -41,7 +41,7 @@ WINDOWS_LIBLZMA_VERSION = "5.8.4"
 def collect_notices(output, platform=None):
     entries = []
     records = {}
-    text = ["NOCA controllers third-party attribution\n",
+    text = ["OCA controllers third-party attribution\n",
             "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\n",
             "Scope: available dependency notices and selected verified native notices.\n",
             "Review incorporated components, native libraries and source delivery before release.\n\n"]

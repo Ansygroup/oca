@@ -60,7 +60,7 @@ class ScreenshotStore:
         if self._root is None:
             if self._configured_root is None:
                 self._root = Path(
-                    tempfile.mkdtemp(prefix="noca-retained-screenshots-")
+                    tempfile.mkdtemp(prefix="oca-retained-screenshots-")
                 )
             else:
                 self._configured_root.mkdir(parents=True, exist_ok=True)
@@ -166,7 +166,7 @@ atexit.register(shutdown_screenshot_store)
 
 def take_screenshot_linux():
     """Take a screenshot on Linux using multiple fallback methods."""
-    descriptor, temp_file = tempfile.mkstemp(prefix="noca-screenshot-", suffix=".png")
+    descriptor, temp_file = tempfile.mkstemp(prefix="oca-screenshot-", suffix=".png")
     os.close(descriptor)
     os.remove(temp_file)
 

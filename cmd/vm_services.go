@@ -19,7 +19,7 @@ import (
 
 var vmServicesCmd = &cobra.Command{
 	Use:   "services",
-	Short: "Inspect and control the NOCA service bundle on a VM",
+	Short: "Inspect and control the OCA service bundle on a VM",
 }
 
 var vmServicesStatusCmd = &cobra.Command{
@@ -36,7 +36,7 @@ var vmServicesStatusCmd = &cobra.Command{
 
 var vmServicesStartCmd = &cobra.Command{
 	Use:   "start <name>",
-	Short: "Start the active NOCA service bundle without rotating credentials",
+	Short: "Start the active OCA service bundle without rotating credentials",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx, stop := vmServiceContext(cmd)
@@ -48,7 +48,7 @@ var vmServicesStartCmd = &cobra.Command{
 
 var vmServicesStopCmd = &cobra.Command{
 	Use:   "stop <name>",
-	Short: "Stop only service processes owned by the active NOCA package",
+	Short: "Stop only service processes owned by the active OCA package",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx, stop := vmServiceContext(cmd)

@@ -28,8 +28,8 @@ builder, provide the real artifact and build identity:
 
 ```sh
 python scripts/service_package_manifest.py create \
-  --artifact noca-controllers-linux-x86_64-v1.2.3.tar.gz \
-  --output noca-controllers-linux-x86_64-v1.2.3.tar.gz.manifest.json \
+  --artifact oca-controllers-linux-x86_64-v1.2.3.tar.gz \
+  --output oca-controllers-linux-x86_64-v1.2.3.tar.gz.manifest.json \
   --private-key /secure/path/service-package-private.pem \
   --version 1.2.3 --platform linux --architecture x86_64 \
   --media-type application/gzip --build-system github-actions \
@@ -41,8 +41,8 @@ python scripts/service_package_manifest.py create \
   --job-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
 python scripts/service_package_manifest.py verify \
-  --artifact noca-controllers-linux-x86_64-v1.2.3.tar.gz \
-  --manifest noca-controllers-linux-x86_64-v1.2.3.tar.gz.manifest.json \
+  --artifact oca-controllers-linux-x86_64-v1.2.3.tar.gz \
+  --manifest oca-controllers-linux-x86_64-v1.2.3.tar.gz.manifest.json \
   --public-key /trusted/path/service-package-public.pem
 ```
 
@@ -55,9 +55,9 @@ and `services-v<version>` for the matching artifact version.
 
 Use CLI `v<version>` or controller-only `services-v<version>` GitHub Release tags
 and use these package names:
-`noca-controllers-linux-{x86_64,arm64}-v<version>.tar.gz`,
-`noca-controllers-windows-v<version>.zip`, and
-`noca-controllers-macos-arm64-v<version>.tar.gz`.
+`oca-controllers-linux-{x86_64,arm64}-v<version>.tar.gz`,
+`oca-controllers-windows-v<version>.zip`, and
+`oca-controllers-macos-arm64-v<version>.tar.gz`.
 Each archive has its own `<archive>.manifest.json` sidecar. Complete native
 qualification, notice/source/relinking review, and release approval before signing.
 

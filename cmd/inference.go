@@ -42,12 +42,12 @@ const (
 
 var routerCmd = &cobra.Command{
 	Use:   "router",
-	Short: "Manage the NOCA Model Router",
+	Short: "Manage the OCA Model Router",
 }
 
 var routerStartCmd = &cobra.Command{
 	Use:   "start",
-	Short: "Start the NOCA Model Router",
+	Short: "Start the OCA Model Router",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		fg, _ := cmd.Flags().GetBool("foreground")
 		cfgPath := config.RouterConfigPath()
@@ -73,7 +73,7 @@ var routerStartCmd = &cobra.Command{
 
 var routerStopCmd = &cobra.Command{
 	Use:   "stop",
-	Short: "Stop the NOCA Model Router",
+	Short: "Stop the OCA Model Router",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		cfgPath := config.RouterConfigPath()
 		sup, err := newSupervisor(cfgPath)
@@ -757,7 +757,7 @@ func newSupervisor(cfgPath string) (*router.Supervisor, error) {
 }
 
 func init() {
-	routerRouteAddCmd.Flags().String("alias", "", "Model alias (e.g. noca/planning)")
+	routerRouteAddCmd.Flags().String("alias", "", "Model alias (e.g. oca/planning)")
 	routerRouteAddCmd.Flags().String("provider", "", "Upstream provider name")
 	routerRouteAddCmd.Flags().String("model", "", "Upstream model ID")
 	routerRouteAddCmd.Flags().String("capability", router.CapabilityChat, "Route capability (chat|parser)")

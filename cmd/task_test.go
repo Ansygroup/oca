@@ -58,7 +58,7 @@ func installTaskSandboxRecord(t *testing.T, record sandbox.Record) {
 }
 
 func managedTaskArgs(args ...string) []string {
-	return append([]string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default"}, args...)
+	return append([]string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default"}, args...)
 }
 
 func TestCodexExplicitApprovalFlagRejectedBeforeLinkOrExecution(t *testing.T) {
@@ -208,7 +208,7 @@ func TestTaskStartUsesCanonicalRunsDirOverStaleMetadata(t *testing.T) {
 	}
 
 	got := strings.Join(fakeRuntime.argsHistory[2], " ")
-	if !strings.Contains(got, "'--state-dir' '/app/.noca_runs'") {
+	if !strings.Contains(got, "'--state-dir' '/app/.oca_runs'") {
 		t.Fatalf("args = %q", got)
 	}
 	if strings.Contains(got, "/tmp/old-runs") {
@@ -219,8 +219,8 @@ func TestTaskStartUsesCanonicalRunsDirOverStaleMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetSandbox() error = %v", err)
 	}
-	if record.ActiveTaskRunsDir != "/app/.noca_runs" {
-		t.Fatalf("ActiveTaskRunsDir = %q, want %q", record.ActiveTaskRunsDir, "/app/.noca_runs")
+	if record.ActiveTaskRunsDir != "/app/.oca_runs" {
+		t.Fatalf("ActiveTaskRunsDir = %q, want %q", record.ActiveTaskRunsDir, "/app/.oca_runs")
 	}
 }
 
@@ -369,7 +369,7 @@ func TestTaskInjectPrintsInjected(t *testing.T) {
 	}
 
 	got := strings.Join(fakeRuntime.args, " ")
-	if !strings.Contains(got, "python3 /app/run_with_harness.py --config /app/config/config.toml --state-dir /app/.noca_runs replan --task-id task-1 --message Use Browser 1 for docs") {
+	if !strings.Contains(got, "python3 /app/run_with_harness.py --config /app/config/config.toml --state-dir /app/.oca_runs replan --task-id task-1 --message Use Browser 1 for docs") {
 		t.Fatalf("args = %q", got)
 	}
 	if got := stdout.String(); got != "Injected\n" {
@@ -398,7 +398,7 @@ func TestTaskRespondPrintsResponded(t *testing.T) {
 	}
 
 	got := strings.Join(fakeRuntime.args, " ")
-	if !strings.Contains(got, "python3 /app/run_with_harness.py --config /app/config/config.toml --state-dir /app/.noca_runs respond --task-id task-1 --request-id req-1 --answer Use the overview page") {
+	if !strings.Contains(got, "python3 /app/run_with_harness.py --config /app/config/config.toml --state-dir /app/.oca_runs respond --task-id task-1 --request-id req-1 --answer Use the overview page") {
 		t.Fatalf("args = %q", got)
 	}
 	if got := stdout.String(); got != "Responded\n" {
@@ -434,7 +434,7 @@ func TestTaskStatusPrintsHarnessJSON(t *testing.T) {
 	if !strings.Contains(stdout.String(), `"state": "running"`) {
 		t.Fatalf("stdout = %q", stdout.String())
 	}
-	wantPrefix := []string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default"}
+	wantPrefix := []string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "default"}
 	if len(fakeRuntime.args) < len(wantPrefix) || strings.Join(fakeRuntime.args[:len(wantPrefix)], "\x00") != strings.Join(wantPrefix, "\x00") {
 		t.Fatalf("legacy task record used an unscoped runtime: %#v", fakeRuntime.args)
 	}
@@ -452,7 +452,7 @@ func TestTaskListUsesRecordedGatewayAndWorkspace(t *testing.T) {
 	installTaskSandboxRecord(t, sandbox.Record{AgentRuntime: sandboxpkg.RuntimeCodex,
 		ID:              "sbx_scoped",
 		Mode:            "managed",
-		GatewayName:     "noca-test",
+		GatewayName:     "oca-test",
 		GatewayEndpoint: "https://127.0.0.1:8080",
 		Workspace:       "default",
 	})
@@ -470,7 +470,7 @@ func TestTaskListUsesRecordedGatewayAndWorkspace(t *testing.T) {
 		t.Fatalf("RunE() error = %v", err)
 	}
 	wantPrefix := []string{
-		"--gateway", "noca-test",
+		"--gateway", "oca-test",
 		"--gateway-endpoint", "https://127.0.0.1:8080",
 		"--workspace", "default",
 		"sandbox", "exec", "-n", "sbx_scoped",
@@ -485,7 +485,7 @@ func TestTaskClientRejectsIncompleteGatewayBinding(t *testing.T) {
 	installTaskSandboxRecord(t, sandbox.Record{AgentRuntime: sandboxpkg.RuntimeCodex,
 		ID:          "sbx_incomplete",
 		Mode:        "managed",
-		GatewayName: "noca-owned",
+		GatewayName: "oca-owned",
 	})
 	oldResolver := resolveGatewayRuntime
 	defer func() { resolveGatewayRuntime = oldResolver }()
@@ -555,8 +555,8 @@ func TestTaskSendInvokesAgentLiteRequestWithDirectServiceFlags(t *testing.T) {
 
 	wantArgs := managedTaskArgs(
 		"sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "90", "--",
-		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native",
-		"python3", "-m", "noca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", "/app/.noca_runs", "lite-request",
+		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native",
+		"python3", "-m", "oca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", "/app/.oca_runs", "lite-request",
 		"--service", "browser",
 		"--method", "POST",
 		"--path", "/navigation/go_to_url",
@@ -711,8 +711,8 @@ func TestTaskViewInvokesAgentLiteScreenshotRequest(t *testing.T) {
 
 	wantArgs := managedTaskArgs(
 		"sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "90", "--",
-		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native",
-		"python3", "-m", "noca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", "/app/.noca_runs", "lite-view",
+		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native",
+		"python3", "-m", "oca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", "/app/.oca_runs", "lite-view",
 	)
 	if strings.Join(fakeRuntime.args, "\x00") != strings.Join(wantArgs, "\x00") {
 		t.Fatalf("args = %#v, want %#v", fakeRuntime.args, wantArgs)
@@ -832,8 +832,8 @@ func TestTaskSessionStartInvokesAgentLiteStart(t *testing.T) {
 
 	wantArgs := managedTaskArgs(
 		"sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "30", "--",
-		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native",
-		"python3", "-m", "noca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", "/app/.noca_runs", "lite-start",
+		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native",
+		"python3", "-m", "oca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", "/app/.oca_runs", "lite-start",
 		"--session-id", "smoke-lite-1",
 	)
 	if strings.Join(fakeRuntime.args, "\x00") != strings.Join(wantArgs, "\x00") {
@@ -871,8 +871,8 @@ func TestTaskSessionStartPassesForceToAgentLiteStart(t *testing.T) {
 
 	wantArgs := managedTaskArgs(
 		"sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "30", "--",
-		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native",
-		"python3", "-m", "noca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", "/app/.noca_runs", "lite-start",
+		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native",
+		"python3", "-m", "oca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", "/app/.oca_runs", "lite-start",
 		"--session-id", "new",
 		"--force",
 	)
@@ -909,8 +909,8 @@ func TestTaskSessionTerminateInvokesAgentLiteTerminateWithDefaults(t *testing.T)
 
 	wantArgs := managedTaskArgs(
 		"sandbox", "exec", "-n", "sbx_lite", "--no-tty", "--timeout", "30", "--",
-		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "noca-native",
-		"python3", "-m", "noca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", "/app/.noca_runs", "lite-terminate",
+		"sh", "-c", "set -eu; if [ -f /app/runtime.env ]; then set -a; . /app/runtime.env; set +a; fi; exec \"$@\"", "oca-native",
+		"python3", "-m", "oca_agent", "--config", "/app/config/config.toml", "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", "/app/.oca_runs", "lite-terminate",
 		"--status", "succeeded",
 	)
 	if strings.Join(fakeRuntime.args, "\x00") != strings.Join(wantArgs, "\x00") {
@@ -969,7 +969,7 @@ func TestNativeLiteSandboxUsesAgentLiteCommands(t *testing.T) {
 		t.Fatalf("RunE() error = %v", err)
 	}
 	args := strings.Join(fakeRuntime.args, " ")
-	if !strings.Contains(args, "--timeout 150 --") || !strings.Contains(args, `python3 -m noca_agent`) ||
+	if !strings.Contains(args, "--timeout 150 --") || !strings.Contains(args, `python3 -m oca_agent`) ||
 		!strings.HasSuffix(args, `lite-request --service terminal --method POST --path /command/execute --json {"command":"ls"} --timeout 120`) {
 		t.Fatalf("args = %s", args)
 	}
@@ -1227,7 +1227,7 @@ func TestTaskPlanShowHelpMentionsExactOneSelectorRule(t *testing.T) {
 
 func TestLoginReturnsNotImplemented(t *testing.T) {
 	err := loginCmd.RunE(loginCmd, nil)
-	if err == nil || !strings.Contains(err.Error(), "noca login: not implemented") {
+	if err == nil || !strings.Contains(err.Error(), "oca login: not implemented") {
 		t.Fatalf("error = %v", err)
 	}
 }
@@ -1259,31 +1259,31 @@ func TestAgentSkillInstallWritesSelectedSkill(t *testing.T) {
 	if !strings.Contains(stdout.String(), "Installed Codex Skill") {
 		t.Fatalf("stdout = %q, want Installed Codex Skill", stdout.String())
 	}
-	if _, err := os.Stat(filepath.Join(home, ".codex", "skills", "noca-cli", "SKILL.md")); err != nil {
+	if _, err := os.Stat(filepath.Join(home, ".codex", "skills", "oca-cli", "SKILL.md")); err != nil {
 		t.Fatalf("expected Codex skill to be installed: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(home, ".claude", "skills", "noca-cli")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(home, ".claude", "skills", "oca-cli")); !os.IsNotExist(err) {
 		t.Fatalf("Claude skill should not be installed for --agent codex, stat error = %v", err)
 	}
 }
 
 func TestLogoutReturnsNotImplemented(t *testing.T) {
 	err := logoutCmd.RunE(logoutCmd, nil)
-	if err == nil || !strings.Contains(err.Error(), "noca logout: not implemented") {
+	if err == nil || !strings.Contains(err.Error(), "oca logout: not implemented") {
 		t.Fatalf("error = %v", err)
 	}
 }
 
 func TestStatusReturnsNotImplemented(t *testing.T) {
 	err := statusCmd.RunE(statusCmd, nil)
-	if err == nil || !strings.Contains(err.Error(), "noca status: not implemented") {
+	if err == nil || !strings.Contains(err.Error(), "oca status: not implemented") {
 		t.Fatalf("error = %v", err)
 	}
 }
 
 func TestUpgradeReturnsNotImplemented(t *testing.T) {
 	err := upgradeCmd.RunE(upgradeCmd, nil)
-	if err == nil || !strings.Contains(err.Error(), "noca upgrade: not implemented") {
+	if err == nil || !strings.Contains(err.Error(), "oca upgrade: not implemented") {
 		t.Fatalf("error = %v", err)
 	}
 }

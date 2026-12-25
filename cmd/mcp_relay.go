@@ -106,7 +106,7 @@ func mcpRelaySSHConfig(value string) (string, string, func(), error) {
 	if len(fields) < 2 || fields[0] != "Host" || strings.ContainsAny(fields[1], "*?!") {
 		return "", "", nil, fmt.Errorf("invalid managed sandbox SSH configuration")
 	}
-	directory, err := os.MkdirTemp("", "noca-mcp-relay-*")
+	directory, err := os.MkdirTemp("", "oca-mcp-relay-*")
 	if err != nil {
 		return "", "", nil, err
 	}

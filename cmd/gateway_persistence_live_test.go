@@ -27,11 +27,11 @@ import (
 // upstream orphan grace period, and destroys only its temporary-HOME gateway.
 // Run it with:
 //
-//	NOCA_LIVE_PERSISTENCE_CANARY=1 AWS_ENV=1 \
+//	OCA_LIVE_PERSISTENCE_CANARY=1 AWS_ENV=1 \
 //	  go test -tags live ./cmd -run TestLiveGatewayRestartPreservesSandbox -v -timeout 12m
 func TestLiveGatewayRestartPreservesSandbox(t *testing.T) {
-	if os.Getenv("NOCA_LIVE_PERSISTENCE_CANARY") != "1" {
-		t.Skip("set NOCA_LIVE_PERSISTENCE_CANARY=1 to run the destructive isolated Docker canary")
+	if os.Getenv("OCA_LIVE_PERSISTENCE_CANARY") != "1" {
+		t.Skip("set OCA_LIVE_PERSISTENCE_CANARY=1 to run the destructive isolated Docker canary")
 	}
 	if strings.TrimSpace(os.Getenv("DOCKER_HOST")) == "" {
 		t.Fatal("DOCKER_HOST must be an absolute Unix endpoint")
@@ -43,8 +43,8 @@ func TestLiveGatewayRestartPreservesSandbox(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("AWS_ENV", "1")
 
-	if out, err := dockerCanaryCommand(ctx, "image", "inspect", "noca-agent:latest"); err != nil {
-		t.Fatalf("pre-pull noca-agent:latest before running the canary: %v: %s", err, out)
+	if out, err := dockerCanaryCommand(ctx, "image", "inspect", "oca-agent:latest"); err != nil {
+		t.Fatalf("pre-pull oca-agent:latest before running the canary: %v: %s", err, out)
 	}
 	if err := runGatewayStart(ctx, &bytes.Buffer{}); err != nil {
 		t.Fatal(err)

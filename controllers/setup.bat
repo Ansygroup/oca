@@ -1,11 +1,11 @@
 @echo off
 setlocal EnableDelayedExpansion
 
-rem NOCA Controllers Setup Script
+rem OCA Controllers Setup Script
 rem This script installs all requirements for browser_controller, computer_controller, and terminal_controller services
 
 echo ======================================
-echo NOCA Controllers Setup Script
+echo OCA Controllers Setup Script
 echo ======================================
 echo.
 
@@ -23,7 +23,7 @@ if not exist "terminal_controller" set "MISSING_DIRS=1"
 
 if defined MISSING_DIRS (
     echo ERROR: Service directories not found!
-    echo Make sure you're running this from the noca-services directory
+    echo Make sure you're running this from the oca-services directory
     exit /b 1
 )
 

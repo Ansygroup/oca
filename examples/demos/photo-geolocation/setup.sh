@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Prepare a NOCA VM for the photo geolocation demo: put the photo on the
+# Prepare a OCA VM for the photo geolocation demo: put the photo on the
 # Desktop and remove any answer left by an earlier run.
 #
 #   ./setup.sh <vm-name>

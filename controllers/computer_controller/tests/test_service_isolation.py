@@ -320,11 +320,11 @@ class ArtifactVerifierTests(unittest.TestCase):
         self.assertIsNot(launch["stdout"], verify_artifact.subprocess.PIPE)
         self.assertEqual(launch["stderr"], verify_artifact.subprocess.STDOUT)
         self.assertEqual(
-            launch["env"]["NOCA_SERVICE_TLS_CERT_FILE"],
+            launch["env"]["OCA_SERVICE_TLS_CERT_FILE"],
             str(Path("synthetic-cert.pem").resolve()),
         )
         self.assertEqual(
-            launch["env"]["NOCA_SERVICE_TLS_KEY_FILE"],
+            launch["env"]["OCA_SERVICE_TLS_KEY_FILE"],
             str(Path("synthetic-key.pem").resolve()),
         )
         request = urlopen.call_args.args[0]
@@ -375,8 +375,8 @@ class ProductionSurfaceTests(unittest.TestCase):
         self.environment = mock.patch.dict(
             os.environ,
             {
-                "NOCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
-                "NOCA_SERVICE_AUTH_PUBLIC_DOCS": "true",
+                "OCA_SERVICE_AUTH_TOKEN_FILE": str(token_file),
+                "OCA_SERVICE_AUTH_PUBLIC_DOCS": "true",
             },
             clear=False,
         )
@@ -453,7 +453,7 @@ class ProductionSurfaceTests(unittest.TestCase):
         with (
             mock.patch.dict(
                 os.environ,
-                {"NOCA_SERVICE_AUTH_TOKEN_FILE": ""},
+                {"OCA_SERVICE_AUTH_TOKEN_FILE": ""},
                 clear=False,
             ),
             TestClient(app) as client,
@@ -725,7 +725,7 @@ class ProductionSurfaceTests(unittest.TestCase):
             self.assertFalse(artifact_root.is_symlink())
             self.assertTrue(
                 artifact_root.name.startswith(
-                    "noca-computer-interaction-artifacts-"
+                    "oca-computer-interaction-artifacts-"
                 )
             )
             if os.name == "posix":

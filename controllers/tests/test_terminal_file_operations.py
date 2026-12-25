@@ -131,8 +131,8 @@ class TerminalCommandStatusTests(unittest.TestCase):
             cases = [
                 ('Write-Host -NoNewline "café ✓"' if windows else "printf 'café ✓'", 'café ✓'),
                 ('Write-Output "one"; Write-Output ""; Write-Output "two"' if windows else "printf 'one\\n\\ntwo\\n'", 'one\n\ntwo'),
-                ('$noca_test_value = "kept"' if windows else 'noca_test_value=kept', ''),
-                ('Write-Output $noca_test_value' if windows else 'printf "$noca_test_value"', 'kept'),
+                ('$oca_test_value = "kept"' if windows else 'oca_test_value=kept', ''),
+                ('Write-Output $oca_test_value' if windows else 'printf "$oca_test_value"', 'kept'),
                 ('Write-Output recovered' if windows else 'echo recovered', 'recovered'),
             ]
             try:
@@ -197,7 +197,7 @@ class TerminalCommandStatusTests(unittest.TestCase):
                     result = await service.run_command('Write-Output "café ✓"', timeout=command_timeout)
                     self.assertTrue(result.success, result)
                     self.assertEqual(result.output, 'café ✓', result)
-                    result = await service.run_command('Get-Item C:\\nonexistent-noca-unit-file', timeout=command_timeout)
+                    result = await service.run_command('Get-Item C:\\nonexistent-oca-unit-file', timeout=command_timeout)
                     self.assertFalse(result.success, result)
                     self.assertEqual(result.error, 'Command exited with status 1', result)
             finally:

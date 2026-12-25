@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Prepare a NOCA VM for the dashboard GIF demo: serve the sample dashboard
+# Prepare a OCA VM for the dashboard GIF demo: serve the sample dashboard
 # inside the VM at http://localhost:4000.
 # Run ./fetch-inputs.sh first.
 #

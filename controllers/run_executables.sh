@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# NOCA Controllers Executable Runner
+# OCA Controllers Executable Runner
 set -e
 
 if [[ "$(uname -s)" == Darwin ]]; then
@@ -8,7 +8,7 @@ if [[ "$(uname -s)" == Darwin ]]; then
 fi
 
 echo "======================================"
-echo "NOCA Controllers Executable Runner"
+echo "OCA Controllers Executable Runner"
 echo "======================================"
 echo ""
 
@@ -73,14 +73,14 @@ for env_file in .env config.env config.env.linux; do
     fi
 done
 
-if [ "${NOCA_SECURE_CREDENTIALS:-0}" = 1 ]; then
+if [ "${OCA_SECURE_CREDENTIALS:-0}" = 1 ]; then
     : "${CREDENTIALS_DIRECTORY:?secure service credentials are missing}"
-    export NOCA_SERVICE_CREDENTIAL_FORMAT=sha256-v1
-    export NOCA_SERVICE_TLS_KEY_FILE="$CREDENTIALS_DIRECTORY/noca-tls-key"
-    test -r "$NOCA_SERVICE_TLS_KEY_FILE" || exit 1
+    export OCA_SERVICE_CREDENTIAL_FORMAT=sha256-v1
+    export OCA_SERVICE_TLS_KEY_FILE="$CREDENTIALS_DIRECTORY/oca-tls-key"
+    test -r "$OCA_SERVICE_TLS_KEY_FILE" || exit 1
 fi
 
-HOST_SETUP_HINT="Run: sudo -E ./noca-host-setup.sh"
+HOST_SETUP_HINT="Run: sudo -E ./oca-host-setup.sh"
 
 find_screenshot_tool() {
     for tool in scrot import xfce4-screenshooter gnome-screenshot maim; do
@@ -352,8 +352,8 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
         exit 1
     fi
 
-    export NOCA_BROWSER_ROOT="${NOCA_BROWSER_ROOT:-$HOME/.noca-browsers}"
-    export BROWSER_USER_DATA_DIR="${BROWSER_USER_DATA_DIR:-$NOCA_BROWSER_ROOT/profile/default}"
+    export OCA_BROWSER_ROOT="${OCA_BROWSER_ROOT:-$HOME/.oca-browsers}"
+    export BROWSER_USER_DATA_DIR="${BROWSER_USER_DATA_DIR:-$OCA_BROWSER_ROOT/profile/default}"
     export BROWSER_CDP_LAUNCHER="$CHROME_LAUNCHER"
 
     mkdir -p "$SCRIPT_DIR/logs"
@@ -435,15 +435,15 @@ echo "✓ Temp directories configured"
 
 # Create logs directory if it doesn't exist
 mkdir -p "$SCRIPT_DIR/logs"
-export NOCA_SERVICE_AUTH_TOKEN_FILE="${NOCA_SERVICE_AUTH_TOKEN_FILE:-$SCRIPT_DIR/service-auth-token}"
-export NOCA_SERVICE_TLS_CERT_FILE="${NOCA_SERVICE_TLS_CERT_FILE:-}"
-export NOCA_SERVICE_TLS_KEY_FILE="${NOCA_SERVICE_TLS_KEY_FILE:-}"
+export OCA_SERVICE_AUTH_TOKEN_FILE="${OCA_SERVICE_AUTH_TOKEN_FILE:-$SCRIPT_DIR/service-auth-token}"
+export OCA_SERVICE_TLS_CERT_FILE="${OCA_SERVICE_TLS_CERT_FILE:-}"
+export OCA_SERVICE_TLS_KEY_FILE="${OCA_SERVICE_TLS_KEY_FILE:-}"
 SERVICE_TLS_SCHEME="https"
-if [ -z "$NOCA_SERVICE_TLS_CERT_FILE" ] || [ -z "$NOCA_SERVICE_TLS_KEY_FILE" ]; then
-    echo "ERROR: NOCA_SERVICE_TLS_CERT_FILE and NOCA_SERVICE_TLS_KEY_FILE are required." >&2
+if [ -z "$OCA_SERVICE_TLS_CERT_FILE" ] || [ -z "$OCA_SERVICE_TLS_KEY_FILE" ]; then
+    echo "ERROR: OCA_SERVICE_TLS_CERT_FILE and OCA_SERVICE_TLS_KEY_FILE are required." >&2
     exit 1
 fi
-START_MODE="${NOCA_EXECUTABLE_START_MODE:-${NOCA_START_MODE:-background}}"
+START_MODE="${OCA_EXECUTABLE_START_MODE:-${OCA_START_MODE:-background}}"
 export COMPUTER_INTERACTION_PORT=8000
 
 echo "Starting services..."
@@ -472,7 +472,7 @@ terminate_pid() {
     kill -KILL "$pid" 2>/dev/null || true
 }
 
-process_matches_noca_service() {
+process_matches_oca_service() {
     local pid=$1
     local executable_path=$2
     local executable_name
@@ -512,10 +512,10 @@ stop_existing_service() {
 
     if command -v lsof >/dev/null 2>&1; then
         for pid in $(lsof -ti :"$port" -sTCP:LISTEN 2>/dev/null || true); do
-            if process_matches_noca_service "$pid" "$executable_path"; then
+            if process_matches_oca_service "$pid" "$executable_path"; then
                 terminate_pid "$pid" "$service_name on port $port"
             else
-                echo "❌ Port $port is already used by a non-NOCA process (PID: $pid)"
+                echo "❌ Port $port is already used by a non-OCA process (PID: $pid)"
                 ps -p "$pid" -o pid=,args= 2>/dev/null || true
                 exit 1
             fi
@@ -535,7 +535,7 @@ start_service() {
 
     if [ "$START_MODE" = "background" ]; then
         echo "Running $service_name in background..."
-        nohup env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" NOCA_SERVICE_AUTH_TOKEN_FILE="$NOCA_SERVICE_AUTH_TOKEN_FILE" "$executable_path" > "$SCRIPT_DIR/logs/${service_key}.log" 2>&1 &
+        nohup env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" OCA_SERVICE_AUTH_TOKEN_FILE="$OCA_SERVICE_AUTH_TOKEN_FILE" "$executable_path" > "$SCRIPT_DIR/logs/${service_key}.log" 2>&1 &
         echo $! > "$SCRIPT_DIR/logs/${service_key}.pid"
         echo "  Started $service_name in background (PID: $(cat "$SCRIPT_DIR/logs/${service_key}.pid"))"
         echo "  Log: $SCRIPT_DIR/logs/${service_key}.log"
@@ -545,11 +545,11 @@ start_service() {
     # Use xterm if available, otherwise run in background
     if command -v xterm &> /dev/null; then
         # Start xterm in background with explicit DISPLAY and XAUTHORITY
-        env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" NOCA_SERVICE_AUTH_TOKEN_FILE="$NOCA_SERVICE_AUTH_TOKEN_FILE" \
+        env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" OCA_SERVICE_AUTH_TOKEN_FILE="$OCA_SERVICE_AUTH_TOKEN_FILE" \
             xterm -title "$service_name" -geometry 120x30 -e env \
             DISPLAY="$DISPLAY" \
             XAUTHORITY="$XAUTHORITY" \
-            NOCA_SERVICE_AUTH_TOKEN_FILE="$NOCA_SERVICE_AUTH_TOKEN_FILE" \
+            OCA_SERVICE_AUTH_TOKEN_FILE="$OCA_SERVICE_AUTH_TOKEN_FILE" \
             "$executable_path" &
         
         # Use xdotool to minimize the window if available
@@ -568,7 +568,7 @@ start_service() {
     else
         # Fallback: run in background without terminal with explicit DISPLAY and XAUTHORITY
         echo "No xterm found, running $service_name in background..."
-        nohup env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" NOCA_SERVICE_AUTH_TOKEN_FILE="$NOCA_SERVICE_AUTH_TOKEN_FILE" "$executable_path" > "$SCRIPT_DIR/logs/${service_key}.log" 2>&1 &
+        nohup env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" OCA_SERVICE_AUTH_TOKEN_FILE="$OCA_SERVICE_AUTH_TOKEN_FILE" "$executable_path" > "$SCRIPT_DIR/logs/${service_key}.log" 2>&1 &
         echo $! > "$SCRIPT_DIR/logs/${service_key}.pid"
     fi
 }

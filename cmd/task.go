@@ -139,7 +139,7 @@ var taskViewCmd = &cobra.Command{
 var taskSendCmd = &cobra.Command{
 	Use:   "send <target> --service <computer|browser|terminal> --method <GET|POST|DELETE> --path <service-path> [--json '<body>'] [--param key=value]... [--timeout <seconds>]",
 	Short: "Send one direct service request in the running Lite session",
-	Long:  "Send one direct service request in the running Lite session. Paths must be routes listed by `noca sandbox tools`. This command does not use --task-id or persisted harness task state.",
+	Long:  "Send one direct service request in the running Lite session. Paths must be routes listed by `oca sandbox tools`. This command does not use --task-id or persisted harness task state.",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runTaskSend(cmd, args[0])
@@ -788,7 +788,7 @@ func ensureLiteSandbox(target string) (sandbox.Record, error) {
 		return sandbox.Record{}, err
 	}
 	if !record.Lite {
-		return sandbox.Record{}, fmt.Errorf("task Lite command requires a Lite sandbox; recreate %s with `noca sandbox create --lite`", target)
+		return sandbox.Record{}, fmt.Errorf("task Lite command requires a Lite sandbox; recreate %s with `oca sandbox create --lite`", target)
 	}
 	return record, nil
 }

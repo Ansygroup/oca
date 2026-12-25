@@ -25,6 +25,6 @@ Generated package metadata must be reviewed before publication. Preserve any
 required LGPL replacement/relinking rights and corresponding source delivery.
 
 Python source and native build recipes are in
-https://github.com/NVIDIA/NOCA/tree/main/controllers . Runtime Chromium is
+https://github.com/NVIDIA/OCA/tree/main/controllers . Runtime Chromium is
 provisioned separately by the host launchers; it is not embedded in the service
 executables. Its external distribution retains its own terms.

@@ -36,13 +36,13 @@ func newVMAddLocalCommand() *cobra.Command {
 			if err := renderVMAddSummary(cmd.OutOrStdout(), record); err != nil {
 				return err
 			}
-			_, err = fmt.Fprintf(cmd.OutOrStdout(), "Manage services with: noca vm services status|start|stop|restart %s\nLink a sandbox with: noca sandbox link <sandbox-name> %s\nThe advertised address is %s; use --host to override automatic address detection.\n", record.DisplayName, record.DisplayName, record.Address)
+			_, err = fmt.Fprintf(cmd.OutOrStdout(), "Manage services with: oca vm services status|start|stop|restart %s\nLink a sandbox with: oca sandbox link <sandbox-name> %s\nThe advertised address is %s; use --host to override automatic address detection.\n", record.DisplayName, record.DisplayName, record.Address)
 			return err
 		},
 	}
 	command.Flags().String("name", "local", "Name for this machine in the VM registry")
 	command.Flags().String("host", "", "Override the automatically detected service address advertised to sandboxes")
-	command.Flags().String(serviceTagFlagName, "", "NOCA service package tag; uses the usual cache/download flow")
+	command.Flags().String(serviceTagFlagName, "", "OCA service package tag; uses the usual cache/download flow")
 	return command
 }
 
@@ -53,7 +53,7 @@ func localVMAddOptions(cmd *cobra.Command) (vm.AddOptions, error) {
 	if name == "" || (cmd.Flags().Changed("host") && host == "") {
 		return vm.AddOptions{}, fmt.Errorf("--name and --host must not be empty")
 	}
-	return vm.AddOptions{Kind: vm.KindLocal, DisplayName: name, Address: host, NOCAServicesVersion: vmServiceVersionFromFlagOrConfig(cmd)}, nil
+	return vm.AddOptions{Kind: vm.KindLocal, DisplayName: name, Address: host, OCAServicesVersion: vmServiceVersionFromFlagOrConfig(cmd)}, nil
 }
 
 func init() { vmAddCmd.AddCommand(newVMAddLocalCommand()) }

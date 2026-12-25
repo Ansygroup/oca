@@ -6,10 +6,10 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BUILD_ROOT="${NOCA_NATIVE_BUILD_ROOT:-$REPO_ROOT/build/macos-native/work}"
-PREFIX="${NOCA_NATIVE_PREFIX:-$REPO_ROOT/build/macos-native/prefix}"
-JOBS="${NOCA_BUILD_JOBS:-$(sysctl -n hw.ncpu)}"
-BOOTSTRAP_PYTHON="${NOCA_BOOTSTRAP_PYTHON:-$(command -v python3)}"
+BUILD_ROOT="${OCA_NATIVE_BUILD_ROOT:-$REPO_ROOT/build/macos-native/work}"
+PREFIX="${OCA_NATIVE_PREFIX:-$REPO_ROOT/build/macos-native/prefix}"
+JOBS="${OCA_BUILD_JOBS:-$(sysctl -n hw.ncpu)}"
+BOOTSTRAP_PYTHON="${OCA_BOOTSTRAP_PYTHON:-$(command -v python3)}"
 BUILD_LOG="$REPO_ROOT/build/logs/macos-native-build.log"
 mkdir -p "$(dirname "$BUILD_LOG")"
 # Keep verbose compiler/install output out of the CI job trace.
@@ -76,7 +76,7 @@ cmake -S expat -B secure-build -DCMAKE_BUILD_TYPE=Release \
 cmake --build secure-build --parallel "$JOBS"
 ctest --test-dir secure-build --output-on-failure
 cmake --install secure-build
-NOCA_NATIVE_PREFIX="$PREFIX" "$BOOTSTRAP_PYTHON" \
+OCA_NATIVE_PREFIX="$PREFIX" "$BOOTSTRAP_PYTHON" \
     -m unittest discover -s "$REPO_ROOT/tests" -p test_build_security.py -k NativeExpatTests -v
 
 unpack openssl
@@ -122,7 +122,7 @@ cmake --install secure-build
 
 unpack python
 python_options=()
-if [ "${NOCA_PYTHON_OPTIMIZATIONS:-1}" = 1 ]; then
+if [ "${OCA_PYTHON_OPTIMIZATIONS:-1}" = 1 ]; then
     python_options+=(--enable-optimizations)
 fi
 # Python 3.11's automatic rpath uses -Wl,-rpath=..., which Apple ld rejects.

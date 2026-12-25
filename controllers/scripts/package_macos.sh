@@ -12,12 +12,12 @@ for name in browser_controller computer_controller terminal_controller; do
     lipo "dist/$name" -verify_arch "$arch"
     codesign --verify --strict "dist/$name"
 done
-build_venv="${NOCA_BUILD_VENV:-venv}"
-if [ -z "${NOCA_BUILD_VENV:-}" ] && [ ! -d "$build_venv" ] && [ -d .venv ]; then build_venv=.venv; fi
-"${NOCA_BUILD_PYTHON:-$build_venv/bin/python}" scripts/stage_package.py \
+build_venv="${OCA_BUILD_VENV:-venv}"
+if [ -z "${OCA_BUILD_VENV:-}" ] && [ ! -d "$build_venv" ] && [ -d .venv ]; then build_venv=.venv; fi
+"${OCA_BUILD_PYTHON:-$build_venv/bin/python}" scripts/stage_package.py \
     --platform macos --output "$package_dir"
-tag="${NOCA_PACKAGE_TAG:-v0.0.0-dev-macos}"
+tag="${OCA_PACKAGE_TAG:-v0.0.0-dev-macos}"
 [[ "$tag" =~ ^v(dev-)?[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9._-]+)?$ ]] || { echo "Invalid package tag: $tag" >&2; exit 1; }
-archive="dist/noca-controllers-macos-$arch-$tag.tar.gz"
+archive="dist/oca-controllers-macos-$arch-$tag.tar.gz"
 COPYFILE_DISABLE=1 tar -czf "$archive" -C "$package_dir" .
 echo "Native macOS package: $archive"

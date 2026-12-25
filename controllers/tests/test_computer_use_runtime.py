@@ -47,7 +47,7 @@ class ShouldHideConsoleTests(unittest.TestCase):
 
 class ResolveLogFileTests(unittest.TestCase):
     def test_uses_logs_directory_in_cwd(self):
-        base_dir = Path("/tmp/noca-services")
+        base_dir = Path("/tmp/oca-services")
         self.assertEqual(
             resolve_log_file(base_dir=base_dir),
             base_dir / "logs" / "computer_use.log",

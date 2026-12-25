@@ -38,7 +38,7 @@ From the repository root:
 cd examples/demos/gimp-color-grade
 ./fetch-inputs.sh
 ./setup.sh <vm-name>
-noca task start demo --task-id gimp-1 --approve-tools --query "$(cat prompt.txt)"
+oca task start demo --task-id gimp-1 --approve-tools --query "$(cat prompt.txt)"
 ```
 
 Expect about 5 minutes. The run does not tell you when it finishes or pauses, so [follow it and answer anything it is waiting for](../README.md#follow-the-run).

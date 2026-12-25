@@ -1,4 +1,4 @@
-"""Environment for programs the packaged NOCA services start on the host."""
+"""Environment for programs the packaged OCA services start on the host."""
 
 from __future__ import annotations
 

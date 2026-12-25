@@ -14,14 +14,14 @@ dnf install -y file gcc gcc-c++ make libffi-devel bash curl git ca-certificates 
     ncurses-devel gdbm-devel xz-devel tk tcl tcl-devel patch cmake perl-core \
     gperf ninja-build freetype-devel
 bash scripts/build_secure_linux_runtime.sh
-export NOCA_NATIVE_PREFIX=/opt/noca-native
+export OCA_NATIVE_PREFIX=/opt/oca-native
 # The native builder runs in a child shell; select its CLI here too so it uses
 # the same OpenSSL build as the libraries selected below.
-export PATH="$NOCA_NATIVE_PREFIX/bin:$PATH"
-export LD_LIBRARY_PATH="/opt/noca-native/lib:/usr/local/lib:${LD_LIBRARY_PATH:-}"
-export PKG_CONFIG_PATH=/opt/noca-native/lib/pkgconfig
-export CPPFLAGS=-I/opt/noca-native/include
-export LDFLAGS="-L/opt/noca-native/lib -Wl,-rpath,/opt/noca-native/lib"
+export PATH="$OCA_NATIVE_PREFIX/bin:$PATH"
+export LD_LIBRARY_PATH="/opt/oca-native/lib:/usr/local/lib:${LD_LIBRARY_PATH:-}"
+export PKG_CONFIG_PATH=/opt/oca-native/lib/pkgconfig
+export CPPFLAGS=-I/opt/oca-native/include
+export LDFLAGS="-L/opt/oca-native/lib -Wl,-rpath,/opt/oca-native/lib"
 export PIP_NO_BINARY=lxml,pillow
 export SKIP_SYSTEM_DEPENDENCIES=1
 export SKIP_PLAYWRIGHT_DEPS=1
@@ -36,5 +36,5 @@ venv/bin/python -m unittest discover -s tests -p 'test*.py' -v
 venv/bin/python -m unittest discover -s computer_controller/tests -p 'test*.py' -v
 venv/bin/python -m computer_controller.scripts.generate_openapi --check
 bash scripts/build_executables.sh
-bash scripts/verify_linux_artifacts.sh dist "${NOCA_BUILD_ARCH:?Select x86_64 or arm64}"
+bash scripts/verify_linux_artifacts.sh dist "${OCA_BUILD_ARCH:?Select x86_64 or arm64}"
 venv/bin/python scripts/stage_package.py --platform linux --output artifacts-linux

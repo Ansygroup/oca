@@ -1,6 +1,6 @@
 # Controllers repository migration
 
-The services source was imported from `nemocua-services`, branch `main-ax`,
+The services source was imported from `oca-services`, branch `main-ax`,
 commit `207603560390a17e18597ca8d32ab836ab57c7d2`, fetched on 2026-11-04.
 `IMPORT.json` records the original SHA-256 hashes for the imported files that
 remain in the monorepo. The original repository, branch, and local edits were
@@ -66,8 +66,8 @@ sidecars. The baseline generator accounts for the `controllers/` Git prefix.
 Native executables use the three controller package names, with `.exe` on
 Windows. CLI lifecycle checks resolve executable names within the verified stage.
 Ownership and foreign-listener checks still apply. Archives use
-`noca-controllers-<platform>-v<version>` and require the matching signed
-manifest. Older `nemocua-services-*` archives are not selected. Release tags,
+`oca-controllers-<platform>-v<version>` and require the matching signed
+manifest. Older `oca-services-*` archives are not selected. Release tags,
 transport manifest keys, authentication settings, ports, and HTTP APIs stay compatible.
 Tests use fake
 platform adapters to check contract behavior. Local HTTPS checks also verify
@@ -138,9 +138,9 @@ For a build before merging, use the
 Create the `build-controllers` repository label once, then add it to the PR:
 
 ```sh
-gh label create build-controllers --repo NVIDIA/NOCA \
+gh label create build-controllers --repo NVIDIA/OCA \
   --description "Build controller packages for all four platforms" --color 1D76DB
-gh pr edit <PR-number> --repo NVIDIA/NOCA --add-label build-controllers
+gh pr edit <PR-number> --repo NVIDIA/OCA --add-label build-controllers
 ```
 
 The label starts all four native builds against the PR merge commit. New commits

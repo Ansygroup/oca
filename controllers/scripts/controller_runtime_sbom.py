@@ -260,7 +260,7 @@ def generate(archive, dist, work, output, tag):
         "documentNamespace": f"https://example.invalid/oca-private/spdx/controllers/{uuid4()}",
         "creationInfo": {
             "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "creators": ["Tool: NOCA-Controller-SBOM"],
+            "creators": ["Tool: OCA-Controller-SBOM"],
         },
         "comment": "Generated from the packaged executables and their PyInstaller build records. "
                    "The controller SBOM index lists bundled native files without a package owner. "

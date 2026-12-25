@@ -157,7 +157,7 @@ func renderGatewayStart(stdout io.Writer, m managedgateway.Manifest) error {
 	if wantJSON() {
 		return writeJSON(stdout, gatewayStatusView{Gateway: m.Name, Server: m.Endpoint, Status: "connected", Version: openshell.Version, Ownership: m.Ownership, Lifecycle: m.Lifecycle})
 	}
-	_, err := fmt.Fprintf(stdout, "gateway %s ready at %s (NOCA-managed, OpenShell %s)\n", m.Name, m.Endpoint, openshell.Version)
+	_, err := fmt.Fprintf(stdout, "gateway %s ready at %s (OCA-managed, OpenShell %s)\n", m.Name, m.Endpoint, openshell.Version)
 	return err
 }
 
@@ -282,7 +282,7 @@ func selectManagedGateway(ctx context.Context, stdout io.Writer, name string) er
 		return err
 	}
 	if name != m.Name {
-		return fmt.Errorf("gateway %q is not the NOCA-managed gateway %q", name, m.Name)
+		return fmt.Errorf("gateway %q is not the OCA-managed gateway %q", name, m.Name)
 	}
 	if m.Lifecycle != "" && m.Lifecycle != managedgateway.LifecycleRunning && m.Lifecycle != managedgateway.LifecycleStopped {
 		return gatewayLifecycleActionError(m)
@@ -318,7 +318,7 @@ func runGatewayStatus(ctx context.Context, stdout io.Writer) error {
 			Lifecycle:    m.Lifecycle,
 			DestroyStage: m.DestroyStage,
 			ServiceState: managedgateway.LifecycleStopped,
-			Diagnostic:   "gateway destruction is incomplete at the state stage; rerun `noca gateway destroy`",
+			Diagnostic:   "gateway destruction is incomplete at the state stage; rerun `oca gateway destroy`",
 		})
 	}
 	reg := gatewayRegistration{Name: m.Name, Endpoint: m.Endpoint, Active: true}
@@ -419,13 +419,13 @@ func writeOptionalGatewayField(stdout io.Writer, label, value string) error {
 func gatewayLifecycleActionError(m managedgateway.Manifest) error {
 	switch m.Lifecycle {
 	case managedgateway.LifecycleProvisioning, managedgateway.LifecycleStarting:
-		return fmt.Errorf("gateway lifecycle is %s; rerun `noca gateway start`", m.Lifecycle)
+		return fmt.Errorf("gateway lifecycle is %s; rerun `oca gateway start`", m.Lifecycle)
 	case managedgateway.LifecycleStopping:
-		return errors.New("gateway lifecycle is stopping; rerun `noca gateway stop`")
+		return errors.New("gateway lifecycle is stopping; rerun `oca gateway stop`")
 	case managedgateway.LifecycleStopped:
-		return errors.New("gateway is stopped; run `noca gateway start`")
+		return errors.New("gateway is stopped; run `oca gateway start`")
 	case managedgateway.LifecycleDestroying:
-		return errors.New("gateway lifecycle is destroying; rerun `noca gateway destroy`")
+		return errors.New("gateway lifecycle is destroying; rerun `oca gateway destroy`")
 	default:
 		return fmt.Errorf("gateway lifecycle %q is not operational", m.Lifecycle)
 	}
@@ -434,7 +434,7 @@ func printNoGatewayConfigured(stdout io.Writer) error {
 	if wantJSON() {
 		return writeJSON(stdout, gatewayStatusView{Status: "not_configured"})
 	}
-	_, err := fmt.Fprintln(stdout, "No gateway configured. Run `noca gateway start`.")
+	_, err := fmt.Fprintln(stdout, "No gateway configured. Run `oca gateway start`.")
 	return err
 }
 
@@ -722,7 +722,7 @@ func renderGatewayDestroyed(stdout io.Writer, m managedgateway.Manifest) error {
 	if wantJSON() {
 		return writeJSON(stdout, map[string]any{"gateway": m.Name, "destroyed": true})
 	}
-	_, err := fmt.Fprintf(stdout, "destroyed NOCA gateway %s; OpenShell cache retained\n", m.Name)
+	_, err := fmt.Fprintf(stdout, "destroyed OCA gateway %s; OpenShell cache retained\n", m.Name)
 	return err
 }
 

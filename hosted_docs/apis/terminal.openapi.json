@@ -800,7 +800,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/"
           }
         ],
         "x-fern-slug": "get-root"
@@ -895,7 +895,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"command\": \"pwd\"\n}' \\\n  https://controller.example.com/command/execute"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"command\": \"pwd\"\n}' \\\n  https://controller.example.com/command/execute"
           }
         ],
         "x-fern-slug": "post-command-execute"
@@ -990,7 +990,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"command\": \"pwd\"\n}' \\\n  https://controller.example.com/command/execute-async"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"command\": \"pwd\"\n}' \\\n  https://controller.example.com/command/execute-async"
           }
         ],
         "x-fern-slug": "post-command-execute-async"
@@ -1065,7 +1065,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/command/working-directory"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/command/working-directory"
           }
         ],
         "x-fern-slug": "get-command-working-directory"
@@ -1169,7 +1169,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  'https://controller.example.com/command/working-directory?path=.'"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  'https://controller.example.com/command/working-directory?path=.'"
           }
         ],
         "x-fern-slug": "post-command-working-directory"
@@ -1264,7 +1264,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/exists"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/exists"
           }
         ],
         "x-fern-slug": "post-file-exists"
@@ -1359,7 +1359,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/is-directory"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/is-directory"
           }
         ],
         "x-fern-slug": "post-file-is-directory"
@@ -1464,7 +1464,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/read"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/read"
           }
         ],
         "x-fern-slug": "post-file-read"
@@ -1569,7 +1569,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\",\n  \"content\": \"Example text\"\n}' \\\n  https://controller.example.com/file/write"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\",\n  \"content\": \"Example text\"\n}' \\\n  https://controller.example.com/file/write"
           }
         ],
         "x-fern-slug": "post-file-write"
@@ -1658,7 +1658,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health"
           }
         ],
         "x-fern-slug": "get-health"
@@ -1733,7 +1733,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/"
           }
         ],
         "x-fern-slug": "get-operation"
@@ -1808,7 +1808,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/cleanup"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/cleanup"
           }
         ],
         "x-fern-slug": "post-operation-cleanup"
@@ -1883,7 +1883,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/output"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/output"
           }
         ],
         "x-fern-slug": "post-operation-output"
@@ -1958,7 +1958,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/state"
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/state"
           }
         ],
         "x-fern-slug": "post-operation-state"
@@ -2073,7 +2073,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X DELETE --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/operation_example"
+            "source": "curl -X DELETE --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/operation_example"
           }
         ],
         "x-fern-slug": "delete-operation-operation_id"
@@ -2177,7 +2177,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/operation_example"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/operation_example"
           }
         ],
         "x-fern-slug": "get-operation-operation_id"
@@ -2242,7 +2242,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/status"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/status"
           }
         ],
         "x-fern-slug": "get-status"
@@ -2323,7 +2323,7 @@
           {
             "label": "cURL",
             "lang": "curl",
-            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/test"
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $OCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/test"
           }
         ],
         "x-fern-slug": "get-test"

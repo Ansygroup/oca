@@ -5,7 +5,7 @@ rem Force Stop Script - Requires Admin Privileges
 rem This script aggressively kills all Python processes on the specified ports
 
 echo ======================================
-echo NOCA Controllers Force Stop Script
+echo OCA Controllers Force Stop Script
 echo ======================================
 echo.
 echo This script will forcefully terminate:
@@ -27,7 +27,7 @@ rem Get the directory where the script is located
 set "SCRIPT_DIR=%~dp0"
 cd /d "%SCRIPT_DIR%"
 
-echo Forcefully stopping all NOCA services on ports 8000, 8001, 8002...
+echo Forcefully stopping all OCA services on ports 8000, 8001, 8002...
 echo.
 
 rem Now specifically target our ports
@@ -70,7 +70,7 @@ for %%p in (%PORTS%) do (
 
 echo.
 echo ======================================
-echo All NOCA services force stop completed
+echo All OCA services force stop completed
 echo ======================================
 echo.
 echo If ports 8000, 8001, or 8002 are still in use, you may need to:

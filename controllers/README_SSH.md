@@ -2,7 +2,7 @@
 
 SSH provides remote setup and a way to start processes; clients call the controller
 HTTPS APIs directly once those processes are running. You can deploy from source
-or copy a native package without registering a NOCA VM or creating a sandbox.
+or copy a native package without registering a OCA VM or creating a sandbox.
 For computer input and visible browser operation, start processes as the intended
 interactive desktop user.
 
@@ -26,7 +26,7 @@ An open SSH port or a successful repository clone does not establish authenticat
 controller readiness.
 
 Native package deployment instead uses the [packaged launchers](docs/deployment.md#packaged-launchers)
-with the same transport requirements. The optional `noca vm add` workflow can
+with the same transport requirements. The optional `oca vm add` workflow can
 manage signed packages and target registration; see [SSH trust](../docs/ssh-transport.md)
 and [package compatibility](docs/deployment.md#secure-linux-package-compatibility).
 

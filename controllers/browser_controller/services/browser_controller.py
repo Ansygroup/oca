@@ -187,7 +187,7 @@ class BrowserUseUtil(BaseModel):
             parsed = urlparse(cdp_url)
             host = parsed.hostname or "127.0.0.1"
             port = parsed.port or 35427
-            logs_dir = Path(os.getenv("NOCA_LOG_DIR", str(_package_root() / "logs")))
+            logs_dir = Path(os.getenv("OCA_LOG_DIR", str(_package_root() / "logs")))
             logs_dir.mkdir(parents=True, exist_ok=True)
             log_path = logs_dir / "chromium-recovery.log"
 
@@ -271,12 +271,12 @@ class BrowserUseUtil(BaseModel):
                 "keep_alive": False,
             }
 
-            browser_root = os.getenv("NOCA_BROWSER_ROOT")
+            browser_root = os.getenv("OCA_BROWSER_ROOT")
             if not browser_root:
                 browser_root = (
-                    r"C:\noca-browsers"
+                    r"C:\oca-browsers"
                     if platform.system() == "Windows"
-                    else str(Path.home() / ".noca-browsers")
+                    else str(Path.home() / ".oca-browsers")
                 )
             persistent_profile_dir = Path(
                 os.getenv("BROWSER_USER_DATA_DIR")

@@ -41,7 +41,7 @@ var vmCmd = &cobra.Command{
 
 const (
 	defaultServiceReleaseAPIURL = vm.DefaultServiceReleaseAPIURL
-	servicePackageS3URIEnv      = "NOCA_SERVICE_PACKAGE_S3_BASE_URI"
+	servicePackageS3URIEnv      = "OCA_SERVICE_PACKAGE_S3_BASE_URI"
 	defaultServicePackageS3URI  = ""
 	defaultSSHPort              = 22
 	loopbackIPv4Address         = "127.0.0.1"
@@ -55,7 +55,7 @@ var vmCreateCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		reporter := newVMCreateReporter(cmd)
 		record, err := newVMManager().Create(cmd.Context(), vm.CreateOptions{
-			NOCAServicesVersion: vmServiceVersionFromFlagOrConfig(cmd),
+			OCAServicesVersion: vmServiceVersionFromFlagOrConfig(cmd),
 			Progress:            reporter.Handle,
 		})
 		if err != nil {
@@ -72,7 +72,7 @@ var vmCreateCmd = &cobra.Command{
 		}
 		_, _ = fmt.Fprintf(cmd.OutOrStdout(), "created vm %s at %s\n", record.DisplayName, record.Address)
 		_ = printVMAccessHints(cmd.OutOrStdout(), record)
-		_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Link a sandbox with: noca sandbox link <sandbox-name> %s\n", record.DisplayName)
+		_, _ = fmt.Fprintf(cmd.OutOrStdout(), "Link a sandbox with: oca sandbox link <sandbox-name> %s\n", record.DisplayName)
 		return nil
 	},
 }
@@ -93,7 +93,7 @@ var vmAddCmd = &cobra.Command{
 			}
 		}
 		reporter := newVMAddReporter(cmd)
-		opts.NOCAServicesVersion = vmServiceVersionFromFlagOrConfig(cmd)
+		opts.OCAServicesVersion = vmServiceVersionFromFlagOrConfig(cmd)
 		opts.Verbose = verbose
 		opts.Progress = reporter.Handle
 		record, err := newVMManager().Add(cmd.Context(), opts)
@@ -111,7 +111,7 @@ var vmAddCmd = &cobra.Command{
 		if err := printVMAccessHints(cmd.OutOrStdout(), record); err != nil {
 			return err
 		}
-		_, err = fmt.Fprintf(cmd.OutOrStdout(), "Link a sandbox with: noca sandbox link <sandbox-name> %s\n", record.DisplayName)
+		_, err = fmt.Fprintf(cmd.OutOrStdout(), "Link a sandbox with: oca sandbox link <sandbox-name> %s\n", record.DisplayName)
 		return err
 	},
 }
@@ -270,7 +270,7 @@ func renderVMAddSummary(out io.Writer, record vm.Record) error {
 		record.DisplayName,
 		valueOrDash(record.Address),
 		valueOrDash(strutil.FirstNonEmpty(record.ServicePlatform, record.OS)),
-		valueOrDash(record.NOCAServicesVersion),
+		valueOrDash(record.OCAServicesVersion),
 		valueOrDash(string(record.Status)),
 	); err != nil {
 		return err
@@ -469,7 +469,7 @@ var newVMManager = func() vmManager {
 	manager.PlatformDetector = vm.SSHPlatformDetector{}
 	manager.ServicePackages = vm.ServicePackageManager{
 		CacheDir:      config.ServicePackagesCacheDir(),
-		Version:       strings.TrimSpace(viper.GetString("noca_services_version")),
+		Version:       strings.TrimSpace(viper.GetString("oca_services_version")),
 		AWS:           awsEnvironmentEnabled(),
 		S3BaseURI:     servicePackageS3BaseURI(),
 		ReleaseAPIURL: configString("service_release_api_url", defaultServiceReleaseAPIURL),
@@ -506,7 +506,7 @@ func vmServiceVersionFromFlagOrConfig(cmd *cobra.Command) string {
 	if value := normalizeServiceTag(mustGetString(cmd, serviceTagFlagName)); value != "" {
 		return value
 	}
-	return strings.TrimSpace(viper.GetString("noca_services_version"))
+	return strings.TrimSpace(viper.GetString("oca_services_version"))
 }
 
 func normalizeServiceTag(tag string) string {
@@ -652,7 +652,7 @@ func renderVMGroup(out io.Writer, kind vm.Kind, records []vm.Record, linkedSandb
 		return err
 	}
 	for _, record := range records {
-		if _, err := fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", record.DisplayName, record.Address, record.Username, record.Status, linkedSandboxByVM[record.ID], valueOrDash(record.NOCAServicesVersion)); err != nil {
+		if _, err := fmt.Fprintf(tw, "%s\t%s\t%s\t%s\t%s\t%s\n", record.DisplayName, record.Address, record.Username, record.Status, linkedSandboxByVM[record.ID], valueOrDash(record.OCAServicesVersion)); err != nil {
 			return err
 		}
 	}
@@ -670,7 +670,7 @@ func printVMAccessHints(out io.Writer, record vm.Record) error {
 			return err
 		}
 	}
-	_, err := fmt.Fprintf(out, "View credentials with: noca vm credentials %s\n", record.DisplayName)
+	_, err := fmt.Fprintf(out, "View credentials with: oca vm credentials %s\n", record.DisplayName)
 	return err
 }
 
@@ -720,7 +720,7 @@ func noVNCTunnelCommand(record vm.Record) string {
 	if id == "" {
 		return ""
 	}
-	return fmt.Sprintf("noca vm tunnel %s --local-port %d", id, noVNCLocalPort(record))
+	return fmt.Sprintf("oca vm tunnel %s --local-port %d", id, noVNCLocalPort(record))
 }
 
 func noVNCWebURL(record vm.Record) string {
@@ -1009,7 +1009,7 @@ func init() {
 	vmTestCmd.Flags().Bool("ssh-details", false, "Report negotiated SSH algorithms and the verified host-key fingerprint")
 	vmCreateCmd.Flags().String(serviceTagFlagName, "", "Controller package tag (v0.0.6 from Releases or controllers-dev-1.2.3 from Actions); overrides configured version")
 
-	vmAddCmd.Flags().String("kind", "", "VM kind (byovm|multipass); defaults to byovm in non-interactive mode. Multipass add only provisions desktop access; use byovm to deploy NOCA services")
+	vmAddCmd.Flags().String("kind", "", "VM kind (byovm|multipass); defaults to byovm in non-interactive mode. Multipass add only provisions desktop access; use byovm to deploy OCA services")
 	vmAddCmd.Flags().String("name", "", "Display name for the VM (required in non-interactive mode)")
 	vmAddCmd.Flags().String("user", "", "SSH username (required in non-interactive mode)")
 	vmAddCmd.Flags().String("password", "", "SSH password (deprecated; prefer --password-stdin)")

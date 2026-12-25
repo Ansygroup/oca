@@ -25,7 +25,7 @@ func TestSandboxListJSONMatchesTUIShape(t *testing.T) {
 	view := sandbox.View{Record: sandbox.Record{
 		ID:               "sbx-a",
 		State:            "ready",
-		SandboxPackage:   "noca-ubuntu-24.04",
+		SandboxPackage:   "oca-ubuntu-24.04",
 		OpenShellVersion: "v1",
 		AgentRuntime:     "codex",
 		ParserEnabled:    true,
@@ -67,7 +67,7 @@ func TestSandboxListJSONMatchesTUIShape(t *testing.T) {
 	}
 	mustDecode(t, payload, &decoded)
 
-	if len(decoded.Sandboxes) != 1 || decoded.Sandboxes[0].ID != "sbx-a" || decoded.Sandboxes[0].SandboxPackage != "noca-ubuntu-24.04" {
+	if len(decoded.Sandboxes) != 1 || decoded.Sandboxes[0].ID != "sbx-a" || decoded.Sandboxes[0].SandboxPackage != "oca-ubuntu-24.04" {
 		t.Fatalf("sandbox row = %#v", decoded.Sandboxes)
 	}
 	if !decoded.Sandboxes[0].ParserEnabled || decoded.Sandboxes[0].Agent != "codex" {
@@ -76,7 +76,7 @@ func TestSandboxListJSONMatchesTUIShape(t *testing.T) {
 	if decoded.Sandboxes[0].Interface != "lite" {
 		t.Fatalf("sandbox interface = %q, want lite", decoded.Sandboxes[0].Interface)
 	}
-	if got := decoded.Sandboxes[0]; got.Name != "sbx-a" || got.Image != "noca-ubuntu-24.04" || got.Region != "local" || got.Gateway != "openshell" || got.AgentVersion != "v1" {
+	if got := decoded.Sandboxes[0]; got.Name != "sbx-a" || got.Image != "oca-ubuntu-24.04" || got.Region != "local" || got.Gateway != "openshell" || got.AgentVersion != "v1" {
 		t.Fatalf("sandbox detail strings = %#v", got)
 	}
 	if got := decoded.Sandboxes[0]; got.VCPUs != 8 || got.RAMGi != 16 || got.DiskGi != 80 || got.BridgePort != 8765 {
@@ -236,8 +236,8 @@ func TestRouterStatusJSONIncludesEmptyTelemetryCollections(t *testing.T) {
 func TestRouterStatusJSONPopulatesTelemetry(t *testing.T) {
 	payload := encode(t, newRouterStatusJSON(router.StatusInfo{
 		Healthy: true, ListenAddr: "127.0.0.1:8090",
-		Recent:        []router.RecentRequest{{Alias: "noca/planning", Model: "m", LatMS: 12, Status: "ok"}},
-		RouteMetrics:  map[string][]router.MetricSample{"noca/planning": {{ReqS: 2, P50MS: 100}}},
+		Recent:        []router.RecentRequest{{Alias: "oca/planning", Model: "m", LatMS: 12, Status: "ok"}},
+		RouteMetrics:  map[string][]router.MetricSample{"oca/planning": {{ReqS: 2, P50MS: 100}}},
 		ProviderStats: map[string]router.ProviderStat{"p1": {ReqS: 1.5}},
 	}))
 
@@ -250,10 +250,10 @@ func TestRouterStatusJSONPopulatesTelemetry(t *testing.T) {
 		ProviderStats map[string]json.RawMessage   `json:"provider_stats"`
 	}
 	mustDecode(t, payload, &decoded)
-	if len(decoded.Recent) != 1 || decoded.Recent[0].Alias != "noca/planning" || decoded.Recent[0].Status != "ok" {
+	if len(decoded.Recent) != 1 || decoded.Recent[0].Alias != "oca/planning" || decoded.Recent[0].Status != "ok" {
 		t.Fatalf("recent not populated: %#v", decoded.Recent)
 	}
-	if len(decoded.RouteMetrics["noca/planning"]) != 1 {
+	if len(decoded.RouteMetrics["oca/planning"]) != 1 {
 		t.Fatalf("route_metrics not populated: %#v", decoded.RouteMetrics)
 	}
 	if _, ok := decoded.ProviderStats["p1"]; !ok {
@@ -263,7 +263,7 @@ func TestRouterStatusJSONPopulatesTelemetry(t *testing.T) {
 
 func TestRouteAndProviderListJSON(t *testing.T) {
 	cfg := router.Config{
-		Routes: map[string]router.Route{"noca/cua": {Provider: "openai", Model: "m1", Timeout: 60}},
+		Routes: map[string]router.Route{"oca/cua": {Provider: "openai", Model: "m1", Timeout: 60}},
 		Providers: map[string]router.Provider{
 			"openai":       {Type: "openai", BaseURL: "https://x", APIKeyEnv: "MISSING_API_KEY"},
 			"openai-empty": {Type: "openai"},
@@ -280,7 +280,7 @@ func TestRouteAndProviderListJSON(t *testing.T) {
 		} `json:"routes"`
 	}
 	mustDecode(t, encode(t, newRouteListJSON(cfg)), &routes)
-	if len(routes.Routes) != 1 || routes.Routes[0].Alias != "noca/cua" || routes.Routes[0].Provider != "openai" {
+	if len(routes.Routes) != 1 || routes.Routes[0].Alias != "oca/cua" || routes.Routes[0].Provider != "openai" {
 		t.Fatalf("routes = %#v", routes)
 	}
 

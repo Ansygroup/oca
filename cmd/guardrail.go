@@ -50,7 +50,7 @@ func runGuardrailSetup(cmd *cobra.Command, _ []string) error {
 	if err := guardrailManager().Setup(cmd.Context(), python, cmd.OutOrStdout(), cmd.ErrOrStderr()); err != nil {
 		return err
 	}
-	_, err := fmt.Fprintln(cmd.OutOrStdout(), "Python 3.12 Guardrails image built. Run noca guardrail configure, then noca guardrail start.")
+	_, err := fmt.Fprintln(cmd.OutOrStdout(), "Python 3.12 Guardrails image built. Run oca guardrail configure, then oca guardrail start.")
 	return err
 }
 
@@ -97,7 +97,7 @@ func runGuardrailConfigure(cmd *cobra.Command, _ []string) error {
 	if err := syncRouterGuardrails(cfg, false); err != nil {
 		return err
 	}
-	_, err = fmt.Fprintln(cmd.OutOrStdout(), "Guardrails configured. Start it with: noca guardrail start")
+	_, err = fmt.Fprintln(cmd.OutOrStdout(), "Guardrails configured. Start it with: oca guardrail start")
 	return err
 }
 

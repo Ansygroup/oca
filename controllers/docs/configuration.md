@@ -6,11 +6,11 @@ Each controller reads its own configuration and process environment. Browser and
 
 | Variable | Consumer and effect |
 | --- | --- |
-| `NOCA_SERVICE_TLS_CERT_FILE` | Required server certificate path for every entrypoint |
-| `NOCA_SERVICE_TLS_KEY_FILE` | Required server key path for every entrypoint |
-| `NOCA_SERVICE_AUTH_TOKEN_FILE` | Token file read by bearer middleware |
-| `NOCA_SERVICE_AUTH_PUBLIC_DOCS` | Public API-schema/docs access; computer defaults false, browser/terminal true |
-| `NOCA_SERVICE_TLS_CA_FILE` | Trusted CA used by package health/provisioning clients |
+| `OCA_SERVICE_TLS_CERT_FILE` | Required server certificate path for every entrypoint |
+| `OCA_SERVICE_TLS_KEY_FILE` | Required server key path for every entrypoint |
+| `OCA_SERVICE_AUTH_TOKEN_FILE` | Token file read by bearer middleware |
+| `OCA_SERVICE_AUTH_PUBLIC_DOCS` | Public API-schema/docs access; computer defaults false, browser/terminal true |
+| `OCA_SERVICE_TLS_CA_FILE` | Trusted CA used by package health/provisioning clients |
 | `DISPLAY`, `XAUTHORITY` | Linux interactive X11 session identity and authorization |
 
 Use absolute credential paths. The certificate must cover the hostname/IP used by clients. Changing server TLS material generally requires a process restart; token admission reads the token file per request.
@@ -72,7 +72,7 @@ capacity constraints, not switches that enable additional API behavior.
 | `BROWSER_WSS_URL` | Browser WebSocket connection setting |
 | `BROWSER_USER_DATA_DIR` | Automation profile path outside Linux shared-profile ownership |
 | `BROWSER_DOWNLOADS_PATH` | Download directory |
-| `NOCA_BROWSER_ROOT` | Launcher profile/cache root; defaults to `~/.noca-browsers` or `C:\noca-browsers` |
+| `OCA_BROWSER_ROOT` | Launcher profile/cache root; defaults to `~/.oca-browsers` or `C:\oca-browsers` |
 | `BROWSER_CDP_LAUNCHER` | Optional executable recovery-launcher path |
 | `BROWSER_USE_LOG_LEVEL` | Runtime logging level |
 | `BROWSER_USE_HIDE_CONSOLE` | Windows console visibility |

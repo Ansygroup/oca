@@ -42,7 +42,7 @@ Start the documentation server inside the container:
 npm --prefix hosted_docs run start
 ```
 
-Port 3000 is forwarded automatically. Open `http://localhost:3000/noca`. Keep the preview port private; see the [Fern documentation setup](../hosted_docs/README.md) for hosted access protection.
+Port 3000 is forwarded automatically. Open `http://localhost:3000/oca`. Keep the preview port private; see the [Fern documentation setup](../hosted_docs/README.md) for hosted access protection.
 
 ## Runtime limitation
 

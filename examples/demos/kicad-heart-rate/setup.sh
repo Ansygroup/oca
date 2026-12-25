@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 #
-# Prepare a NOCA VM for the heart-rate board demo: install KiCad 10, put the
+# Prepare a OCA VM for the heart-rate board demo: install KiCad 10, put the
 # project and the design brief on the Desktop, and open the project in KiCad.
 # Run ./fetch-inputs.sh first.
 #

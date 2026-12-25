@@ -113,12 +113,12 @@ class ChromiumProfileLockTests(unittest.TestCase):
 
     def test_snap_checks_the_actual_snap_profile(self):
         self.set_lock()
-        snap_profile = self.root / "snap/chromium/common/noca-profile/default"
+        snap_profile = self.root / "snap/chromium/common/oca-profile/default"
         snap_profile.parent.mkdir(parents=True)
         self.profile.rename(snap_profile)
         self.profile = snap_profile
         self.write_tool("browser", '# /snap/chromium wrapper\necho browser-started')
-        self.launch(removed=True, NOCA_FORCE_BROWSER_USER_DATA_DIR="0")
+        self.launch(removed=True, OCA_FORCE_BROWSER_USER_DATA_DIR="0")
         self.assertEqual((self.root / "mount-target").read_text(), str(snap_profile))
 
     def test_process_inspection_failure_aborts_without_cleanup(self):

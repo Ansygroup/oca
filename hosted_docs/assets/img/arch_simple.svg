@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1020" viewBox="0 0 1480 1020" role="img" aria-labelledby="title desc">
-<title id="title">NOCA three-layer architecture</title><desc id="desc">The operator layer contains human operators and local coding agents. The CLI layer manages host state, the OpenShell gateway, the inference router, and the native host relay. The execution layer spans sandbox runtimes, linked target controllers, and upstream models, parsers, and MCP servers. Arrows show management separately from runtime traffic. Native and Codex tasks use the router; only native tasks use the managed relay. Lite executes controller requests selected by local coding agents. MCP placement cases are shown separately.</desc>
+<title id="title">OCA three-layer architecture</title><desc id="desc">The operator layer contains human operators and local coding agents. The CLI layer manages host state, the OpenShell gateway, the inference router, and the native host relay. The execution layer spans sandbox runtimes, linked target controllers, and upstream models, parsers, and MCP servers. Arrows show management separately from runtime traffic. Native and Codex tasks use the router; only native tasks use the managed relay. Lite executes controller requests selected by local coding agents. MCP placement cases are shown separately.</desc>
 <defs>
 <marker id="arrow-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
 <marker id="arrow-service" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f5b"/></marker>
@@ -28,7 +28,7 @@ text { font-family: Arial, Helvetica, sans-serif; fill: #172b42; }
 <text x="82" y="486" class="body">Network-policy management</text>
 <text x="82" y="515" class="body">Managed service and trust state</text>
 <rect x="545" y="385" width="390" height="150" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
-<text x="567" y="421" class="title">NOCA CLI</text>
+<text x="567" y="421" class="title">OCA CLI</text>
 <text x="567" y="457" class="body">Commands / TUI</text>
 <text x="567" y="486" class="body">Host registries and credentials</text>
 <text x="567" y="515" class="body">Target and task coordination</text>

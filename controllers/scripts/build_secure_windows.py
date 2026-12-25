@@ -138,7 +138,7 @@ def build_stdlib(python_source, prefix, overlay, expat_library, zlib_library, bu
     # Setuptools embeds source paths in object paths. Absolute source paths
     # repeat the checkout directory and exceed MSVC's path length limit.
     with chdir(python_source):
-        distribution = Distribution({'name': 'noca-patched-stdlib', 'ext_modules': modules})
+        distribution = Distribution({'name': 'oca-patched-stdlib', 'ext_modules': modules})
         command = distribution.get_command_obj('build_ext')
         command.build_lib = str(overlay)
         command.build_temp = str(build)
@@ -178,14 +178,14 @@ def smoke_test(overlay, wheels, build):
     run([python, '-m', 'pip', 'install', '--no-deps', *wheels])
     env = os.environ.copy()
     env['PYTHONPATH'] = str(overlay)
-    env['NOCA_ZLIB_DLL'] = str(build / 'native/bin/zlib1.dll')
+    env['OCA_ZLIB_DLL'] = str(build / 'native/bin/zlib1.dll')
     code = '''
 import ctypes, io, os, zlib, pyexpat, _elementtree, xml.etree.ElementTree as ET
 from pathlib import Path
 from lxml import etree
 from PIL import Image, features
 data = b'patched Windows native build' * 100
-shared_zlib = ctypes.CDLL(os.environ['NOCA_ZLIB_DLL'])
+shared_zlib = ctypes.CDLL(os.environ['OCA_ZLIB_DLL'])
 shared_zlib.zlibVersion.restype = ctypes.c_char_p
 assert shared_zlib.zlibVersion() == b'1.3.2'
 for module in (zlib, pyexpat, _elementtree):

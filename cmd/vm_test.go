@@ -42,15 +42,15 @@ func TestVMCreateUsesConfiguredServicesVersion(t *testing.T) {
 	newVMManager = func() vmManager {
 		return &fakeVMManager{
 			createFn: func(ctx context.Context, opts vm.CreateOptions) (vm.Record, error) {
-				gotVersion = opts.NOCAServicesVersion
+				gotVersion = opts.OCAServicesVersion
 				return vm.Record{DisplayName: "vm-alpha", Address: "192.168.64.8"}, nil
 			},
 		}
 	}
 
-	viper.Set("noca_services_version", "0.0.60")
+	viper.Set("oca_services_version", "0.0.60")
 	t.Cleanup(func() {
-		viper.Set("noca_services_version", "")
+		viper.Set("oca_services_version", "")
 	})
 	vmCreateCmd.SetOut(&out)
 
@@ -58,7 +58,7 @@ func TestVMCreateUsesConfiguredServicesVersion(t *testing.T) {
 		t.Fatalf("RunE() error = %v", err)
 	}
 	if gotVersion != "0.0.60" {
-		t.Fatalf("NOCAServicesVersion = %q, want 0.0.60", gotVersion)
+		t.Fatalf("OCAServicesVersion = %q, want 0.0.60", gotVersion)
 	}
 	if got := out.String(); !strings.Contains(got, "created vm vm-alpha at 192.168.64.8") {
 		t.Fatalf("output = %q, want create confirmation", got)
@@ -81,14 +81,14 @@ func TestVMCreateServiceTagFlagOverridesConfiguredServicesVersion(t *testing.T) 
 	newVMManager = func() vmManager {
 		return &fakeVMManager{
 			createFn: func(ctx context.Context, opts vm.CreateOptions) (vm.Record, error) {
-				gotVersion = opts.NOCAServicesVersion
+				gotVersion = opts.OCAServicesVersion
 				return vm.Record{DisplayName: "vm-alpha", Address: "192.168.64.8"}, nil
 			},
 		}
 	}
 
-	viper.Set("noca_services_version", "0.0.60")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "0.0.60")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 	if err := vmCreateCmd.Flags().Set("service-tag", "v0.0.6"); err != nil {
 		t.Fatalf("set --service-tag: %v", err)
 	}
@@ -98,7 +98,7 @@ func TestVMCreateServiceTagFlagOverridesConfiguredServicesVersion(t *testing.T) 
 		t.Fatalf("RunE() error = %v", err)
 	}
 	if gotVersion != "0.0.6" {
-		t.Fatalf("NOCAServicesVersion = %q, want 0.0.6", gotVersion)
+		t.Fatalf("OCAServicesVersion = %q, want 0.0.6", gotVersion)
 	}
 }
 
@@ -139,7 +139,7 @@ func TestVMCreatePrintsDefaultProgressToStderrWithoutVerbose(t *testing.T) {
 	if got := errOut.String(); !strings.Contains(got, "[CHECK] Checking Multipass availability") {
 		t.Fatalf("stderr = %q, want default progress milestone", got)
 	}
-	if got := out.String(); strings.Count(got, "\n") != 3 || !strings.Contains(got, "created vm vm-alpha at 192.168.64.8") || !strings.Contains(got, "View credentials with: noca vm credentials vm-alpha") || !strings.Contains(got, "Link a sandbox with: noca sandbox link <sandbox-name> vm-alpha") {
+	if got := out.String(); strings.Count(got, "\n") != 3 || !strings.Contains(got, "created vm vm-alpha at 192.168.64.8") || !strings.Contains(got, "View credentials with: oca vm credentials vm-alpha") || !strings.Contains(got, "Link a sandbox with: oca sandbox link <sandbox-name> vm-alpha") {
 		t.Fatalf("stdout = %q, want create confirmation plus credentials and linking guidance", got)
 	}
 }
@@ -340,10 +340,10 @@ func TestVMCreatePrintsDirectDesktopURLAndCredentialsHint(t *testing.T) {
 	}
 	noVNCPort := vm.MultipassNoVNCLocalPort("vm-alpha")
 	for _, want := range []string{
-		fmt.Sprintf("Desktop tunnel: noca vm tunnel vm-alpha --local-port %d", noVNCPort),
+		fmt.Sprintf("Desktop tunnel: oca vm tunnel vm-alpha --local-port %d", noVNCPort),
 		fmt.Sprintf("View desktop: http://127.0.0.1:%d/vnc.html?autoconnect=true&resize=scale", noVNCPort),
-		"View credentials with: noca vm credentials vm-alpha",
-		"Link a sandbox with: noca sandbox link <sandbox-name> vm-alpha",
+		"View credentials with: oca vm credentials vm-alpha",
+		"Link a sandbox with: oca sandbox link <sandbox-name> vm-alpha",
 	} {
 		if !strings.Contains(out.String(), want) {
 			t.Fatalf("stdout = %q, want %q", out.String(), want)
@@ -439,21 +439,21 @@ func TestVMCreateAllowsMissingServicesVersion(t *testing.T) {
 	newVMManager = func() vmManager {
 		return &fakeVMManager{
 			createFn: func(ctx context.Context, opts vm.CreateOptions) (vm.Record, error) {
-				gotVersion = opts.NOCAServicesVersion
+				gotVersion = opts.OCAServicesVersion
 				return vm.Record{DisplayName: "vm-alpha", Address: "192.168.64.8"}, nil
 			},
 		}
 	}
 
-	viper.Set("noca_services_version", "")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 	vmCreateCmd.SetOut(&out)
 
 	if err := vmCreateCmd.RunE(vmCreateCmd, nil); err != nil {
 		t.Fatalf("RunE() error = %v", err)
 	}
 	if gotVersion != "" {
-		t.Fatalf("NOCAServicesVersion = %q, want empty", gotVersion)
+		t.Fatalf("OCAServicesVersion = %q, want empty", gotVersion)
 	}
 	if got := out.String(); !strings.Contains(got, "created vm vm-alpha at 192.168.64.8") {
 		t.Fatalf("output = %q, want create confirmation", got)
@@ -642,8 +642,8 @@ func TestVMListGroupsMultipassAndBYOVM(t *testing.T) {
 		return &fakeVMManager{
 			listFn: func(context.Context) ([]vm.Record, error) {
 				return []vm.Record{
-					{ID: "m1", Kind: vm.KindMultipass, DisplayName: "mp-alpha", Address: "10.0.0.5", Username: "ubuntu", Status: vm.StatusReady, NOCAServicesVersion: "0.0.61"},
-					{ID: "b1", Kind: vm.KindBYOVM, DisplayName: "byo-alpha", Address: "10.0.0.9", Username: "ubuntu", Status: vm.StatusStopped, NOCAServicesVersion: "0.0.60"},
+					{ID: "m1", Kind: vm.KindMultipass, DisplayName: "mp-alpha", Address: "10.0.0.5", Username: "ubuntu", Status: vm.StatusReady, OCAServicesVersion: "0.0.61"},
+					{ID: "b1", Kind: vm.KindBYOVM, DisplayName: "byo-alpha", Address: "10.0.0.9", Username: "ubuntu", Status: vm.StatusStopped, OCAServicesVersion: "0.0.60"},
 				}, nil
 			},
 		}
@@ -770,8 +770,8 @@ func TestVMAddUsesPrompterAndDelegatesToManager(t *testing.T) {
 		newVMPrompter = oldPrompterFactory
 	}()
 
-	viper.Set("noca_services_version", "0.0.60")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "0.0.60")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 
 	want := vm.AddOptions{
 		Kind:                vm.KindBYOVM,
@@ -782,7 +782,7 @@ func TestVMAddUsesPrompterAndDelegatesToManager(t *testing.T) {
 		Password:            "secret",
 		OS:                  "ubuntu-24.04",
 		InstanceName:        "",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 	}
 	newVMPrompter = func(in io.Reader, out io.Writer) vmPrompter {
 		return fakeVMPrompter{opts: want}
@@ -801,7 +801,7 @@ func TestVMAddUsesPrompterAndDelegatesToManager(t *testing.T) {
 					DisplayName:         opts.DisplayName,
 					Address:             opts.Address,
 					ServicePlatform:     "windows",
-					NOCAServicesVersion: "0.0.60",
+					OCAServicesVersion: "0.0.60",
 					Status:              vm.StatusReady,
 				}, nil
 			},
@@ -835,15 +835,15 @@ func TestVMAddUsesPrompterAndDelegatesToManager(t *testing.T) {
 	if got.InstanceName != want.InstanceName {
 		t.Fatalf("Add() InstanceName = %q, want %q", got.InstanceName, want.InstanceName)
 	}
-	if got.NOCAServicesVersion != want.NOCAServicesVersion {
-		t.Fatalf("Add() NOCAServicesVersion = %q, want %q", got.NOCAServicesVersion, want.NOCAServicesVersion)
+	if got.OCAServicesVersion != want.OCAServicesVersion {
+		t.Fatalf("Add() OCAServicesVersion = %q, want %q", got.OCAServicesVersion, want.OCAServicesVersion)
 	}
 	output := out.String()
 	for _, want := range []string{
 		"VM registered successfully",
 		"NAME       HOST       PLATFORM  SERVICES_VERSION  STATUS",
 		"byovm-one  10.0.0.20  windows   0.0.60            ready",
-		"Link a sandbox with: noca sandbox link <sandbox-name> byovm-one",
+		"Link a sandbox with: oca sandbox link <sandbox-name> byovm-one",
 	} {
 		if !strings.Contains(output, want) {
 			t.Fatalf("output = %q, want %q", output, want)
@@ -851,7 +851,7 @@ func TestVMAddUsesPrompterAndDelegatesToManager(t *testing.T) {
 	}
 }
 
-func TestVMAddPassesConfiguredNOCAServicesVersionToManager(t *testing.T) {
+func TestVMAddPassesConfiguredOCAServicesVersionToManager(t *testing.T) {
 	oldManagerFactory := newVMManager
 	oldPrompterFactory := newVMPrompter
 	defer func() {
@@ -859,8 +859,8 @@ func TestVMAddPassesConfiguredNOCAServicesVersionToManager(t *testing.T) {
 		newVMPrompter = oldPrompterFactory
 	}()
 
-	viper.Set("noca_services_version", "0.0.60")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "0.0.60")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 
 	newVMPrompter = func(in io.Reader, out io.Writer) vmPrompter {
 		return fakeVMPrompter{opts: vm.AddOptions{
@@ -891,8 +891,8 @@ func TestVMAddPassesConfiguredNOCAServicesVersionToManager(t *testing.T) {
 	if err := vmAddCmd.RunE(vmAddCmd, nil); err != nil {
 		t.Fatalf("RunE() error = %v", err)
 	}
-	if got.NOCAServicesVersion != "0.0.60" {
-		t.Fatalf("Add() NOCAServicesVersion = %q, want 0.0.60", got.NOCAServicesVersion)
+	if got.OCAServicesVersion != "0.0.60" {
+		t.Fatalf("Add() OCAServicesVersion = %q, want 0.0.60", got.OCAServicesVersion)
 	}
 }
 
@@ -905,8 +905,8 @@ func TestVMAddServiceTagFlagOverridesConfiguredServicesVersion(t *testing.T) {
 	}()
 	t.Cleanup(func() { resetVMAddFlags(t) })
 
-	viper.Set("noca_services_version", "0.0.60")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "0.0.60")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 	if err := vmAddCmd.Flags().Set("service-tag", "v0.0.6"); err != nil {
 		t.Fatalf("set --service-tag: %v", err)
 	}
@@ -939,8 +939,8 @@ func TestVMAddServiceTagFlagOverridesConfiguredServicesVersion(t *testing.T) {
 	if err := vmAddCmd.RunE(vmAddCmd, nil); err != nil {
 		t.Fatalf("RunE() error = %v", err)
 	}
-	if got.NOCAServicesVersion != "0.0.6" {
-		t.Fatalf("Add() NOCAServicesVersion = %q, want 0.0.6", got.NOCAServicesVersion)
+	if got.OCAServicesVersion != "0.0.6" {
+		t.Fatalf("Add() OCAServicesVersion = %q, want 0.0.6", got.OCAServicesVersion)
 	}
 }
 
@@ -999,7 +999,7 @@ func TestNewVMManagerResetsSandboxThroughManagedManifestScope(t *testing.T) {
 	if err := manager.UnlinkSandbox(t.Context(), "sbx-linked"); err != nil {
 		t.Fatal(err)
 	}
-	wantPrefix := []string{"--gateway", "noca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "other"}
+	wantPrefix := []string{"--gateway", "oca-test", "--gateway-endpoint", "https://127.0.0.1:8080", "--workspace", "other"}
 	if len(fake.argsHistory) == 0 {
 		t.Fatal("OpenShell was not called")
 	}
@@ -1079,7 +1079,7 @@ func vmRemovalFixture(t *testing.T, agentRuntime string, failPolicy bool) (*vm.M
 	if err := os.WriteFile(path, []byte(linked), 0o640); err != nil {
 		t.Fatal(err)
 	}
-	policy := "version: 1\nnetwork_policies:\n  noca_vm_services:\n    endpoints:\n      - host: 10.0.0.10\n        port: 8000\n  noca_router:\n    endpoints:\n      - host: host.openshell.internal\n        port: 8090\n  custom:\n    endpoints:\n      - host: example.com\n        port: 443\n"
+	policy := "version: 1\nnetwork_policies:\n  oca_vm_services:\n    endpoints:\n      - host: 10.0.0.10\n        port: 8000\n  oca_router:\n    endpoints:\n      - host: host.openshell.internal\n        port: 8090\n  custom:\n    endpoints:\n      - host: example.com\n        port: 443\n"
 	runtime := &vmRemovalRuntime{path: path, policy: policy, oldPolicy: policy, failPolicy: failPolicy, primary: errors.New("policy activation failed")}
 	fake := &fakeGatewayRuntime{runFn: runtime.run}
 	originalResolve := resolveGatewayRuntime
@@ -1133,7 +1133,7 @@ func assertRemovedVMConfigAndPolicy(t *testing.T, data, policy string) {
 	if err := yaml.Unmarshal([]byte(policy), &parsed); err != nil {
 		t.Fatal(err)
 	}
-	if len(parsed.NetworkPolicies) != 2 || parsed.NetworkPolicies["noca_router"] == nil || parsed.NetworkPolicies["custom"] == nil {
+	if len(parsed.NetworkPolicies) != 2 || parsed.NetworkPolicies["oca_router"] == nil || parsed.NetworkPolicies["custom"] == nil {
 		t.Fatalf("wrong remaining policy: %s", policy)
 	}
 }
@@ -1174,8 +1174,8 @@ func TestVMAddPrintsProgressToStderrWithoutVerbose(t *testing.T) {
 	}()
 
 	verbose = false
-	viper.Set("noca_services_version", "0.0.60")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "0.0.60")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 	newVMPrompter = func(in io.Reader, out io.Writer) vmPrompter {
 		return fakeVMPrompter{opts: vm.AddOptions{
 			Kind:        vm.KindBYOVM,
@@ -1211,7 +1211,7 @@ func TestVMAddPrintsProgressToStderrWithoutVerbose(t *testing.T) {
 					DisplayName:         opts.DisplayName,
 					Address:             opts.Address,
 					ServicePlatform:     "windows",
-					NOCAServicesVersion: "0.0.60",
+					OCAServicesVersion: "0.0.60",
 					Status:              vm.StatusReady,
 				}, nil
 			},
@@ -1240,8 +1240,8 @@ func TestVMAddVerbosePrintsProgressToStderr(t *testing.T) {
 	}()
 
 	verbose = true
-	viper.Set("noca_services_version", "0.0.60")
-	t.Cleanup(func() { viper.Set("noca_services_version", "") })
+	viper.Set("oca_services_version", "0.0.60")
+	t.Cleanup(func() { viper.Set("oca_services_version", "") })
 	newVMPrompter = func(in io.Reader, out io.Writer) vmPrompter {
 		return fakeVMPrompter{opts: vm.AddOptions{
 			Kind:        vm.KindBYOVM,
@@ -1273,13 +1273,13 @@ func TestVMAddVerbosePrintsProgressToStderr(t *testing.T) {
 					t.Fatal("Add() Verbose = false, want true with -v")
 				}
 				opts.Progress("[2/5] Detecting target platform over SSH")
-				opts.Progress("  [detail] Service package cache path: /tmp/noca-services.zip")
+				opts.Progress("  [detail] Service package cache path: /tmp/oca-services.zip")
 				opts.Progress("[OK] Target platform detected: windows")
 				return vm.Record{
 					DisplayName:         opts.DisplayName,
 					Address:             opts.Address,
 					ServicePlatform:     "windows",
-					NOCAServicesVersion: "0.0.60",
+					OCAServicesVersion: "0.0.60",
 					Status:              vm.StatusReady,
 				}, nil
 			},
@@ -1292,7 +1292,7 @@ func TestVMAddVerbosePrintsProgressToStderr(t *testing.T) {
 	stderr := errOut.String()
 	for _, want := range []string{
 		"[2/5] Detecting target platform over SSH",
-		"  [detail] Service package cache path: /tmp/noca-services.zip",
+		"  [detail] Service package cache path: /tmp/oca-services.zip",
 		"[OK] Target platform detected: windows",
 	} {
 		if !strings.Contains(stderr, want) {
@@ -1343,7 +1343,7 @@ func TestVMCredentialsPrintsStoredCredentials(t *testing.T) {
 		"VNC", "192.168.64.8:5901",
 		"VNC_PASSWORD", "vnc-secret",
 		"NOVNC", "http://127.0.0.1:16436/vnc.html?autoconnect=true&resize=scale",
-		"NOVNC_TUNNEL", "noca vm tunnel vm-alpha --local-port 16436",
+		"NOVNC_TUNNEL", "oca vm tunnel vm-alpha --local-port 16436",
 	} {
 		if !strings.Contains(out.String(), want) {
 			t.Fatalf("stdout = %q, want %q", out.String(), want)

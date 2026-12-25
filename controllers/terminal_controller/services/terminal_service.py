@@ -307,10 +307,10 @@ class TerminalService:
 
             if sys.platform == "win32":
                 marker_cmd = (
-                    "$nocaCommandOK=$?; "
-                    "$nocaCommandCode=if ($LASTEXITCODE -ne 0) { $LASTEXITCODE } "
-                    "elseif ($nocaCommandOK) { 0 } else { 1 }; "
-                    f"Write-Output ('{marker}' + $nocaCommandCode)"
+                    "$ocaCommandOK=$?; "
+                    "$ocaCommandCode=if ($LASTEXITCODE -ne 0) { $LASTEXITCODE } "
+                    "elseif ($ocaCommandOK) { 0 } else { 1 }; "
+                    f"Write-Output ('{marker}' + $ocaCommandCode)"
                 )
                 # PowerShell's redirected command reader chooses its encoding
                 # before InputEncoding can be set. Send ASCII transport only.

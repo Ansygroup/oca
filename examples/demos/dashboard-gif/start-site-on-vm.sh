@@ -11,11 +11,11 @@ stage="$1"
 . "$stage/site.sh"
 
 # Keep the document root separate from user files and server logs.
-demo="$HOME/.local/share/noca-dashboard-demo"
+demo="$HOME/.local/share/oca-dashboard-demo"
 mkdir -p "$HOME/.local/share" "$HOME/Desktop"
 if mkdir -m 700 "$demo" 2>/dev/null; then
-  touch "$demo/.noca-demo"
-elif [[ -L "$demo" || ! -f "$demo/.noca-demo" ]]; then
+  touch "$demo/.oca-demo"
+elif [[ -L "$demo" || ! -f "$demo/.oca-demo" ]]; then
   echo "Refusing to replace an unrecognized dashboard directory at $demo" >&2
   exit 1
 fi

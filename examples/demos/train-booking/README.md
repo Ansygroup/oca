@@ -41,7 +41,7 @@ From the repository root:
 cd examples/demos/train-booking
 ./fetch-inputs.sh
 ./setup.sh <vm-name>
-noca task start demo --task-id train-1 --approve-tools --query "$(cat prompt.txt)"
+oca task start demo --task-id train-1 --approve-tools --query "$(cat prompt.txt)"
 ```
 
 Expect one to two hours; it depends on when seats are released. The run does not tell you when it finishes or pauses, so [follow it and answer anything it is waiting for](../README.md#follow-the-run).

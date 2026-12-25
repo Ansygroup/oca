@@ -1,0 +1,12 @@
+# Colang 1.0 is required by NeMo Guardrails /v1/checks.
+# The request's model field overrides this main model. Keep both pointing to a
+# safety model reached directly, never back through the OCA router.
+colang_version: "1.0"
+models:
+  - type: main
+    engine: nim
+    model: meta/llama-3.3-70b-instruct
+rails:
+  input:
+    flows:
+      - self check input

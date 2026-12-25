@@ -43,14 +43,14 @@ func init() {
 const nativeSkillsProbe = `from pathlib import Path
 import os
 import importlib.util
-if importlib.util.find_spec("noca_agent.skill_library") is not None:
-    from noca_agent import skill_library
-    # Match the loader's configured directory, including NOCA_SKILLS_DIR.
+if importlib.util.find_spec("oca_agent.skill_library") is not None:
+    from oca_agent import skill_library
+    # Match the loader's configured directory, including OCA_SKILLS_DIR.
     # Older images expose only the bundled SKILLS_DIR constant.
     directory = skill_library.skills_directory() if hasattr(skill_library, "skills_directory") else skill_library.SKILLS_DIR
     p = Path(directory).resolve()
 else:
-    spec = importlib.util.find_spec("noca_agent")
+    spec = importlib.util.find_spec("oca_agent")
     p = (Path(spec.origin).parent / "skills").resolve()
 if not p.is_dir() or not os.access(p, os.W_OK):
     raise SystemExit("Agent skills directory is not writable; recreate the sandbox with the updated CLI")
@@ -215,8 +215,8 @@ func validateUploadTarget(record sandbox.Record, source string, skill bool) erro
 	if record.Lite || (record.AgentRuntime != sandboxpkg.RuntimeNative && record.AgentRuntime != sandboxpkg.RuntimeCodex) {
 		return fmt.Errorf("skill uploads require a native or Codex sandbox")
 	}
-	if record.AgentRuntime == sandboxpkg.RuntimeCodex && filepath.Base(source) == "noca-runtime" {
-		return fmt.Errorf("skill name noca-runtime is reserved for the built-in Codex skill; choose a different name")
+	if record.AgentRuntime == sandboxpkg.RuntimeCodex && filepath.Base(source) == "oca-runtime" {
+		return fmt.Errorf("skill name oca-runtime is reserved for the built-in Codex skill; choose a different name")
 	}
 	return validateUploadSkill(source, record.AgentRuntime == sandboxpkg.RuntimeNative)
 }

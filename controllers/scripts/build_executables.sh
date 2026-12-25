@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Build script for compiling NOCA Controllers to executables
+# Build script for compiling OCA Controllers to executables
 set -e
 
 echo "======================================"
-echo "NOCA Controllers Executable Builder"
+echo "OCA Controllers Executable Builder"
 echo "======================================"
 echo ""
 
@@ -17,8 +17,8 @@ echo "Working directory: $(pwd)"
 echo ""
 
 # Prefer the explicitly selected environment, then the setup.sh environment.
-BUILD_VENV="${NOCA_BUILD_VENV:-venv}"
-if [ -z "${NOCA_BUILD_VENV:-}" ] && [ ! -d "$BUILD_VENV" ] && [ -d .venv ]; then BUILD_VENV=.venv; fi
+BUILD_VENV="${OCA_BUILD_VENV:-venv}"
+if [ -z "${OCA_BUILD_VENV:-}" ] && [ ! -d "$BUILD_VENV" ] && [ -d .venv ]; then BUILD_VENV=.venv; fi
 if [ ! -d "$BUILD_VENV" ]; then
     echo "ERROR: Virtual environment not found!"
     echo "Please run setup.sh first."
@@ -31,14 +31,14 @@ source "$BUILD_VENV/bin/activate"
 
 # Install PyInstaller if not already installed
 echo "Installing PyInstaller..."
-if [ "${NOCA_SKIP_BUILD_INSTALL:-0}" != 1 ]; then
+if [ "${OCA_SKIP_BUILD_INSTALL:-0}" != 1 ]; then
     python -m pip install -r requirements.txt -r computer_controller/requirements-build.txt
 fi
 python scripts/verify_build_security.py --output build/security-inventory.json
 export PYINSTALLER_CONFIG_DIR="${PYINSTALLER_CONFIG_DIR:-$PWD/build/pyinstaller-cache}"
 
 echo ""
-echo "Browser binaries are not bundled; Linux packages provision host Chromium through noca-host-setup.sh."
+echo "Browser binaries are not bundled; Linux packages provision host Chromium through oca-host-setup.sh."
 
 # Create dist directory if it doesn't exist
 mkdir -p dist
@@ -75,7 +75,7 @@ echo "  - computer_controller"
 echo "  - terminal_controller"
 echo ""
 echo "You can now run these executables directly or use ./run_executables.sh"
-echo "On packaged Linux hosts, run sudo -E ./noca-host-setup.sh once before ./run_executables.sh."
+echo "On packaged Linux hosts, run sudo -E ./oca-host-setup.sh once before ./run_executables.sh."
 echo ""
 echo "Target launchers will detect host Chromium and set browser environment variables."
 echo ""

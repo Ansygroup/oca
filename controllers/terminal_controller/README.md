@@ -1,7 +1,7 @@
 # Terminal controller
 
 An independent FastAPI HTTPS service for shell commands and text-file operations.
-It runs on port 8002 and requires no desktop, browser, agent, or NOCA CLI.
+It runs on port 8002 and requires no desktop, browser, agent, or OCA CLI.
 One `TerminalService` owns a persistent shell shared by all clients: Bash on
 Linux/macOS and PowerShell on Windows. Commands execute with the server account's
 permissions and share shell variables and working-directory state.
@@ -11,7 +11,7 @@ implementation through its source files, runtime state, execution, and cleanup.
 
 ## Install and start
 
-Run from `NOCA/controllers/`:
+Run from `OCA/controllers/`:
 
 ```bash
 python3.12 -m venv .venv
@@ -57,8 +57,8 @@ from pathlib import Path
 import ssl
 import httpx
 
-trust = ssl.create_default_context(cafile=os.environ["NOCA_SERVICE_TLS_CA_FILE"])
-token = Path(os.environ["NOCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
+trust = ssl.create_default_context(cafile=os.environ["OCA_SERVICE_TLS_CA_FILE"])
+token = Path(os.environ["OCA_SERVICE_AUTH_TOKEN_FILE"]).read_text().strip()
 
 import time
 
@@ -124,7 +124,7 @@ Stop a foreground server with Ctrl-C. Shutdown requests cancellation of tracked
 operations; see [native process ownership](../docs/terminal.md#shutdown-and-native-process-ownership)
 for the limits of shell cleanup. Readiness of the HTTP `/health` route does not prove
 that a particular command will succeed. `/openapi.json` and `/docs` describe the
-running API; set `NOCA_SERVICE_AUTH_PUBLIC_DOCS=false` to protect those endpoints.
+running API; set `OCA_SERVICE_AUTH_PUBLIC_DOCS=false` to protect those endpoints.
 
 For packaged operation, launch `dist/terminal_controller` or
 `dist\terminal_controller.exe` with the same environment. On Windows,

@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# NOCA Controllers Start Script - Matching Windows version
+# OCA Controllers Start Script - Matching Windows version
 set -e
 
 echo "======================================"
-echo "NOCA Controllers Start Script"
+echo "OCA Controllers Start Script"
 echo "======================================"
 echo ""
 
@@ -33,16 +33,16 @@ for env_file in .env config.env config.env.linux; do
     fi
 done
 
-if [ -z "${NOCA_SERVICE_TLS_CERT_FILE:-}" ] || [ -z "${NOCA_SERVICE_TLS_KEY_FILE:-}" ]; then
-    echo "ERROR: NOCA_SERVICE_TLS_CERT_FILE and NOCA_SERVICE_TLS_KEY_FILE are required."
+if [ -z "${OCA_SERVICE_TLS_CERT_FILE:-}" ] || [ -z "${OCA_SERVICE_TLS_KEY_FILE:-}" ]; then
+    echo "ERROR: OCA_SERVICE_TLS_CERT_FILE and OCA_SERVICE_TLS_KEY_FILE are required."
     exit 1
 fi
 
 # Create logs directory if it doesn't exist
-export NOCA_SERVICE_AUTH_TOKEN_FILE="${NOCA_SERVICE_AUTH_TOKEN_FILE:-$SCRIPT_DIR/service-auth-token}"
+export OCA_SERVICE_AUTH_TOKEN_FILE="${OCA_SERVICE_AUTH_TOKEN_FILE:-$SCRIPT_DIR/service-auth-token}"
 export COMPUTER_INTERACTION_PORT=8000
 mkdir -p "$SCRIPT_DIR/logs"
-START_MODE="${NOCA_START_MODE:-terminal}"
+START_MODE="${OCA_START_MODE:-terminal}"
 
 # Preserve an existing XAUTHORITY when the caller is using an existing VNC/X11 session.
 export XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}"

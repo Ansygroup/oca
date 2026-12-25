@@ -127,7 +127,7 @@ def get_runtime_context() -> dict:
         "browser_executable_path": os.getenv("BROWSER_EXECUTABLE_PATH"),
         "browser_user_data_dir": os.getenv("BROWSER_USER_DATA_DIR"),
         "browser_cdp_url": os.getenv("BROWSER_CDP_URL"),
-        "noca_browser_root": os.getenv("NOCA_BROWSER_ROOT"),
+        "oca_browser_root": os.getenv("OCA_BROWSER_ROOT"),
     }
 
     if platform.system() == "Windows":

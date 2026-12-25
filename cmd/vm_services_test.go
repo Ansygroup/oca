@@ -67,7 +67,7 @@ func TestVMServicesStatusRendersPerServiceDiagnostics(t *testing.T) {
 	status := testLifecycleCLIStatus(vm.ServiceStateDegraded)
 	status.Services[0].Ready = false
 	status.Services[0].Diagnostic = "readiness check returned HTTP 503"
-	status.Diagnostic = "all NOCA services are live but at least one is not ready"
+	status.Diagnostic = "all OCA services are live but at least one is not ready"
 	var out bytes.Buffer
 	if err := renderVMServicesStatus(&out, status); err != nil {
 		t.Fatalf("renderVMServicesStatus() error = %v", err)

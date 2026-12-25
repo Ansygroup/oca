@@ -10,11 +10,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RUN_EXECUTABLES_BAT = REPO_ROOT / "run_executables.bat"
 RUN_EXECUTABLES_SH = REPO_ROOT / "run_executables.sh"
-HOST_SETUP_SH = REPO_ROOT / "noca-host-setup.sh"
+HOST_SETUP_SH = REPO_ROOT / "oca-host-setup.sh"
 BROWSER_PERSISTENT_LAUNCHER = REPO_ROOT / "browser_controller" / "launch-persistent-chromium.sh"
 BROWSER_LAUNCHER = REPO_ROOT / "browser_controller" / "launcher.py"
 BROWSER_SERVICE = REPO_ROOT / "browser_controller" / "services" / "browser_controller.py"
-CHROMIUM_INSTALLER_PS1 = REPO_ROOT / "install-noca-chromium.ps1"
+CHROMIUM_INSTALLER_PS1 = REPO_ROOT / "install-oca-chromium.ps1"
 TERMINAL_LAUNCHER = REPO_ROOT / "terminal_controller" / "launcher.py"
 START_SH = REPO_ROOT / "start.sh"
 START_BAT = REPO_ROOT / "start.bat"
@@ -50,7 +50,7 @@ class BrowserRuntimeTests(unittest.TestCase):
         )
 
     def test_browser_logs_use_browser_service_name(self):
-        base_dir = Path("/tmp/noca-services")
+        base_dir = Path("/tmp/oca-services")
         self.assertEqual(
             self.runtime.resolve_log_file(base_dir=base_dir),
             base_dir / "logs" / "browser_controller.log",
@@ -75,7 +75,7 @@ class TerminalRuntimeTests(unittest.TestCase):
         )
 
     def test_terminal_logs_use_terminal_service_name(self):
-        base_dir = Path("/tmp/noca-services")
+        base_dir = Path("/tmp/oca-services")
         self.assertEqual(
             self.runtime.resolve_log_file(base_dir=base_dir),
             base_dir / "logs" / "terminal_controller.log",
@@ -134,12 +134,12 @@ class ExecutableRunnerTests(unittest.TestCase):
 
         self.assertIn('SERVICE_TLS_SCHEME="https"', linux_runner)
         self.assertIn(
-            'if [ -z "$NOCA_SERVICE_TLS_CERT_FILE" ] || [ -z "$NOCA_SERVICE_TLS_KEY_FILE" ]; then',
+            'if [ -z "$OCA_SERVICE_TLS_CERT_FILE" ] || [ -z "$OCA_SERVICE_TLS_KEY_FILE" ]; then',
             linux_runner,
         )
         self.assertIn('set "SERVICE_TLS_SCHEME=https"', windows_runner)
-        self.assertIn('if "%NOCA_SERVICE_TLS_CERT_FILE%"=="" (', windows_runner)
-        self.assertIn('if "%NOCA_SERVICE_TLS_KEY_FILE%"=="" (', windows_runner)
+        self.assertIn('if "%OCA_SERVICE_TLS_CERT_FILE%"=="" (', windows_runner)
+        self.assertIn('if "%OCA_SERVICE_TLS_KEY_FILE%"=="" (', windows_runner)
 
     def test_run_executables_enables_hidden_mode_for_browser_and_terminal(self):
         runner_contents = RUN_EXECUTABLES_BAT.read_text(encoding="utf-8")
@@ -155,7 +155,7 @@ class ExecutableRunnerTests(unittest.TestCase):
         runner_contents = RUN_EXECUTABLES_SH.read_text(encoding="utf-8")
 
         self.assertIn(
-            'START_MODE="${NOCA_EXECUTABLE_START_MODE:-${NOCA_START_MODE:-background}}"',
+            'START_MODE="${OCA_EXECUTABLE_START_MODE:-${OCA_START_MODE:-background}}"',
             runner_contents,
         )
         self.assertIn('if [ "$START_MODE" = "background" ]; then', runner_contents)
@@ -163,8 +163,8 @@ class ExecutableRunnerTests(unittest.TestCase):
     def test_linux_run_executables_writes_background_logs_and_pid_files(self):
         runner_contents = RUN_EXECUTABLES_SH.read_text(encoding="utf-8")
 
-        self.assertIn('NOCA_SERVICE_AUTH_TOKEN_FILE="${NOCA_SERVICE_AUTH_TOKEN_FILE:-$SCRIPT_DIR/service-auth-token}"', runner_contents)
-        self.assertIn('nohup env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" NOCA_SERVICE_AUTH_TOKEN_FILE="$NOCA_SERVICE_AUTH_TOKEN_FILE"', runner_contents)
+        self.assertIn('OCA_SERVICE_AUTH_TOKEN_FILE="${OCA_SERVICE_AUTH_TOKEN_FILE:-$SCRIPT_DIR/service-auth-token}"', runner_contents)
+        self.assertIn('nohup env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" OCA_SERVICE_AUTH_TOKEN_FILE="$OCA_SERVICE_AUTH_TOKEN_FILE"', runner_contents)
         self.assertIn('> "$SCRIPT_DIR/logs/${service_key}.log" 2>&1 &', runner_contents)
         self.assertIn('echo $! > "$SCRIPT_DIR/logs/${service_key}.pid"', runner_contents)
         self.assertIn(
@@ -225,7 +225,7 @@ class ExecutableRunnerTests(unittest.TestCase):
         self.assertLess(verify_call_index, chromium_start_index)
 
         for marker in (
-            "sudo -E ./noca-host-setup.sh",
+            "sudo -E ./oca-host-setup.sh",
             "Missing Chrome/Chromium executable",
             "Missing screenshot tool",
             "CDP readiness tool",
@@ -239,7 +239,7 @@ class ExecutableRunnerTests(unittest.TestCase):
             "apt-get",
             "dnf install",
             "yum install",
-            "NOCA_SUDO_PASSWORD",
+            "OCA_SUDO_PASSWORD",
             "install_linux_packages",
             "run_privileged",
         ):
@@ -250,7 +250,7 @@ class ExecutableRunnerTests(unittest.TestCase):
         setup_contents = HOST_SETUP_SH.read_text(encoding="utf-8")
 
         self.assertIn("must be run as root", setup_contents)
-        self.assertIn("sudo -E ./noca-host-setup.sh", setup_contents)
+        self.assertIn("sudo -E ./oca-host-setup.sh", setup_contents)
 
         for marker in (
             "apt-get install -y",
@@ -310,7 +310,7 @@ class ExecutableRunnerTests(unittest.TestCase):
 
         for marker in (
             'export BROWSER_CDP_URL="http://${CDP_HOST}:${CDP_PORT}"',
-            'export BROWSER_USER_DATA_DIR="${BROWSER_USER_DATA_DIR:-$NOCA_BROWSER_ROOT/profile/default}"',
+            'export BROWSER_USER_DATA_DIR="${BROWSER_USER_DATA_DIR:-$OCA_BROWSER_ROOT/profile/default}"',
             'export BROWSER_CDP_LAUNCHER="$CHROME_LAUNCHER"',
             "Starting persistent Chromium",
             "launch-persistent-chromium.sh",
@@ -318,7 +318,7 @@ class ExecutableRunnerTests(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertIn(marker, runner_contents)
         self.assertNotIn("browser-env.sh", runner_contents)
-        self.assertNotIn("NOCA_BROWSER_ENV_FILE", runner_contents)
+        self.assertNotIn("OCA_BROWSER_ENV_FILE", runner_contents)
 
     def test_linux_run_executables_has_no_python_or_playwright_runtime_setup(self):
         runner_contents = RUN_EXECUTABLES_SH.read_text(encoding="utf-8")
@@ -339,8 +339,8 @@ class ExecutableRunnerTests(unittest.TestCase):
         installer_contents = CHROMIUM_INSTALLER_PS1.read_text(encoding="utf-8")
 
         for marker in (
-            "install-noca-chromium.ps1",
-            "NOCA_CHROMIUM_URL",
+            "install-oca-chromium.ps1",
+            "OCA_CHROMIUM_URL",
             "BROWSER_EXECUTABLE_PATH",
             "BROWSER_USER_DATA_DIR",
             r"chromium\chrome-win\chrome.exe",
@@ -353,7 +353,7 @@ class ExecutableRunnerTests(unittest.TestCase):
             "https://download-chromium.appspot.com/dl/Win_x64?type=snapshots",
             installer_contents,
         )
-        self.assertIn(r"C:\noca-browsers", installer_contents)
+        self.assertIn(r"C:\oca-browsers", installer_contents)
         self.assertIn(r"chrome-win\chrome.exe", installer_contents)
 
         for forbidden in ("venv", "pip install", "PLAYWRIGHT_BROWSERS_PATH", "playwright install"):
@@ -389,7 +389,7 @@ class ExecutableRunnerTests(unittest.TestCase):
 
         self.assertIn("install_macos_chromium_package()", launcher_contents)
         self.assertIn("brew install --cask chromium", launcher_contents)
-        self.assertIn("sudo -E ./noca-host-setup.sh", launcher_contents)
+        self.assertIn("sudo -E ./oca-host-setup.sh", launcher_contents)
 
         for forbidden in (
             "sudo -n true",
@@ -411,10 +411,10 @@ class ExecutableRunnerTests(unittest.TestCase):
         self.assertNotIn("Linux_x64%2FLAST_CHANGE", launcher_contents)
         self.assertNotIn("Linux_x64%2F$REVISION%2Fchrome-linux.zip", launcher_contents)
         self.assertIn("is_snap_chromium()", launcher_contents)
-        self.assertIn("$HOME/snap/chromium/common/noca-profile/default", launcher_contents)
+        self.assertIn("$HOME/snap/chromium/common/oca-profile/default", launcher_contents)
         self.assertIn("--no-first-run", launcher_contents)
         self.assertIn("--force-renderer-accessibility=complete", launcher_contents)
-        self.assertIn("NOCA_FORCE_BROWSER_USER_DATA_DIR", launcher_contents)
+        self.assertIn("OCA_FORCE_BROWSER_USER_DATA_DIR", launcher_contents)
 
     @unittest.skipIf(os.name == "nt", "requires a POSIX shell launcher")
     def test_persistent_chromium_launcher_enables_complete_accessibility_tree(self):
@@ -504,7 +504,7 @@ class ExecutableRunnerTests(unittest.TestCase):
             "pw-browsers",
             "ms-playwright",
             "chromium-latest-linux",
-            "NOCA_CHROMIUM_SNAPSHOT_DIR",
+            "OCA_CHROMIUM_SNAPSHOT_DIR",
             "commondatastorage.googleapis.com",
             "select_playwright_chromium",
             "find_playwright_chromium",
@@ -540,14 +540,14 @@ class ExecutableRunnerTests(unittest.TestCase):
         runner_contents = RUN_EXECUTABLES_BAT.read_text(encoding="utf-8")
 
         self.assertIn(
-            'if "%NOCA_SERVICE_AUTH_TOKEN_FILE%"=="" set "NOCA_SERVICE_AUTH_TOKEN_FILE=%SCRIPT_DIR%service-auth-token"',
+            'if "%OCA_SERVICE_AUTH_TOKEN_FILE%"=="" set "OCA_SERVICE_AUTH_TOKEN_FILE=%SCRIPT_DIR%service-auth-token"',
             runner_contents,
         )
 
     def test_windows_source_start_uses_host_chromium_marker_not_playwright_cache(self):
         start_contents = START_BAT.read_text(encoding="utf-8")
 
-        self.assertIn("install-noca-chromium.ps1", start_contents)
+        self.assertIn("install-oca-chromium.ps1", start_contents)
         self.assertIn("BROWSER_EXECUTABLE_PATH", start_contents)
         self.assertIn("BROWSER_USER_DATA_DIR", start_contents)
         self.assertNotIn("PLAYWRIGHT_BROWSERS_PATH", start_contents)
