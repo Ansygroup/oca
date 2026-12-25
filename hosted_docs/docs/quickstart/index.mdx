@@ -1,6 +1,6 @@
-## Run your first NOCA task
+## Run your first OCA task
 
-Set up NOCA, connect an agent to an Ubuntu desktop, and ask it to describe what it sees. You will then inspect the answer and the recorded actions behind it.
+Set up OCA, connect an agent to an Ubuntu desktop, and ask it to describe what it sees. You will then inspect the answer and the recorded actions behind it.
 
 Choose your operating system for setup, then follow the shared instructions to run your first task. Keep the same Bash terminal open throughout. Your model provider may charge for API requests.
 
@@ -93,8 +93,8 @@ Use an amd64 or arm64 Linux host.
    If Cosign is installed outside `/usr/bin`, `/usr/local/bin`, or `/opt/homebrew/bin`, set its executable path:
 
    ```bash
-   export NOCA_COSIGN_BIN="$(command -v cosign)"
-   "$NOCA_COSIGN_BIN" version
+   export OCA_COSIGN_BIN="$(command -v cosign)"
+   "$OCA_COSIGN_BIN" version
    ```
 
    The version command should print a `GitVersion:` line.
@@ -156,7 +156,7 @@ Run the Linux CLI inside Ubuntu on WSL2 and use a separate, existing Ubuntu desk
    export DOCKER_HOST="unix:///var/run/docker.sock"
    ```
 
-   Use your actual socket path if it differs. No output is expected. If Cosign is installed outside `/usr/bin`, `/usr/local/bin`, or `/opt/homebrew/bin`, set `NOCA_COSIGN_BIN` to its absolute executable path as shown in the Linux setup.
+   Use your actual socket path if it differs. No output is expected. If Cosign is installed outside `/usr/bin`, `/usr/local/bin`, or `/opt/homebrew/bin`, set `OCA_COSIGN_BIN` to its absolute executable path as shown in the Linux setup.
 
 5. **Prepare an existing desktop target.**
 
@@ -175,7 +175,7 @@ Run the Linux CLI inside Ubuntu on WSL2 and use a separate, existing Ubuntu desk
 
    Continue when all checks pass. WSL2 uses the Linux credential backend; it does not use Windows Credential Manager.
 
-At **Create the desktop target** below, follow the WSL2 registration instructions instead of running `noca vm create`.
+At **Create the desktop target** below, follow the WSL2 registration instructions instead of running `oca vm create`.
 
 Next, [install the CLI and start the gateway](#install-the-cli-and-start-the-gateway).
 
@@ -187,38 +187,38 @@ Next, [install the CLI and start the gateway](#install-the-cli-and-start-the-gat
 
 ### 2. Install the CLI and start the gateway
 
-Use `noca` to manage agents from your terminal. The OpenShell gateway starts and manages the sandboxes they run in.
+Use `oca` to manage agents from your terminal. The OpenShell gateway starts and manages the sandboxes they run in.
 
 1. **Install the CLI for a complete release.**
 
    This example uses [v0.0.1](https://example.invalid/oca-private/releases/tag/v0.0.1). If you choose another [release](https://example.invalid/oca-private/releases), check that it includes the CLI, signed controllers and `agent-image.json`. Keep the same terminal open so all three use the same tag.
 
    ```bash
-   NOCA_TAG=v0.0.1
+   OCA_TAG=v0.0.1
    ```
 
    For a private release, follow the [authenticated download instructions](/docs/quickstart/installation#private-releases). For a public release, run the installer below. If you already have this version, skip to the version check.
 
    ```bash
-   curl -fsSL "https://example.invalid/oca-private/releases/download/$NOCA_TAG/install.sh" | NOCA_INSTALL_VERSION="$NOCA_TAG" sh
+   curl -fsSL "https://example.invalid/oca-private/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
    ```
 
 2. **Check the installed version.**
 
    ```bash
    export PATH="$HOME/.local/bin:$PATH"
-   noca version
+   oca version
    ```
 
-   The version should match the tag without its leading `v`. For example, `v0.0.1` should print `noca 0.0.1` followed by the commit and build date.
+   The version should match the tag without its leading `v`. For example, `v0.0.1` should print `oca 0.0.1` followed by the commit and build date.
 
 3. **Configure credentials on Linux and WSL2 only.** On macOS, skip to the next step.
 
    Configure an unlocked Secret Service collection and check it before registering a target:
 
    ```bash
-   noca credentials configure --backend secret-service
-   noca credentials doctor
+   oca credentials configure --backend secret-service
+   oca credentials doctor
    ```
 
    A headless Linux host can instead use the systemd backend when `systemd-creds --user` encryption and decryption are available. See [credential backend setup](https://example.invalid/oca-private/blob/main/docs/credential-storage.md) before selecting that alternative. Resolve any credential check failures before continuing.
@@ -228,11 +228,11 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 4. **Start the gateway and check its status.**
 
    ```bash
-   noca gateway start
-   noca gateway status
+   oca gateway start
+   oca gateway status
    ```
 
-   NOCA downloads OpenShell automatically on first use. Continue when the gateway status shows `connected`.
+   OCA downloads OpenShell automatically on first use. Continue when the gateway status shows `connected`.
 
 ### 3. Configure the model endpoint
 
@@ -242,18 +242,18 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 
 2. **Enter the key and model IDs.**
 
-   These commands use NVIDIA's public endpoint, `https://integrate.api.nvidia.com`. Run each code block separately and finish entering its value before copying the next block.
+   These commands use the provider's public endpoint, `https://api.openai.com`. Run each code block separately and finish entering its value before copying the next block.
 
    Run this command, paste your API key at the prompt, and press Enter. The key is hidden while you type:
 
    ```bash
-   read -r -s -p 'NVIDIA API key: ' NVIDIA_API_KEY
+   read -r -s -p 'NVIDIA API key: ' OPENAI_API_KEY
    ```
 
    Make the key available to the router. This produces no output:
 
    ```bash
-   export NVIDIA_API_KEY
+   export OPENAI_API_KEY
    ```
 
    Run this command, enter your planning model ID, and press Enter:
@@ -270,14 +270,14 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 
 3. **Create the provider and model routes.**
 
-   These commands create provider `docs-nvidia` and routes `noca/planning` and `noca/general`. If you already use those names, inspect the existing configuration before making changes. Use `provider update` or `route update` rather than recreating them.
+   These commands create provider `docs-nvidia` and routes `oca/planning` and `oca/general`. If you already use those names, inspect the existing configuration before making changes. Use `provider update` or `route update` rather than recreating them.
 
    ```bash
-   noca router provider create --name docs-nvidia --type nvidia \
-     --base-url https://integrate.api.nvidia.com --from-existing
-   noca router route add --alias noca/planning --provider docs-nvidia \
+   oca router provider create --name docs-nvidia --type openai \
+     --base-url https://api.openai.com --from-existing
+   oca router route add --alias oca/planning --provider docs-nvidia \
      --model "$PLANNING_MODEL" --timeout 600
-   noca router route add --alias noca/general --provider docs-nvidia \
+   oca router route add --alias oca/general --provider docs-nvidia \
      --model "$GENERAL_MODEL" --timeout 600
    ```
 
@@ -286,13 +286,13 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
    The router reads the key from the terminal where you start it:
 
    ```bash
-   noca router start
+   oca router start
    ```
 
    | Command | What you should see |
    | --- | --- |
-   | `noca router status` | `Status: running (PID …)`. The PID and uptime will vary. |
-   | `noca router route list` | Both routes, with the model IDs you entered. |
+   | `oca router status` | `Status: running (PID …)`. The PID and uptime will vary. |
+   | `oca router route list` | Both routes, with the model IDs you entered. |
 
    The first task below will check upstream model access.
 
@@ -300,11 +300,11 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 
 1. **Create or register the Ubuntu desktop.**
 
-   **macOS/Linux:** Check `multipass list` before creating the desktop. If `noca-vm-base` already exists, the CLI clones its installed controllers. To test a different release, use a fresh base or a clean host. The tag selects the package when provisioning a new base.
+   **macOS/Linux:** Check `multipass list` before creating the desktop. If `oca-vm-base` already exists, the CLI clones its installed controllers. To test a different release, use a fresh base or a clean host. The tag selects the package when provisioning a new base.
 
    ```bash
-   noca vm create --service-tag "$NOCA_TAG"
-   noca vm list
+   oca vm create --service-tag "$OCA_TAG"
+   oca vm list
    ```
 
    Creation provisions an Ubuntu 24.04 desktop and installs the target controllers. The VM list should include the new target.
@@ -312,13 +312,13 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
    **Windows (WSL2):** Register the existing desktop prepared during WSL2 setup. Run this command by itself:
 
    ```bash
-   noca vm add --service-tag "$NOCA_TAG"
+   oca vm add --service-tag "$OCA_TAG"
    ```
 
    At the prompts, choose `byovm`, enter an unused target name, and supply the desktop's SSH address, port, username and password. Use the account that owns its graphical session. Wait for registration to finish, then check the target list:
 
    ```bash
-   noca vm list
+   oca vm list
    ```
 
    Registration deploys the controllers into that desktop. It does not require Multipass.
@@ -339,8 +339,8 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 
    | Command | What you should see |
    | --- | --- |
-   | `noca vm test "$TARGET_VM"` | A successful SSH connectivity check. |
-   | `noca vm services status "$TARGET_VM"` | The computer, browser, and terminal services are ready. |
+   | `oca vm test "$TARGET_VM"` | A successful SSH connectivity check. |
+   | `oca vm services status "$TARGET_VM"` | The computer, browser, and terminal services are ready. |
 
    Continue when both checks pass.
 
@@ -376,7 +376,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
    Use an unused sandbox name; this guide uses `docs-native`. Pull and verify the image for the CLI version you installed in step 2. Development releases do not update `latest`.
 
    ```bash
-   noca sandbox create --name docs-native --base-tag "$NOCA_TAG" --pull-policy always
+   oca sandbox create --name docs-native --base-tag "$OCA_TAG" --pull-policy always
    ```
 
    If creation offers to link a target interactively, decline and use the explicit link command in the next step.
@@ -384,15 +384,15 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 3. **Link the sandbox to your desktop.**
 
    ```bash
-   noca sandbox link docs-native "$TARGET_VM"
+   oca sandbox link docs-native "$TARGET_VM"
    ```
 
 4. **Check the link and router connection.**
 
    | Command | What you should see |
    | --- | --- |
-   | `noca sandbox info docs-native` | Your target is listed as the linked VM. |
-   | `noca router probe docs-native` | A successful sandbox-to-router connectivity check. |
+   | `oca sandbox info docs-native` | Your target is listed as the linked VM. |
+   | `oca router probe docs-native` | A successful sandbox-to-router connectivity check. |
 
    The probe does not call your model provider.
 
@@ -405,7 +405,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
    Ask the agent to capture and describe the desktop without changing files or applications. Use an unused task ID; this guide uses `docs-screenshot-1`:
 
    ```bash
-   noca task start docs-native --task-id docs-screenshot-1 \
+   oca task start docs-native --task-id docs-screenshot-1 \
      --query 'Take a screenshot of the current desktop and describe what is visible. Do not interact with applications or change files on the target.'
    ```
 
@@ -414,7 +414,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 2. **Check progress.**
 
    ```bash
-   noca task status docs-native --task-id docs-screenshot-1
+   oca task status docs-native --task-id docs-screenshot-1
    ```
 
    Repeat this check until the task finishes or asks for input.
@@ -422,7 +422,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 3. **Inspect the recorded activity.**
 
    ```bash
-   noca task events docs-native --task-id docs-screenshot-1 --limit 100
+   oca task events docs-native --task-id docs-screenshot-1 --limit 100
    ```
 
    Use these events to inspect model and tool activity. If the task is waiting for you, follow the steps below; otherwise continue to **Check the result**.
@@ -434,7 +434,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
    Approvals remain enabled. If the task is waiting, inspect the request in `task status` or list it:
 
    ```bash
-   noca task feedback list docs-native --task-id docs-screenshot-1
+   oca task feedback list docs-native --task-id docs-screenshot-1
    ```
 
 2. **Respond to the request.**
@@ -448,7 +448,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
    Then send the approval:
 
    ```bash
-   noca task respond docs-native --task-id docs-screenshot-1 \
+   oca task respond docs-native --task-id docs-screenshot-1 \
      --request-id "$REQUEST_ID" --decision approve
    ```
 
@@ -457,7 +457,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 3. **Resume the same task.**
 
    ```bash
-   noca task start docs-native --task-id docs-screenshot-1
+   oca task start docs-native --task-id docs-screenshot-1
    ```
 
    Do not add `--query` when resuming an existing task.
@@ -467,7 +467,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 1. **Confirm the task finished.**
 
    ```bash
-   noca task status docs-native --task-id docs-screenshot-1
+   oca task status docs-native --task-id docs-screenshot-1
    ```
 
    Look for CLI state `completed` (the native agent reports `succeeded`). A successful start command or router probe alone does not mean the task completed. If the task is waiting for you, answer and resume it.
@@ -475,7 +475,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 2. **Read the answer.**
 
    ```bash
-   noca task result docs-native --task-id docs-screenshot-1
+   oca task result docs-native --task-id docs-screenshot-1
    ```
 
    Compare the description with the desktop you can see in the **View desktop** window. For WSL2, compare it with the registered target's physical display or remote-desktop window.
@@ -483,7 +483,7 @@ Use `noca` to manage agents from your terminal. The OpenShell gateway starts and
 3. **Inspect the evidence.**
 
    ```bash
-   noca task events docs-native --task-id docs-screenshot-1 --limit 100
+   oca task events docs-native --task-id docs-screenshot-1 --limit 100
    ```
 
    Look for a screenshot observation or saved artifact reference, and compare that observation with the answer. Use a new task ID for a new experiment after a completed, failed, or stopped task.
@@ -514,13 +514,13 @@ Keep the resources if you want to try another task. When finished:
 2. **Remove the sandbox created here.**
 
    ```bash
-   noca sandbox destroy docs-native
+   oca sandbox destroy docs-native
    ```
 
 3. **Remove the desktop target created here.**
 
    ```bash
-   noca vm destroy "$TARGET_VM"
+   oca vm destroy "$TARGET_VM"
    ```
 
-   For a WSL2 target registered with `vm add`, this removes its NOCA registration; it does not delete the external machine. These commands leave the shared gateway and router running.
+   For a WSL2 target registered with `vm add`, this removes its OCA registration; it does not delete the external machine. These commands leave the shared gateway and router running.

@@ -14,7 +14,7 @@ func TestRootManagedAncestorSymlink(t *testing.T) {
 	if os.Geteuid() != 0 {
 		t.Skip("requires root to exercise trusted system directories")
 	}
-	base, err := os.MkdirTemp("/root", "noca-parents-")
+	base, err := os.MkdirTemp("/root", "oca-parents-")
 	if err != nil {
 		t.Fatal(err)
 	}

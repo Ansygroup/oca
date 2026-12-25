@@ -3,7 +3,7 @@ title: Platform Requirements
 description: Supported operator hosts, Docker and OpenShell setup, image verification, and target desktop prerequisites.
 ---
 
-The **operator host** runs `noca`, the OpenShell gateway, agent sandboxes, and the inference router. The **target** runs the computer, browser, and terminal controllers in the desktop session being controlled. They can be the same machine, but their requirements are separate.
+The **operator host** runs `oca`, the OpenShell gateway, agent sandboxes, and the inference router. The **target** runs the computer, browser, and terminal controllers in the desktop session being controlled. They can be the same machine, but their requirements are separate.
 
 ## Operator host
 
@@ -15,23 +15,23 @@ The **operator host** runs `noca`, the OpenShell gateway, agent sandboxes, and t
 | macOS Apple Silicon (arm64) | Native arm64 CLI; a logged-in user with a launchd `gui/<uid>` domain. Run gateway commands as that user. |
 | Windows through WSL2 | Linux CLI inside WSL2, systemd enabled, a working user service manager, and access to a Linux Docker engine through a Unix socket. WSL2 is the operator environment; controlling a Windows desktop requires separate Windows target setup. |
 
-Run gateway, router, and sandbox commands as the same operator user, with a writable `~/.noca` directory and permission to access the Docker socket. These commands use that user's service manager and state. Reserve sudo for target prerequisite installation where specified below.
+Run gateway, router, and sandbox commands as the same operator user, with a writable `~/.oca` directory and permission to access the Docker socket. These commands use that user's service manager and state. Reserve sudo for target prerequisite installation where specified below.
 
 ### Software to install
 
 | Dependency | Required when | Check |
 | --- | --- | --- |
-| `noca` CLI | All workflows | `noca version` |
+| `oca` CLI | All workflows | `oca version` |
 | Docker CLI on `PATH` and a running Linux container engine | All managed sandboxes, including Lite | `docker info` and `docker ps` must succeed as the operator user against the selected socket. |
 | Cosign | Native/Lite sandbox creation with default image verification | Install on the operator host; see [Cosign lookup](#cosign-lookup). |
 | `lsof` | Host router listener checks; macOS gateway process/listener checks | Install at `/usr/bin/lsof` or `/usr/sbin/lsof` for router discovery. |
 | Multipass CLI and running daemon | Creating targets with `vm create` or managing existing Multipass targets | `multipass version` and `multipass list` must succeed. Existing remote/local targets do not require Multipass. |
 
-On a Linux operator host, VM registration stores credentials through a protected backend. Use either an unlocked Secret Service login collection on the user session bus, or the systemd backend with working `systemd-creds --user` encryption/decryption for that account. Configure the backend and check it with `noca credentials doctor` before registration; see [Credentials](/docs/docs/credentials#configure-and-diagnose).
+On a Linux operator host, VM registration stores credentials through a protected backend. Use either an unlocked Secret Service login collection on the user session bus, or the systemd backend with working `systemd-creds --user` encryption/decryption for that account. Configure the backend and check it with `oca credentials doctor` before registration; see [Credentials](/docs/docs/credentials#configure-and-diagnose).
 
 ### OpenShell runtime
 
-**OpenShell is used by every managed agent sandbox, including Lite.** `noca gateway start` resolves the pinned **v0.1.4** runtime, prepares its CLI/gateway/supervisor components, and starts the managed user service. A separate OpenShell installation is unnecessary. An existing exact-version binary can be reused; otherwise NOCA downloads and checksums the required assets into its versioned cache.
+**OpenShell is used by every managed agent sandbox, including Lite.** `oca gateway start` resolves the pinned **v0.1.4** runtime, prepares its CLI/gateway/supervisor components, and starts the managed user service. A separate OpenShell installation is unnecessary. An existing exact-version binary can be reused; otherwise OCA downloads and checksums the required assets into its versioned cache.
 
 Allow outbound HTTPS for runtime downloads and container-image pulls. The selected agent image and its signature repository must be reachable during verified creation, including when image layers are already cached. Configure private-image credentials as described in [Image registry access](/docs/docs/managed#image-registry-access). Target controller downloads and package installation have their own network requirements below.
 
@@ -56,7 +56,7 @@ For another Colima profile or Docker installation, substitute its actual absolut
 
 ### Cosign lookup
 
-Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) on the operator host. The release signing workflow pins **v3.1.3**. NOCA checks these executable paths in order, without searching `PATH`:
+Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) on the operator host. The release signing workflow pins **v3.1.3**. OCA checks these executable paths in order, without searching `PATH`:
 
 1. `/usr/bin/cosign`
 2. `/usr/local/bin/cosign`
@@ -65,8 +65,8 @@ Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) o
 For any other installation, provide an absolute path to a regular executable:
 
 ```bash
-export NOCA_COSIGN_BIN="$HOME/go/bin/cosign"
-"$NOCA_COSIGN_BIN" version
+export OCA_COSIGN_BIN="$HOME/go/bin/cosign"
+"$OCA_COSIGN_BIN" version
 ```
 
 Native and Lite creation verify the selected image's manifest digest with the embedded signing key. A cached image still goes through this check; `--pull-policy never` controls image pulling, not signature verification. Controller archive signatures are verified inside the CLI and do not require Cosign.

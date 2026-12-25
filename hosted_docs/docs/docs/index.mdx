@@ -1,9 +1,9 @@
 ---
 title: CLI guide
-description: Understand the resources, setup order, and execution workflows managed by the NOCA CLI.
+description: Understand the resources, setup order, and execution workflows managed by the OCA CLI.
 ---
 
-`noca` manages agent sandboxes, target machines, inference, and task execution from the operator host. The CLI stores resource identities and configuration locally; the sandbox runtime stores task history; controllers execute operations on the linked target.
+`oca` manages agent sandboxes, target machines, inference, and task execution from the operator host. The CLI stores resource identities and configuration locally; the sandbox runtime stores task history; controllers execute operations on the linked target.
 
 ## Resources and ownership
 
@@ -23,7 +23,7 @@ A sandbox and a target are registered separately. Linking configures the sandbox
 2. Start the gateway against the Docker engine you intend to use.
 3. Register an existing target or create a managed Multipass target; verify its controllers and desktop session.
 4. Configure inference for autonomous execution, then create the required sandbox runtime and link the target.
-5. Before autonomous execution, run `noca router probe <sandbox>` and confirm success. This checks sandbox-to-router access; upstream model access and target-controller health require separate verification. Direct Lite requests need no inference probe unless using the router for parsing.
+5. Before autonomous execution, run `oca router probe <sandbox>` and confirm success. This checks sandbox-to-router access; upstream model access and target-controller health require separate verification. Direct Lite requests need no inference probe unless using the router for parsing.
 6. Run an autonomous task or start a Lite session, inspect its outcome, and clean up the resources you no longer need.
 
 The target can be prepared before the gateway or router. The dependency that matters for execution is a ready sandbox with a valid target link and any model/parser routes required by its runtime. The [Quickstart](/docs/quickstart) provides a complete native-task example.
@@ -32,13 +32,13 @@ The target can be prepared before the gateway or router. The dependency that mat
 
 | Mode | Action selection | Required model setup | Start with |
 | --- | --- | --- | --- |
-| Native | NOCA planner and executors | `noca/planning` for the planner; `noca/general` for executor and vision roles; packaged model API is Chat Completions | `noca sandbox create`, then `noca task start` |
-| Codex | Codex task runner | `noca/general` with an upstream supporting `/v1/responses` | `noca sandbox create --codex`, then `noca task start` |
-| Lite | Operator, script, or local coding agent | No reasoning-model route; `noca/parser` only when screenshot parsing is enabled | `noca sandbox create --lite`, then `noca task session start`, `noca task view`, and `noca task send` |
+| Native | OCA planner and executors | `oca/planning` for the planner; `oca/general` for executor and vision roles; packaged model API is Chat Completions | `oca sandbox create`, then `oca task start` |
+| Codex | Codex task runner | `oca/general` with an upstream supporting `/v1/responses` | `oca sandbox create --codex`, then `oca task start` |
+| Lite | Operator, script, or local coding agent | No reasoning-model route; `oca/parser` only when screenshot parsing is enabled | `oca sandbox create --lite`, then `oca task session start`, `oca task view`, and `oca task send` |
 
-These aliases are the names requested by the packaged sandbox configuration. Each router alias maps to a provider registration and its upstream model ID; `noca/general` is not a provider model name. The runtime is selected at sandbox creation. Native and Codex run autonomous tasks; Lite records explicit requests selected by its caller.
+These aliases are the names requested by the packaged sandbox configuration. Each router alias maps to a provider registration and its upstream model ID; `oca/general` is not a provider model name. The runtime is selected at sandbox creation. Native and Codex run autonomous tasks; Lite records explicit requests selected by its caller.
 
-## Using NOCA
+## Using OCA
 
 | Section | What it covers |
 | --- | --- |
@@ -59,7 +59,7 @@ Use an unused ID with `task start --task-id ... --query ...` to create a task. U
 
 `--output json` selects structured output where the command supports it. Response shapes are command-specific. Lite controller responses include their own HTTP `status_code` and body; an HTTP failure can be returned as data even when the CLI exits successfully.
 
-`--config` selects the CLI configuration file, not a new isolated workspace for every registry. Host metadata defaults to `~/.noca`: `sandboxes.yaml` records sandboxes, `vms.yaml` records targets, `router.yaml` stores providers/routes, and `mcp/servers.yaml` stores MCP registrations. Use the [CLI Reference](/docs/docs/cli-reference) for exact flags and [Configuration](/docs/docs/configuration) for configuration scope.
+`--config` selects the CLI configuration file, not a new isolated workspace for every registry. Host metadata defaults to `~/.oca`: `sandboxes.yaml` records sandboxes, `vms.yaml` records targets, `router.yaml` stores providers/routes, and `mcp/servers.yaml` stores MCP registrations. Use the [CLI Reference](/docs/docs/cli-reference) for exact flags and [Configuration](/docs/docs/configuration) for configuration scope.
 
 ## Check the layer that failed
 

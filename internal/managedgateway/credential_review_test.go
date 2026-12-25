@@ -13,22 +13,22 @@ import (
 	"testing"
 )
 
-func TestCredentialPreStartUsesPersistedNOCAExecutable(t *testing.T) {
+func TestCredentialPreStartUsesPersistedOCAExecutable(t *testing.T) {
 	manifest := testOwnedManifest(t, "linux")
 	credentialStorageEnabled = func(string) bool { return true }
-	manager := Manager{GOOS: "linux", executablePath: func() (string, error) { return "/opt/NOCA Tools/noca", nil }}
+	manager := Manager{GOOS: "linux", executablePath: func() (string, error) { return "/opt/OCA Tools/oca", nil }}
 	planned, data, err := manager.renderServiceDefinition(manifest)
 	if err != nil {
 		t.Fatal(err)
 	}
-	expected, err := quoteSystemdValue("/opt/NOCA Tools/noca", true)
+	expected, err := quoteSystemdValue("/opt/OCA Tools/oca", true)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(string(data), "ExecStartPre="+expected+" credentials prepare-gateway") {
 		t.Fatal("wrong credential executable", string(data))
 	}
-	if planned.CredentialCLIPath != "/opt/NOCA Tools/noca" {
+	if planned.CredentialCLIPath != "/opt/OCA Tools/oca" {
 		t.Fatal("executable was not persisted")
 	}
 	root, _ := quoteSystemdValue(credentials.DefaultRoot(), true)

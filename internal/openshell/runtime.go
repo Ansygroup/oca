@@ -59,7 +59,7 @@ type manifest struct {
 }
 
 type Compatibility struct {
-	NOCAVersion         string           `json:"noca_version"`
+	OCAVersion         string           `json:"oca_version"`
 	OpenShellVersion    string           `json:"openshell_version"`
 	ChecksumsURL        string           `json:"checksums_url"`
 	SandboxPackage      string           `json:"sandbox_package"`
@@ -231,7 +231,7 @@ func (r *Runtime) EnsureGatewayBinary(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return r.ensureComponent(ctx, asset, r.compat.GatewayChecksumsURL, cacheDir, "openshell-gateway", "NEMOCLAW_OPENSHELL_GATEWAY_BIN", true)
+	return r.ensureComponent(ctx, asset, r.compat.GatewayChecksumsURL, cacheDir, "openshell-gateway", "OCA_OPENSHELL_GATEWAY_BIN", true)
 }
 
 // EnsureSandboxBinary downloads the Linux supervisor matching the Docker
@@ -247,7 +247,7 @@ func (r *Runtime) EnsureSandboxBinary(ctx context.Context, dockerArch string) (s
 		return "", err
 	}
 	probeOnHost := runtime.GOOS == "linux" && normalizeArch(runtime.GOARCH) == normalizeArch(dockerArch)
-	return r.ensureComponent(ctx, asset, r.compat.SandboxChecksumsURL, cacheDir, "openshell-sandbox", "NEMOCLAW_OPENSHELL_SANDBOX_BIN", probeOnHost)
+	return r.ensureComponent(ctx, asset, r.compat.SandboxChecksumsURL, cacheDir, "openshell-sandbox", "OCA_OPENSHELL_SANDBOX_BIN", probeOnHost)
 }
 
 func normalizeArch(value string) string {
@@ -451,7 +451,7 @@ func installCacheSymlink(cacheDir, binaryPath, target string) error {
 
 func discoverExternalBinary(ctx context.Context, version, cachePath string, probeTimeout time.Duration) string {
 	var candidates []string
-	if explicit := strings.TrimSpace(os.Getenv("NEMOCLAW_OPENSHELL_BIN")); filepath.IsAbs(explicit) {
+	if explicit := strings.TrimSpace(os.Getenv("OCA_OPENSHELL_BIN")); filepath.IsAbs(explicit) {
 		candidates = append(candidates, explicit)
 	}
 	if home, err := os.UserHomeDir(); err == nil {
@@ -694,7 +694,7 @@ func loadCompatibility() (Compatibility, error) {
 		return Compatibility{}, fmt.Errorf("sandbox assets: %w", err)
 	}
 	return Compatibility{
-		NOCAVersion: buildinfo.Version, OpenShellVersion: data.OpenShellVersion,
+		OCAVersion: buildinfo.Version, OpenShellVersion: data.OpenShellVersion,
 		ChecksumsURL: data.ChecksumsURL, SandboxPackage: data.SandboxPackage, Assets: data.Assets,
 		GatewayChecksumsURL: data.GatewayChecksumsURL, SandboxChecksumsURL: data.SandboxChecksumsURL,
 		GatewayAssets: data.GatewayAssets, SandboxAssets: data.SandboxAssets,
@@ -721,7 +721,7 @@ func assetForHost(compat Compatibility) (Asset, error) {
 	asset, ok := compat.Assets[key]
 	if !ok {
 		return Asset{}, fmt.Errorf(
-			"OpenShell %s is not supported on host platform %s; NOCA sandbox management is unavailable on this platform",
+			"OpenShell %s is not supported on host platform %s; OCA sandbox management is unavailable on this platform",
 			compat.OpenShellVersion,
 			key,
 		)
@@ -1000,7 +1000,7 @@ func (r *Runtime) buildSandboxImage(ctx context.Context, packagePath string, env
 	if err != nil {
 		return "", fmt.Errorf("hash sandbox build context: %w", err)
 	}
-	image := "localhost/noca/agent:" + hash
+	image := "localhost/oca/agent:" + hash
 	cmd := exec.CommandContext(ctx, "docker", "build", "--tag", image, "--file", filepath.Join(packagePath, "Dockerfile"), packagePath)
 	cmd.Env = os.Environ()
 	for key, value := range env {

@@ -4,7 +4,7 @@
   "checksums_url": "https://github.com/NVIDIA/OpenShell/releases/download/v0.1.4/openshell-checksums-sha256.txt",
   "gateway_checksums_url": "https://github.com/NVIDIA/OpenShell/releases/download/v0.1.4/openshell-gateway-checksums-sha256.txt",
   "sandbox_checksums_url": "https://github.com/NVIDIA/OpenShell/releases/download/v0.1.4/openshell-sandbox-checksums-sha256.txt",
-  "sandbox_package": "noca-ubuntu-24.04",
+  "sandbox_package": "oca-ubuntu-24.04",
   "host_alias": "host.openshell.internal",
   "policy_read_mode": "base",
   "supervisor_image": "ghcr.io/nvidia/openshell/supervisor@sha256:aa681d8264af6ee860e38349ed3c76609a51778eb6d0f02743df03787b80a290",

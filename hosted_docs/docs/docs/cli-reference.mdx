@@ -14,7 +14,7 @@ Angle-bracket values are positional placeholders; bracketed arguments are option
 
 | Option | Meaning and default |
 | --- | --- |
-| `--config string` | config file (default ~/.noca/config.yaml) |
+| `--config string` | config file (default ~/.oca/config.yaml) |
 | `-o, --output string` | output format (text\|json) (default "text") |
 | `-v, --verbose` | verbose output |
 
@@ -23,16 +23,16 @@ Angle-bracket values are positional placeholders; bracketed arguments are option
 Show Lite service routes and request examples
 
 ```text
-noca actions [flags]
+oca actions [flags]
 ```
 
 ## agent-skill
 
-Install NOCA Agent Skills
+Install OCA Agent Skills
 
 ```text
-noca agent-skill [flags]
-noca agent-skill [command]
+oca agent-skill [flags]
+oca agent-skill [command]
 ```
 
 Subcommands: `install`, `uninstall`.
@@ -44,10 +44,10 @@ Subcommands: `install`, `uninstall`.
 
 ### agent-skill install
 
-Install the NOCA CLI skill for local agents
+Install the OCA CLI skill for local agents
 
 ```text
-noca agent-skill install [flags]
+oca agent-skill install [flags]
 ```
 
 | Option | Meaning and default |
@@ -57,10 +57,10 @@ noca agent-skill install [flags]
 
 ### agent-skill uninstall
 
-Uninstall the NOCA CLI skill from local agents
+Uninstall the OCA CLI skill from local agents
 
 ```text
-noca agent-skill uninstall [flags]
+oca agent-skill uninstall [flags]
 ```
 
 | Option | Meaning and default |
@@ -73,148 +73,148 @@ noca agent-skill uninstall [flags]
 Manage Linux saved credentials and explicit migration
 
 ```text
-noca credentials [command]
+oca credentials [command]
 ```
 
 Subcommands: `configure`, `delete`, `doctor`, `generations`, `inspect`, `migrate`, `prepare-gateway`, `put`, `read`.
 
 | Option | Meaning and default |
 | --- | --- |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 These protected-backend commands target Linux. References do not contain secret values. See [Credentials](/docs/docs/credentials) for backend and migration requirements.
 
 ### credentials configure
 
 ```text
-noca credentials configure [flags]
+oca credentials configure [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--backend string` | secret-service or systemd; existing stores cannot be silently switched (default "secret-service") |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials delete
 
 Retire a generation after updating its consumers
 
 ```text
-noca credentials delete <reference> [flags]
+oca credentials delete <reference> [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--force` | Explicitly retire despite local references; caller must first retire external and remote consumers |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 Verify consumers before retirement. `--force` bypasses local reference checks; external and remote consumers require separate verification.
 
 ### credentials doctor
 
 ```text
-noca credentials doctor [flags]
+oca credentials doctor [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials generations
 
 List non-secret recovery records, including interrupted writes
 
 ```text
-noca credentials generations [flags]
+oca credentials generations [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials inspect
 
 ```text
-noca credentials inspect [flags]
+oca credentials inspect [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--agent-config string` | Explicit agent TOML to inspect |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials migrate
 
 Migrate known application credentials with verified encrypted recovery copies
 
 ```text
-noca credentials migrate [flags]
+oca credentials migrate [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--agent-config string` | Explicit agent TOML to migrate; no arbitrary file discovery |
 | `--dry-run` | Inspect known credential sources without revealing values or changing files |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials prepare-gateway
 
 Restore protected gateway runtime keys before service start
 
 ```text
-noca credentials prepare-gateway [flags]
+oca credentials prepare-gateway [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--manifest string` | Owned gateway manifest path |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials put
 
 Read a secret from stdin; print only its new reference
 
 ```text
-noca credentials put [flags]
+oca credentials put [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--family string` | Credential family (default "provider") |
 | `--resource string` | Stable resource ID |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 ### credentials read
 
 Explicitly reveal a saved credential to stdout
 
 ```text
-noca credentials read <reference> [flags]
+oca credentials read <reference> [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--raw` | Reveal raw secret bytes; intended for an explicit reveal or a trusted process pipe |
-| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.noca") |
+| `--root string` | Credential metadata root (never contains plaintext secrets) (default "~/.oca") |
 
 Requires `--raw` and explicitly reveals secret bytes to stdout.
 
 ## gateway
 
-Manage the OpenShell gateway used by NOCA
+Manage the OpenShell gateway used by OCA
 
 ```text
-noca gateway [command]
+oca gateway [command]
 ```
 
 Subcommands: `destroy`, `info`, `select`, `start`, `status`, `stop`.
 
 ### gateway destroy
 
-Destroy the NOCA-managed OpenShell gateway
+Destroy the OCA-managed OpenShell gateway
 
 ```text
-noca gateway destroy [flags]
+oca gateway destroy [flags]
 ```
 
 | Option | Meaning and default |
@@ -228,7 +228,7 @@ Deletes every sandbox hosted by the managed gateway across workspaces and remove
 Show managed gateway details
 
 ```text
-noca gateway info [flags]
+oca gateway info [flags]
 ```
 
 ### gateway select
@@ -236,7 +236,7 @@ noca gateway info [flags]
 Restore and select the managed OpenShell gateway
 
 ```text
-noca gateway select <gateway> [flags]
+oca gateway select <gateway> [flags]
 ```
 
 Restores/selects the manifest's managed gateway. It does not adopt an arbitrary external gateway.
@@ -246,7 +246,7 @@ Restores/selects the manifest's managed gateway. It does not adopt an arbitrary 
 Start the OpenShell gateway
 
 ```text
-noca gateway start [flags]
+oca gateway start [flags]
 ```
 
 ### gateway status
@@ -254,15 +254,15 @@ noca gateway start [flags]
 Show gateway status and information
 
 ```text
-noca gateway status [flags]
+oca gateway status [flags]
 ```
 
 ### gateway stop
 
-Stop the NOCA-managed OpenShell gateway
+Stop the OCA-managed OpenShell gateway
 
 ```text
-noca gateway stop [flags]
+oca gateway stop [flags]
 ```
 
 ## guardrail
@@ -270,7 +270,7 @@ noca gateway stop [flags]
 Manage the local NeMo Guardrails input-check service
 
 ```text
-noca guardrail [command]
+oca guardrail [command]
 ```
 
 Subcommands: `configure`, `disable`, `enable`, `setup`, `start`, `status`, `stop`.
@@ -280,7 +280,7 @@ Subcommands: `configure`, `disable`, `enable`, `setup`, `start`, `status`, `stop
 Configure the Guardrails model endpoint and API key
 
 ```text
-noca guardrail configure [flags]
+oca guardrail configure [flags]
 ```
 
 | Option | Meaning and default |
@@ -299,7 +299,7 @@ Requires the service to be stopped. Its endpoint is a direct API base including 
 Disable router input checks
 
 ```text
-noca guardrail disable [flags]
+oca guardrail disable [flags]
 ```
 
 ### guardrail enable
@@ -307,7 +307,7 @@ noca guardrail disable [flags]
 Enable router input checks after verifying Guardrails
 
 ```text
-noca guardrail enable [flags]
+oca guardrail enable [flags]
 ```
 
 ### guardrail setup
@@ -315,7 +315,7 @@ noca guardrail enable [flags]
 Build the Python 3.12 Guardrails image and install its policy
 
 ```text
-noca guardrail setup [flags]
+oca guardrail setup [flags]
 ```
 
 | Option | Meaning and default |
@@ -327,7 +327,7 @@ noca guardrail setup [flags]
 Start Guardrails and enable router input checks
 
 ```text
-noca guardrail start [flags]
+oca guardrail start [flags]
 ```
 
 ### guardrail status
@@ -335,7 +335,7 @@ noca guardrail start [flags]
 Show Guardrails service and router policy status
 
 ```text
-noca guardrail status [flags]
+oca guardrail status [flags]
 ```
 
 ### guardrail stop
@@ -343,7 +343,7 @@ noca guardrail status [flags]
 Stop managed Guardrails (router remains fail-closed)
 
 ```text
-noca guardrail stop [flags]
+oca guardrail stop [flags]
 ```
 
 Stops the service while router enforcement remains enabled. Protected requests fail closed until the service returns or checks are explicitly disabled.
@@ -353,8 +353,8 @@ Stops the service while router enforcement remains enabled. Protected requests f
 Register and inspect MCP servers
 
 ```text
-noca mcp [flags]
-noca mcp [command]
+oca mcp [flags]
+oca mcp [command]
 ```
 
 Subcommands: `add`, `audit`, `check`, `list`, `login`, `logout`, `relay`, `remove`.
@@ -364,7 +364,7 @@ Subcommands: `add`, `audit`, `check`, `list`, `login`, `logout`, `relay`, `remov
 Register an MCP server with a short capability summary
 
 ```text
-noca mcp add <name> [-- <stdio arguments...>] [flags]
+oca mcp add <name> [-- <stdio arguments...>] [flags]
 ```
 
 | Option | Meaning and default |
@@ -382,7 +382,7 @@ noca mcp add <name> [-- <stdio arguments...>] [flags]
 | `--oauth-callback-port int` | Loopback callback port; 0 chooses an available port |
 | `--oauth-client-id string` | Approved pre-registered OAuth client ID; otherwise use dynamic registration |
 | `--oauth-scope stringArray` | OAuth scope to request; repeatable |
-| `--registry string` | Registry path (defaults to ~/.noca/mcp/servers.yaml) |
+| `--registry string` | Registry path (defaults to ~/.oca/mcp/servers.yaml) |
 | `--replace` | Replace an existing registration |
 | `--summary string` | Capability summary included in context, up to 600 characters |
 | `--url string` | Streamable HTTP URL (or an SSE URL ending in /sse) |
@@ -392,7 +392,7 @@ noca mcp add <name> [-- <stdio arguments...>] [flags]
 Inspect host-verified MCP approvals and execution outcomes
 
 ```text
-noca mcp audit <sandbox> --task-id <id> [flags]
+oca mcp audit <sandbox> --task-id <id> [flags]
 ```
 
 | Option | Meaning and default |
@@ -404,12 +404,12 @@ noca mcp audit <sandbox> --task-id <id> [flags]
 Check one MCP connection and catalog without a model or tool call
 
 ```text
-noca mcp check <name> [flags]
+oca mcp check <name> [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--registry string` | Registry path (defaults to ~/.noca/mcp/servers.yaml) |
+| `--registry string` | Registry path (defaults to ~/.oca/mcp/servers.yaml) |
 | `--sandbox string` | Check on a native-agent sandbox using its synced registry |
 | `--timeout int` | Connection-check timeout in seconds, 1..300 (default 60) |
 
@@ -418,19 +418,19 @@ noca mcp check <name> [flags]
 List registered MCP servers without connecting
 
 ```text
-noca mcp list [flags]
+oca mcp list [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--registry string` | Registry path (defaults to ~/.noca/mcp/servers.yaml) |
+| `--registry string` | Registry path (defaults to ~/.oca/mcp/servers.yaml) |
 
 ### mcp login
 
 Authenticate an MCP server in this host's browser
 
 ```text
-noca mcp login <name> [flags]
+oca mcp login <name> [flags]
 ```
 
 | Option | Meaning and default |
@@ -439,7 +439,7 @@ noca mcp login <name> [flags]
 | `--callback-port int` | Loopback callback port; 0 chooses an available port |
 | `--client-id string` | OAuth client ID if the server requires a pre-registered client |
 | `--force` | Clear this registration's saved credentials before sign-in |
-| `--registry string` | Registry path (defaults to ~/.noca/mcp/servers.yaml) |
+| `--registry string` | Registry path (defaults to ~/.oca/mcp/servers.yaml) |
 | `--scope stringArray` | OAuth scope to request; repeatable |
 | `--timeout int` | Seconds to complete browser sign-in, 1..1000 (default 300) |
 
@@ -448,19 +448,19 @@ noca mcp login <name> [flags]
 Clear this host's saved MCP OAuth credentials
 
 ```text
-noca mcp logout <name> [flags]
+oca mcp logout <name> [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--registry string` | Registry path (defaults to ~/.noca/mcp/servers.yaml) |
+| `--registry string` | Registry path (defaults to ~/.oca/mcp/servers.yaml) |
 
 ### mcp relay
 
 Ensure a linked sandbox's relay, or serve MCP in the foreground for an unlinked sandbox
 
 ```text
-noca mcp relay <sandbox> [flags]
+oca mcp relay <sandbox> [flags]
 ```
 
 Native autonomous sandboxes only. Ensures a managed worker when linked, or serves foreground discovery when unlinked. Uses the default registry.
@@ -470,19 +470,19 @@ Native autonomous sandboxes only. Ensures a managed worker when linked, or serve
 Remove an MCP registration
 
 ```text
-noca mcp remove <name> [flags]
+oca mcp remove <name> [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--registry string` | Registry path (defaults to ~/.noca/mcp/servers.yaml) |
+| `--registry string` | Registry path (defaults to ~/.oca/mcp/servers.yaml) |
 
 ## router
 
-Manage the NOCA Model Router
+Manage the OCA Model Router
 
 ```text
-noca router [command]
+oca router [command]
 ```
 
 Subcommands: `probe`, `provider`, `route`, `start`, `status`, `stop`.
@@ -492,7 +492,7 @@ Subcommands: `probe`, `provider`, `route`, `start`, `status`, `stop`.
 Verify host-local router reachability from a sandbox
 
 ```text
-noca router probe <sandbox-id> [flags]
+oca router probe <sandbox-id> [flags]
 ```
 
 Repairs the owned sandbox-router policy block and tests a built-in response. It does not validate an upstream model, key, quota, or parser deployment.
@@ -502,7 +502,7 @@ Repairs the owned sandbox-router policy block and tests a built-in response. It 
 Manage upstream provider credentials
 
 ```text
-noca router provider [command]
+oca router provider [command]
 ```
 
 Subcommands: `create`, `delete`, `list`, `update`.
@@ -512,7 +512,7 @@ Subcommands: `create`, `delete`, `list`, `update`.
 Create upstream provider credentials
 
 ```text
-noca router provider create [flags]
+oca router provider create [flags]
 ```
 
 | Option | Meaning and default |
@@ -532,7 +532,7 @@ Choose one credential source. Raw `--api-key` arguments are rejected. Stdin keys
 Remove provider credentials
 
 ```text
-noca router provider delete <name> [flags]
+oca router provider delete <name> [flags]
 ```
 
 ### router provider list
@@ -540,7 +540,7 @@ noca router provider delete <name> [flags]
 List configured providers
 
 ```text
-noca router provider list [flags]
+oca router provider list [flags]
 ```
 
 ### router provider update
@@ -548,7 +548,7 @@ noca router provider list [flags]
 Update an existing provider's configuration
 
 ```text
-noca router provider update <name> [flags]
+oca router provider update <name> [flags]
 ```
 
 | Option | Meaning and default |
@@ -566,7 +566,7 @@ Updating an owned running router can restart it with this command's process envi
 Manage model alias routes
 
 ```text
-noca router route [command]
+oca router route [command]
 ```
 
 Subcommands: `add`, `list`, `remove`, `update`.
@@ -576,12 +576,12 @@ Subcommands: `add`, `list`, `remove`, `update`.
 Add a model alias route
 
 ```text
-noca router route add [flags]
+oca router route add [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--alias string` | Model alias (e.g. noca/planning) |
+| `--alias string` | Model alias (e.g. oca/planning) |
 | `--capability string` | Route capability (chat\|parser) (default "chat") |
 | `--model string` | Upstream model ID |
 | `--provider string` | Upstream provider name |
@@ -592,7 +592,7 @@ noca router route add [flags]
 List all alias-to-model mappings
 
 ```text
-noca router route list [flags]
+oca router route list [flags]
 ```
 
 ### router route remove
@@ -600,7 +600,7 @@ noca router route list [flags]
 Remove a model alias route
 
 ```text
-noca router route remove <alias> [flags]
+oca router route remove <alias> [flags]
 ```
 
 ### router route update
@@ -608,7 +608,7 @@ noca router route remove <alias> [flags]
 Update an existing model alias route
 
 ```text
-noca router route update <alias> [flags]
+oca router route update <alias> [flags]
 ```
 
 | Option | Meaning and default |
@@ -621,10 +621,10 @@ noca router route update <alias> [flags]
 
 ### router start
 
-Start the NOCA Model Router
+Start the OCA Model Router
 
 ```text
-noca router start [flags]
+oca router start [flags]
 ```
 
 | Option | Meaning and default |
@@ -636,15 +636,15 @@ noca router start [flags]
 Show router health and active route table
 
 ```text
-noca router status [flags]
+oca router status [flags]
 ```
 
 ### router stop
 
-Stop the NOCA Model Router
+Stop the OCA Model Router
 
 ```text
-noca router stop [flags]
+oca router stop [flags]
 ```
 
 ## sandbox
@@ -652,7 +652,7 @@ noca router stop [flags]
 Manage sandboxes (provisioning, lifecycle, task execution)
 
 ```text
-noca sandbox [command]
+oca sandbox [command]
 ```
 
 Subcommands: `config`, `create`, `destroy`, `edit`, `info`, `link`, `list`, `log`, `mcp`, `skill`, `status`, `tools`, `unlink`, `upload`.
@@ -662,7 +662,7 @@ Subcommands: `config`, `create`, `destroy`, `edit`, `info`, `link`, `list`, `log
 Manage model compatibility settings for a native-agent sandbox
 
 ```text
-noca sandbox config [command]
+oca sandbox config [command]
 ```
 
 Subcommands: `reset`, `set`, `view`.
@@ -672,7 +672,7 @@ Subcommands: `reset`, `set`, `view`.
 Remove saved model compatibility overrides for future tasks
 
 ```text
-noca sandbox config reset <sandbox> [flags]
+oca sandbox config reset <sandbox> [flags]
 ```
 
 ### sandbox config set
@@ -680,7 +680,7 @@ noca sandbox config reset <sandbox> [flags]
 Save model compatibility overrides from a local TOML file for future tasks
 
 ```text
-noca sandbox config set <sandbox> --file <path> [flags]
+oca sandbox config set <sandbox> --file <path> [flags]
 ```
 
 | Option | Meaning and default |
@@ -692,7 +692,7 @@ noca sandbox config set <sandbox> --file <path> [flags]
 Show the routed models, overrides and effective settings by role as JSON
 
 ```text
-noca sandbox config view <sandbox> [flags]
+oca sandbox config view <sandbox> [flags]
 ```
 
 ### sandbox create
@@ -700,12 +700,12 @@ noca sandbox config view <sandbox> [flags]
 Create an agent sandbox. Register and link a target separately.
 
 ```text
-noca sandbox create [flags]
+oca sandbox create [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
-| `--agent-image string` | NOCA agent image repository or full tag/digest reference |
+| `--agent-image string` | OCA agent image repository or full tag/digest reference |
 | `--base-tag string` | Agent image tag; defaults to latest |
 | `--codex` | Use the Codex sandbox image |
 | `--lite` | Create a Lite sandbox for direct service requests (task view, send and session) |
@@ -721,7 +721,7 @@ Creation provisions an agent sandbox. Register and link its target separately. N
 Destroy the selected sandbox and its filesystem.
 
 ```text
-noca sandbox destroy <target> [flags]
+oca sandbox destroy <target> [flags]
 ```
 
 Removes the sandbox and its filesystem, including task data and uploaded files. The registered target remains. Export required artifacts first.
@@ -731,7 +731,7 @@ Removes the sandbox and its filesystem, including task data and uploaded files. 
 Update sandbox interface flags
 
 ```text
-noca sandbox edit <target> [flags]
+oca sandbox edit <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -746,7 +746,7 @@ Specify `--parser` or `--no-parser`, not both. Codex rejects parser edits.
 Show sandbox config and interface mode
 
 ```text
-noca sandbox info <target> [flags]
+oca sandbox info <target> [flags]
 ```
 
 ### sandbox link
@@ -754,7 +754,7 @@ noca sandbox info <target> [flags]
 Link a sandbox to a registered VM
 
 ```text
-noca sandbox link <sandbox> <vm> [flags]
+oca sandbox link <sandbox> <vm> [flags]
 ```
 
 ### sandbox list
@@ -762,7 +762,7 @@ noca sandbox link <sandbox> <vm> [flags]
 List all sandboxes with their states
 
 ```text
-noca sandbox list [flags]
+oca sandbox list [flags]
 ```
 
 ### sandbox log
@@ -770,7 +770,7 @@ noca sandbox list [flags]
 Inspect persisted sandbox task events, interactively or as recent formatted rows.
 
 ```text
-noca sandbox log <target> [flags]
+oca sandbox log <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -784,7 +784,7 @@ For managed sandboxes, both the viewer and `--tail` read persisted task events. 
 Manage local MCP access for sandboxes
 
 ```text
-noca sandbox mcp [command]
+oca sandbox mcp [command]
 ```
 
 Subcommands: `sync`.
@@ -794,7 +794,7 @@ Subcommands: `sync`.
 Synchronize local MCP policy and discovery
 
 ```text
-noca sandbox mcp sync <target> [flags]
+oca sandbox mcp sync <target> [flags]
 ```
 
 ### sandbox skill
@@ -802,7 +802,7 @@ noca sandbox mcp sync <target> [flags]
 Manage skills in a sandbox
 
 ```text
-noca sandbox skill [command]
+oca sandbox skill [command]
 ```
 
 Subcommands: `upload`.
@@ -812,7 +812,7 @@ Subcommands: `upload`.
 Upload a directory containing SKILL.md and optional resources. Uploads are rejected if the destination already exists; directory contents are not merged. Start a new agent task to load changes.
 
 ```text
-noca sandbox skill upload <target> <skill-directory> [flags]
+oca sandbox skill upload <target> <skill-directory> [flags]
 ```
 
 Native and Codex sandboxes only. The directory must contain `SKILL.md`. Start a separate task to load uploaded skills.
@@ -822,7 +822,7 @@ Native and Codex sandboxes only. The directory must contain `SKILL.md`. Start a 
 Show the current sandbox state and interface
 
 ```text
-noca sandbox status <target> [flags]
+oca sandbox status <target> [flags]
 ```
 
 ### sandbox tools
@@ -830,7 +830,7 @@ noca sandbox status <target> [flags]
 List tools reported by the sandbox runtime
 
 ```text
-noca sandbox tools <target> [flags]
+oca sandbox tools <target> [flags]
 ```
 
 Supported for Lite controller-route discovery and the Codex tool catalog. Unsupported for autonomous native sandboxes.
@@ -840,7 +840,7 @@ Supported for Lite controller-route discovery and the Codex tool catalog. Unsupp
 Remove a sandbox's linked VM
 
 ```text
-noca sandbox unlink <sandbox> [flags]
+oca sandbox unlink <sandbox> [flags]
 ```
 
 ### sandbox upload
@@ -848,7 +848,7 @@ noca sandbox unlink <sandbox> [flags]
 Upload a file or directory through OpenShell. For directory uploads, destination is the parent directory: the source directory name is appended. Uploads are rejected if the destination already exists; directory contents are not merged.
 
 ```text
-noca sandbox upload <target> <local-path> [destination] [flags]
+oca sandbox upload <target> <local-path> [destination] [flags]
 ```
 
 | Option | Meaning and default |
@@ -862,7 +862,7 @@ For directory uploads, destination is the parent; the source basename is appende
 Manage persisted harness tasks and Lite service requests
 
 ```text
-noca task [command]
+oca task [command]
 ```
 
 Subcommands: `events`, `feedback`, `inject`, `list`, `logs`, `pause`, `respond`, `result`, `send`, `session`, `start`, `status`, `stop`, `view`.
@@ -872,7 +872,7 @@ Subcommands: `events`, `feedback`, `inject`, `list`, `logs`, `pause`, `respond`,
 Read persisted events in ascending `seq` order. Omit `--limit` for all matching events.
 
 ```text
-noca task events <target> --task-id <id> [--after SEQ] [--limit N] [flags]
+oca task events <target> --task-id <id> [--after SEQ] [--limit N] [flags]
 ```
 
 | Option | Meaning and default |
@@ -888,7 +888,7 @@ Poll from the last returned `seq`; keep the cursor unchanged when `events` is em
 Inspect persisted feedback requests
 
 ```text
-noca task feedback [command]
+oca task feedback [command]
 ```
 
 Subcommands: `list`, `show`.
@@ -898,7 +898,7 @@ Subcommands: `list`, `show`.
 List feedback requests for a task
 
 ```text
-noca task feedback list <target> [flags]
+oca task feedback list <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -912,7 +912,7 @@ Lists input requests. Pending tool approvals are inspected through `task status`
 Show a specific feedback request using required task and request IDs
 
 ```text
-noca task feedback show <target> --task-id <id> --request-id <id> [flags]
+oca task feedback show <target> --task-id <id> --request-id <id> [flags]
 ```
 
 | Option | Meaning and default |
@@ -925,7 +925,7 @@ noca task feedback show <target> --task-id <id> --request-id <id> [flags]
 Inject a required user correction message and trigger replanning
 
 ```text
-noca task inject <target> --task-id <id> --message "..." [flags]
+oca task inject <target> --task-id <id> --message "..." [flags]
 ```
 
 | Option | Meaning and default |
@@ -938,7 +938,7 @@ noca task inject <target> --task-id <id> --message "..." [flags]
 List persisted tasks for a target
 
 ```text
-noca task list <target> [flags]
+oca task list <target> [flags]
 ```
 
 ### task logs
@@ -946,7 +946,7 @@ noca task list <target> [flags]
 Read persisted task log events. A positive --limit bounds the returned event list.
 
 ```text
-noca task logs <target> --task-id <id> [--limit N] [flags]
+oca task logs <target> --task-id <id> [--limit N] [flags]
 ```
 
 | Option | Meaning and default |
@@ -959,7 +959,7 @@ noca task logs <target> --task-id <id> [--limit N] [flags]
 Pause a running task cooperatively
 
 ```text
-noca task pause <target> [flags]
+oca task pause <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -971,7 +971,7 @@ noca task pause <target> [flags]
 Answer a pending request with text or a tool approval decision
 
 ```text
-noca task respond <target> --task-id <id> --request-id <id> [--message "..." | --decision approve|deny] [flags]
+oca task respond <target> --task-id <id> --request-id <id> [--message "..." | --decision approve|deny] [flags]
 ```
 
 | Option | Meaning and default |
@@ -988,7 +988,7 @@ Use `--message` for an input request or `--decision approve|deny` for an approva
 Read persisted task result
 
 ```text
-noca task result <target> [flags]
+oca task result <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -997,10 +997,10 @@ noca task result <target> [flags]
 
 ### task send
 
-Send one direct service request in the running Lite session. Paths must be routes listed by `noca sandbox tools`. This command does not use --task-id or persisted harness task state.
+Send one direct service request in the running Lite session. Paths must be routes listed by `oca sandbox tools`. This command does not use --task-id or persisted harness task state.
 
 ```text
-noca task send <target> --service <computer|browser|terminal> --method <GET|POST|DELETE> --path <service-path> [--json '<body>'] [--param key=value]... [--timeout <seconds>] [flags]
+oca task send <target> --service <computer|browser|terminal> --method <GET|POST|DELETE> --path <service-path> [--json '<body>'] [--param key=value]... [--timeout <seconds>] [flags]
 ```
 
 | Option | Meaning and default |
@@ -1019,7 +1019,7 @@ Lite only. Requires a linked target and running Lite session. Select a route fro
 Manage Lite sessions for a target
 
 ```text
-noca task session [command]
+oca task session [command]
 ```
 
 Subcommands: `start`, `status`, `terminate`.
@@ -1029,7 +1029,7 @@ Subcommands: `start`, `status`, `terminate`.
 Start a Lite session for a target. If --session-id is omitted, Lite mode generates one. Use --force to replace an existing running Lite session.
 
 ```text
-noca task session start <target> [--session-id <id>] [--force] [flags]
+oca task session start <target> [--session-id <id>] [--force] [flags]
 ```
 
 | Option | Meaning and default |
@@ -1042,7 +1042,7 @@ noca task session start <target> [--session-id <id>] [--force] [flags]
 Show the running Lite session, or the given or most recent one, with its recent requests.
 
 ```text
-noca task session status <target> [--session-id <id>] [--limit <n>] [flags]
+oca task session status <target> [--session-id <id>] [--limit <n>] [flags]
 ```
 
 | Option | Meaning and default |
@@ -1057,7 +1057,7 @@ Lite only. This inspection does not require a target link.
 Terminate the running Lite session and record its final status.
 
 ```text
-noca task session terminate <target> [--status succeeded|failed|interrupted] [flags]
+oca task session terminate <target> [--status succeeded|failed|interrupted] [flags]
 ```
 
 | Option | Meaning and default |
@@ -1069,7 +1069,7 @@ noca task session terminate <target> [--status succeeded|failed|interrupted] [fl
 Create a persisted task with --query, or resume it without --query.
 
 ```text
-noca task start <target> --task-id <id> [--query "..."] [flags]
+oca task start <target> --task-id <id> [--query "..."] [flags]
 ```
 
 | Option | Meaning and default |
@@ -1086,7 +1086,7 @@ noca task start <target> --task-id <id> [--query "..."] [flags]
 Query persisted task state
 
 ```text
-noca task status <target> [flags]
+oca task status <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -1098,7 +1098,7 @@ noca task status <target> [flags]
 Stop a running task cooperatively
 
 ```text
-noca task stop <target> [flags]
+oca task stop <target> [flags]
 ```
 
 | Option | Meaning and default |
@@ -1110,7 +1110,7 @@ noca task stop <target> [flags]
 Capture a desktop screenshot in the running Lite session. Use the returned state_id for visual input. For accessibility actions, use the state_id from the retained accessibility snapshot. This command does not use --task-id or persisted harness task state.
 
 ```text
-noca task view <target> [flags]
+oca task view <target> [flags]
 ```
 
 Lite only. Requires a linked target and running session. Use the screenshot state ID for visual input. Accessibility actions require the state ID from the same retained snapshot as the element reference.
@@ -1120,7 +1120,7 @@ Lite only. Requires a linked target and running session. Use the screenshot stat
 Inspect host-managed file and folder transfers
 
 ```text
-noca transfer [command]
+oca transfer [command]
 ```
 
 Subcommands: `list`, `status`.
@@ -1128,7 +1128,7 @@ Subcommands: `list`, `status`.
 ### transfer list
 
 ```text
-noca transfer list <sandbox> [flags]
+oca transfer list <sandbox> [flags]
 ```
 
 | Option | Meaning and default |
@@ -1138,7 +1138,7 @@ noca transfer list <sandbox> [flags]
 ### transfer status
 
 ```text
-noca transfer status <sandbox> [flags]
+oca transfer status <sandbox> [flags]
 ```
 
 | Option | Meaning and default |
@@ -1151,7 +1151,7 @@ noca transfer status <sandbox> [flags]
 Interactive terminal UI for sandboxes, VMs, tasks, inference routing, logs, and settings.
 
 ```text
-noca tui [flags]
+oca tui [flags]
 ```
 
 ## version
@@ -1159,7 +1159,7 @@ noca tui [flags]
 Print CLI version
 
 ```text
-noca version [flags]
+oca version [flags]
 ```
 
 ## vm
@@ -1167,7 +1167,7 @@ noca version [flags]
 Manage local and BYOVM machines
 
 ```text
-noca vm [command]
+oca vm [command]
 ```
 
 Subcommands: `add`, `create`, `credentials`, `dashboard`, `destroy`, `list`, `remove`, `services`, `test`, `trust`, `tunnel`.
@@ -1177,8 +1177,8 @@ Subcommands: `add`, `create`, `credentials`, `dashboard`, `destroy`, `list`, `re
 Register an existing Multipass VM or external machine
 
 ```text
-noca vm add [flags]
-noca vm add [command]
+oca vm add [flags]
+oca vm add [command]
 ```
 
 Subcommands: `local`.
@@ -1187,7 +1187,7 @@ Subcommands: `local`.
 | --- | --- |
 | `--host string` | Host or IP address (required for --kind=byovm) |
 | `--instance string` | Multipass instance name (required for --kind=multipass) |
-| `--kind string` | VM kind (byovm\|multipass); defaults to byovm in non-interactive mode. Multipass add only provisions desktop access; use byovm to deploy NOCA services |
+| `--kind string` | VM kind (byovm\|multipass); defaults to byovm in non-interactive mode. Multipass add only provisions desktop access; use byovm to deploy OCA services |
 | `--name string` | Display name for the VM (required in non-interactive mode) |
 | `--os string` | Target OS (e.g. ubuntu-24.04, windows); default ubuntu-24.04 |
 | `--password-stdin` | Read SSH password from stdin (required in non-interactive mode) |
@@ -1202,14 +1202,14 @@ With no flags, opens interactive setup. Unattended registration requires name, u
 Register this machine and provision cached/downloaded services without SSH
 
 ```text
-noca vm add local [flags]
+oca vm add local [flags]
 ```
 
 | Option | Meaning and default |
 | --- | --- |
 | `--host string` | Override the automatically detected service address advertised to sandboxes |
 | `--name string` | Name for this machine in the VM registry (default "local") |
-| `--service-tag string` | NOCA service package tag; uses the usual cache/download flow |
+| `--service-tag string` | OCA service package tag; uses the usual cache/download flow |
 
 Provisions controllers on the operator machine without SSH. Choose an advertised address reachable from the sandbox. This does not establish SSH/SFTP artifact transport.
 
@@ -1218,7 +1218,7 @@ Provisions controllers on the operator machine without SSH. Choose an advertised
 Create and provision a new local Multipass VM
 
 ```text
-noca vm create [flags]
+oca vm create [flags]
 ```
 
 | Option | Meaning and default |
@@ -1230,7 +1230,7 @@ noca vm create [flags]
 Print stored VM connection credentials
 
 ```text
-noca vm credentials <name> [flags]
+oca vm credentials <name> [flags]
 ```
 
 ### vm dashboard
@@ -1238,7 +1238,7 @@ noca vm credentials <name> [flags]
 Start a local web dashboard for registered VM desktops
 
 ```text
-noca vm dashboard [flags]
+oca vm dashboard [flags]
 ```
 
 ### vm destroy
@@ -1246,7 +1246,7 @@ noca vm dashboard [flags]
 Delete a Multipass VM and remove it from the registry
 
 ```text
-noca vm destroy <name> [flags]
+oca vm destroy <name> [flags]
 ```
 
 Deletes a managed Multipass instance and removes its registration. External BYOVM and local machines are not deleted.
@@ -1256,7 +1256,7 @@ Deletes a managed Multipass instance and removes its registration. External BYOV
 List registered VMs
 
 ```text
-noca vm list [flags]
+oca vm list [flags]
 ```
 
 ### vm remove
@@ -1264,17 +1264,17 @@ noca vm list [flags]
 Remove a VM from the local registry
 
 ```text
-noca vm remove <name> [flags]
+oca vm remove <name> [flags]
 ```
 
 Unlinks associated sandboxes and removes registration and local controller trust/credential state. Leaves the target machine running.
 
 ### vm services
 
-Inspect and control the NOCA service bundle on a VM
+Inspect and control the OCA service bundle on a VM
 
 ```text
-noca vm services [command]
+oca vm services [command]
 ```
 
 Subcommands: `restart`, `start`, `status`, `stop`.
@@ -1284,15 +1284,15 @@ Subcommands: `restart`, `start`, `status`, `stop`.
 Safely stop and start VM services without rotating credentials
 
 ```text
-noca vm services restart <name> [flags]
+oca vm services restart <name> [flags]
 ```
 
 ### vm services start
 
-Start the active NOCA service bundle without rotating credentials
+Start the active OCA service bundle without rotating credentials
 
 ```text
-noca vm services start <name> [flags]
+oca vm services start <name> [flags]
 ```
 
 ### vm services status
@@ -1300,15 +1300,15 @@ noca vm services start <name> [flags]
 Show process ownership and authenticated health for VM services
 
 ```text
-noca vm services status <name> [flags]
+oca vm services status <name> [flags]
 ```
 
 ### vm services stop
 
-Stop only service processes owned by the active NOCA package
+Stop only service processes owned by the active OCA package
 
 ```text
-noca vm services stop <name> [flags]
+oca vm services stop <name> [flags]
 ```
 
 ### vm test
@@ -1316,7 +1316,7 @@ noca vm services stop <name> [flags]
 Validate SSH connectivity, or service health for a local target
 
 ```text
-noca vm test <name> [flags]
+oca vm test <name> [flags]
 ```
 
 | Option | Meaning and default |
@@ -1328,7 +1328,7 @@ noca vm test <name> [flags]
 Pin an SSH host public key obtained through a trusted channel
 
 ```text
-noca vm trust [flags]
+oca vm trust [flags]
 ```
 
 | Option | Meaning and default |
@@ -1342,7 +1342,7 @@ noca vm trust [flags]
 Forward a VM noVNC desktop to localhost
 
 ```text
-noca vm tunnel <name> [flags]
+oca vm tunnel <name> [flags]
 ```
 
 | Option | Meaning and default |

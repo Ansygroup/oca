@@ -33,8 +33,8 @@ func (p *verifiedPackages) VerifyBaseImage(_ context.Context, image string, env 
 
 func verificationManager(t *testing.T, p *verifiedPackages) (*Manager, *fakeReadyRuntime, string) {
 	t.Helper()
-	runtime := &fakeReadyRuntime{fakeRuntime: fakeRuntime{compat: openshell.Compatibility{SandboxPackage: "noca-ubuntu-24.04"}}}
-	p.pkg = sandboxpkg.ExtractedPackage{Name: "noca-ubuntu-24.04", Path: "/unverified/package", Hash: "unverified"}
+	runtime := &fakeReadyRuntime{fakeRuntime: fakeRuntime{compat: openshell.Compatibility{SandboxPackage: "oca-ubuntu-24.04"}}}
+	p.pkg = sandboxpkg.ExtractedPackage{Name: "oca-ubuntu-24.04", Path: "/unverified/package", Hash: "unverified"}
 	auth := filepath.Join(t.TempDir(), "docker-auth")
 	if err := os.Mkdir(auth, 0o700); err != nil {
 		t.Fatal(err)
@@ -78,7 +78,7 @@ func testUnsignedLocalImageCreation(t *testing.T, lite bool) {
 	manager, runtime, _ := verificationManager(t, p)
 	var progress strings.Builder
 	manager.Stdout = &progress
-	image := "noca-agent:relay-fix"
+	image := "oca-agent:relay-fix"
 	view, err := manager.CreateManaged(t.Context(), CreateOptions{
 		AgentImage: image, PullPolicy: sandboxpkg.PullPolicyNever,
 		SkipImageVerification: true, Lite: lite,
@@ -118,7 +118,7 @@ func TestManagedCreateSignatureFailureDoesNotCreateAndCleansAuth(t *testing.T) {
 }
 
 func TestAWSCreateVerifiesWithoutRegistryCredentials(t *testing.T) {
-	p := &verifiedPackages{digest: "111122223333.dkr.ecr.us-east-2.amazonaws.com/noca/agent@sha256:" + strings.Repeat("a", 64)}
+	p := &verifiedPackages{digest: "111122223333.dkr.ecr.us-east-2.amazonaws.com/oca/agent@sha256:" + strings.Repeat("a", 64)}
 	manager, _, _ := verificationManager(t, p)
 	var calls int
 	manager.RegistryPreparer = fakeRegistryPreparer{prepareCalls: &calls}
@@ -135,8 +135,8 @@ func TestAWSCreateVerifiesWithoutRegistryCredentials(t *testing.T) {
 }
 
 func TestManagedCreateVerifiesCustomNativeAgentImage(t *testing.T) {
-	image := "registry.example/team/noca-agent:v1"
-	ref := "registry.example/team/noca-agent@sha256:" + strings.Repeat("a", 64)
+	image := "registry.example/team/oca-agent:v1"
+	ref := "registry.example/team/oca-agent@sha256:" + strings.Repeat("a", 64)
 	var configs []sandboxpkg.PackageConfig
 	p := &verifiedPackages{digest: ref, fakePackages: fakePackages{configs: &configs}}
 	manager, runtime, _ := verificationManager(t, p)

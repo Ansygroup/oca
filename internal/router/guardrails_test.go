@@ -41,7 +41,7 @@ func TestGuardrailsPreflight(t *testing.T) {
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Errorf("decode check: %v", err)
 		}
-		if body.Model != "safety-model" || body.Guardrails.ConfigID != "noca-input" || len(body.Guardrails.RailTypes) != 1 || body.Guardrails.RailTypes[0] != "input" {
+		if body.Model != "safety-model" || body.Guardrails.ConfigID != "oca-input" || len(body.Guardrails.RailTypes) != 1 || body.Guardrails.RailTypes[0] != "input" {
 			t.Errorf("unexpected guardrails request: %+v", body)
 		}
 		checkedInput = body.Messages[0].Content
@@ -52,7 +52,7 @@ func TestGuardrailsPreflight(t *testing.T) {
 	proxy := NewProxy(Config{
 		Routes:     map[string]Route{"alias": {Provider: "local", Model: "model", Timeout: 30}},
 		Providers:  map[string]Provider{"local": {Type: "local", BaseURL: upstream.URL}},
-		Guardrails: GuardrailsConfig{Enabled: true, URL: guardrails.URL, ConfigID: "noca-input", Model: "safety-model", TimeoutSeconds: 2},
+		Guardrails: GuardrailsConfig{Enabled: true, URL: guardrails.URL, ConfigID: "oca-input", Model: "safety-model", TimeoutSeconds: 2},
 	})
 	cases := []struct {
 		name, path, body string
@@ -66,7 +66,7 @@ func TestGuardrailsPreflight(t *testing.T) {
 		{"responses allowed", "/v1/responses", `{"model":"alias","input":[{"role":"user","content":[{"type":"input_text","text":"responses hello"}]}]}`, 200, 2, 3, "responses hello"},
 		{"modified rejected", "/v1/chat/completions", `{"model":"alias","messages":[{"role":"user","content":"modify me"}]}`, 503, 2, 4, "modify me"},
 		{"multimodal rejected", "/v1/chat/completions", `{"model":"alias","messages":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"https://example.invalid/a"}}]}]}`, 400, 2, 4, "modify me"},
-		{"probe bypass", "/v1/chat/completions", `{"model":"noca/_probe","messages":[]}`, 200, 2, 4, "modify me"},
+		{"probe bypass", "/v1/chat/completions", `{"model":"oca/_probe","messages":[]}`, 200, 2, 4, "modify me"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

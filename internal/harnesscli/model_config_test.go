@@ -46,7 +46,7 @@ func (m *modelLaunch) run(args []string) (openshell.Result, error) {
 		if m.oldImage {
 			return openshell.Result{}, errors.New("unsupported config command")
 		}
-		return nativeResponse(`{"default":{"model":"noca/general"}}`), nil
+		return nativeResponse(`{"default":{"model":"oca/general"}}`), nil
 	case "shell":
 		m.launches++
 		if !strings.Contains(m.config, "flat_actions = false") {
@@ -60,14 +60,14 @@ func (m *modelLaunch) run(args []string) (openshell.Result, error) {
 }
 
 func testModelClient(m *modelLaunch) *Client {
-	m.config = "[models.default]\nmodel='noca/general'\nbase_url='http://host.openshell.internal:8090/v1'\n"
+	m.config = "[models.default]\nmodel='oca/general'\nbase_url='http://host.openshell.internal:8090/v1'\n"
 	return &Client{Runtime: nativeTestRunner(m.run), AgentRuntime: sandboxpkg.RuntimeNative,
-		ModelProfiles:  map[string]string{"noca/general": "openai:qwen4-35b-a3b"},
+		ModelProfiles:  map[string]string{"oca/general": "openai:qwen4-35b-a3b"},
 		ModelOverrides: sandboxcfg.ModelOverrides{"default": {"flat_actions": false}}}
 }
 
 func TestNativeStartSavesOnlyOnceBeforeLaunch(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	var m modelLaunch
 	client := testModelClient(&m)
 	if err := client.Start(t.Context(), "sb", "first", "open settings", ""); err != nil {
@@ -83,7 +83,7 @@ func TestNativeStartSavesOnlyOnceBeforeLaunch(t *testing.T) {
 }
 
 func TestNativeStartProtectsOverridesUntilAcknowledged(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	var m modelLaunch
 	first, second := testModelClient(&m), testModelClient(&m)
 	second.ModelOverrides["default"]["flat_actions"] = true
@@ -127,7 +127,7 @@ func checkModelChangesDuringStart(t *testing.T, other *Client) {
 }
 
 func TestNativeModelConfigRejectsUnsafeChanges(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	for _, scenario := range []string{"active", "old image", "wrong route", "resume"} {
 		t.Run(scenario, func(t *testing.T) {
 			m := modelLaunch{active: scenario == "active", oldImage: scenario == "old image"}
@@ -150,7 +150,7 @@ func TestNativeModelConfigRejectsUnsafeChanges(t *testing.T) {
 }
 
 func TestActiveTaskAllowsOnlyModelView(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	m := modelLaunch{active: true}
 	client := testModelClient(&m)
 	for _, action := range []string{"set", "reset"} {

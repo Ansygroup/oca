@@ -42,7 +42,7 @@ func Relay(ctx context.Context, options RelayOptions) error {
 	}()
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
-	remote := []string{"/usr/local/bin/python3", "-I", "-m", "noca_agent.mcp_relay", "listen", "--socket", options.Socket}
+	remote := []string{"/usr/local/bin/python3", "-I", "-m", "oca_agent.mcp_relay", "listen", "--socket", options.Socket}
 	for _, name := range options.Servers {
 		remote = append(remote, "--server", name)
 	}

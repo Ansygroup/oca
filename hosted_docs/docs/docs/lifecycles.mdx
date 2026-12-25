@@ -12,7 +12,7 @@ An autonomous task is a persisted execution record in a native or Codex sandbox.
 | State | Owner | Persistence |
 | --- | --- | --- |
 | Sandbox/target registration and active-task pointer | Operator host | Host registry files |
-| Task query, status, plan, steps, controls, feedback, events, and results | Sandbox runtime | Task database, normally `/app/.noca_runs/tasks.sqlite3` |
+| Task query, status, plan, steps, controls, feedback, events, and results | Sandbox runtime | Task database, normally `/app/.oca_runs/tasks.sqlite3` |
 | Screenshots and other large task artifacts | Sandbox runtime | Files referenced by observations and events |
 | Runner lock and process ownership | Sandbox runtime | Used to distinguish active execution from an abandoned run |
 | Computer roots, observations, native references, leases, and keyed results | Computer controller | Bounded memory and temporary artifacts in that controller instance |
@@ -26,15 +26,15 @@ A task ID names a record within a sandbox. It is not a controller session ID, an
 The CLI uses OpenShell execution to invoke the selected sandbox runtime. Task control is a CLI/runtime protocol; the target controllers do not expose a task-submission HTTP API.
 
 ```bash
-noca router probe cua-1
-noca task start cua-1 --task-id report-1 \
+oca router probe cua-1
+oca task start cua-1 --task-id report-1 \
   --query 'Inspect the report and summarize its findings.'
-noca task status cua-1 --task-id report-1
+oca task status cua-1 --task-id report-1
 ```
 
 The probe must succeed before continuing. It checks sandbox-to-router access with a built-in response; provider credentials, the selected model, and target-controller operations are exercised when the runtime calls them.
 
-For a new task, `task start` receives a query and an unused ID. The host validates the target link, synchronizes controller configuration, inspects persisted active tasks, and prepares the runtime. Native launch also reconciles host relay access and the model-profile information associated with managed router aliases. The packaged native runtime requests `noca/planning` and `noca/general`; Codex requests `noca/general` through the Responses API.
+For a new task, `task start` receives a query and an unused ID. The host validates the target link, synchronizes controller configuration, inspects persisted active tasks, and prepares the runtime. Native launch also reconciles host relay access and the model-profile information associated with managed router aliases. The packaged native runtime requests `oca/planning` and `oca/general`; Codex requests `oca/general` through the Responses API.
 
 The runtime records the task and establishes execution ownership. The host records `active_task_id`, the task state-directory reference, and start metadata. The command returns after startup acknowledgement; the autonomous run continues asynchronously. Inspect persisted status and events to distinguish a started process from a completed task.
 
@@ -157,9 +157,9 @@ Computer idempotency is narrower than task recovery. Its records are bounded, in
 ## Inspection and artifacts
 
 ```bash
-noca task events cua-1 --task-id report-1 --limit 100
-noca task logs cua-1 --task-id report-1 --limit 100
-noca task result cua-1 --task-id report-1
+oca task events cua-1 --task-id report-1 --limit 100
+oca task logs cua-1 --task-id report-1 --limit 100
+oca task result cua-1 --task-id report-1
 ```
 
 Events record model/tool activity and control transitions independently of the final result. Native audit records identify the phase, request, step when applicable, and turn; screenshot observations refer to saved image artifacts. Logs are persisted event snapshots. Process stdout/stderr in `agent.log` is separate and can be empty even when the task has recorded activity.

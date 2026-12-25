@@ -108,14 +108,14 @@ func (r *recordingCommandRuntime) Run(_ context.Context, args ...string) (opensh
 
 func TestScopedRuntimeAddsManagedGatewayAndWorkspace(t *testing.T) {
 	base := &recordingCommandRuntime{}
-	runtime, err := NewScopedRuntime(base, Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}, "other")
+	runtime, err := NewScopedRuntime(base, Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}, "other")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, err := runtime.Run(t.Context(), "sandbox", "get", "one"); err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"--gateway", "noca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "other", "sandbox", "get", "one"}
+	want := []string{"--gateway", "oca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "other", "sandbox", "get", "one"}
 	if !reflect.DeepEqual(base.calls, [][]string{want}) {
 		t.Fatalf("calls = %#v, want %#v", base.calls, [][]string{want})
 	}
@@ -123,7 +123,7 @@ func TestScopedRuntimeAddsManagedGatewayAndWorkspace(t *testing.T) {
 
 func TestScopedRuntimePreservesWorkloadScopeArguments(t *testing.T) {
 	base := &recordingCommandRuntime{}
-	runtime, err := NewScopedRuntime(base, Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
+	runtime, err := NewScopedRuntime(base, Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -131,7 +131,7 @@ func TestScopedRuntimePreservesWorkloadScopeArguments(t *testing.T) {
 	if _, err := runtime.Run(t.Context(), args...); err != nil {
 		t.Fatal(err)
 	}
-	want := append([]string{"--gateway", "noca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "default"}, args...)
+	want := append([]string{"--gateway", "oca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "default"}, args...)
 	if !reflect.DeepEqual(base.calls[0], want) {
 		t.Fatalf("workload arguments changed: got %q, want %q", base.calls[0], want)
 	}
@@ -139,21 +139,21 @@ func TestScopedRuntimePreservesWorkloadScopeArguments(t *testing.T) {
 
 func TestScopedRuntimeDeduplicatesMatchingExplicitScope(t *testing.T) {
 	base := &recordingCommandRuntime{}
-	runtime, err := NewScopedRuntime(base, Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
+	runtime, err := NewScopedRuntime(base, Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, err := runtime.Run(t.Context(),
-		"--gateway", "noca-owned",
+		"--gateway", "oca-owned",
 		"--gateway-endpoint", "https://127.0.0.1:18080",
 		"--workspace", "default",
-		"--gateway", "noca-owned",
+		"--gateway", "oca-owned",
 		"--gateway-endpoint", "https://127.0.0.1:18080",
 		"sandbox", "list",
 	); err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"--gateway", "noca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "default", "sandbox", "list"}
+	want := []string{"--gateway", "oca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "default", "sandbox", "list"}
 	if !reflect.DeepEqual(base.calls[0], want) {
 		t.Fatalf("call = %#v, want %#v", base.calls[0], want)
 	}
@@ -161,12 +161,12 @@ func TestScopedRuntimeDeduplicatesMatchingExplicitScope(t *testing.T) {
 
 func TestScopedRuntimeConsumesMatchingInlineScope(t *testing.T) {
 	base := &recordingCommandRuntime{}
-	runtime, err := NewScopedRuntime(base, Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
+	runtime, err := NewScopedRuntime(base, Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, err := runtime.Run(t.Context(),
-		"--gateway=noca-owned",
+		"--gateway=oca-owned",
 		"--gateway-endpoint=https://127.0.0.1:18080",
 		"--workspace=default",
 		"--workspace-label=keep",
@@ -174,7 +174,7 @@ func TestScopedRuntimeConsumesMatchingInlineScope(t *testing.T) {
 	); err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"--gateway", "noca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "default", "--workspace-label=keep", "sandbox", "list"}
+	want := []string{"--gateway", "oca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "--workspace", "default", "--workspace-label=keep", "sandbox", "list"}
 	if !reflect.DeepEqual(base.calls[0], want) {
 		t.Fatalf("call = %#v, want %#v", base.calls[0], want)
 	}
@@ -186,7 +186,7 @@ func TestScopedRuntimeRejectsConflictingOrIncompleteScope(t *testing.T) {
 		args []string
 		want string
 	}{
-		{name: "incomplete", args: []string{"--gateway", "noca-owned", "status"}, want: "incomplete gateway scope"},
+		{name: "incomplete", args: []string{"--gateway", "oca-owned", "status"}, want: "incomplete gateway scope"},
 		{name: "empty inline", args: []string{"--gateway=", "status"}, want: "requires a non-empty value"},
 		{name: "external", args: []string{"--gateway", "external", "--gateway-endpoint", "https://external", "status"}, want: "conflicts with the managed manifest"},
 		{name: "workspace", args: []string{"--workspace", "other", "sandbox", "list"}, want: "conflicts with the managed sandbox record"},
@@ -194,7 +194,7 @@ func TestScopedRuntimeRejectsConflictingOrIncompleteScope(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			base := &recordingCommandRuntime{}
-			runtime, err := NewScopedRuntime(base, Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
+			runtime, err := NewScopedRuntime(base, Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}, "default")
 			if err != nil {
 				t.Fatal(err)
 			}

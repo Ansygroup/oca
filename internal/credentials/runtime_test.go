@@ -16,7 +16,7 @@ func TestProtectedFileRestoresIdentityAfterRuntimeLoss(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		t.Skip("Linux memory-backed runtime")
 	}
-	runtimeRoot, err := os.MkdirTemp("/dev/shm", "noca-test-")
+	runtimeRoot, err := os.MkdirTemp("/dev/shm", "oca-test-")
 	if err != nil {
 		t.Skip("private tmpfs test directory unavailable")
 	}

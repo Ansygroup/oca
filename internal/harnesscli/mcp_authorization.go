@@ -45,7 +45,7 @@ func (c *Client) protectedLaunch(ctx context.Context, target, taskID, runsDir, o
 	if !ok {
 		return 0, "", errors.New("invalid MCP broker public key")
 	}
-	args := []string{"--config", sandboxcfg.ConfigPath, "--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", normalizeRunsDir(runsDir),
+	args := []string{"--config", sandboxcfg.ConfigPath, "--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", normalizeRunsDir(runsDir),
 		"secure-launch", "--scope-id", scopeID, "--broker-key", key, "--operation", operation, "--task-id", taskID, "--log-file", logPath}
 	if operation == "run" && scope["approve_tools"] == true {
 		args = append(args, "--approve-tools")
@@ -57,7 +57,7 @@ func (c *Client) protectedLaunch(ctx context.Context, target, taskID, runsDir, o
 		args = append(args, "--server", server)
 	}
 	argv := []string{"sandbox", "exec", "-n", target, noTTYFlag, timeoutFlag, "30", "--", "sh", "-c",
-		nativeEnvironmentPrefix + `exec /usr/bin/env -u LD_PRELOAD -u LD_LIBRARY_PATH -u LD_AUDIT -u PYTHONHOME -u PYTHONPATH /usr/local/bin/python3 -I -m noca_agent "$@"`, "noca-protected"}
+		nativeEnvironmentPrefix + `exec /usr/bin/env -u LD_PRELOAD -u LD_LIBRARY_PATH -u LD_AUDIT -u PYTHONHOME -u PYTHONPATH /usr/local/bin/python3 -I -m oca_agent "$@"`, "oca-protected"}
 	result, err := c.Runtime.Run(ctx, append(argv, args...)...)
 	if err != nil {
 		return 0, "", err

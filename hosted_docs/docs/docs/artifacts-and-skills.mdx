@@ -10,15 +10,15 @@ Files and skills cross different execution boundaries. Choose the interface for 
 | Host file or directory → sandbox | `sandbox upload` | Sandbox filesystem; supported for native, Codex, and Lite |
 | Native task workspace ↔ linked target | Agent `transfer_artifact` through the host relay | Task-scoped target directory or task workspace |
 | Domain instructions → sandbox agent | `sandbox skill upload` | Native or Codex skill library |
-| NOCA CLI instructions → local coding agent | `agent-skill install` or release installer | Operator's Codex, Claude, or shared agents directory |
+| OCA CLI instructions → local coding agent | `agent-skill install` or release installer | Operator's Codex, Claude, or shared agents directory |
 
 A terminal controller file read/write operates directly on the target. It is separate from uploading a host file into a sandbox or transferring an artifact between sandbox and target.
 
 ## Upload sandbox inputs
 
 ```bash
-noca sandbox upload cua-1 ./report.pdf /app/workspace/report.pdf
-noca sandbox upload cua-1 ./inputs /app/workspace
+oca sandbox upload cua-1 ./report.pdf /app/workspace/report.pdf
+oca sandbox upload cua-1 ./inputs /app/workspace
 ```
 
 For a directory, the destination is its **parent**: the second command creates `/app/workspace/inputs`. For a file, use a nested destination such as `/app/workspace/report.pdf` to select the exact filename. OpenShell treats a trailing-slash destination or a top-level absolute path such as `/tmp` as a directory and appends the source basename. Omit the destination to use the OpenShell upload default; use an explicit absolute destination when a native task will later transfer that input to the target.
@@ -42,16 +42,16 @@ Autonomous native tasks use `transfer_artifact` to upload files/directories to t
 
 Codex and Lite do not use this managed transfer tool. A `vm add local` registration deploys controllers without configuring SSH/SFTP, so it does not enable this transfer path.
 
-Target publication is confined to the SSH account's task-scoped `.noca-transfers/<scope>` area. Downloads read from that area into the task workspace. A controller-visible path elsewhere on the target is not automatically authorized for transfer.
+Target publication is confined to the SSH account's task-scoped `.oca-transfers/<scope>` area. Downloads read from that area into the task workspace. A controller-visible path elsewhere on the target is not automatically authorized for transfer.
 
 For example, first upload an input to `/app/workspace/report.pdf`, then ask the native task to transfer that input to its linked target using `transfer_artifact`. Inspect the task's returned location rather than assuming the target path equals the sandbox path.
 
 ### Inspect a transfer
 
 ```bash
-noca transfer list cua-1
-noca transfer list cua-1 --task-id report-1
-noca transfer status cua-1 --transfer-id '<transfer-id>'
+oca transfer list cua-1
+oca transfer list cua-1 --task-id report-1
+oca transfer status cua-1 --transfer-id '<transfer-id>'
 ```
 
 These commands inspect broker records; they do not initiate data movement. Use the actual task/transfer IDs and inspect publication state, returned artifact location, and digest verification. Task events/results provide the agent-side history.
@@ -106,32 +106,32 @@ that support each finding and distinguish missing information from contradiction
 | Resource files | Self-contained regular files/directories; no symbolic links or special files |
 
 ```bash
-noca sandbox skill upload cua-1 ./report-review
+oca sandbox skill upload cua-1 ./report-review
 ```
 
-The destination is the runtime's skill directory. Native placement is discovered from the installed skill library; current CLI-built images expose its writable skill area at `/app/skills`. Codex uses `/app/.codex-home/skills/<name>`. The name `noca-runtime` is reserved for Codex's built-in skill.
+The destination is the runtime's skill directory. Native placement is discovered from the installed skill library; current CLI-built images expose its writable skill area at `/app/skills`. Codex uses `/app/.codex-home/skills/<name>`. The name `oca-runtime` is reserved for Codex's built-in skill.
 
 Uploads reject an existing destination. Use a distinct skill name when needed. Start a new task to load the uploaded catalog; an already-running task does not automatically refresh its instructions. Lite supports file uploads but not sandbox skill uploads.
 
 ## Local-agent skill
 
-The `noca-cli` skill teaches a coding agent on the operator machine how to use the CLI, manage resources, inspect autonomous tasks, and choose Lite requests. It is separate from the domain skills loaded inside a sandbox.
+The `oca-cli` skill teaches a coding agent on the operator machine how to use the CLI, manage resources, inspect autonomous tasks, and choose Lite requests. It is separate from the domain skills loaded inside a sandbox.
 
 ### Install from the CLI
 
 ```bash
-noca agent-skill install
+oca agent-skill install
 ```
 
 This installs the bundled skill without a network download. The default `--agent all` installs to all three locations:
 
 | Agent | Selection | Directory |
 | --- | --- | --- |
-| Codex | `--agent codex` | `~/.codex/skills/noca-cli` |
-| Claude | `--agent claude` | `~/.claude/skills/noca-cli` |
-| Shared agents | `--agent agents` | `~/.agents/skills/noca-cli` |
+| Codex | `--agent codex` | `~/.codex/skills/oca-cli` |
+| Claude | `--agent claude` | `~/.claude/skills/oca-cli` |
+| Shared agents | `--agent agents` | `~/.agents/skills/oca-cli` |
 
-Add `--dry-run` to preview changes. Reinstallation replaces the selected `noca-cli` directory, including local edits. Open a coding-agent session that loads the installed skill and identify the intended sandbox/target when multiple resources exist.
+Add `--dry-run` to preview changes. Reinstallation replaces the selected `oca-cli` directory, including local edits. Open a coding-agent session that loads the installed skill and identify the intended sandbox/target when multiple resources exist.
 
 ### Release installer
 
@@ -141,7 +141,7 @@ To install the skill before installing the CLI:
 curl -fsSL https://example.invalid/oca-private/releases/latest/download/install-agent-skill.sh | sh
 ```
 
-The script downloads `noca-cli.tar.gz` and `checksums.txt`, verifies SHA-256, and replaces the skill in all three directories. It requires `curl`, `tar`, a SHA-256 utility (`sha256sum` or `shasum`), and standard shell tools. It installs instructions only; executing the workflows still requires `noca`.
+The script downloads `oca-cli.tar.gz` and `checksums.txt`, verifies SHA-256, and replaces the skill in all three directories. It requires `curl`, `tar`, a SHA-256 utility (`sha256sum` or `shasum`), and standard shell tools. It installs instructions only; executing the workflows still requires `oca`.
 
 To select one agent:
 
@@ -149,24 +149,24 @@ To select one agent:
 curl -fsSL https://example.invalid/oca-private/releases/latest/download/install-agent-skill.sh | sh -s -- --agent codex
 ```
 
-The script accepts `all`, `codex`, `claude`, or `agents`. Use `noca agent-skill install --dry-run` to preview a bundled-skill installation.
+The script accepts `all`, `codex`, `claude`, or `agents`. Use `oca agent-skill install --dry-run` to preview a bundled-skill installation.
 
 ### Pin a skill release
 
 The latest repository release may not include CLI skill assets. Replace `X.Y.Z` with an actual CLI release version to select both script and archive:
 
 ```bash
-NOCA_TAG='vX.Y.Z'
-curl -fsSL "https://example.invalid/oca-private/releases/download/v${NOCA_TAG#v}/install-agent-skill.sh" | NOCA_AGENT_SKILL_VERSION="$NOCA_TAG" sh -s -- --agent codex
+OCA_TAG='vX.Y.Z'
+curl -fsSL "https://example.invalid/oca-private/releases/download/v${OCA_TAG#v}/install-agent-skill.sh" | OCA_AGENT_SKILL_VERSION="$OCA_TAG" sh -s -- --agent codex
 ```
 
-An optional leading `v` is accepted; development versions use `X.Y.Z-dev-vN`. `NOCA_INSTALL_VERSION` controls the CLI installer separately. Release scripts use anonymous downloads; private assets require a separate authenticated download.
+An optional leading `v` is accepted; development versions use `X.Y.Z-dev-vN`. `OCA_INSTALL_VERSION` controls the CLI installer separately. Release scripts use anonymous downloads; private assets require a separate authenticated download.
 
 ### Remove the local skill
 
 ```bash
-noca agent-skill uninstall --agent codex --dry-run
-noca agent-skill uninstall --agent codex
+oca agent-skill uninstall --agent codex --dry-run
+oca agent-skill uninstall --agent codex
 ```
 
-Omit `--agent` to remove it from all supported locations. These commands operate on the exact local `noca-cli` directories. They do not delete sandbox skills, tasks, or target files.
+Omit `--agent` to remove it from all supported locations. These commands operate on the exact local `oca-cli` directories. They do not delete sandbox skills, tasks, or target files.

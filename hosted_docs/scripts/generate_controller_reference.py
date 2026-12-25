@@ -196,7 +196,7 @@ def add_curl_examples(document):
             url += '?' + urlencode(query)
         parts = [f'curl -X {method.upper()} --fail --show-error',
                  '  --cacert /path/to/ca.pem',
-                 '  -H "Authorization: Bearer $NOCA_SERVICE_TOKEN"']
+                 '  -H "Authorization: Bearer $OCA_SERVICE_TOKEN"']
         body = op.get('requestBody', {}).get('content', {}).get('application/json')
         if body is not None:
             example = checked_example(body['schema'])

@@ -24,15 +24,15 @@ var nativeTaskID = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`)
 
 type nativeError struct{ Code, Message string }
 
-func (e *nativeError) Error() string { return "noca-agent: " + e.Code + ": " + e.Message }
+func (e *nativeError) Error() string { return "oca-agent: " + e.Code + ": " + e.Message }
 
 func nativeUnsupported(command string) error {
-	return fmt.Errorf("%s is not supported by noca-agent", command)
+	return fmt.Errorf("%s is not supported by oca-agent", command)
 }
 
 func nativeArgv(runsDir string) []string {
-	return []string{"python3", "-m", "noca_agent", "--config", sandboxcfg.ConfigPath,
-		"--mcp-registry", "/sandbox/.noca/mcp/servers.yaml", "--state-dir", normalizeRunsDir(runsDir)}
+	return []string{"python3", "-m", "oca_agent", "--config", sandboxcfg.ConfigPath,
+		"--mcp-registry", "/sandbox/.oca/mcp/servers.yaml", "--state-dir", normalizeRunsDir(runsDir)}
 }
 
 func (c *Client) nativeSupportsMCP(ctx context.Context, target string) (bool, error) {
@@ -43,16 +43,16 @@ func (c *Client) nativeSupportsMCP(ctx context.Context, target string) (bool, er
 	// Help works without configuration, task state or model dependencies. Probe
 	// the deployed module rather than guessing from an image tag or CLI version.
 	result, err := c.Runtime.Run(ctx, "sandbox", "exec", "-n", target, noTTYFlag, timeoutFlag, "30", "--",
-		"python3", "-m", "noca_agent", "--help")
+		"python3", "-m", "oca_agent", "--help")
 	if err != nil {
-		return false, fmt.Errorf("inspect deployed noca-agent capabilities: %w", err)
+		return false, fmt.Errorf("inspect deployed oca-agent capabilities: %w", err)
 	}
 	if result.ExitCode != 0 {
-		return false, errors.New("could not inspect deployed noca-agent capabilities")
+		return false, errors.New("could not inspect deployed oca-agent capabilities")
 	}
 	supported := slices.Contains(strings.Fields(result.Stdout), "--mcp-registry")
 	if !supported {
-		return false, errors.New("deployed noca-agent does not support --mcp-registry; recreate the sandbox with the current agent image")
+		return false, errors.New("deployed oca-agent does not support --mcp-registry; recreate the sandbox with the current agent image")
 	}
 	cache.Store(target, true)
 	return true, nil
@@ -99,7 +99,7 @@ func (c *Client) nativeExec(ctx context.Context, target string, timeout int, run
 		return openshell.Result{}, err
 	}
 	argv := []string{"sandbox", "exec", "-n", target, noTTYFlag, timeoutFlag, strconv.Itoa(timeout), "--",
-		"sh", "-c", nativeEnvironmentPrefix + "exec \"$@\"", "noca-native"}
+		"sh", "-c", nativeEnvironmentPrefix + "exec \"$@\"", "oca-native"}
 	argv = append(argv, agentArgv...)
 	result, runErr := c.Runtime.Run(ctx, append(argv, args...)...)
 	var envelope struct {
@@ -111,13 +111,13 @@ func (c *Client) nativeExec(ctx context.Context, target string, timeout int, run
 		if runErr != nil {
 			return result, runErr
 		}
-		return result, fmt.Errorf("decode noca-agent response: %w", err)
+		return result, fmt.Errorf("decode oca-agent response: %w", err)
 	}
 	if !envelope.OK {
 		if envelope.Error != nil {
 			return result, envelope.Error
 		}
-		return result, errors.New("noca-agent returned an unsuccessful response")
+		return result, errors.New("oca-agent returned an unsuccessful response")
 	}
 	if runErr != nil {
 		return result, runErr
@@ -164,7 +164,7 @@ func (c *Client) nativeCommand(ctx context.Context, target string, timeout int, 
 	}
 	var data map[string]any
 	if err := decodeNativeJSON([]byte(result.Stdout), &data); err != nil || data == nil {
-		return result, fmt.Errorf("invalid noca-agent %s data", command)
+		return result, fmt.Errorf("invalid oca-agent %s data", command)
 	}
 	data, err = c.nativeCommandData(ctx, target, args, data)
 	if err != nil {
@@ -185,12 +185,12 @@ func (c *Client) nativeCommandData(ctx context.Context, target string, args []st
 	case "list":
 		tasks, ok := data["tasks"].([]any)
 		if !ok {
-			return nil, errors.New("invalid noca-agent task list")
+			return nil, errors.New("invalid oca-agent task list")
 		}
 		for _, item := range tasks {
 			task, ok := item.(map[string]any)
 			if !ok {
-				return nil, errors.New("invalid noca-agent task summary")
+				return nil, errors.New("invalid oca-agent task summary")
 			}
 			normalizeNativeTask(task)
 		}
@@ -260,7 +260,7 @@ func (c *Client) nativeEventPage(ctx context.Context, target, taskID, runsDir st
 	}
 	for _, event := range page.Events {
 		if event.Seq <= after {
-			return nil, errors.New("noca-agent event cursor did not advance")
+			return nil, errors.New("oca-agent event cursor did not advance")
 		}
 		after = event.Seq
 	}

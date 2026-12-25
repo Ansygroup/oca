@@ -1,5 +1,5 @@
 navigation:
-  - section: About NOCA
+  - section: About OCA
     skip-slug: true
     contents:
       - page: Overview
@@ -17,7 +17,7 @@ navigation:
       - page: Architecture
         path: ./architecture/index.mdx
         slug: docs/architecture
-  - section: Using NOCA
+  - section: Using OCA
     skip-slug: true
     contents:
       - page: CLI guide

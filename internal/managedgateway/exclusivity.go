@@ -162,7 +162,7 @@ func lifecycleObservationIssue(v Manifest, actual string) string {
 }
 
 // Prepare verifies that every process using
-// the managed database belongs to the one recorded NOCA gateway. It may be
+// the managed database belongs to the one recorded OCA gateway. It may be
 // called repeatedly under the caller's gateway mutation lock.
 func (m *Manager) Prepare(ctx context.Context, v *Manifest) error {
 	m.defaults()
@@ -180,7 +180,7 @@ func (m *Manager) Prepare(ctx context.Context, v *Manifest) error {
 func (m *Manager) PreflightNew(ctx context.Context, port int) error {
 	m.defaults()
 	if operation, err := LoadDestroyOperation(); err == nil {
-		return fmt.Errorf("gateway destruction for %q is incomplete at the state stage; rerun `noca gateway destroy`", operation.Name)
+		return fmt.Errorf("gateway destruction for %q is incomplete at the state stage; rerun `oca gateway destroy`", operation.Name)
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return fmt.Errorf("inspect gateway destroy operation: %w", err)
 	}

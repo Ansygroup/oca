@@ -269,7 +269,7 @@ func Check(ctx context.Context, registry, name string, options ConnectOptions) (
 		return nil, err
 	}
 	defer cleanup()
-	client := mcp.NewClient(&mcp.Implementation{Name: "NOCA", Version: "1"}, &mcp.ClientOptions{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
+	client := mcp.NewClient(&mcp.Implementation{Name: "OCA", Version: "1"}, &mcp.ClientOptions{Logger: slog.New(slog.NewTextHandler(io.Discard, nil))})
 	session, err := client.Connect(ctx, transport, nil)
 	if err != nil {
 		return nil, safeConnectionError(err)

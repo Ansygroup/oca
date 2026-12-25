@@ -1,9 +1,9 @@
 Supported Lite action domains:
 
-Start a Lite session with `noca task session start <sandbox>` or reuse the current one. Run `noca sandbox tools <sandbox>` to see the allowed routes.
+Start a Lite session with `oca task session start <sandbox>` or reuse the current one. Run `oca sandbox tools <sandbox>` to see the allowed routes.
 
 Direct service call format:
-- `noca task send <sandbox> --service <service> --method <method> --path <path> [--json '<body>'] [--param key=value]...`
+- `oca task send <sandbox> --service <service> --method <method> --path <path> [--json '<body>'] [--param key=value]...`
 - The shorthand below describes operations. Use the HTTP method, path and request fields when calling `task send`. Put query parameters in `--param`.
 - Browser requests use `body.session_id` from `/session/initiate`. The top-level `session_id` identifies the Lite session.
 - Use the `state_id` of the screenshot for visual actions or the retained accessibility snapshot for actions using a `ref`.
@@ -23,11 +23,11 @@ Direct browser calls:
 - `POST /session/cleanup` with `{"session_id":"<session_id>"}`
 
 Computer:
-`noca task view <sandbox>` returns a top-level `state_id`. With `task send`, use `body.data.state.header.state_id` from `/screenshot/` or a retained `/accessibility/snapshot`. Targets are `{"point":{"space":"capture_px","x":30,"y":14}}` (screenshot pixels; `desktop_px` for absolute desktop coordinates), `{"focused":true}` for keyboard input, or `{"ref":"<ref>"}` from an accessibility snapshot. Observe again after UI-changing actions.
+`oca task view <sandbox>` returns a top-level `state_id`. With `task send`, use `body.data.state.header.state_id` from `/screenshot/` or a retained `/accessibility/snapshot`. Targets are `{"point":{"space":"capture_px","x":30,"y":14}}` (screenshot pixels; `desktop_px` for absolute desktop coordinates), `{"focused":true}` for keyboard input, or `{"ref":"<ref>"}` from an accessibility snapshot. Observe again after UI-changing actions.
 `screenshot | screen | click <target> [button] [count] | move_to <point> | drag <from> <to> | scroll <target> <direction> <amount> | type <text> | key_press <key> | hotkey <key>... | key_down_up <key> <duration_ms> | actions <action>... | accessibility_snapshot | accessibility_action <ref> <action>`
 
 Direct computer calls:
-- `GET /screenshot/` (or `noca task view <sandbox>`) to capture the desktop and get `state_id`
+- `GET /screenshot/` (or `oca task view <sandbox>`) to capture the desktop and get `state_id`
 - `POST /mouse/click` with `{"state_id":"<state_id>","target":{"point":{"space":"capture_px","x":120,"y":48}}}`
 - `POST /mouse/scroll` with `{"state_id":"<state_id>","target":{"point":{"space":"capture_px","x":400,"y":300}},"direction":"down","amount":3}`
 - `POST /keyboard/type` with `{"state_id":"<state_id>","target":{"focused":true},"text":"hello world"}`

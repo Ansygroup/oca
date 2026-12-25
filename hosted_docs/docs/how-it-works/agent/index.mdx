@@ -1,13 +1,13 @@
 ---
 title: Agent overview
-description: Components of the native NOCA agent and how a request becomes finished work.
+description: Components of the native OCA agent and how a request becomes finished work.
 ---
 
-The native agent is a Python program, `noca-agent`, that runs inside an OpenShell sandbox. It does not host the target machine. It controls a **target** through the three HTTPS [controllers](/docs/how-it-works#controllers) and asks one or more models what to do next. The [NOCA CLI](/docs/docs/cli-reference) provisions the sandbox, links the target, and routes inference for you; this section explains what happens inside.
+The native agent is a Python program, `oca-agent`, that runs inside an OpenShell sandbox. It does not host the target machine. It controls a **target** through the three HTTPS [controllers](/docs/how-it-works#controllers) and asks one or more models what to do next. The [OCA CLI](/docs/docs/cli-reference) provisions the sandbox, links the target, and routes inference for you; this section explains what happens inside.
 
 ```mermaid
 flowchart TB
-  user["You / the NOCA CLI"] -->|"run, status, respond, ..."| cli["noca-agent CLI"]
+  user["You / the OCA CLI"] -->|"run, status, respond, ..."| cli["oca-agent CLI"]
   cli --> orch["Orchestrator"]
   orch <--> store[("Local SQLite store<br>+ artifacts")]
   orch --> planner["Planner"]
@@ -53,11 +53,11 @@ Every profile can also use `recall_context` (see [Context compaction](/docs/how-
 
 Anything that could change the target needs your approval before it runs: all computer actions that are not reads, commands that are not known to be read-only (this includes every command the agent runs on its own side), every MCP tool call, and any browser call. Screenshots, accessibility reads, zooms, waits, and other read-only calls run without asking.
 
-The native agent's `run --approve-tools` (exposed by the host CLI as `noca task start --approve-tools`) pre-approves tool execution for the whole task. The choice is saved with the task, so a normal `resume` after a pause or an answer keeps it. If a task is recovered after a crash or a target change, the pre-approval is dropped and each action needs approval again. A file transfer that requests overwrite always needs an explicit approval, even with `--approve-tools`. Otherwise an approval covers only the exact action and arguments that were proposed. A denied or out-of-date approval cannot authorize anything else. See [Tasks](/docs/cua-task-management#questions-and-approvals) for how to respond.
+The native agent's `run --approve-tools` (exposed by the host CLI as `oca task start --approve-tools`) pre-approves tool execution for the whole task. The choice is saved with the task, so a normal `resume` after a pause or an answer keeps it. If a task is recovered after a crash or a target change, the pre-approval is dropped and each action needs approval again. A file transfer that requests overwrite always needs an explicit approval, even with `--approve-tools`. Otherwise an approval covers only the exact action and arguments that were proposed. A denied or out-of-date approval cannot authorize anything else. See [Tasks](/docs/cua-task-management#questions-and-approvals) for how to respond.
 
 ## Skills
 
-A skill is a folder with a `SKILL.md`: a short description plus Markdown instructions, with an optional Verification section that says how to check the result. **Planning** skills change how a task is split into steps; **execution** skills explain how to do something within a step. The planner sees the catalog and can assign skills to steps. Executors get their step's skills in their instructions and can load others from their profile's catalog on demand. The assessor receives the Verification sections of the skills the planner assigned to each step. Set `NOCA_SKILLS_DIR` to use a skills directory outside the package in place of the bundled skills.
+A skill is a folder with a `SKILL.md`: a short description plus Markdown instructions, with an optional Verification section that says how to check the result. **Planning** skills change how a task is split into steps; **execution** skills explain how to do something within a step. The planner sees the catalog and can assign skills to steps. Executors get their step's skills in their instructions and can load others from their profile's catalog on demand. The assessor receives the Verification sections of the skills the planner assigned to each step. Set `OCA_SKILLS_DIR` to use a skills directory outside the package in place of the bundled skills.
 
 ## Where to go next
 

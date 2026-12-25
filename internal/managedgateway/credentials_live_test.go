@@ -22,7 +22,7 @@ import (
 )
 
 func TestLiveGatewayCredentialRecovery(t *testing.T) {
-	if runtime.GOOS != "linux" || os.Getenv("NOCA_CREDENTIAL_CONSUMERS_LIVE") != "1" {
+	if runtime.GOOS != "linux" || os.Getenv("OCA_CREDENTIAL_CONSUMERS_LIVE") != "1" {
 		t.Skip("isolated Linux container and unlocked test collection required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)

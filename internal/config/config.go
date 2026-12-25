@@ -54,7 +54,7 @@ func CacheDir() string {
 }
 
 // ServicePackagesCacheDir returns the local cache directory for downloaded
-// NOCA service archives.
+// OCA service archives.
 func ServicePackagesCacheDir() string {
 	return filepath.Join(CacheDir(), "services")
 }
@@ -86,7 +86,7 @@ func OpenShellRootDir() string { return filepath.Join(Dir(), "openshell") }
 // resource-specific directories those operations may remove.
 func OperationsDir() string { return filepath.Join(Dir(), "operations") }
 
-// OpenShellGatewayDir contains the one gateway managed by NOCA.
+// OpenShellGatewayDir contains the one gateway managed by OCA.
 func OpenShellGatewayDir() string { return filepath.Join(OpenShellRootDir(), "gateway") }
 
 func OpenShellGatewayManifestPath() string {

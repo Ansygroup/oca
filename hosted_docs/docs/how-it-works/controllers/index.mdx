@@ -5,7 +5,7 @@ description: Processes, state ownership, and request paths on the target.
 
 <Markdown src="../../../snippets/table-spacing.mdx" />
 
-The controllers are three independent HTTPS services on the target machine. They expose desktop input and observation, browser automation, and shell/file operations to an authenticated client. Each can run without the other controllers, an agent, model inference, the NOCA CLI, or OpenShell.
+The controllers are three independent HTTPS services on the target machine. They expose desktop input and observation, browser automation, and shell/file operations to an authenticated client. Each can run without the other controllers, an agent, model inference, the OCA CLI, or OpenShell.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ Health endpoints are narrower than operation readiness: computer distinguishes l
 
 Cleanup cannot undo already completed application effects. After an uncertain result or restart, inspect the target before repeating an operation that changes its state.
 
-## Integration with NOCA
+## Integration with OCA
 
 The CLI can provision controllers, credentials, and target registration. Linking a sandbox supplies endpoint/trust configuration and network policy. Runtime controller requests then travel directly from sandbox to target over HTTPS.
 

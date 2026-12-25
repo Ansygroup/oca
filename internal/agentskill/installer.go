@@ -13,7 +13,12 @@ import (
 	"strings"
 )
 
-const SkillName = "noca-cli"
+const SkillName = "oca-cli"
+
+// legacySkillName is the pre-rename skill directory. Install and
+// Uninstall remove it so an upgraded operator is not left with a stale
+// duplicate skill. See docs/oca-migration.md.
+const legacySkillName = "noca-cli"
 
 type Agent string
 
@@ -88,6 +93,7 @@ func Install(source fs.FS, sourceRoot, home string, agent Agent, dryRun bool) ([
 		if err := installTarget(files, target); err != nil {
 			return results, err
 		}
+		_ = os.RemoveAll(filepath.Join(filepath.Dir(target.Path), legacySkillName))
 		results = append(results, Result{Target: target, Action: "installed"})
 	}
 	return results, nil
@@ -158,6 +164,7 @@ func Uninstall(home string, agent Agent, dryRun bool) ([]Result, error) {
 		if err := os.RemoveAll(target.Path); err != nil {
 			return results, fmt.Errorf("remove %s skill at %s: %w", target.Agent, target.Path, err)
 		}
+		_ = os.RemoveAll(filepath.Join(filepath.Dir(target.Path), legacySkillName))
 		results = append(results, Result{Target: target, Action: "uninstalled"})
 	}
 	return results, nil

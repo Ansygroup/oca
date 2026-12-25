@@ -288,7 +288,7 @@ func testOwnedManifest(t *testing.T, goos string) Manifest {
 		Ownership:          OwnershipOwned,
 		Lifecycle:          LifecycleStopped,
 		OpenShellVersion:   openshell.Version,
-		Name:               "noca-test",
+		Name:               "oca-test",
 		Endpoint:           "https://127.0.0.1:8080",
 		Port:               8080,
 		CLIPath:            cli,
@@ -400,7 +400,7 @@ func TestDestroyOperationRejectsDifferentGatewayIdentity(t *testing.T) {
 	}
 
 	other := manifest
-	other.Name = "noca-other"
+	other.Name = "oca-other"
 	if err := SaveDestroyOperation(other); err == nil || !strings.Contains(err.Error(), "different managed gateway") {
 		t.Fatalf("conflicting operation error = %v", err)
 	}
@@ -415,7 +415,7 @@ func TestPreflightNewRejectsIncompleteFinalDestruction(t *testing.T) {
 	}
 
 	err := (&Manager{}).PreflightNew(context.Background(), 18080)
-	if err == nil || !strings.Contains(err.Error(), "rerun `noca gateway destroy`") {
+	if err == nil || !strings.Contains(err.Error(), "rerun `oca gateway destroy`") {
 		t.Fatalf("PreflightNew() error = %v", err)
 	}
 }
@@ -442,7 +442,7 @@ func TestExistingStableLifecycleManifestsStillRoundTrip(t *testing.T) {
 func TestNewOwnedPersistsProvisioningManifestBeforeCredentialGeneration(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("DOCKER_HOST", "unix:///tmp/noca-test-docker.sock")
+	t.Setenv("DOCKER_HOST", "unix:///tmp/oca-test-docker.sock")
 	binDir := filepath.Join(home, "bin")
 	if err := os.MkdirAll(binDir, 0o700); err != nil {
 		t.Fatal(err)
@@ -497,7 +497,7 @@ func testNewOwnedResumeAfterArtifactInterruption(t *testing.T, failAt int) {
 	t.Helper()
 	home := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("DOCKER_HOST", "unix:///tmp/noca-test-docker.sock")
+	t.Setenv("DOCKER_HOST", "unix:///tmp/oca-test-docker.sock")
 	runtime := artifactInterruptionRuntime(t, home)
 	inspector := &fakeStateInspector{alive: map[int]bool{}, processes: map[int]ProcessState{}}
 	manager := artifactInterruptionManager(inspector)
@@ -659,17 +659,17 @@ func TestDeterministicServiceIdentityUsesGatewayRootHash(t *testing.T) {
 }
 
 func TestParseLaunchctlPrintCapturesProgramPIDAndEnvironment(t *testing.T) {
-	raw := `path = /Users/test/Library/LaunchAgents/com.nvidia.noca.openshell.test.plist
+	raw := `path = /Users/test/Library/LaunchAgents/com.nvidia.oca.openshell.test.plist
 state = running
-program = /Users/test/.noca/openshell/openshell-gateway
+program = /Users/test/.oca/openshell/openshell-gateway
 environment = {
 	DOCKER_HOST => unix:///tmp/docker.sock
-	OPENSHELL_DB_URL => sqlite:/Users/test/.noca/openshell/gateway/data/openshell.db
+	OPENSHELL_DB_URL => sqlite:/Users/test/.oca/openshell/gateway/data/openshell.db
 }
 pid = 1234
 `
-	state := parseLaunchctlPrint("com.nvidia.noca.openshell.test", raw)
-	if !state.Loaded || !state.Running || state.PID != 1234 || state.Program != "/Users/test/.noca/openshell/openshell-gateway" {
+	state := parseLaunchctlPrint("com.nvidia.oca.openshell.test", raw)
+	if !state.Loaded || !state.Running || state.PID != 1234 || state.Program != "/Users/test/.oca/openshell/openshell-gateway" {
 		t.Fatalf("parsed launchd state = %+v", state)
 	}
 	if state.Environment["DOCKER_HOST"] != "unix:///tmp/docker.sock" || !strings.HasPrefix(state.Environment["OPENSHELL_DB_URL"], "sqlite:") {
@@ -856,7 +856,7 @@ func TestPrepareRejectsServiceOwnedByDifferentUID(t *testing.T) {
 func TestPrepareRejectsOldServiceIdentityWithoutStoppingIt(t *testing.T) {
 	manifest := testOwnedManifest(t, "darwin")
 	old := serviceStateForManifest(manifest, 6401)
-	old.Identity = "com.nvidia.noca.openshell.legacyone"
+	old.Identity = "com.nvidia.oca.openshell.legacyone"
 	inspector := &fakeStateInspector{services: []ServiceState{old}, users: []int{6401}, alive: map[int]bool{6401: true}}
 	manager := Manager{GOOS: "darwin", UID: 501, ServiceController: inspector, ProcessInspector: inspector,
 		RunCommand: func(_ context.Context, command string, commandArgs, _ []string) ([]byte, error) {
@@ -1606,7 +1606,7 @@ func TestStartRefusesProvisioningRendererDrift(t *testing.T) {
 
 func TestRenderTOMLUsesAuthenticatedV014Contract(t *testing.T) {
 	root := filepath.Join(t.TempDir(), "gateway")
-	v := Manifest{Name: "noca-test", Port: 8080, TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "tls", "jwt"), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorImage: SupervisorImage}
+	v := Manifest{Name: "oca-test", Port: 8080, TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "tls", "jwt"), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorImage: SupervisorImage}
 	got := renderTOML(v)
 	for _, want := range []string{"disable_tls = false", "version = 2", `compute_driver = "docker"`, "allow_unauthenticated_users = false", `image_pull_policy = "if_not_present"`, `grpc_endpoint = "https://127.0.0.1:8080"`, SupervisorImage} {
 		if !strings.Contains(got, want) {
@@ -1624,7 +1624,7 @@ func TestRenderTOMLUsesAuthenticatedV014Contract(t *testing.T) {
 }
 
 func TestRenderEnvAllowsAuthenticatedSandboxCallbacks(t *testing.T) {
-	v := Manifest{Name: "noca-test", DockerHost: "unix:///var/run/docker.sock", ConfigPath: "/tmp/gateway.toml", Port: 8080, DataDir: "/tmp/data"}
+	v := Manifest{Name: "oca-test", DockerHost: "unix:///var/run/docker.sock", ConfigPath: "/tmp/gateway.toml", Port: 8080, DataDir: "/tmp/data"}
 	got, err := renderEnv(v)
 	if err != nil {
 		t.Fatal(err)
@@ -1632,7 +1632,7 @@ func TestRenderEnvAllowsAuthenticatedSandboxCallbacks(t *testing.T) {
 	if !strings.Contains(got, "OPENSHELL_BIND_ADDRESS=\"0.0.0.0\"\n") || !strings.Contains(got, "DOCKER_HOST=\"unix:///var/run/docker.sock\"\n") {
 		t.Fatalf("gateway.env does not preserve callback/Docker contract:\n%s", got)
 	}
-	if !strings.Contains(got, "OPENSHELL_REPLICA_ID=\"noca-test\"\n") {
+	if !strings.Contains(got, "OPENSHELL_REPLICA_ID=\"oca-test\"\n") {
 		t.Fatal("gateway replica identity must remain stable across process restarts")
 	}
 }
@@ -1647,7 +1647,7 @@ func TestRenderLaunchdServiceEscapesXMLValues(t *testing.T) {
 		DataDir:       filepath.Join(root, `data & state`),
 		Port:          8080,
 	}
-	data, err := renderLaunchdService(v, "com.nvidia.noca.openshell.test")
+	data, err := renderLaunchdService(v, "com.nvidia.oca.openshell.test")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1749,7 +1749,7 @@ func TestManifestRejectsUnknownFieldsAndEscapingOwnedPaths(t *testing.T) {
 		t.Fatalf("Load() error = %v, want unknown-field rejection", err)
 	}
 	now := time.Now().UTC()
-	v := Manifest{SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleRunning, OpenShellVersion: openshell.Version, Name: "noca-test", Endpoint: "https://127.0.0.1:8080", Port: 8080, CLIPath: "/tmp/openshell", CLIHash: strings.Repeat("a", 64), GatewayBinary: "/tmp/gateway", GatewayBinaryHash: strings.Repeat("b", 64), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorHash: strings.Repeat("e", 64), SupervisorImage: SupervisorImage, DockerHost: "unix:///var/run/docker.sock", DockerArchitecture: "amd64", ServiceManager: "launchd", ServiceIdentity: "com.nvidia.noca.openshell.test", ServiceFile: filepath.Join(root, "service", "gateway.plist"), ConfigPath: "/tmp/escape.toml", ConfigHash: strings.Repeat("c", 64), EnvPath: filepath.Join(root, "gateway.env"), EnvHash: strings.Repeat("d", 64), DataDir: filepath.Join(root, "data"), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
+	v := Manifest{SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleRunning, OpenShellVersion: openshell.Version, Name: "oca-test", Endpoint: "https://127.0.0.1:8080", Port: 8080, CLIPath: "/tmp/openshell", CLIHash: strings.Repeat("a", 64), GatewayBinary: "/tmp/gateway", GatewayBinaryHash: strings.Repeat("b", 64), SupervisorBinary: filepath.Join(root, "openshell-sandbox"), SupervisorHash: strings.Repeat("e", 64), SupervisorImage: SupervisorImage, DockerHost: "unix:///var/run/docker.sock", DockerArchitecture: "amd64", ServiceManager: "launchd", ServiceIdentity: "com.nvidia.oca.openshell.test", ServiceFile: filepath.Join(root, "service", "gateway.plist"), ConfigPath: "/tmp/escape.toml", ConfigHash: strings.Repeat("c", 64), EnvPath: filepath.Join(root, "gateway.env"), EnvHash: strings.Repeat("d", 64), DataDir: filepath.Join(root, "data"), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
 	if err := v.ValidateCompatible(); err == nil || !strings.Contains(err.Error(), "escapes") {
 		t.Fatalf("Validate() error = %v, want containment failure", err)
 	}
@@ -1766,7 +1766,7 @@ func TestManifestRejectsIdentityDatabaseAndServiceHashDrift(t *testing.T) {
 	manifest := testOwnedManifest(t, "darwin")
 
 	identityDrift := manifest
-	identityDrift.ServiceIdentity = "com.nvidia.noca.openshell.deadbeefdead"
+	identityDrift.ServiceIdentity = "com.nvidia.oca.openshell.deadbeefdead"
 	if err := identityDrift.Validate(); err == nil || !strings.Contains(err.Error(), "does not match") {
 		t.Fatalf("identity drift error = %v", err)
 	}
@@ -1792,7 +1792,7 @@ func TestCanonicalGatewayRootTreatsSymlinkedHomeAsSameRoot(t *testing.T) {
 	base := t.TempDir()
 	realHome := filepath.Join(base, "real-home")
 	linkedHome := filepath.Join(base, "linked-home")
-	if err := os.MkdirAll(filepath.Join(realHome, ".noca", "openshell", "gateway"), 0o700); err != nil {
+	if err := os.MkdirAll(filepath.Join(realHome, ".oca", "openshell", "gateway"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Symlink(realHome, linkedHome); err != nil {
@@ -1906,7 +1906,7 @@ func TestSystemdUnitEnvironmentSupportsInspectionAndSpecialPaths(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := Manifest{
-		Name: "noca-linux", GatewayBinary: "/home/A B%$/openshell-gateway",
+		Name: "oca-linux", GatewayBinary: "/home/A B%$/openshell-gateway",
 		ConfigPath: "/home/A B%$/gateway.toml", DataDir: "/home/A B%$/data",
 		DockerHost: "unix:///var/run/docker.sock", Port: 8081,
 	}
@@ -1930,7 +1930,7 @@ func TestSystemdUnitEnvironmentSupportsInspectionAndSpecialPaths(t *testing.T) {
 	}
 	// The generated settings remain discoverable when only the installed unit
 	// exists, before startup or after the service has been stopped/unloaded.
-	identity := "noca-openshell-inspection.service"
+	identity := "oca-openshell-inspection.service"
 	dir := filepath.Join(os.Getenv("HOME"), ".config", "systemd", "user")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)

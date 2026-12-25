@@ -21,7 +21,7 @@ const (
 	contentTypeHeader = "Content-Type"
 	jsonContentType   = "application/json"
 	// ProbeModelID is handled locally without contacting a model provider.
-	ProbeModelID = "noca/_probe"
+	ProbeModelID = "oca/_probe"
 )
 
 // Proxy is an http.Handler that routes incoming inference requests to upstream

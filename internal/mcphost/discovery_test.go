@@ -175,7 +175,7 @@ func TestModernRelayTaskConsentExecutesWithoutPerCallApproval(t *testing.T) {
 		message := callMessage(value{"a": 42})
 		message["id"] = id
 		metadata := relay.CopyValue(meta)
-		metadata["noca.relay"] = value{"call_id": "logical-call"}
+		metadata["oca.relay"] = value{"call_id": "logical-call"}
 		relay.Object(message["params"])["_meta"] = metadata
 		peer.message(t, "rpc", value{"op": "rpc", "message": message})
 		if reply := peer.read(t, "rpc"); relay.Object(relay.Object(reply["message"])["result"]) == nil {

@@ -112,10 +112,10 @@ func compileSchemaUncached(v any) (*jsonschema.Schema, error) {
 		return nil, err
 	}
 	c := jsonschema.NewCompiler()
-	if err := c.AddResource("urn:noca:tool", v); err != nil {
+	if err := c.AddResource("urn:oca:tool", v); err != nil {
 		return nil, relay.Failure("relay_schema_unsupported")
 	}
-	s, err := c.Compile("urn:noca:tool")
+	s, err := c.Compile("urn:oca:tool")
 	if err != nil {
 		return nil, relay.Failure("relay_schema_unsupported")
 	}

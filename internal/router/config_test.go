@@ -14,7 +14,7 @@ import (
 // ─── Task 2: LoadConfig, SaveConfig, Validate ────────────────────────────────
 
 func TestLoadConfig_MissingFile(t *testing.T) {
-	cfg, err := LoadConfig("/tmp/noca-router-nonexistent-config.yaml")
+	cfg, err := LoadConfig("/tmp/oca-router-nonexistent-config.yaml")
 	if err != nil {
 		t.Fatalf("expected no error for missing file, got: %v", err)
 	}
@@ -112,7 +112,7 @@ func TestLoadConfig_ParserRoute(t *testing.T) {
 
 	content := `listen: "127.0.0.1:8090"
 routes:
-  noca/parser:
+  oca/parser:
     provider: parser
     model: omni-parser
     capability: parser
@@ -134,7 +134,7 @@ providers:
 	if err := cfg.Validate(); err != nil {
 		t.Fatalf("expected valid parser config, got %v", err)
 	}
-	route := cfg.Routes["noca/parser"]
+	route := cfg.Routes["oca/parser"]
 	if route.Capability != CapabilityParser {
 		t.Fatalf("parser route = %#v, want parser capability", route)
 	}
@@ -282,7 +282,7 @@ func TestAddRouteWithOptions_Parser(t *testing.T) {
 		},
 	}
 	err := cfg.AddRouteWithOptions(
-		"noca/parser",
+		"oca/parser",
 		"parser",
 		"omni-parser",
 		CapabilityParser,
@@ -291,7 +291,7 @@ func TestAddRouteWithOptions_Parser(t *testing.T) {
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	route := cfg.Routes["noca/parser"]
+	route := cfg.Routes["oca/parser"]
 	if route.Capability != CapabilityParser {
 		t.Fatalf("parser route = %#v, want parser capability", route)
 	}

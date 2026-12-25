@@ -107,7 +107,7 @@ func containerCommand(path string, current state, args []string) error {
 		}
 		return json.NewEncoder(os.Stdout).Encode(map[string]any{
 			"Name":   "/" + current.Name,
-			"Config": map[string]any{"Image": current.Tag, "Labels": map[string]string{"com.noca.component": current.Label}},
+			"Config": map[string]any{"Image": current.Tag, "Labels": map[string]string{"com.oca.component": current.Label}},
 			"State":  map[string]bool{"Running": current.Running},
 		})
 	case "stop":
@@ -173,7 +173,7 @@ func parseContainerArgs(current *state, args []string) (string, error) {
 	var port string
 	for index := 0; index < len(args); index++ {
 		option := args[index]
-		if option == "noca/guardrails:0.24.1-py3.12" {
+		if option == "oca/guardrails:0.24.1-py3.12" {
 			current.Tag = option
 		}
 		if option != "--name" && option != "--label" && option != "--publish" && option != "--mount" && option != "--env" {
@@ -201,7 +201,7 @@ func applyContainerOption(current *state, port *string, option, value string) er
 	case "--name":
 		current.Name = value
 	case "--label":
-		current.Label = strings.TrimPrefix(value, "com.noca.component=")
+		current.Label = strings.TrimPrefix(value, "com.oca.component=")
 	case "--publish":
 		parts := strings.Split(value, ":")
 		if len(parts) != 3 || parts[0] != "127.0.0.1" {

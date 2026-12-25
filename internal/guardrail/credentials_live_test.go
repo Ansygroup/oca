@@ -22,7 +22,7 @@ import (
 )
 
 func TestLiveGuardrailRuntimeCredential(t *testing.T) {
-	if runtime.GOOS != "linux" || os.Getenv("NOCA_GUARDRAIL_CREDENTIAL_LIVE") != "1" {
+	if runtime.GOOS != "linux" || os.Getenv("OCA_GUARDRAIL_CREDENTIAL_LIVE") != "1" {
 		t.Skip("explicit Linux Docker qualification required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)

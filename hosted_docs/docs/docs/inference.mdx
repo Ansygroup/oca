@@ -11,41 +11,41 @@ The packaged sandbox configuration requests these exact aliases:
 
 | Alias | Consumer and configuration | Request sent to the host router |
 | --- | --- | --- |
-| `noca/planning` | Native `models.planner.model`; task planning | `/v1/chat/completions` by default |
-| `noca/general` | Native `models.default.model`; fallback for `computer_use`, `browser_use`, `terminal_use`, and `vision` | `/v1/chat/completions` by default |
-| `noca/general` | Codex model, taken from the sandbox's default model configuration | `/v1/responses` |
-| `noca/parser` | Native/Lite `parser.model`, when `parser.enabled = true` | `/v1/completions` with an `image` field and a parser-capability route |
+| `oca/planning` | Native `models.planner.model`; task planning | `/v1/chat/completions` by default |
+| `oca/general` | Native `models.default.model`; fallback for `computer_use`, `browser_use`, `terminal_use`, and `vision` | `/v1/chat/completions` by default |
+| `oca/general` | Codex model, taken from the sandbox's default model configuration | `/v1/responses` |
+| `oca/parser` | Native/Lite `parser.model`, when `parser.enabled = true` | `/v1/completions` with an `image` field and a parser-capability route |
 
-Native model entries default to `api = "chat"`; an explicitly configured native `api = "responses"` uses the Responses API. Codex's packaged provider uses `wire_api = "responses"`. When native and Codex sandboxes share the default `noca/general` alias, its upstream must accept the request APIs used by both. A Chat Completions-only provider is insufficient for Codex.
+Native model entries default to `api = "chat"`; an explicitly configured native `api = "responses"` uses the Responses API. Codex's packaged provider uses `wire_api = "responses"`. When native and Codex sandboxes share the default `oca/general` alias, its upstream must accept the request APIs used by both. A Chat Completions-only provider is insufficient for Codex.
 
 These are router lookup names, not downloadable models or provider model IDs. Both reasoning aliases can resolve to the same upstream model. The router configuration is shared by sandboxes using this host router; updating an alias changes routing for subsequent requests from every consumer of that alias.
 
-Lite's direct computer, browser, and terminal requests use no reasoning-model route. Its caller supplies reasoning and action selection. Configure `noca/parser` only if enabling screenshot parsing.
+Lite's direct computer, browser, and terminal requests use no reasoning-model route. Its caller supplies reasoning and action selection. Configure `oca/parser` only if enabling screenshot parsing.
 
 ## Configure a provider and aliases
 
-For the following NVIDIA example, make `NVIDIA_API_KEY` available to the CLI process and use model IDs authorized for that account. Replace `<planning-model-id>` and `<vision-model-id>` with the provider's exact IDs. The model selected for `noca/general` must accept screenshot image input and the task's tool calls:
+For the following NVIDIA example, make `OPENAI_API_KEY` available to the CLI process and use model IDs authorized for that account. Replace `<planning-model-id>` and `<vision-model-id>` with the provider's exact IDs. The model selected for `oca/general` must accept screenshot image input and the task's tool calls:
 
 ```bash
-noca router provider create --name nvidia-prod --type nvidia --from-existing
-noca router route add --alias noca/planning --provider nvidia-prod \
+oca router provider create --name openai-prod --type openai --from-existing
+oca router route add --alias oca/planning --provider openai-prod \
   --model '<planning-model-id>' --timeout 60
-noca router route add --alias noca/general --provider nvidia-prod \
+oca router route add --alias oca/general --provider openai-prod \
   --model '<vision-model-id>' --timeout 60
-noca router start
+oca router start
 ```
 
-`nvidia-prod` is the local provider-registration name. Each `--provider nvidia-prod` references that registration, while `--model` selects the upstream model. `--timeout 60` bounds each forwarded request in seconds; it does not set a whole-task execution deadline.
+`openai-prod` is the local provider-registration name. Each `--provider openai-prod` references that registration, while `--model` selects the upstream model. `--timeout 60` bounds each forwarded request in seconds; it does not set a whole-task execution deadline.
 
 | Provider type | Default base URL | Default key variable |
 | --- | --- | --- |
-| `nvidia` | `https://integrate.api.nvidia.com` | `NVIDIA_API_KEY` |
-| `nvcf` | `https://api.nvcf.nvidia.com` | `NVCF_API_KEY` |
+| `openai` | `https://api.openai.com` | `OPENAI_API_KEY` |
+| `nvcf` | `https://example.invalid` | `OPENAI_API_KEY` |
 | `openai` | `https://api.openai.com` | `OPENAI_API_KEY` |
 | `anthropic` | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
 | `local` | Explicit `--base-url` required | None unless configured |
 
-NVIDIA providers default to the public API endpoint, `https://integrate.api.nvidia.com`; `--base-url` overrides it for a custom deployment. Existing providers with an explicit URL retain it; use `router provider update` below to change them. For an OpenAI-compatible provider, use `local` and the endpoint origin. Chat forwarding appends `/v1/chat/completions`; do not put that path in the provider base URL. Parser URLs have a different contract described below.
+OpenAI providers default to the public API endpoint, `https://api.openai.com`; `--base-url` overrides it for a custom deployment. Existing providers with an explicit URL retain it; use `router provider update` below to change them. For an OpenAI-compatible provider, use `local` and the endpoint origin. Chat forwarding appends `/v1/chat/completions`; do not put that path in the provider base URL. Parser URLs have a different contract described below.
 
 ## Credentials
 
@@ -58,10 +58,10 @@ Choose one credential source when creating or updating a provider:
 | `--api-key-stdin` | Read one nonempty key line, at most 8192 bytes, into this CLI process |
 | `--api-key-ref REFERENCE` | Resolve a Linux saved credential on the host |
 
-Raw `--api-key` values are rejected. Environment-variable names and saved references can be persisted; raw provider keys are not saved in `~/.noca/router.yaml`.
+Raw `--api-key` values are rejected. Environment-variable names and saved references can be persisted; raw provider keys are not saved in `~/.oca/router.yaml`.
 
 ```bash
-noca router provider update nvidia-prod --api-key-stdin < /path/to/private-key-file
+oca router provider update openai-prod --api-key-stdin < /path/to/private-key-file
 ```
 
 If a running owned router is restarted by the update, it inherits that process's key environment. A later independent `router start` still needs the configured variables. Stdin input does not persist a key for future shells. Use [Credentials](/docs/docs/credentials) for stored references and rotation.
@@ -69,13 +69,13 @@ If a running owned router is restarted by the update, it inherits that process's
 ## Routes and API support
 
 ```bash
-noca router provider list
-noca router provider update nvidia-prod --base-url https://integrate.api.nvidia.com
-noca router route list
-noca router route update noca/general --model '<vision-model-id>' --timeout 90
+oca router provider list
+oca router provider update openai-prod --base-url https://api.openai.com
+oca router route list
+oca router route update oca/general --model '<vision-model-id>' --timeout 90
 ```
 
-A route maps an alias to a provider registration, upstream model ID, request-handler capability, and timeout. `router route add` defaults to `--capability chat` and `--timeout 60`. Use `chat` for both Chat Completions and Responses forwarding; use `parser` for `noca/parser`. Requests select the alias through `X-Model-Id` when present, otherwise through the request body's `model` field. The router replaces the alias with the configured upstream model.
+A route maps an alias to a provider registration, upstream model ID, request-handler capability, and timeout. `router route add` defaults to `--capability chat` and `--timeout 60`. Use `chat` for both Chat Completions and Responses forwarding; use `parser` for `oca/parser`. Requests select the alias through `X-Model-Id` when present, otherwise through the request body's `model` field. The router replaces the alias with the configured upstream model.
 
 | Request API | Forwarding behavior |
 | --- | --- |
@@ -92,33 +92,33 @@ Remove aliases with `router route remove <alias>`. `router provider delete <name
 
 Use a screen parser to add element bounding boxes and labels to screenshot observations. Omniparser is the standard parser deployment. Parsing is optional: screenshot-capable models can act without it. The agent receives the screenshot and structured parser output in its observation context; bounding boxes are visual grounding hints, not accessibility references or an authorization mechanism.
 
-Deploy Omniparser to an accessible inference endpoint and configure its route. For NVCF, set `NVCF_API_KEY` and use the full function POST URL:
+Deploy Omniparser to an accessible inference endpoint and configure its route. For NVCF, set `OPENAI_API_KEY` and use the full function POST URL:
 
 ```bash
-noca router provider create --name screen-parser --type nvcf \
-  --base-url 'https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/<function-id>' \
+oca router provider create --name screen-parser --type local \
+  --base-url 'https://example.invalid/v2/nvcf/pexec/functions/<function-id>' \
   --from-existing
-noca router route add --alias noca/parser --provider screen-parser \
+oca router route add --alias oca/parser --provider screen-parser \
   --model omni-parser --capability parser --timeout 30
-noca sandbox edit cua-1 --parser
+oca sandbox edit cua-1 --parser
 ```
 
-Parser requests use the router's `/v1/completions` endpoint and require a nonempty `image` string. The handler posts only the image field to the complete provider URL and returns the upstream response body and status. It does not translate model protocols or stream parser output. Do not split the function URL between provider and model fields. Provider credentials and a reachable deployment are required separately from installing NOCA.
+Parser requests use the router's `/v1/completions` endpoint and require a nonempty `image` string. The handler posts only the image field to the complete provider URL and returns the upstream response body and status. It does not translate model protocols or stream parser output. Do not split the function URL between provider and model fields. Provider credentials and a reachable deployment are required separately from installing OCA.
 
 Enable parsing with `sandbox create --parser` or `sandbox edit <sandbox> --parser`; disable it with `--no-parser`. These flags change only `[parser].enabled`, preserving the configured model, URL, key, and timeout. Target link changes preserve parser settings. Native and Lite support parsing; Codex rejects parser flags.
 
 ## Verify and diagnose
 
 ```bash
-noca router status
-noca router probe cua-1
+oca router status
+oca router probe cua-1
 ```
 
-Run the probe before the sandbox's first autonomous task and after gateway/router recovery or changes to managed router access. It starts the router if needed, repairs its managed sandbox-policy block and router URLs, and checks sandbox HTTP access through OpenShell. The request uses `X-Model-Id: noca/_probe` at `/v1/chat/completions`; the router returns a built-in response without calling a provider. No user-created `noca/_probe` route is needed.
+Run the probe before the sandbox's first autonomous task and after gateway/router recovery or changes to managed router access. It starts the router if needed, repairs its managed sandbox-policy block and router URLs, and checks sandbox HTTP access through OpenShell. The request uses `X-Model-Id: oca/_probe` at `/v1/chat/completions`; the router returns a built-in response without calling a provider. No user-created `oca/_probe` route is needed.
 
 A successful probe does not validate an upstream key, model, quota, parser deployment, Codex Responses compatibility, or target-controller health. After it succeeds, use a real model-backed task or parser request to exercise those dependencies.
 
-Router status and the TUI expose routes, recent requests, and available traffic/latency metrics. Process diagnostics are in `~/.noca/router.log`. A port conflict fails rather than selecting another port or terminating an unverified process. Use `router stop` and `router start` for lifecycle control.
+Router status and the TUI expose routes, recent requests, and available traffic/latency metrics. Process diagnostics are in `~/.oca/router.log`. A port conflict fails rather than selecting another port or terminating an unverified process. Use `router stop` and `router start` for lifecycle control.
 
 The router's `GET /health` endpoint reports HTTP 503 with `credential_unavailable` when it cannot obtain required credentials. A `credential_reload_pending` indication means a credential reload failed while the router retained its preceding working configuration. Correct the credential source and inspect status again; a running process alone does not establish that a new configuration took effect.
 
@@ -135,11 +135,11 @@ NeMo Guardrails runs as a separate Docker service on the host. It checks user te
 | Service unavailable, error, modified input, or unknown result | HTTP 503, `guardrail_unavailable` |
 
 ```bash
-noca guardrail setup
-noca guardrail configure --endpoint https://integrate.api.nvidia.com/v1 \
-  --model '<safety-model-id>' --api-key-env NVIDIA_API_KEY
-noca guardrail start
-noca guardrail status
+oca guardrail setup
+oca guardrail configure --endpoint https://api.openai.com/v1 \
+  --model '<safety-model-id>' --api-key-env OPENAI_API_KEY
+oca guardrail start
+oca guardrail status
 ```
 
 The safety model uses its own direct endpoint and credential configuration, independently of router aliases. `configure` requires the service to be stopped. `--api-key-stdin` saves a protected credential on Linux or a private file where file-backed storage applies; `--api-key-env` keeps an environment-variable reference. The default service binds host port 8000, which can conflict with local target controllers; use `--port` when needed. `--timeout-seconds` controls the router's check timeout.

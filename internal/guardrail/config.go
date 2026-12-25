@@ -18,7 +18,7 @@ import (
 
 const (
 	Version         = "0.24.1"
-	ConfigID        = "noca-input"
+	ConfigID        = "oca-input"
 	DefaultEndpoint = "http://127.0.0.1:8000/v1"
 )
 
@@ -47,7 +47,7 @@ func (c Config) Validate() error {
 		return errors.New("guardrail endpoint must be an absolute HTTP(S) API base URL without credentials, query, or fragment")
 	}
 	if u.Hostname() == "inference.local" || u.Hostname() == "host.openshell.internal" {
-		return errors.New("guardrail endpoint must not route back through NOCA")
+		return errors.New("guardrail endpoint must not route back through OCA")
 	}
 	return c.validateCredentialsAndLimits()
 }

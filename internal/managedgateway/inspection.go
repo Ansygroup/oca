@@ -19,8 +19,8 @@ import (
 )
 
 const (
-	managedServicePrefix = "com.nvidia.noca.openshell."
-	linuxServicePrefix   = "noca-openshell-"
+	managedServicePrefix = "com.nvidia.oca.openshell."
+	linuxServicePrefix   = "oca-openshell-"
 )
 
 // ServiceState is a read-only observation from launchd, systemd, or the

@@ -146,7 +146,7 @@ func TestNativeMCPCheckUsesSyncedRegistryAndDoesNotCreateTask(t *testing.T) {
 		if command != "mcp-check" || strings.Join(rest, " ") != "--server custom" {
 			t.Fatalf("unexpected command %q with args %v", command, rest)
 		}
-		if !strings.Contains(strings.Join(args, " "), "--mcp-registry /sandbox/.noca/mcp/servers.yaml") {
+		if !strings.Contains(strings.Join(args, " "), "--mcp-registry /sandbox/.oca/mcp/servers.yaml") {
 			t.Fatal("check did not use sandbox registry")
 		}
 		return nativeResponse(`{"server":"custom","tool_count":4}`), nil
@@ -162,7 +162,7 @@ func TestNativeMCPCheckUsesSyncedRegistryAndDoesNotCreateTask(t *testing.T) {
 }
 
 func TestNativeStartRejectsExistingTaskBeforeLaunching(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	for _, status := range []string{"succeeded", "failed", "stopped", "paused"} {
 		t.Run(status, func(t *testing.T) {
 			client := &Client{AgentRuntime: sandboxpkg.RuntimeNative, Runtime: nativeTestRunner(func(args []string) (openshell.Result, error) {
@@ -184,7 +184,7 @@ func TestNativeStartRejectsExistingTaskBeforeLaunching(t *testing.T) {
 }
 
 func TestNativeStartRequiresAcknowledgmentFromLaunchedProcess(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	for _, dead := range []bool{false, true} {
 		t.Run(fmt.Sprintf("dead=%t", dead), func(t *testing.T) {
 			testNativeStartAcknowledgment(t, dead)
@@ -437,7 +437,7 @@ func nativeStopTestRunner(t *testing.T, state string) nativeTestRunner {
 }
 
 func TestNativeStartAndResumeSyncProfilesBeforeLaunch(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	for _, query := range []string{"new task", ""} {
 		for _, failSync := range []string{"", "read", "api"} {
 			t.Run(fmt.Sprintf("query=%q/fail=%v", query, failSync), func(t *testing.T) {

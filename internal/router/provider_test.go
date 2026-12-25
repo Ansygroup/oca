@@ -81,7 +81,7 @@ func TestResolveAPIKey(t *testing.T) {
 
 func TestResolveAPIKey_Missing(t *testing.T) {
 	p := Provider{
-		APIKeyEnv: "NOCA_NONEXISTENT_KEY_XYZ",
+		APIKeyEnv: "OCA_NONEXISTENT_KEY_XYZ",
 	}
 	_, err := ResolveAPIKey(p)
 	if err == nil {

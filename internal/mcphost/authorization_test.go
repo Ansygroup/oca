@@ -129,7 +129,7 @@ func prepareApprovedCall(t *testing.T, f hostFixture) value {
 	return call
 }
 func callMessage(args any) value {
-	return value{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": value{"name": "add", "arguments": args, "_meta": value{"noca.relay": value{"call_id": "logical-call"}}}}
+	return value{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": value{"name": "add", "arguments": args, "_meta": value{"oca.relay": value{"call_id": "logical-call"}}}}
 }
 
 func TestApprovalBindsArgumentsAndMetadataAndCannotRearm(t *testing.T) {
@@ -280,7 +280,7 @@ func TestTaskConsentKeepsPerCallValidationAndNoReplay(t *testing.T) {
 		t.Fatalf("call ID reused with new args: %v", err)
 	}
 	invalid := callMessage(value{"a": "bad"})
-	relay.Object(relay.Object(invalid["params"])["_meta"])["noca.relay"] = value{"call_id": "new"}
+	relay.Object(relay.Object(invalid["params"])["_meta"])["oca.relay"] = value{"call_id": "new"}
 	_, err = f.ledger.Transaction(t.Context(), func(tx *relay.LedgerTx) (value, error) {
 		_, err := authorize(tx, f.scopeID, f.scope, "math", invalid)
 		return nil, err

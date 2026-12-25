@@ -4,10 +4,10 @@ description: Use the operator interface for setup, target selection, tasks, infe
 ---
 
 ```bash
-noca tui
+oca tui
 ```
 
-The TUI operates on local NOCA state and dispatches CLI operations. It provides guided setup and live inspection of sandboxes, targets, tasks, and inference. Runtime support and restrictions are the same as the corresponding CLI operations.
+The TUI operates on local OCA state and dispatches CLI operations. It provides guided setup and live inspection of sandboxes, targets, tasks, and inference. Runtime support and restrictions are the same as the corresponding CLI operations.
 
 ## Simple mode
 
@@ -17,7 +17,7 @@ The initial overview shows gateway, router, authentication, and target readiness
 
 1. Use the setup wizard to prepare the gateway, configure inference when needed, and create or select a sandbox and target.
 2. Confirm that the intended sandbox-target pair is linked. When several pairs are listed, focus Targets with `Tab` and select a row with the arrow keys.
-3. In a terminal, run `noca router probe <sandbox>` for the selected sandbox and confirm success before its first autonomous task.
+3. In a terminal, run `oca router probe <sandbox>` for the selected sandbox and confirm success before its first autonomous task.
 4. Return to overview actions with `Esc`, choose `Run task`, enter the goal, and submit.
 5. Inspect the task and its logs. Respond to pending questions or approvals through the [task commands](/docs/cua-task-management#questions-and-approvals) when needed.
 
@@ -34,20 +34,20 @@ The target form selects both a sandbox and a compute target. BYOVM registration 
 For scripted setup, use:
 
 ```bash
-noca gateway start
-noca router start
-noca vm add
-noca sandbox create
-noca sandbox link <sandbox> <target>
-noca router probe <sandbox>
-noca tui
+oca gateway start
+oca router start
+oca vm add
+oca sandbox create
+oca sandbox link <sandbox> <target>
+oca router probe <sandbox>
+oca tui
 ```
 
-Before model-backed tasks, configure provider credentials and `noca/planning` plus `noca/general` for native execution, or a Responses-compatible `noca/general` for Codex. Use the CLI when a setup option is not exposed by the form.
+Before model-backed tasks, configure provider credentials and `oca/planning` plus `oca/general` for native execution, or a Responses-compatible `oca/general` for Codex. Use the CLI when a setup option is not exposed by the form.
 
 ### Run a task
 
-After the selected sandbox passes `noca router probe <sandbox>`, choose its linked sandbox-target pair, select `Run task`, enter the goal, and submit. The probe checks the host router path using a built-in response; it does not validate the upstream model or target controllers. Repeat it after gateway/router recovery or changes to managed router access. The walkthrough shows target selection and task progress.
+After the selected sandbox passes `oca router probe <sandbox>`, choose its linked sandbox-target pair, select `Run task`, enter the goal, and submit. The probe checks the host router path using a built-in response; it does not validate the upstream model or target controllers. Repeat it after gateway/router recovery or changes to managed router access. The walkthrough shows target selection and task progress.
 
 ![Animated TUI walkthrough of selecting a target and running a task](../../assets/videos/tui/target-task-run.svg)
 
@@ -81,7 +81,7 @@ The task surface shows operator-run phases such as initialization, preflight, ex
 | `/` | Filters the task view |
 | `n` | Opens the new-task workflow |
 
-Abort and timeout request a cooperative runtime stop. The request may finish after the displayed operator state changes. Verify `noca task status <sandbox> --task-id <id>` before starting another task; a terminal TUI label alone does not establish that runtime execution ended. Persisted task history remains available for inspection.
+Abort and timeout request a cooperative runtime stop. The request may finish after the displayed operator state changes. Verify `oca task status <sandbox> --task-id <id>` before starting another task; a terminal TUI label alone does not establish that runtime execution ended. Persisted task history remains available for inspection.
 
 ## Logs
 
@@ -97,7 +97,7 @@ The feed includes collected CLI, bridge, sandbox-manager, SSH, and inference mes
 
 Open Inference with `4`. Select a route to inspect its provider, model, capability, and available latency/traffic metrics. Use `Tab` to switch panes and the footer actions to edit providers or routes.
 
-Native tasks use `noca/planning` and `noca/general` with Chat Completions by default. Codex uses `noca/general` through `/v1/responses`. Optional native/Lite parsing uses `noca/parser` with `--capability parser`. A router probe validates sandbox-to-router access; a real task or parser request is required to validate the upstream deployment. See [Inference](/docs/docs/inference).
+Native tasks use `oca/planning` and `oca/general` with Chat Completions by default. Codex uses `oca/general` through `/v1/responses`. Optional native/Lite parsing uses `oca/parser` with `--capability parser`. A router probe validates sandbox-to-router access; a real task or parser request is required to validate the upstream deployment. See [Inference](/docs/docs/inference).
 
 ## Settings
 

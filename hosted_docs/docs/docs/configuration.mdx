@@ -7,20 +7,20 @@ Configuration is owned by the process that consumes it. Host CLI settings, route
 
 ## Files and scope
 
-Host paths below use the default state root, `~/.noca`.
+Host paths below use the default state root, `~/.oca`.
 
 | Configuration | Location | Consumer |
 | --- | --- | --- |
-| CLI defaults | `~/.noca/config.yaml`, or global `--config` | Each CLI invocation |
-| Inference routing | `~/.noca/router.yaml` | Host router: providers, aliases, and input-check policy |
-| Input-check service | `~/.noca/guardrails/config.yaml` | Guardrails service: safety model, direct upstream, credentials, and listener |
-| Host MCP registry | `~/.noca/mcp/servers.yaml` | MCP commands and host relay workers |
+| CLI defaults | `~/.oca/config.yaml`, or global `--config` | Each CLI invocation |
+| Inference routing | `~/.oca/router.yaml` | Host router: providers, aliases, and input-check policy |
+| Input-check service | `~/.oca/guardrails/config.yaml` | Guardrails service: safety model, direct upstream, credentials, and listener |
+| Host MCP registry | `~/.oca/mcp/servers.yaml` | MCP commands and host relay workers |
 | Sandbox runtime | `/app/config/config.toml` | Native runtime; Codex harness also reads its model/controller settings |
 | Codex engine | `/app/.codex/config.toml` in the packaged image | Codex-specific provider and execution settings |
-| Sandbox MCP registry | `/sandbox/.noca/mcp/servers.yaml` | Native runtime discovery and execution metadata |
+| Sandbox MCP registry | `/sandbox/.oca/mcp/servers.yaml` | Native runtime discovery and execution metadata |
 | Target controllers | Per-controller configuration and process environment | Independent target-side services; see [Controller configuration](/docs/how-it-works/controllers/configuration) |
 
-Global `--config` selects only the host CLI YAML. `NOCA_CREDENTIAL_ROOT` changes the state root used by host resource managers, including router and registry paths; it does not change the CLI YAML search path. `credentials --root` overrides the metadata root for that command group only. Use an absolute root consistently across commands and their managed processes.
+Global `--config` selects only the host CLI YAML. `OCA_CREDENTIAL_ROOT` changes the state root used by host resource managers, including router and registry paths; it does not change the CLI YAML search path. `credentials --root` overrides the metadata root for that command group only. Use an absolute root consistently across commands and their managed processes.
 
 ## Host defaults
 
@@ -28,8 +28,8 @@ Global `--config` selects only the host CLI YAML. `NOCA_CREDENTIAL_ROOT` changes
 
 Selects the controller package version. An explicit `--service-tag` takes precedence.
 
-- **YAML key:** `noca_services_version`
-- **Environment override:** `NOCA_SERVICES_VERSION`
+- **YAML key:** `oca_services_version`
+- **Environment override:** `OCA_SERVICES_VERSION`
 
 ### Release metadata endpoint
 
@@ -43,7 +43,7 @@ Selects the release metadata endpoint for controller packages.
 Selects the package location for the AWS package source.
 
 - **YAML key:** `service_package_s3_base_uri`
-- **First environment override:** `NOCA_SERVICE_PACKAGE_S3_BASE_URI`
+- **First environment override:** `OCA_SERVICE_PACKAGE_S3_BASE_URI`
 - **Fallback environment override:** `SERVICE_PACKAGE_S3_BASE_URI`
 
 For these keys, environment values override YAML; unset settings use built-in defaults. Selecting an alternate package source does not disable package signature verification. A host YAML edit affects subsequent CLI reads, not an already-running router or agent.
@@ -67,19 +67,19 @@ Use `router provider`, `router route`, and `guardrail` commands to validate and 
 | `guardrails.url`, `.config_id`, `.model` | Independent input-check service and its selected configuration/model |
 | `guardrails.timeout_seconds` | Positive check timeout; defaults to 5 when enabled and omitted/zero |
 
-Managed native configuration selects `noca/planning` for the planner, `noca/general` for other model roles, and `noca/parser` for optional image parsing. These aliases select router entries; they do not provision upstream models. The router's built-in `noca/_probe` response only tests connectivity.
+Managed native configuration selects `oca/planning` for the planner, `oca/general` for other model roles, and `oca/parser` for optional image parsing. These aliases select router entries; they do not provision upstream models. The router's built-in `oca/_probe` response only tests connectivity.
 
 Environment credentials must be available to the host process that resolves them. A provider update can restart an owned router using the updating CLI process's environment. Stdin credentials are process-local and do not persist for a later independent start. See [Credentials](/docs/docs/credentials) for saved references.
 
 ## Guardrails service schema
 
-The service configuration is separate from the router's `guardrails` block. The service's `endpoint` is its direct model API base, including `/v1` where required; it must not route back through NOCA.
+The service configuration is separate from the router's `guardrails` block. The service's `endpoint` is its direct model API base, including `/v1` where required; it must not route back through OCA.
 
 | Field | Default or constraint |
 | --- | --- |
 | `model` | `meta/llama-3.3-70b-instruct` |
-| `endpoint` | `https://integrate.api.nvidia.com/v1` |
-| `api_key_env` | `NVIDIA_API_KEY` |
+| `endpoint` | `https://api.openai.com/v1` |
+| `api_key_env` | `OPENAI_API_KEY` |
 | `credential_source` | `env`, `file`, or `store`, as selected by managed credential handling |
 | `credential_ref` | Saved reference required for `store` |
 | `port` | 8000; valid range 1–65535 |
@@ -93,7 +93,7 @@ The following applies to the native runtime. Codex has its own engine settings; 
 
 ### Precedence and paths
 
-From lowest to highest priority: schema defaults, selected TOML, `NOCA_AGENT_` environment overrides, explicit runtime path arguments. An explicit configuration path wins over `NOCA_AGENT_CONFIG`. Nested overrides use double underscores, such as `NOCA_AGENT_LIMITS__MAX_STEPS=200`.
+From lowest to highest priority: schema defaults, selected TOML, `OCA_AGENT_` environment overrides, explicit runtime path arguments. An explicit configuration path wins over `OCA_AGENT_CONFIG`. Nested overrides use double underscores, such as `OCA_AGENT_LIMITS__MAX_STEPS=200`.
 
 TOML-relative paths resolve from the configuration directory. Environment/runtime paths resolve from the agent's working directory. Unknown fields fail validation. Configured CA paths must be existing regular files; a selected MCP registry must exist and validate. Host-shell exports do not automatically propagate into the sandbox.
 
@@ -137,7 +137,7 @@ or malformed action formats. Recovery respects existing request limits,
 validation and approvals. Explicit settings override automatic choices.
 
 Finish active desktop tasks before upgrading a model that switches from
-pixels to a 0–1000 grid. This includes Qwen3.5 35B A3B. NOCA rejects
+pixels to a 0–1000 grid. This includes Qwen3.5 35B A3B. OCA rejects
 incompatible checkpoints to prevent an approved click from moving.
 
 The agent stops a chat stream if the decoded response exceeds 50 MiB, including event framing. Keep the same streaming setting when resuming a chat task. Before downgrading to an agent that predates streaming, finish active streaming tasks or retain a compatible agent and the original configuration for recovery. Older agents reject the `stream` key, and removing it cannot restore a streaming chat checkpoint.
@@ -146,13 +146,13 @@ Packaged model entries use the host router at `http://host.openshell.internal:80
 
 ### Sandbox model settings
 
-Use `noca sandbox config view` to check which model and settings a new task
+Use `oca sandbox config view` to check which model and settings a new task
 will use. It shows the alias, upstream profile, explicit overrides and effective
 behavior for each configured role. It leaves the sandbox unchanged and omits
 credentials and endpoints.
 
 ```bash
-noca sandbox config view desktop
+oca sandbox config view desktop
 ```
 
 To override automatic behavior, create a local TOML file such as `desktop.toml`.
@@ -169,15 +169,15 @@ Save the file while starting a new task. The sandbox keeps the overrides for
 later tasks, so you can omit the flag on subsequent starts.
 
 ```bash
-noca task start desktop --task-id first --query "Open Settings" --model-config desktop.toml
+oca task start desktop --task-id first --query "Open Settings" --model-config desktop.toml
 ```
 
 You can also configure an idle sandbox independently of task start.
 
 ```bash
-noca sandbox config set desktop --file desktop.toml
-noca sandbox config view desktop
-noca sandbox config reset desktop
+oca sandbox config set desktop --file desktop.toml
+oca sandbox config view desktop
+oca sandbox config reset desktop
 ```
 
 - Each file replaces the previous set of saved overrides. Reset removes only these overrides. Existing model settings, routing, service connections and credentials stay in place.
@@ -211,16 +211,16 @@ Fraction-based compaction uses context capacity after reserving output tokens (`
 | Section | Fields and effective behavior |
 | --- | --- |
 | `[services]` | `base_host`, `computer_use_port`, `browser_port`, `terminal_use_port`, or explicit `computer_use_url`, `browser_url`, `terminal_use_url`. Explicit URLs win; derived URLs use HTTPS. Ports default to 8000/8001/8002. `ca_file`, `auth_header` (default `Authorization`), and `auth_token` configure controller trust/admission. |
-| `[parser]` | `enabled` defaults false. Packaged `model` is `noca/parser`, `base_url` is the router's `/v1/completions`, `api_key` is `dummy`, and `timeout_seconds` is 30. Optional `ca_file` supplies trust. Enabling requires a parser URL. |
-| `[skills]` | `enabled` defaults true. `NOCA_SKILLS_DIR` selects the native skill directory. |
+| `[parser]` | `enabled` defaults false. Packaged `model` is `oca/parser`, `base_url` is the router's `/v1/completions`, `api_key` is `dummy`, and `timeout_seconds` is 30. Optional `ca_file` supplies trust. Enabling requires a parser URL. |
+| `[skills]` | `enabled` defaults true. `OCA_SKILLS_DIR` selects the native skill directory. |
 | `[mcp]` | `registry_file`, inline `servers`, `max_results` (default 1, range 1–10), `description_limit` (default 600, range 80–600), and positive `timeout_seconds` (default 30). Inline definitions override same-name registry entries. |
-| `[transfer]` | `relay_socket` defaults to `/sandbox/.noca/mcp/relay/socket`. The socket setting does not create a host worker or target transport. |
-| `state_dir` | `/app/.noca_runs` in the packaged image; standalone schema default is `~/.noca-agent` |
+| `[transfer]` | `relay_socket` defaults to `/sandbox/.oca/mcp/relay/socket`. The socket setting does not create a host worker or target transport. |
+| `state_dir` | `/app/.oca_runs` in the packaged image; standalone schema default is `~/.oca-agent` |
 
 Linking supplies target endpoints, bearer authentication, CA trust, and network policy. Parser edits only change enablement. MCP registration and synchronization are described in [MCP](/docs/docs/mcp); controller server settings remain independent of these agent-client settings.
 
 ## Codex configuration boundary
 
-The packaged Codex engine uses provider `noca_proxy` with Responses transport. Its model and endpoint are supplied by the harness from the main runtime configuration. Packaged engine defaults include `approval_policy = "never"`, `sandbox_mode = "danger-full-access"`, reasoning effort `high`, and context window 200000. These govern Codex inside the OpenShell sandbox; they do not remove OpenShell network/filesystem policy or target-controller authorization.
+The packaged Codex engine uses provider `oca_proxy` with Responses transport. Its model and endpoint are supplied by the harness from the main runtime configuration. Packaged engine defaults include `approval_policy = "never"`, `sandbox_mode = "danger-full-access"`, reasoning effort `high`, and context window 200000. These govern Codex inside the OpenShell sandbox; they do not remove OpenShell network/filesystem policy or target-controller authorization.
 
 Native `[limits]`, planner roles, and parser controls do not define Codex's execution loop. Use the supported [Codex interface](/docs/docs/managed#codex) for runtime-specific operations.

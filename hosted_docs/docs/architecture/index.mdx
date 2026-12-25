@@ -6,7 +6,7 @@ max-toc-depth: 3
 
 ## System overview
 
-NOCA separates orchestration on the operator host, agent execution inside a sandbox, and application control on a linked target. The Go CLI configures and starts these components; the agent runtime owns task execution and history.
+OCA separates orchestration on the operator host, agent execution inside a sandbox, and application control on a linked target. The Go CLI configures and starts these components; the agent runtime owns task execution and history.
 
 The CLI exposes two groups of operations:
 
@@ -54,13 +54,13 @@ The CLI does not execute the agent's planning loop. Task records and execution h
 
 #### OpenShell managed gateway
 
-NOCA uses OpenShell `v0.1.4` and creates sandboxes in its default workspace. It provisions one managed user service with TLS, mTLS user RPC authorization, OpenShell-managed sandbox bearer tokens, gateway signing keys, a persisted Docker Unix endpoint, and a digest-pinned supervisor.
+OCA uses OpenShell `v0.1.4` and creates sandboxes in its default workspace. It provisions one managed user service with TLS, mTLS user RPC authorization, OpenShell-managed sandbox bearer tokens, gateway signing keys, a persisted Docker Unix endpoint, and a digest-pinned supervisor.
 
 The service identity derives from the canonical gateway-state directory. Commands use the gateway name and endpoint in its manifest, independently of an externally selected OpenShell registration. Sandbox records without gateway fields can use that manifest; incomplete or conflicting bindings fail before OpenShell operations run.
 
 Lifecycle commands reconcile the service definition, process identity, listening socket, and gateway SQLite database holders under a mutation lock. The manifest records `stopped` only after the service, process, listener, and database handles are inactive. Conflicting or unrecognized ownership prevents lifecycle mutation; a matching port alone is insufficient proof of ownership.
 
-`gateway select <gateway>` restores or selects the manifest's managed gateway; it does not switch NOCA to an arbitrary gateway. `gateway destroy` requires confirmation, or `--yes`, and removes every sandbox hosted by that gateway across all workspaces, the local sandbox registry, service registration, and gateway state. The pinned binary cache remains.
+`gateway select <gateway>` restores or selects the manifest's managed gateway; it does not switch OCA to an arbitrary gateway. `gateway destroy` requires confirmation, or `--yes`, and removes every sandbox hosted by that gateway across all workspaces, the local sandbox registry, service registration, and gateway state. The pinned binary cache remains.
 
 Sandbox creation saves a local creation intent, waits for OpenShell to report `Ready`, and reads the object back to verify identity, workspace, and ownership labels before marking the local record ready. The inference router has its own lifecycle and can run without the gateway. Router startup does not register an OpenShell inference provider.
 
@@ -84,7 +84,7 @@ Sandbox creation saves a local creation intent, waits for OpenShell to report `R
 
 ```mermaid
 flowchart LR
-  cli["NOCA CLI"] --> gateway["Managed OpenShell gateway"]
+  cli["OCA CLI"] --> gateway["Managed OpenShell gateway"]
   gateway --> native["Native agent sandbox"]
   gateway --> lite["Lite sandbox<br>native agent image"]
   gateway --> codex["Codex sandbox"]
@@ -196,13 +196,13 @@ Unlink failure aborts removal. If instance deletion or later cleanup fails, comp
 
 <Accordion title="Installation and releases" id="installation-and-releases">
 
-CLI releases build Linux and macOS archives for amd64 and arm64. Managed gateway support is narrower: the pinned OpenShell runtime supports Linux amd64/arm64 and macOS arm64. Publishing a stable or development CLI release through the CLI release workflow produces `noca_<version>_<os>_<arch>.tar.gz`, checksums, installer scripts, and the `noca-cli.tar.gz` guidance-skill archive. Binary metadata includes version, source commit, and build date; distributions include license and notice material.
+CLI releases build Linux and macOS archives for amd64 and arm64. Managed gateway support is narrower: the pinned OpenShell runtime supports Linux amd64/arm64 and macOS arm64. Publishing a stable or development CLI release through the CLI release workflow produces `oca_<version>_<os>_<arch>.tar.gz`, checksums, installer scripts, and the `oca-cli.tar.gz` guidance-skill archive. Binary metadata includes version, source commit, and build date; distributions include license and notice material.
 
-CLI and signed controller packages use [NVIDIA/NOCA GitHub Releases](https://example.invalid/oca-private/releases). Controller archive/manifest pairs can accompany CLI `v<version>` releases or controller-only `services-v<version>` releases; archives use the `noca-controllers-<platform>-v<version>` prefix. The controller source and native build scripts live under `controllers/` in this repository.
+CLI and signed controller packages use [NVIDIA/OCA GitHub Releases](https://example.invalid/oca-private/releases). Controller archive/manifest pairs can accompany CLI `v<version>` releases or controller-only `services-v<version>` releases; archives use the `oca-controllers-<platform>-v<version>` prefix. The controller source and native build scripts live under `controllers/` in this repository.
 
-CLI releases also qualify and publish signed native/Lite agent images for Linux AMD64 and ARM64, with image digests recorded in `agent-image.json`. Native/Lite agent images use `ghcr.io/ansygroup/oca`; image signature verification is enabled by default. `--skip-image-verification` explicitly permits unsigned development images. The optional Codex image is built locally as `noca-codex:local` and defaults to pull policy `never`. It is not published to a container registry. Image selection, pull policy, and verification are separate controls.
+CLI releases also qualify and publish signed native/Lite agent images for Linux AMD64 and ARM64, with image digests recorded in `agent-image.json`. Native/Lite agent images use `ghcr.io/ansygroup/oca`; image signature verification is enabled by default. `--skip-image-verification` explicitly permits unsigned development images. The optional Codex image is built locally as `oca-codex:local` and defaults to pull policy `never`. It is not published to a container registry. Image selection, pull policy, and verification are separate controls.
 
-The CLI binary, deployed agent image, target controller package, and model configuration have independent versions and lifecycles. Installing another CLI release does not replace the runtime in an existing sandbox or redeploy target controllers. Pin installer versions with `NOCA_INSTALL_VERSION` or `NOCA_AGENT_SKILL_VERSION` when the latest repository release is not a CLI release.
+The CLI binary, deployed agent image, target controller package, and model configuration have independent versions and lifecycles. Installing another CLI release does not replace the runtime in an existing sandbox or redeploy target controllers. Pin installer versions with `OCA_INSTALL_VERSION` or `OCA_AGENT_SKILL_VERSION` when the latest repository release is not a CLI release.
 
 Image-registry, model-provider, controller, and MCP credentials are configured independently. See [Installation](/docs/quickstart/installation) for CLI archives and [Agent images](/docs/docs/managed#images) for image verification and pull policies.
 
@@ -306,9 +306,9 @@ The local coding agent manages reasoning, action sequencing, and visual context.
 
 ### Task control
 
-![NOCA native task flow showing start, status, feedback, resume and result commands](../../assets/img/noca-message-schema.png)
+![OCA native task flow showing start, status, feedback, resume and result commands](../../assets/img/oca-message-schema.png)
 
-When a task needs input, use `noca task feedback list` to find the request ID. Answer with `noca task respond`, then resume with `noca task start` using the same task ID and omitting `--query`.
+When a task needs input, use `oca task feedback list` to find the request ID. Answer with `oca task respond`, then resume with `oca task start` using the same task ID and omitting `--query`.
 
 #### Concurrent launch prevention
 
@@ -506,15 +506,15 @@ When screenshot parsing is enabled, the native agent sends a computer screenshot
 
 Managed clients address a fixed host-router endpoint. Route aliases select the provider, upstream model, request handler, and timeout. Sandbox network policy permits the router connection; it does not configure the provider or establish model access.
 
-The host router exposes a fixed API base and resolves model aliases per request. The packaged agent expects `noca/planning` and `noca/general`; an unconfigured router has no provider records or routes. Create those mappings explicitly using model IDs available to the provider account.
+The host router exposes a fixed API base and resolves model aliases per request. The packaged agent expects `oca/planning` and `oca/general`; an unconfigured router has no provider records or routes. Create those mappings explicitly using model IDs available to the provider account.
 
 ```bash
-# Run in a shell where NVIDIA_API_KEY is already exported.
-noca router provider create --name nvidia-prod --type nvidia --from-existing
-noca router route add --alias noca/planning --provider nvidia-prod --model '<available-model-id>' --timeout 60
-noca router route add --alias noca/general --provider nvidia-prod --model '<available-vision-model-id>' --timeout 60
-noca router start
-noca router probe <sandbox-id>
+# Run in a shell where OPENAI_API_KEY is already exported.
+oca router provider create --name openai-prod --type openai --from-existing
+oca router route add --alias oca/planning --provider openai-prod --model '<available-model-id>' --timeout 60
+oca router route add --alias oca/general --provider openai-prod --model '<available-vision-model-id>' --timeout 60
+oca router start
+oca router probe <sandbox-id>
 ```
 
 Screenshot-consuming models must support images. The probe checks sandbox-to-router connectivity using a built-in response; test a configured model separately to establish upstream access. See [Inference](/docs/docs/inference) for setup.
@@ -537,13 +537,13 @@ The agent's default model aliases do not create router routes automatically. The
 
 | Type | Default base URL | Default key environment variable |
 |---|---|---|
-| `nvidia` | `https://integrate.api.nvidia.com` | `NVIDIA_API_KEY` |
-| `nvcf` | `https://api.nvcf.nvidia.com` | `NVCF_API_KEY` |
+| `openai` | `https://api.openai.com` | `OPENAI_API_KEY` |
+| `nvcf` | `https://example.invalid` | `OPENAI_API_KEY` |
 | `openai` | `https://api.openai.com` | `OPENAI_API_KEY` |
 | `anthropic` | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
 | `local` | Explicit `--base-url` required | None required |
 
-NVIDIA providers default to `https://integrate.api.nvidia.com`. Set `--base-url` only to override the default for your deployment. For model APIs, the router appends `/v1/...` to `base_url`; do not include that suffix twice. Parser providers require the complete function POST URL rather than only the NVCF origin.
+OpenAI providers default to `https://api.openai.com`. Set `--base-url` only to override the default for your deployment. For model APIs, the router appends `/v1/...` to `base_url`; do not include that suffix twice. Parser providers (openai/local) require an explicit complete function POST URL.
 
 The Anthropic adapter converts system messages, base64 image data URIs, tool definitions, tool calls/results, and tool-selection controls. It maps text, tool calls, stop reasons, and token usage back to Chat Completions responses; streaming converts text and tool-argument deltas to Chat Completions SSE chunks. Remote image URLs are not converted to Anthropic image blocks.
 
@@ -567,7 +567,7 @@ client = OpenAI(
     api_key="unused",
 )
 response = client.chat.completions.create(
-    model="noca/general",
+    model="oca/general",
     messages=[{"role": "user", "content": "Reply OK"}],
 )
 ```
@@ -576,26 +576,26 @@ An optional `X-Model-Id` header takes precedence over the body model. Model para
 
 #### Configuration example
 
-The CLI persists these provider/route fields in `~/.noca/router.yaml`. Replace model placeholders with IDs available to the configured account:
+The CLI persists these provider/route fields in `~/.oca/router.yaml`. Replace model placeholders with IDs available to the configured account:
 
 ```yaml
 listen: "127.0.0.1:8090"
 public_url: http://host.openshell.internal:8090/v1
 routes:
-  noca/planning:
-    provider: nvidia-prod
+  oca/planning:
+    provider: openai-prod
     model: <available-model-id>
     capability: chat
     timeout: 60
-  noca/general:
-    provider: nvidia-prod
+  oca/general:
+    provider: openai-prod
     model: <available-vision-model-id>
     capability: chat
     timeout: 60
 providers:
-  nvidia-prod:
+  openai-prod:
     type: nvidia
-    api_key_env: NVIDIA_API_KEY
+    api_key_env: OPENAI_API_KEY
 ```
 
 An omitted `public_url` uses the same fixed endpoint; it is not computed from an arbitrary listener port. Incompatible endpoint settings fail validation. Parser enablement and a parser-capability route are separate configuration steps.
@@ -625,7 +625,7 @@ An omitted `public_url` uses the same fixed endpoint; it is not computed from an
 
 ### Local state
 
-The default host state root is `~/.noca/`. `--config` selects the CLI configuration file; it does not relocate every registry. `NOCA_CREDENTIAL_ROOT` overrides paths resolved through the shared config/credential root; some runtime-managed paths remain under their explicit home directories.
+The default host state root is `~/.oca/`. `--config` selects the CLI configuration file; it does not relocate every registry. `OCA_CREDENTIAL_ROOT` overrides paths resolved through the shared config/credential root; some runtime-managed paths remain under their explicit home directories.
 
 #### Host state
 
@@ -650,11 +650,11 @@ The default host state root is `~/.noca/`. `--config` selects the CLI configurat
 | Sandbox path | Purpose |
 |---|---|
 | `/app/config/config.toml` | Runtime models, controllers, parser, and limits; linking updates controller settings and trust. |
-| `/sandbox/.noca/mcp/` | Synchronized MCP registry and protected relay socket. |
-| `/app/.noca_runs/tasks.sqlite3` | Autonomous tasks, plans, checkpoints, feedback, and audit events. |
-| `/app/.noca_runs/lite.sqlite3` | Lite sessions and request history. |
-| `/app/.noca_runs/` | Runtime-managed artifacts and per-task diagnostics, including `<task-id>/agent.log`. |
-| `/tmp/noca-agent-<uid>/` | Task-specific local command workspaces. These are temporary and do not replace durable task history. |
+| `/sandbox/.oca/mcp/` | Synchronized MCP registry and protected relay socket. |
+| `/app/.oca_runs/tasks.sqlite3` | Autonomous tasks, plans, checkpoints, feedback, and audit events. |
+| `/app/.oca_runs/lite.sqlite3` | Lite sessions and request history. |
+| `/app/.oca_runs/` | Runtime-managed artifacts and per-task diagnostics, including `<task-id>/agent.log`. |
+| `/tmp/oca-agent-<uid>/` | Task-specific local command workspaces. These are temporary and do not replace durable task history. |
 
 State has three independent lifetimes: host registries persist between CLI invocations, sandbox databases/artifacts remain until sandbox removal, and installed controllers/target files remain on the target. A host registry record contains metadata, not a backup of the other two stores. See [Diagnostics](/docs/docs/diagnostics#evidence-locations) for evidence locations.
 

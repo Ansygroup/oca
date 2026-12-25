@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	DefaultRunsDir = "/app/.noca_runs"
+	DefaultRunsDir = "/app/.oca_runs"
 	noTTYFlag      = "--no-tty"
 	pythonBinary   = "python3"
 	sandboxCommand = "sandbox"
@@ -398,7 +398,7 @@ func shellQuote(value string) string {
 	return "'" + strings.ReplaceAll(value, "'", `'"'"'`) + "'"
 }
 
-// Both runtimes use noca-agent's SQLite schema and command envelope.
+// Both runtimes use oca-agent's SQLite schema and command envelope.
 func (c *Client) validateRuntime() error {
 	return sandboxpkg.ValidateRuntime(c.AgentRuntime)
 }

@@ -148,7 +148,7 @@ func validateServerTransport(name string, server RegistryServer) error {
 	return nil
 }
 
-const SandboxRelaySocket = "/sandbox/.noca/mcp/relay/socket"
+const SandboxRelaySocket = "/sandbox/.oca/mcp/relay/socket"
 
 // HostExecution keeps authentication and host-local endpoints on the CLI host.
 // An explicit agent selection permits independently provisioned sandbox auth.

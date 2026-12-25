@@ -30,7 +30,7 @@ var dockerExecutablePath = systemcmd.DockerPath
 var hostUserIDs = func() (int, int) { return os.Getuid(), os.Getgid() }
 var credentialStorageEnabled = credentials.Enabled
 
-var ErrCredentialMigrationRequired = errors.New("guardrail credential migration required: run noca credentials migrate")
+var ErrCredentialMigrationRequired = errors.New("guardrail credential migration required: run oca credentials migrate")
 
 // SetCredentialStorageForTesting selects the explicit legacy adapter for tests
 // that exercise existing file and fake-Docker behavior on every host platform.
@@ -69,10 +69,10 @@ func (m Manager) credentialStore() *credentials.Store {
 }
 
 const (
-	imageName       = "noca/guardrails:0.24.1-py3.12"
-	containerName   = "noca-guardrail"
-	containerLabel  = "com.noca.component=guardrails"
-	containerPolicy = "/opt/noca/guardrails/policy"
+	imageName       = "oca/guardrails:0.24.1-py3.12"
+	containerName   = "oca-guardrail"
+	containerLabel  = "com.oca.component=guardrails"
+	containerPolicy = "/opt/oca/guardrails/policy"
 	containerPort   = "8000"
 )
 
@@ -288,7 +288,7 @@ type dockerContainer struct {
 }
 
 func (c dockerContainer) owned() bool {
-	return c.Name == "/"+containerName && c.Config.Image == imageName && c.Config.Labels["com.noca.component"] == "guardrails"
+	return c.Name == "/"+containerName && c.Config.Image == imageName && c.Config.Labels["com.oca.component"] == "guardrails"
 }
 
 func dockerOutput(ctx context.Context, extraEnv []string, args ...string) ([]byte, error) {
@@ -440,7 +440,7 @@ func (m Manager) checkExistingServer(ctx context.Context, cfg Config) (bool, err
 	}
 	if container != nil {
 		if !container.owned() {
-			return false, fmt.Errorf("container %s already exists and is not managed by NOCA", containerName)
+			return false, fmt.Errorf("container %s already exists and is not managed by OCA", containerName)
 		}
 		if container.State.Running {
 			if m.configServed(ctx, cfg) {
@@ -525,7 +525,7 @@ func (m Manager) Stop(ctx context.Context) (bool, error) {
 		return false, m.releaseRuntimeCredential()
 	}
 	if !container.owned() {
-		return false, fmt.Errorf("refusing to stop container %s: it is not managed by NOCA", containerName)
+		return false, fmt.Errorf("refusing to stop container %s: it is not managed by OCA", containerName)
 	}
 	if !container.State.Running {
 		return false, m.releaseRuntimeCredential()
@@ -572,10 +572,10 @@ func secureGuardrailArguments(args []string, file string) []string {
 			break
 		}
 	}
-	options := []string{"--mount", "type=bind,src=" + file + ",dst=/run/noca-api-key,readonly", "--entrypoint", "python"}
+	options := []string{"--mount", "type=bind,src=" + file + ",dst=/run/oca-api-key,readonly", "--entrypoint", "python"}
 	prefix := append([]string{}, args[:imageIndex]...)
 	prefix = append(prefix, options...)
-	wrapper := "import os,pathlib;os.environ['NVIDIA_API_KEY']=pathlib.Path('/run/noca-api-key').read_text();os.execvp('nemoguardrails',['nemoguardrails',*__import__('sys').argv[1:]])"
+	wrapper := "import os,pathlib;os.environ['NVIDIA_API_KEY']=pathlib.Path('/run/oca-api-key').read_text();os.execvp('nemoguardrails',['nemoguardrails',*__import__('sys').argv[1:]])"
 	prefix = append(prefix, imageName, "-c", wrapper)
 	args = append(prefix, args[imageIndex+1:]...)
 	return args

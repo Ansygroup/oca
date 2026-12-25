@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://schema.buildwithfern.dev/docs-yml.json
 # Local preview only until the private Fern instance is provisioned.
 instances:
-  - url: nvidia-noca.docs.buildwithfern.com/noca
+  - url: nvidia-oca.docs.buildwithfern.com/oca
     # Reserved production destination; requires NVIDIA's domain review before use.
-    custom-domain: docs.nvidia.com/noca
+    custom-domain: docs.nvidia.com/oca
     multi-source: true
 
 title: Open Computer Agent (OCA)
@@ -24,7 +24,7 @@ colors:
     light: '#FFFFFF'
     dark: '#111111'
 logo:
-  right-text: NOCA
+  right-text: OCA
 navbar-links:
   - type: github
     value: https://example.invalid/oca-private

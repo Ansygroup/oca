@@ -1,6 +1,6 @@
-# NOCA managed gateway lifecycle
+# OCA managed gateway lifecycle
 
-This document describes the current gateway-management implementation in NOCA CLI, including provisioning, registration, service supervision, command scoping, sandbox and router use, stop/restart behavior, destructive teardown, failure handling, and the live end-to-end test that proves the lifecycle.
+This document describes the current gateway-management implementation in OCA CLI, including provisioning, registration, service supervision, command scoping, sandbox and router use, stop/restart behavior, destructive teardown, failure handling, and the live end-to-end test that proves the lifecycle.
 
 The behavior documented here is based primarily on:
 
@@ -10,14 +10,14 @@ The behavior documented here is based primarily on:
 - `internal/openshell/runtime.go`
 - the managed sandbox and router call paths
 
-The word **managed** is important. NOCA does not adopt an arbitrary OpenShell gateway, and it does not treat OpenShell's currently active registration as authoritative. It provisions and owns one gateway whose identity is recorded in a strict local manifest.
+The word **managed** is important. OCA does not adopt an arbitrary OpenShell gateway, and it does not treat OpenShell's currently active registration as authoritative. It provisions and owns one gateway whose identity is recorded in a strict local manifest.
 
 ## Lifecycle at a glance
 
 ```text
 not configured
     |
-    | noca gateway start
+    | oca gateway start
     v
 provisioning
     |  resolve and hash binaries
@@ -29,11 +29,11 @@ provisioning
     v
 running <--------------------------+
     |                              |
-    | noca gateway stop         | noca gateway start
+    | oca gateway stop         | oca gateway start
     v                              |
 stopped ---------------------------+
     |
-    | noca gateway destroy
+    | oca gateway destroy
     |  temporarily restart if needed
     |  inventory and delete every hosted sandbox
     |  stop/remove/verify service
@@ -49,7 +49,7 @@ The durable manifest lifecycle values are `provisioning`, `running`, and `stoppe
 
 ## Ownership and identity model
 
-NOCA manages exactly one gateway beneath `~/.noca/openshell/gateway/`. Its manifest is the authority for:
+OCA manages exactly one gateway beneath `~/.oca/openshell/gateway/`. Its manifest is the authority for:
 
 - the generated gateway name;
 - the loopback HTTPS endpoint and port;
@@ -59,15 +59,15 @@ NOCA manages exactly one gateway beneath `~/.noca/openshell/gateway/`. Its manif
 - the Docker Unix socket and Docker architecture;
 - the TLS and JWT locations;
 - the operating-system service manager, deterministic service identity, service definition, and definition hash;
-- whether NOCA created an OpenShell registration;
+- whether OCA created an OpenShell registration;
 - the durable lifecycle and timestamps.
 
-An OpenShell registration is only a client-side address-book entry. It is not proof that the process, data, or service belongs to NOCA. Conversely, OpenShell's active registration is a user-level preference and is not used to choose the gateway for NOCA sandbox, task, router, or log operations.
+An OpenShell registration is only a client-side address-book entry. It is not proof that the process, data, or service belongs to OCA. Conversely, OpenShell's active registration is a user-level preference and is not used to choose the gateway for OCA sandbox, task, router, or log operations.
 
 The managed gateway name has the form:
 
 ```text
-noca-<12 lowercase hexadecimal characters>
+oca-<12 lowercase hexadecimal characters>
 ```
 
 The suffix comes from six cryptographically random bytes. The endpoint is always coherent loopback HTTPS:
@@ -82,9 +82,9 @@ The service identity does **not** depend on the random gateway name. It is deriv
 
 | Runtime | Deterministic identity |
 | --- | --- |
-| macOS launchd | `com.nvidia.noca.openshell.<root-hash-prefix>` |
-| Linux systemd user service | `noca-openshell-<root-hash-prefix>.service` |
-| Linux standalone fallback | `noca-openshell-<root-hash-prefix>.standalone` |
+| macOS launchd | `com.nvidia.oca.openshell.<root-hash-prefix>` |
+| Linux systemd user service | `oca-openshell-<root-hash-prefix>.service` |
+| Linux standalone fallback | `oca-openshell-<root-hash-prefix>.standalone` |
 
 This makes the service stable across stop/restart while tying it to the exact canonical gateway root.
 
@@ -93,7 +93,7 @@ This makes the service stable across stop/restart while tying it to the exact ca
 The principal state is:
 
 ```text
-~/.noca/
+~/.oca/
 ├── installation-id
 ├── sandboxes.yaml
 └── openshell/
@@ -125,7 +125,7 @@ The manifest does not embed private keys. It records paths to credentials and ha
 
 ### Manifest schema and validation
 
-The current NOCA manifest schema is version 1, independent of OpenShell’s gateway TOML schema version 2. Every load is strict:
+The current OCA manifest schema is version 1, independent of OpenShell’s gateway TOML schema version 2. Every load is strict:
 
 - unknown YAML fields are rejected;
 - trailing YAML documents or data are rejected;
@@ -149,13 +149,13 @@ Gateway operations require the supported manifest schema and the exact managed s
 
 ## Concurrency control
 
-`gateway start`, `gateway stop`, and `gateway destroy` acquire `~/.noca/openshell/.mutation.lock`. Acquisition is retried every 100 milliseconds until the command context ends. A competing mutation fails with `another gateway mutation is in progress` if the lock cannot be obtained through that context.
+`gateway start`, `gateway stop`, and `gateway destroy` acquire `~/.oca/openshell/.mutation.lock`. Acquisition is retried every 100 milliseconds until the command context ends. A competing mutation fails with `another gateway mutation is in progress` if the lock cannot be obtained through that context.
 
 Status and info are observations and do not take the mutation lock. The current `gateway select` path also does not take this lock; it validates the managed name and repairs/selects only that registration.
 
 ## Phase 0: prerequisites and binary resolution
 
-On the first `noca gateway start`, NOCA resolves three OpenShell `v0.1.4` components:
+On the first `oca gateway start`, OCA resolves three OpenShell `v0.1.4` components:
 
 1. the host `openshell` CLI;
 2. the host `openshell-gateway` service executable;
@@ -163,13 +163,13 @@ On the first `noca gateway start`, NOCA resolves three OpenShell `v0.1.4` compon
 
 The embedded compatibility manifest is itself validated. It must describe exactly the supported release, expected host alias, digest-pinned supervisor image, and the compiled platform asset set. Release URLs are restricted to the NVIDIA/OpenShell `v0.1.4` GitHub release.
 
-For the CLI, NOCA first searches for a compatible external executable, including the explicit override, common per-user locations, `PATH`, and common system locations. A candidate is accepted only if it is executable and reports exactly the pinned version. NOCA installs an atomic symlink in its cache and never modifies the external target.
+For the CLI, OCA first searches for a compatible external executable, including the explicit override, common per-user locations, `PATH`, and common system locations. A candidate is accepted only if it is executable and reports exactly the pinned version. OCA installs an atomic symlink in its cache and never modifies the external target.
 
 The gateway executable has a corresponding absolute-path override. The supervisor override is used only when the host can execute the Docker-architecture binary directly. Otherwise, missing components are downloaded from the fixed release, the release checksum manifest is downloaded, the archive SHA-256 is checked, the named executable is safely extracted, and its version or cached content hash is verified as appropriate.
 
 The resolved absolute paths and their actual file hashes are copied into the gateway manifest. This means a later replacement of an external binary behind a cache link is detected as manifest hash drift.
 
-Docker is mandatory for first-time provisioning. `DOCKER_HOST` defaults to `unix:///var/run/docker.sock`; when supplied, it must remain an absolute Unix socket URL. NOCA runs `docker info --format {{.Architecture}}` against that exact socket, records the normalized socket and returned architecture, and resolves the matching sandbox supervisor. A TCP Docker endpoint is rejected.
+Docker is mandatory for first-time provisioning. `DOCKER_HOST` defaults to `unix:///var/run/docker.sock`; when supplied, it must remain an absolute Unix socket URL. OCA runs `docker info --format {{.Architecture}}` against that exact socket, records the normalized socket and returned architecture, and resolves the matching sandbox supervisor. A TCP Docker endpoint is rejected.
 
 ## Phase 1: clean-state preflight
 
@@ -186,7 +186,7 @@ The error explicitly states that no second gateway was started or no files were 
 
 ## Phase 2: provisioning durable files
 
-The initial manifest is assembled with lifecycle `provisioning`. NOCA then:
+The initial manifest is assembled with lifecycle `provisioning`. OCA then:
 
 1. creates `data/`;
 2. renders and atomically writes `gateway.toml`;
@@ -211,7 +211,7 @@ The generated schema-2 configuration selects the Docker compute driver and enabl
 - the pinned v0.1.4 supervisor image and matching sandbox runtime override;
 - a credential-store encryption-key path within managed state.
 
-JWT `ttl_secs` is omitted. OpenShell owns sandbox bearer-token bootstrap and renewal. NOCA runs gateway configuration preflight before service startup.
+JWT `ttl_secs` is omitted. OpenShell owns sandbox bearer-token bootstrap and renewal. OCA runs gateway configuration preflight before service startup.
 
 ### Service environment
 
@@ -226,7 +226,7 @@ OPENSHELL_DB_URL=sqlite:<canonical managed openshell.db>
 OPENSHELL_REPLICA_ID=<stable managed gateway name>
 ```
 
-Persisting `DOCKER_HOST` in the service definition is significant: restart through launchd or systemd does not depend on the shell that originally ran `noca gateway start`.
+Persisting `DOCKER_HOST` in the service definition is significant: restart through launchd or systemd does not depend on the shell that originally ran `oca gateway start`.
 
 ### Credentials
 
@@ -247,7 +247,7 @@ Before every start, the manager calls `Prepare`. This proves exclusive ownership
 
 ### macOS launchd
 
-The source plist lives inside the managed root. A symlink is installed in `~/Library/LaunchAgents/`; NOCA refuses to replace a non-symlink or a link whose target is outside its managed root. The plist:
+The source plist lives inside the managed root. A symlink is installed in `~/Library/LaunchAgents/`; OCA refuses to replace a non-symlink or a link whose target is outside its managed root. The plist:
 
 - runs the exact gateway executable;
 - embeds the five recorded environment values;
@@ -260,7 +260,7 @@ An already loaded verified service is `kickstart`ed. Otherwise it is bootstrappe
 
 The source unit also lives inside the managed root and is linked into `~/.config/systemd/user/`. It runs the exact executable, declares the managed non-secret settings with inline `Environment=` entries, restarts automatically, and is enabled for the default user target. Inline settings are visible to `systemctl show`, so ownership checks can verify them. Values use systemd quoting and percent escaping; executable arguments also escape command-dollar expansion. The separate hashed environment file remains a managed artifact. `EnvironmentFile=` is not used: its path grammar differs from command quoting, and its assignments are absent from the environment reported by `systemctl show`.
 
-NOCA performs `systemctl --user daemon-reload` followed by `enable --now`. If the user systemd manager is unavailable at the reload step, it switches to the standalone fallback. Other systemd start failures are returned rather than silently changing supervision models.
+OCA performs `systemctl --user daemon-reload` followed by `enable --now`. If the user systemd manager is unavailable at the reload step, it switches to the standalone fallback. Other systemd start failures are returned rather than silently changing supervision models.
 
 ### Linux standalone fallback
 
@@ -268,19 +268,19 @@ The fallback removes only the verified managed systemd link/definition, writes a
 
 ### Idempotency
 
-If the exact recorded service is already present and running, start updates/preserves lifecycle `running` without launching a duplicate. This is why repeated `noca gateway start` returns the same name and endpoint.
+If the exact recorded service is already present and running, start updates/preserves lifecycle `running` without launching a duplicate. This is why repeated `oca gateway start` returns the same name and endpoint.
 
 After service initiation, the manifest is saved as `running`, but the top-level start command is not complete yet: registration and network readiness must also succeed.
 
 ## Phase 4: OpenShell registration and readiness
 
-NOCA lists OpenShell registrations in JSON and reconciles only the manifest name:
+OCA lists OpenShell registrations in JSON and reconciles only the manifest name:
 
 - if that name exists at a different endpoint, start fails with registration drift;
-- if it exists at the expected endpoint, NOCA selects it;
-- if absent, NOCA adds the exact loopback endpoint as a local registration using `OPENSHELL_LOCAL_TLS_DIR=<manifest tls_dir>`, records `registration_created: true`, saves the manifest, and selects it.
+- if it exists at the expected endpoint, OCA selects it;
+- if absent, OCA adds the exact loopback endpoint as a local registration using `OPENSHELL_LOCAL_TLS_DIR=<manifest tls_dir>`, records `registration_created: true`, saves the manifest, and selects it.
 
-Unrelated registrations are neither adopted nor deleted. First start does select the managed registration because OpenShell registration is part of initial setup. Later NOCA operations still do not rely on that active selection.
+Unrelated registrations are neither adopted nor deleted. First start does select the managed registration because OpenShell registration is part of initial setup. Later OCA operations still do not rely on that active selection.
 
 Readiness is polled every 500 milliseconds for at most 45 seconds by invoking OpenShell with explicit `--gateway <manifest-name> --gateway-endpoint <manifest-endpoint>`. Start succeeds only when status is `connected`, authentication is `authenticated`, and the reported version normalizes to exactly `0.1.4`. The top-level command then saves lifecycle `running` again and renders its success contract.
 
@@ -288,7 +288,7 @@ JSON start output has this shape:
 
 ```json
 {
-  "gateway": "noca-...",
+  "gateway": "oca-...",
   "server": "https://127.0.0.1:...",
   "status": "connected",
   "version": "v0.1.4",
@@ -327,7 +327,7 @@ The live E2E test proves this with an active, unreachable decoy registration and
 
 New managed sandboxes are created in workspace `default` through the manifest-bound runtime. The local record captures:
 
-- the NOCA sandbox name;
+- the OCA sandbox name;
 - the live OpenShell object ID;
 - workspace;
 - gateway name and endpoint;
@@ -337,8 +337,8 @@ New managed sandboxes are created in workspace `default` through the manifest-bo
 The live object carries:
 
 ```text
-noca.nvidia.com/managed-by=noca-cli
-noca.nvidia.com/installation-id=<local installation-id>
+oca.nvidia.com/managed-by=oca-cli
+oca.nvidia.com/installation-id=<local installation-id>
 ```
 
 For existing records, both gateway fields must either be absent or present. A one-sided binding is rejected. A complete binding must exactly equal the current manifest. Records with neither gateway field use the manifest and their recorded/default workspace without being rewritten merely because they were read.
@@ -355,7 +355,7 @@ The built-in probe repairs the owned router policy block and checks this path wi
 
 ## Status, info, and select
 
-### `noca gateway status`
+### `oca gateway status`
 
 If no manifest exists, text output explains how to start and JSON returns:
 
@@ -367,28 +367,28 @@ Otherwise status calls the explicitly scoped OpenShell status endpoint. A connec
 
 The service observer then compares durable lifecycle to actual state. It inventories the recorded service, service executable/environment, database users, and port listeners. Its actual lifecycle and safety diagnostic override stale display assumptions. When the service is proven stopped, the visible status becomes `stopped`; an expected connection-refused diagnostic is suppressed.
 
-### `noca gateway info`
+### `oca gateway info`
 
-Info intentionally uses the same scoped status implementation. OpenShell's native `gateway info` can describe the independently active registration and does not honor explicit connection scope consistently, so NOCA does not merge it into the managed view.
+Info intentionally uses the same scoped status implementation. OpenShell's native `gateway info` can describe the independently active registration and does not honor explicit connection scope consistently, so OCA does not merge it into the managed view.
 
-### `noca gateway select <name>`
+### `oca gateway select <name>`
 
 Select is a repair operation, not a way to adopt a gateway. The supplied name must exactly equal the manifest name. It rejects external names, rejects endpoint drift, adds the missing exact registration if necessary, and then selects it. With no manifest, it reports not configured.
 
 ## Stop lifecycle
 
-`noca gateway stop` acquires the mutation lock and loads the hash-validated manifest. It is idempotent.
+`oca gateway stop` acquires the mutation lock and loads the hash-validated manifest. It is idempotent.
 
 The service manager first prepares and verifies ownership. It then locates the exact observed service. For launchd it performs `bootout`; for systemd it performs `disable --now`; for standalone it sends `SIGTERM` to the verified PID.
 
-Stopping is not considered complete when the supervisor command merely returns. For up to 90 seconds, at 250-millisecond intervals, NOCA proves all of the following:
+Stopping is not considered complete when the supervisor command merely returns. For up to 90 seconds, at 250-millisecond intervals, OCA proves all of the following:
 
 1. the observed PID is no longer alive;
 2. that PID no longer holds the SQLite database;
 3. the service is no longer loaded;
 4. no process listens on the gateway port.
 
-If no service is found, any database holder or port listener still blocks the stopped transition. Only after these conditions are clear does NOCA clear the standalone PID, set lifecycle `stopped`, and save the manifest.
+If no service is found, any database holder or port listener still blocks the stopped transition. Only after these conditions are clear does OCA clear the standalone PID, set lifecycle `stopped`, and save the manifest.
 
 OpenShell stops its managed workloads while preserving their persisted running intent. The service definition allows 60 seconds for graceful shutdown (`ExitTimeOut` on launchd; `TimeoutStopSec` and `KillMode=mixed` on systemd). This avoids terminating the compute driver before its stop sweep finishes.
 
@@ -405,7 +405,7 @@ The JSON stop contract reports the same gateway/server/ownership with `status` a
 
 ## Restart lifecycle
 
-`noca gateway start` with an existing stopped manifest never allocates a new name, endpoint, port, database, or credential identity. It:
+`oca gateway start` with an existing stopped manifest never allocates a new name, endpoint, port, database, or credential identity. It:
 
 1. validates the manifest structure and every recorded file hash;
 2. rejects old manifest schemas and reconciles exclusive ownership;
@@ -419,7 +419,7 @@ The persistence gate must verify the same sandbox object and saved file after a 
 
 ## Destroy lifecycle
 
-`noca gateway destroy` is intentionally stronger than stop. It permanently deletes **every live sandbox hosted by this gateway in every workspace**, not only locally tracked sandboxes or sandboxes carrying the current installation labels.
+`oca gateway destroy` is intentionally stronger than stop. It permanently deletes **every live sandbox hosted by this gateway in every workspace**, not only locally tracked sandboxes or sandboxes carrying the current installation labels.
 
 The command acquires the mutation lock, loads and validates the manifest, resolves the pinned runtime, and proves there is exactly one registration with the manifest name and endpoint. It refuses to mutate when:
 
@@ -451,15 +451,15 @@ After confirmation, destruction runs in this exact order:
 10. Re-check the exact registration to prevent a time-of-check/time-of-use identity drift.
 11. Remove only the manifest-named OpenShell registration.
 12. Verify the service/database/listener state again. If this fails, report that registration was removed but retain managed state for recovery.
-13. Recursively remove `~/.noca/openshell/gateway/`.
+13. Recursively remove `~/.oca/openshell/gateway/`.
 
 The successful JSON result is:
 
 ```json
-{"gateway":"noca-...","destroyed":true}
+{"gateway":"oca-...","destroyed":true}
 ```
 
-The fixed `~/.noca/openshell/v0.1.4/` cache is outside the removed gateway directory and is deliberately retained. Unrelated OpenShell registrations are not removed, and destroy does not deliberately change their stored definitions.
+The fixed `~/.oca/openshell/v0.1.4/` cache is outside the removed gateway directory and is deliberately retained. Unrelated OpenShell registrations are not removed, and destroy does not deliberately change their stored definitions.
 
 ## Failure boundaries and retry semantics
 
@@ -480,7 +480,7 @@ These boundaries explain why recovery should normally use the same lifecycle com
 
 Lifecycle mutation is based on multiple mutually reinforcing observations rather than a PID file alone.
 
-For a service to be treated as managed, NOCA checks the user ID, service manager, deterministic managed identity, exact executable, expected environment, database path, and service-definition location. Symlinks are canonicalized before containment checks.
+For a service to be treated as managed, OCA checks the user ID, service manager, deterministic managed identity, exact executable, expected environment, database path, and service-definition location. Symlinks are canonicalized before containment checks.
 
 Before start, stop, or removal, the manager inventories all processes that have the SQLite database open and all processes listening on the gateway port. Every such PID must correspond to a verified managed service. Unknown PIDs are reported and are never killed automatically.
 
@@ -497,7 +497,7 @@ This policy favors leaving recoverable state behind over deleting data when iden
 The script exits unless:
 
 ```bash
-NOCA_E2E_DESTROY_ALL=YES ./live_tests/managed_gateway_e2e.sh
+OCA_E2E_DESTROY_ALL=YES ./live_tests/managed_gateway_e2e.sh
 ```
 
 It requires `go`, `jq`, `docker`, `curl`, `python3`, `awk`, `grep`, and `sed`, plus Bash, network/registry access, and a reachable Docker daemon. `RUN_CODE_TESTS=0` skips `go test ./...` and optional lint. `RUN_TUI_LOG_SMOKE=1` adds the interactive log-viewer test and requires `expect`.
@@ -507,8 +507,8 @@ It requires `go`, `jq`, `docker`, `curl`, `python3`, `awk`, `grep`, and `sed`, p
 Before building or provisioning, the test refuses to run when it sees:
 
 - an existing managed manifest;
-- any tracked sandbox entry in `~/.noca/sandboxes.yaml`;
-- a live router PID from `~/.noca/router.pid`;
+- any tracked sandbox entry in `~/.oca/sandboxes.yaml`;
+- a live router PID from `~/.oca/router.pid`;
 - an unreachable Docker daemon.
 
 It records the previously active OpenShell registration when a compatible CLI is already available. It backs up router config/log, MCP server registry, sandbox registry, and records whether installation identity/lock files already existed. It removes the MCP registry for deterministic synchronization during the test.
@@ -517,14 +517,14 @@ It records the previously active OpenShell registration when a compatible CLI is
 
 The test then performs and asserts the following full sequence:
 
-1. Builds the current checkout into a temporary `noca` binary and prints its version.
+1. Builds the current checkout into a temporary `oca` binary and prints its version.
 2. Unless disabled, runs all Go tests and runs `golangci-lint` when installed.
 3. Starts a fresh gateway and asserts connected/owned/running JSON, generated name, manifest identity/endpoint, exact OpenShell version, and manifest CLI hash.
 4. Calls start again and proves name and endpoint are unchanged.
 5. Stops, observes stopped status, restarts, and proves the same gateway reconnects.
 6. Adds and activates an unreachable external decoy at `http://127.0.0.1:9`.
-7. Proves `noca gateway select <decoy>` is rejected.
-8. Sets hostile OpenShell gateway, endpoint, and workspace environment variables for subsequent NOCA commands.
+7. Proves `oca gateway select <decoy>` is rejected.
+8. Sets hostile OpenShell gateway, endpoint, and workspace environment variables for subsequent OCA commands.
 9. Proves managed status and info still return the real connected identity without changing the active decoy.
 10. Proves the new gateway has no live sandboxes.
 11. Creates a primary unlinked sandbox, discovers its generated name from list output, and checks local ID/name, managed gateway binding, endpoint, default workspace, live object ID, ready state, and empty VM link.
@@ -564,18 +564,18 @@ Automatic cleanup is best effort. A failed automatic gateway destroy prints the 
 
 | Command | Main effect | Preserved state | Important refusal conditions |
 | --- | --- | --- | --- |
-| `noca gateway start` | Provision or start the one manifest-owned service, reconcile registration, wait for pinned-version readiness | Existing name, endpoint, database, sandboxes, credentials | Manifest/hash drift, foreign service/PID/listener, endpoint drift, bad credentials, readiness timeout |
-| `noca gateway status` | Read explicitly scoped network status and enrich it with observed service state | Everything | Invalid manifest; otherwise connection failures are rendered as managed diagnostics |
-| `noca gateway info` | Same safe managed view as status | Everything | Same as status |
-| `noca gateway select <managed-name>` | Repair/add and select only the manifest registration | Gateway data and unrelated registrations | External name, endpoint drift, invalid/missing manifest |
-| `noca gateway stop` | Stop verified service and prove PID/database/listener/service quiescence | Registration, database, sandboxes, credentials, cache | Unverified ownership, lingering PID/database/listener/service |
-| `noca gateway destroy [--yes]` | Delete all hosted sandboxes, registry, service, registration, and gateway directory | Pinned binary cache and unrelated registrations | Missing/duplicate/drifted registration, denied confirmation, unsafe state, deletion or quiescence failure |
+| `oca gateway start` | Provision or start the one manifest-owned service, reconcile registration, wait for pinned-version readiness | Existing name, endpoint, database, sandboxes, credentials | Manifest/hash drift, foreign service/PID/listener, endpoint drift, bad credentials, readiness timeout |
+| `oca gateway status` | Read explicitly scoped network status and enrich it with observed service state | Everything | Invalid manifest; otherwise connection failures are rendered as managed diagnostics |
+| `oca gateway info` | Same safe managed view as status | Everything | Same as status |
+| `oca gateway select <managed-name>` | Repair/add and select only the manifest registration | Gateway data and unrelated registrations | External name, endpoint drift, invalid/missing manifest |
+| `oca gateway stop` | Stop verified service and prove PID/database/listener/service quiescence | Registration, database, sandboxes, credentials, cache | Unverified ownership, lingering PID/database/listener/service |
+| `oca gateway destroy [--yes]` | Delete all hosted sandboxes, registry, service, registration, and gateway directory | Pinned binary cache and unrelated registrations | Missing/duplicate/drifted registration, denied confirmation, unsafe state, deletion or quiescence failure |
 
 ## Practical recovery rules
 
-- If status says `stopped`, use `noca gateway start`; do not add a new registration manually.
-- If the active OpenShell selection was changed, normal NOCA operations remain manifest-scoped. Use `noca gateway select <manifest-name>` only when the OpenShell selection itself needs restoration.
+- If status says `stopped`, use `oca gateway start`; do not add a new registration manually.
+- If the active OpenShell selection was changed, normal OCA operations remain manifest-scoped. Use `oca gateway select <manifest-name>` only when the OpenShell selection itself needs restoration.
 - If a recorded file hash changed, restore the exact managed file or intentionally destroy and reprovision after ensuring sandbox data is no longer needed. Do not edit the manifest to bless unknown state.
-- If an unknown PID holds the database or port, inspect it manually. NOCA will not terminate it.
-- If destroy partially fails, retain `~/.noca/openshell/gateway/` for diagnosis and retry. The teardown order is designed to keep identity evidence until service and registration removal have been proven safe.
+- If an unknown PID holds the database or port, inspect it manually. OCA will not terminate it.
+- If destroy partially fails, retain `~/.oca/openshell/gateway/` for diagnosis and retry. The teardown order is designed to keep identity evidence until service and registration removal have been proven safe.
 - Treat `gateway destroy` as irreversible for every sandbox on that gateway, including objects absent from the local registry and objects in non-default workspaces.

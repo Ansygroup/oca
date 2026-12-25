@@ -35,12 +35,12 @@ stateDiagram-v2
 
 ## What is stored
 
-Everything a task needs to continue lives under the agent's state directory (`~/.noca-agent` by default, `state_dir` in [Configuration](/docs/docs/configuration)):
+Everything a task needs to continue lives under the agent's state directory (`~/.oca-agent` by default, `state_dir` in [Configuration](/docs/docs/configuration)):
 
 - A SQLite database with the task, plan, step results, human requests and responses, control requests, events, and consumed usage.
 - Files for large artifacts such as screenshots and archived history.
 
-Writes are short transactions, and no model or tool call ever runs inside one, so a crash loses only the work in flight. In a managed sandbox these files are under `/app/.noca_runs`; see [Task lifecycle](/docs/docs/lifecycles#persistence-and-recovery).
+Writes are short transactions, and no model or tool call ever runs inside one, so a crash loses only the work in flight. In a managed sandbox these files are under `/app/.oca_runs`; see [Task lifecycle](/docs/docs/lifecycles#persistence-and-recovery).
 
 ## Crash recovery
 

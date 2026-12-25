@@ -18,7 +18,7 @@ func RuntimeDirectory() (string, error) {
 	if base == "" {
 		base = filepath.Join("/run/user", strconv.Itoa(os.Getuid()))
 	}
-	root := filepath.Join(base, "noca-credentials")
+	root := filepath.Join(base, "oca-credentials")
 	if err := EnsureDirectory(root); err != nil {
 		return "", err
 	}

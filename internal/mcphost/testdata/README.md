@@ -1,6 +1,6 @@
 # Python relay compatibility vectors
 
-`python-v2.json` records values produced by the reference `noca_agent`
+`python-v2.json` records values produced by the reference `oca_agent`
 relay protocol v2 and authorization store. It covers canonical JSON, Ed25519
 signatures, Fernet records and registration fingerprints. Tests read the fixture
 directly. They do not require Python or a host agent installation.

@@ -43,7 +43,7 @@ func TestIntegration_FullRoutingPipeline(t *testing.T) {
 	cfg := Config{
 		Listen: "127.0.0.1:8090",
 		Routes: map[string]Route{
-			"noca/planning": {Provider: "openai-prod", Model: "gpt-5", Timeout: 30},
+			"oca/planning": {Provider: "openai-prod", Model: "gpt-5", Timeout: 30},
 		},
 		Providers: map[string]Provider{
 			"openai-prod": {
@@ -58,7 +58,7 @@ func TestIntegration_FullRoutingPipeline(t *testing.T) {
 	proxy := NewProxy(cfg)
 
 	// 4. Send a request to the proxy.
-	reqBody := `{"model":"noca/planning","messages":[{"role":"user","content":"plan something"}]}`
+	reqBody := `{"model":"oca/planning","messages":[{"role":"user","content":"plan something"}]}`
 	req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(reqBody))
 	req.Header.Set("Content-Type", "application/json")
 	w := httptest.NewRecorder()
@@ -101,8 +101,8 @@ func TestIntegration_FullRoutingPipeline(t *testing.T) {
 	updatedCfg := Config{
 		Listen: "127.0.0.1:8090",
 		Routes: map[string]Route{
-			"noca/planning":  {Provider: "openai-prod", Model: "gpt-5", Timeout: 30},
-			"noca/coding": {Provider: "openai-prod2", Model: "gpt-4-turbo", Timeout: 60},
+			"oca/planning":  {Provider: "openai-prod", Model: "gpt-5", Timeout: 30},
+			"oca/coding": {Provider: "openai-prod2", Model: "gpt-4-turbo", Timeout: 60},
 		},
 		Providers: map[string]Provider{
 			"openai-prod": {
@@ -164,7 +164,7 @@ func assertIntegrationResponse(t *testing.T, response *httptest.ResponseRecorder
 
 func assertIntegrationProbe(t *testing.T, proxy *Proxy) {
 	t.Helper()
-	req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(`{"model":"noca/_probe","messages":[]}`))
+	req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(`{"model":"oca/_probe","messages":[]}`))
 	req.Header.Set("Content-Type", "application/json")
 	response := httptest.NewRecorder()
 	proxy.ServeHTTP(response, req)
@@ -175,8 +175,8 @@ func assertIntegrationProbe(t *testing.T, proxy *Proxy) {
 	if err := json.NewDecoder(response.Body).Decode(&body); err != nil {
 		t.Fatalf("decode probe response: %v", err)
 	}
-	if body["model"] != "noca/_probe" {
-		t.Errorf("probe: expected model=noca/_probe, got %v", body["model"])
+	if body["model"] != "oca/_probe" {
+		t.Errorf("probe: expected model=oca/_probe, got %v", body["model"])
 	}
 	choices, ok := body["choices"].([]any)
 	if !ok || len(choices) == 0 {
@@ -230,12 +230,12 @@ func addCRUDProviderAndRoute(t *testing.T, cfg *Config) {
 		t.Fatal("expected provider openai-prod to exist after AddProvider")
 	}
 
-	if err := cfg.AddRoute("noca/planning", "openai-prod", "gpt-5", 120); err != nil {
+	if err := cfg.AddRoute("oca/planning", "openai-prod", "gpt-5", 120); err != nil {
 		t.Fatalf("AddRoute: %v", err)
 	}
-	r, ok := cfg.Routes["noca/planning"]
+	r, ok := cfg.Routes["oca/planning"]
 	if !ok {
-		t.Fatal("expected route noca/planning to exist after AddRoute")
+		t.Fatal("expected route oca/planning to exist after AddRoute")
 	}
 	if r.Model != "gpt-5" {
 		t.Errorf("expected model=gpt-5, got %q", r.Model)
@@ -272,9 +272,9 @@ func assertLoadedCRUDConfig(t *testing.T, loaded Config) {
 	if len(loaded.Providers) != 1 {
 		t.Errorf("after save+load: expected 1 provider, got %d", len(loaded.Providers))
 	}
-	loadedRoute, ok := loaded.Routes["noca/planning"]
+	loadedRoute, ok := loaded.Routes["oca/planning"]
 	if !ok {
-		t.Fatal("after save+load: expected route noca/planning")
+		t.Fatal("after save+load: expected route oca/planning")
 	}
 	if loadedRoute.Model != "gpt-5" || loadedRoute.Provider != "openai-prod" || loadedRoute.Timeout != 120 {
 		t.Errorf("after save+load: route mismatch: %+v", loadedRoute)
@@ -294,11 +294,11 @@ func removeCRUDProviderAndRoute(t *testing.T, loaded *Config) {
 		t.Error("expected error when removing provider still referenced by route, got nil")
 	}
 
-	if err := loaded.RemoveRoute("noca/planning"); err != nil {
+	if err := loaded.RemoveRoute("oca/planning"); err != nil {
 		t.Fatalf("RemoveRoute: %v", err)
 	}
-	if _, ok := loaded.Routes["noca/planning"]; ok {
-		t.Error("expected route noca/planning to be removed")
+	if _, ok := loaded.Routes["oca/planning"]; ok {
+		t.Error("expected route oca/planning to be removed")
 	}
 
 	if err := loaded.RemoveProvider("openai-prod"); err != nil {
@@ -402,7 +402,7 @@ func TestIntegration_ProbeEndToEnd(t *testing.T) {
 	cfg := Config{
 		Listen: ":0", // random port
 		Routes: map[string]Route{
-			"noca/planning": {Provider: "p", Model: "gpt-5", Timeout: 60},
+			"oca/planning": {Provider: "p", Model: "gpt-5", Timeout: 60},
 		},
 		Providers: map[string]Provider{
 			"p": {Type: "openai", BaseURL: upstream.URL, APIKeyEnv: "PROBE_E2E_KEY"},
@@ -426,7 +426,7 @@ func TestIntegration_ProbeEndToEnd(t *testing.T) {
 	// 3. Create mock runtime that simulates sandbox exec → router call.
 	rt := &probeRuntime{routerAddr: routerAddr}
 
-	// 4. Test probe (noca/_probe) — should NOT hit upstream.
+	// 4. Test probe (oca/_probe) — should NOT hit upstream.
 	upstreamCalled = false
 
 	// Simulate what cmd/inference.go probe command does:
@@ -440,8 +440,8 @@ func TestIntegration_ProbeEndToEnd(t *testing.T) {
 		"curl", "-s", "--max-time", "10",
 		"http://host.openshell.internal:8090/v1/chat/completions",
 		"-H", "Content-Type: application/json",
-		"-H", "X-Model-Id: noca/_probe",
-		"-d", `{"model":"noca/_probe","messages":[{"role":"user","content":"ping"}],"max_tokens":5}`,
+		"-H", "X-Model-Id: oca/_probe",
+		"-d", `{"model":"oca/_probe","messages":[{"role":"user","content":"ping"}],"max_tokens":5}`,
 	)
 	if err != nil {
 		t.Fatalf("probe exec error: %v", err)
@@ -452,8 +452,8 @@ func TestIntegration_ProbeEndToEnd(t *testing.T) {
 	if !strings.Contains(response, "pong") {
 		t.Errorf("expected 'pong' in probe response, got: %s", response)
 	}
-	if !strings.Contains(response, "noca/_probe") {
-		t.Errorf("expected 'noca/_probe' model in response, got: %s", response)
+	if !strings.Contains(response, "oca/_probe") {
+		t.Errorf("expected 'oca/_probe' model in response, got: %s", response)
 	}
 
 	// Probe should NOT have called the upstream.
@@ -472,7 +472,7 @@ func TestIntegration_ProbeEndToEnd(t *testing.T) {
 		"curl", "-s", "--max-time", "10",
 		"http://host.openshell.internal:8090/v1/chat/completions",
 		"-H", "Content-Type: application/json",
-		"-H", "X-Model-Id: noca/planning",
+		"-H", "X-Model-Id: oca/planning",
 		"-d", `{"model":"body-alias","messages":[{"role":"user","content":"hi"}],"max_tokens":5}`,
 	)
 	if err != nil {
@@ -480,7 +480,7 @@ func TestIntegration_ProbeEndToEnd(t *testing.T) {
 	}
 
 	if !upstreamCalled {
-		t.Error("expected upstream to be called for noca/planning route")
+		t.Error("expected upstream to be called for oca/planning route")
 	}
 
 	response2 := strings.TrimSpace(result2.Stdout)
@@ -522,8 +522,8 @@ func TestIntegration_ProbeWithMultiModel(t *testing.T) {
 	cfg := Config{
 		Listen: ":0",
 		Routes: map[string]Route{
-			"noca/planning": {Provider: "p", Model: "claude-opus", Timeout: 60},
-			"noca/general":  {Provider: "p", Model: "nemotron", Timeout: 60},
+			"oca/planning": {Provider: "p", Model: "claude-opus", Timeout: 60},
+			"oca/general":  {Provider: "p", Model: "nemotron", Timeout: 60},
 		},
 		Providers: map[string]Provider{
 			"p": {Type: "openai", BaseURL: upstream.URL, APIKeyEnv: "MM_KEY"},
@@ -548,7 +548,7 @@ func TestIntegration_ProbeWithMultiModel(t *testing.T) {
 		"sandbox", "exec", "--name", "sbx", "--no-tty", "--",
 		"curl", "-s", "http://host.openshell.internal:8090/v1/chat/completions",
 		"-H", "Content-Type: application/json",
-		"-H", "X-Model-Id: noca/planning",
+		"-H", "X-Model-Id: oca/planning",
 		"-d", `{"model":"body-alias","messages":[{"role":"user","content":"hi"}],"max_tokens":5}`,
 	)
 	if err != nil {
@@ -560,7 +560,7 @@ func TestIntegration_ProbeWithMultiModel(t *testing.T) {
 		"sandbox", "exec", "--name", "sbx", "--no-tty", "--",
 		"curl", "-s", "http://host.openshell.internal:8090/v1/chat/completions",
 		"-H", "Content-Type: application/json",
-		"-H", "X-Model-Id: noca/general",
+		"-H", "X-Model-Id: oca/general",
 		"-d", `{"model":"body-alias","messages":[{"role":"user","content":"hi"}],"max_tokens":5}`,
 	)
 	if err != nil {

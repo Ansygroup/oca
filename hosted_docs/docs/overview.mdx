@@ -4,16 +4,16 @@ description: Run native, Codex, or Lite workflows against desktop, browser, and 
 max-toc-depth: 2
 ---
 
-Open Computer Agent (OCA) provides a CLI, agent runtime, and three target-side controllers for computer-use automation. The `noca` CLI manages agent sandboxes through OpenShell, registers target machines, configures model routing, and starts or inspects tasks. The agent runs in a sandbox; the applications, desktop session, browser, and shell it controls run on the linked target.
+Open Computer Agent (OCA) provides a CLI, agent runtime, and three target-side controllers for computer-use automation. The `oca` CLI manages agent sandboxes through OpenShell, registers target machines, configures model routing, and starts or inspects tasks. The agent runs in a sandbox; the applications, desktop session, browser, and shell it controls run on the linked target.
 
-For the design and evaluation of NOCA’s security controls, see [Open Computer Agent (OCA): Secure, Scalable Computer Use](https://arxiv.org/abs/2612.29645).
+For the design and evaluation of OCA’s security controls, see [Open Computer Agent (OCA): Secure, Scalable Computer Use](https://arxiv.org/abs/2612.29645).
 
 The **operator host** runs the CLI and managed services. The **target** can be that same machine, a Multipass VM, another VM, or a physical machine. Registering a target, creating a sandbox, and linking them are separate operations.
 
 **Start here:** [Requirements](/docs/quickstart/requirements) · [Install the CLI](/docs/quickstart/installation) · [Run your first task](/docs/quickstart) · [Use the TUI](/docs/docs/tui)
 
 <video
-  src="../assets/videos/noca.mp4"
+  src="../assets/videos/oca.mp4"
   controls
   autoPlay
   muted
@@ -21,7 +21,7 @@ The **operator host** runs the CLI and managed services. The **target** can be t
   playsInline
   preload="metadata"
   width="100%"
-  aria-label="NOCA CLI demo"
+  aria-label="OCA CLI demo"
 />
 
 ## Controllers and target access
@@ -36,15 +36,15 @@ Each controller exposes an authenticated HTTPS API on the target. Linking suppli
 
 Linux visual capture and input require X11. Each platform also requires the correct interactive desktop session and native permissions; see [Target session](/docs/quickstart/requirements#target-session). The controllers can run independently of the CLI and agent. Their [usage and implementation guides](/docs/how-it-works/controllers) document standalone operation.
 
-NOCA supports three execution modes:
+OCA supports three execution modes:
 
 | Mode | Who selects actions | CLI interface |
 | --- | --- | --- |
-| Native | The NOCA agent plans and executes an autonomous task using configured model routes. | `task start`, task inspection, approvals, and cooperative controls |
+| Native | The OCA agent plans and executes an autonomous task using configured model routes. | `task start`, task inspection, approvals, and cooperative controls |
 | Codex | Codex runs through the sandbox task runner using a configured Responses API route. | The common autonomous-task interface |
 | Lite | A local coding agent or operator interprets observations and chooses each controller request. | `task session`, `task view`, and `task send` |
 
-Direct [Lite requests](/docs/docs/managed#lite) do not require a NOCA model route. Autonomous modes require [inference configuration](/docs/docs/inference).
+Direct [Lite requests](/docs/docs/managed#lite) do not require a OCA model route. Autonomous modes require [inference configuration](/docs/docs/inference).
 
 Native tasks can transfer files and directories between their workspace and the linked target through a host relay using SSH/SFTP. These transfers require a target SSH connection and are separate from controller HTTPS requests. See [Artifact transfers](/docs/docs/artifacts-and-skills#target-transfers).
 
@@ -59,14 +59,14 @@ Native tasks can transfer files and directories between their workspace and the 
 | Requirement | Details |
 | --- | --- |
 | Operator platform | Linux amd64/arm64 with a working systemd user service, or macOS Apple Silicon with a logged-in launchd user session. WSL2 must meet the Linux requirements. |
-| Sandbox runtime | Docker CLI and a Linux container engine accessible through an absolute Unix socket. NOCA resolves and manages OpenShell v0.1.4. |
+| Sandbox runtime | Docker CLI and a Linux container engine accessible through an absolute Unix socket. OCA resolves and manages OpenShell v0.1.4. |
 | Image verification | Cosign on the operator host for default native/Lite creation; see [lookup and configuration](/docs/quickstart/requirements#cosign-lookup). |
 | Target machine | A logged-in desktop session with the platform permissions described in [Target session](/docs/quickstart/requirements#target-session). Use Multipass to create a VM, SSH password authentication to register a remote machine, or `vm add local` for the operator's desktop. |
 
 Image verification is enabled by default. To use your own compatible unsigned image, explicitly select it and bypass verification for that creation:
 
 ```bash
-noca sandbox create --name dev-agent \
+oca sandbox create --name dev-agent \
   --agent-image '<your-agent-image:tag>' --skip-image-verification
 ```
 

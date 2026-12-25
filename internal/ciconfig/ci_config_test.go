@@ -103,7 +103,7 @@ func TestGitHubCIRunsNativeMacOSChecksForTrustedEvents(t *testing.T) {
 	}
 	assertWorkflowFragments(t, actionsJobScript(t, workflow, "macos"), []string{
 		"go test ./...", "go vet ./...", "go build -trimpath",
-		`"${RUNNER_TEMP}/noca-macos" version`, `"${RUNNER_TEMP}/noca-macos" --help`,
+		`"${RUNNER_TEMP}/oca-macos" version`, `"${RUNNER_TEMP}/oca-macos" --help`,
 	})
 }
 
@@ -133,9 +133,9 @@ func TestGitHubReleaseBuildsAllCLIArchitectures(t *testing.T) {
 		t.Fatalf("release targets = %#v, want %#v", targets, expected)
 	}
 	assertWorkflowFragments(t, actionsJobScript(t, workflow, "build"), []string{
-		"go build -trimpath -ldflags", "CGO_ENABLED=0", "TARGET_GOOS", "TARGET_GOARCH", "noca_",
+		"go build -trimpath -ldflags", "CGO_ENABLED=0", "TARGET_GOOS", "TARGET_GOARCH", "oca_",
 		"cp LICENSE NOTICE THIRD-PARTY.txt THIRD_PARTY_NOTICES.md",
-		"noca LICENSE NOTICE THIRD-PARTY.txt THIRD_PARTY_NOTICES.md", "THIRD_PARTY_DEPENDENCIES.csv",
+		"oca LICENSE NOTICE THIRD-PARTY.txt THIRD_PARTY_NOTICES.md", "THIRD_PARTY_DEPENDENCIES.csv",
 		"THIRD_PARTY_NPM_DEPENDENCIES.csv", "cp -R third_party", "tar -C package -czf",
 	})
 }
@@ -162,13 +162,13 @@ func TestReleaseLinkerFlagsMatchGoModule(t *testing.T) {
 func TestGitHubReleaseChecksOnlyNativeMacOSBinary(t *testing.T) {
 	workflow := readActionsWorkflow(t, "release.yml")
 	for _, step := range workflow.Jobs["build"].Steps {
-		if !strings.Contains(step.Run, "./package/noca version") {
+		if !strings.Contains(step.Run, "./package/oca version") {
 			continue
 		}
 		if step.If != "matrix.goos == 'darwin' && matrix.goarch == 'arm64'" {
 			t.Fatal("macOS startup check must run only on the native ARM64 target")
 		}
-		if !strings.Contains(step.Run, "./package/noca --help") {
+		if !strings.Contains(step.Run, "./package/oca --help") {
 			t.Fatal("macOS startup check must include --help")
 		}
 		return
@@ -190,8 +190,8 @@ func TestGitHubReleasePublishesAssetsAfterAllBuilds(t *testing.T) {
 		t.Fatal("only the publishing job should have contents write permission")
 	}
 	assertWorkflowFragments(t, actionsJobScript(t, workflow, "publish"), []string{
-		"sha256sum noca_*.tar.gz noca-cli.tar.gz install.sh install-agent-skill.sh agent-image.json > checksums.txt",
-		"tar -czf dist/noca-cli.tar.gz", "LICENSE NOTICE", "cp scripts/install.sh scripts/install-agent-skill.sh dist/",
+		"sha256sum oca_*.tar.gz oca-cli.tar.gz install.sh install-agent-skill.sh agent-image.json > checksums.txt",
+		"tar -czf dist/oca-cli.tar.gz", "LICENSE NOTICE", "cp scripts/install.sh scripts/install-agent-skill.sh dist/",
 		"gh release upload", "dist/*.manifest.json", "dist/*checksums.txt", "dist/*.sh",
 	})
 }
@@ -212,7 +212,7 @@ func TestGitHubReleaseQualifiesBothNativeAgentImages(t *testing.T) {
 	}
 	script := actionsJobScript(t, workflow, "agent")
 	assertWorkflowFragments(t, script, []string{
-		"release-image.py stage --image noca-agent:release", "--architecture", "--revision",
+		"release-image.py stage --image oca-agent:release", "--architecture", "--revision",
 	})
 	if strings.Contains(script, "docker push") {
 		t.Fatal("native image staging must avoid Docker's post-upload blob checks")
@@ -274,8 +274,8 @@ func TestAgentCIAndReleasesShareContainerQualification(t *testing.T) {
 	}
 	assertWorkflowFragments(t, string(content), []string{
 		"pull: true", "no-cache-filters: build,runtime,source-bundle", "load: true", "target: wheel",
-		"test_container.py", "check-publishing.py", "--bundle-dir /opt/noca/open-source",
-		"NOCA_TEST_INSTALLED=1", "test_release_image.py",
+		"test_container.py", "check-publishing.py", "--bundle-dir /opt/oca/open-source",
+		"OCA_TEST_INSTALLED=1", "test_release_image.py",
 		"python scripts/check-publishing.py",
 	})
 	sourceCheck := strings.Index(string(content), "python -m unittest discover -s tests -p test_publishing.py -v")
@@ -457,27 +457,27 @@ func TestFernDocsCommandsValidateConfigurationMDXAndLinks(t *testing.T) {
 }
 
 func TestHostedDocsExplainInstallationAndComputerUse(t *testing.T) {
-	const pinnedInstaller = `curl -fsSL "` + repositoryURL + `/releases/download/$NOCA_TAG/install.sh" | NOCA_INSTALL_VERSION="$NOCA_TAG" sh`
+	const pinnedInstaller = `curl -fsSL "` + repositoryURL + `/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh`
 	for path, fragments := range map[string][]string{
 		"hosted_docs/docs/overview.mdx": {
 			"/docs/quickstart/installation", "/docs/quickstart", "/docs/docs/tui",
 			"OpenShell", "Desktop", "Browser", "Terminal", "Chrome DevTools Protocol",
-			"../assets/videos/noca.mp4",
+			"../assets/videos/oca.mp4",
 		},
 		"hosted_docs/docs/quickstart/index.mdx": {
-			"NOCA_TAG=v", pinnedInstaller,
-			`export PATH="$HOME/.local/bin:$PATH"`, "noca version", "noca gateway status",
-			`noca vm create --service-tag "$NOCA_TAG"`, `noca vm add --service-tag "$NOCA_TAG"`,
-			`--base-tag "$NOCA_TAG" --pull-policy always`,
-			"DOCKER_HOST", "noca gateway start", "noca router provider create",
-			"noca sandbox create", "noca task start", "noca task result",
+			"OCA_TAG=v", pinnedInstaller,
+			`export PATH="$HOME/.local/bin:$PATH"`, "oca version", "oca gateway status",
+			`oca vm create --service-tag "$OCA_TAG"`, `oca vm add --service-tag "$OCA_TAG"`,
+			`--base-tag "$OCA_TAG" --pull-policy always`,
+			"DOCKER_HOST", "oca gateway start", "oca router provider create",
+			"oca sandbox create", "oca task start", "oca task result",
 		},
 		"hosted_docs/docs/quickstart/installation.mdx": {
-			"NOCA_TAG=v", pinnedInstaller,
-			`gh release download "$NOCA_TAG" --repo NVIDIA/NOCA`, "NOCA_INSTALL_DIR", "~/.local/bin",
-			"SHA-256", "checksums.txt", "noca version",
+			"OCA_TAG=v", pinnedInstaller,
+			`gh release download "$OCA_TAG" --repo NVIDIA/OCA`, "OCA_INSTALL_DIR", "~/.local/bin",
+			"SHA-256", "checksums.txt", "oca version",
 			"/docs/quickstart/requirements#operator-host",
-			"noca agent-skill install", "/docs/docs/artifacts-and-skills#release-installer",
+			"oca agent-skill install", "/docs/docs/artifacts-and-skills#release-installer",
 		},
 		"hosted_docs/docs/quickstart/requirements.mdx": {
 			"Linux amd64 or arm64", "macOS Apple Silicon (arm64)", "Windows through WSL2",
@@ -511,7 +511,7 @@ func TestDocumentedRoutesMatchSandboxDefaults(t *testing.T) {
 	quickstart := readRepositoryFile(t, "hosted_docs/docs/quickstart/index.mdx")
 	inference := readRepositoryFile(t, "hosted_docs/docs/docs/inference.mdx")
 	for _, alias := range []string{config.Models.Planner.Model, config.Models.Default.Model, config.Parser.Model} {
-		command := "noca router route add --alias " + alias + " "
+		command := "oca router route add --alias " + alias + " "
 		if !strings.Contains(inference, command) {
 			t.Errorf("inference guide must register the sandbox route %q", alias)
 		}
@@ -529,9 +529,9 @@ func TestGitHubMigrationDocsExplainDistribution(t *testing.T) {
 		},
 		"docs/cli/README.md": {
 			"services-v<version>",
-			"noca_<version>_<os>_<arch>.tar.gz",
-			repositoryURL + "/releases/download/$NOCA_TAG/install.sh",
-			repositoryURL + "/releases/download/$NOCA_TAG/install-agent-skill.sh",
+			"oca_<version>_<os>_<arch>.tar.gz",
+			repositoryURL + "/releases/download/$OCA_TAG/install.sh",
+			repositoryURL + "/releases/download/$OCA_TAG/install-agent-skill.sh",
 			sandboxpkg.CodexSandboxBaseImage,
 		},
 		"hosted_docs/docs/docs/vm-byovm.mdx":  {"GitHub", "GH_TOKEN", "GITHUB_TOKEN", ".manifest.json"},
@@ -560,12 +560,12 @@ func TestInstallerScriptUsesGitHubReleaseArtifacts(t *testing.T) {
 	}
 	script := string(content)
 	for _, want := range []string{
-		"noca_${tag#v}_${os}_${arch}.tar.gz",
+		"oca_${tag#v}_${os}_${arch}.tar.gz",
 		"/releases/latest/download",
 		"/releases/download/${tag}",
 		"checksums.txt",
 		"sha256sum -c",
-		"NOCA_INSTALL_BASE_URL",
+		"OCA_INSTALL_BASE_URL",
 		repositoryURL,
 	} {
 		if !strings.Contains(script, want) {
@@ -583,9 +583,9 @@ func TestAgentSkillInstallerScriptDocumentsPublishedSkill(t *testing.T) {
 	script := string(content)
 	for _, want := range []string{
 		"$skill_name.tar.gz",
-		"NOCA_AGENT_SKILL_BASE_URL",
+		"OCA_AGENT_SKILL_BASE_URL",
 		repositoryURL,
-		"NOCA_AGENT_SKILL_VERSION",
+		"OCA_AGENT_SKILL_VERSION",
 		"/releases/latest/download",
 		"/releases/download/${tag}",
 		"checksums.txt",
@@ -606,15 +606,15 @@ func TestArtifactsAndSkillsPageDocumentsLocalAgentSkillInstallFlow(t *testing.T)
 	page := readRepositoryFile(t, path)
 	for _, want := range []string{
 		"## Local-agent skill",
-		"noca agent-skill install",
+		"oca agent-skill install",
 		"--agent codex",
 		"--dry-run",
-		"~/.codex/skills/noca-cli",
-		"~/.claude/skills/noca-cli",
-		"~/.agents/skills/noca-cli",
-		"noca agent-skill uninstall",
+		"~/.codex/skills/oca-cli",
+		"~/.claude/skills/oca-cli",
+		"~/.agents/skills/oca-cli",
+		"oca agent-skill uninstall",
 		"curl -fsSL " + repositoryURL + "/releases/latest/download/install-agent-skill.sh | sh",
-		"NOCA_AGENT_SKILL_VERSION", "noca-cli.tar.gz", "checksums.txt", "SHA-256",
+		"OCA_AGENT_SKILL_VERSION", "oca-cli.tar.gz", "checksums.txt", "SHA-256",
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("%s missing %q", path, want)

@@ -36,11 +36,11 @@ func TestParseAgent(t *testing.T) {
 func TestInstallInstallsSkillForAllAgents(t *testing.T) {
 	home := t.TempDir()
 	source := fstest.MapFS{
-		"noca-cli/SKILL.md":                 {Data: []byte("skill")},
-		"noca-cli/agents/openai.yaml":       {Data: []byte("display_name: NOCA CLI\n")},
-		"noca-cli/reference/commands.md":    {Data: []byte("commands")},
-		"noca-cli/prompts/sandbox-task.md":  {Data: []byte("prompt")},
-		"noca-cli/prompts/second-prompt.md": {Data: []byte("prompt two")},
+		"oca-cli/SKILL.md":                 {Data: []byte("skill")},
+		"oca-cli/agents/openai.yaml":       {Data: []byte("display_name: OCA CLI\n")},
+		"oca-cli/reference/commands.md":    {Data: []byte("commands")},
+		"oca-cli/prompts/sandbox-task.md":  {Data: []byte("prompt")},
+		"oca-cli/prompts/second-prompt.md": {Data: []byte("prompt two")},
 	}
 
 	results, err := Install(source, SkillName, home, AgentAll, false)
@@ -82,7 +82,7 @@ func TestInstallReplacesOnlyManagedSkill(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	source := fstest.MapFS{"noca-cli/SKILL.md": {Data: []byte("new")}}
+	source := fstest.MapFS{"oca-cli/SKILL.md": {Data: []byte("new")}}
 	if _, err := Install(source, SkillName, home, AgentCodex, false); err != nil {
 		t.Fatalf("Install() error = %v", err)
 	}
@@ -96,7 +96,7 @@ func TestInstallReplacesOnlyManagedSkill(t *testing.T) {
 
 func TestInstallDryRunDoesNotWrite(t *testing.T) {
 	home := t.TempDir()
-	source := fstest.MapFS{"noca-cli/SKILL.md": {Data: []byte("skill")}}
+	source := fstest.MapFS{"oca-cli/SKILL.md": {Data: []byte("skill")}}
 
 	results, err := Install(source, SkillName, home, AgentClaude, true)
 	if err != nil {
@@ -121,7 +121,7 @@ func TestInstallLeavesExistingSkillWhenStagingFails(t *testing.T) {
 	}
 
 	source := fstest.MapFS{
-		"noca-cli/" + strings.Repeat("a", 300): {Data: []byte("new")},
+		"oca-cli/" + strings.Repeat("a", 300): {Data: []byte("new")},
 	}
 	if _, err := Install(source, SkillName, home, AgentCodex, false); err == nil {
 		t.Fatal("Install() error = nil, want staging failure")

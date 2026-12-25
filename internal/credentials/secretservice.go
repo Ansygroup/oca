@@ -88,7 +88,7 @@ func defaultCollection(ctx context.Context, conn *dbus.Conn, svc dbus.BusObject)
 
 func findItem(ctx context.Context, svc dbus.BusObject, ref string) (dbus.ObjectPath, error) {
 	var open, locked []dbus.ObjectPath
-	attributes := map[string]string{"application": "noca", "reference": ref}
+	attributes := map[string]string{"application": "oca", "reference": ref}
 	if err := svc.CallWithContext(ctx, serviceInterface+".SearchItems", 0, attributes).Store(&open, &locked); err != nil {
 		return "", busError(err)
 	}
@@ -161,8 +161,8 @@ func (secretService) Create(ctx context.Context, ref string, value []byte) error
 			return err
 		}
 		properties := map[string]dbus.Variant{
-			itemInterface + ".Label":      dbus.MakeVariant("NOCA credential"),
-			itemInterface + ".Attributes": dbus.MakeVariant(map[string]string{"application": "noca", "reference": ref}),
+			itemInterface + ".Label":      dbus.MakeVariant("OCA credential"),
+			itemInterface + ".Attributes": dbus.MakeVariant(map[string]string{"application": "oca", "reference": ref}),
 		}
 		var item, prompt dbus.ObjectPath
 		secret := busSecret{session, []byte{}, value, "application/octet-stream"}

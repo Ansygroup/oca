@@ -22,14 +22,14 @@ const (
 // nativeLite runs one of the native agent's lite-* commands.
 func (c *Client) nativeLite(ctx context.Context, target string, timeout int, args ...string) (json.RawMessage, error) {
 	if c.AgentRuntime != sandboxpkg.RuntimeNative {
-		return nil, errors.New("lite commands require a current native-agent Lite sandbox; recreate with noca sandbox create --lite")
+		return nil, errors.New("lite commands require a current native-agent Lite sandbox; recreate with oca sandbox create --lite")
 	}
 	result, err := c.nativeExec(ctx, target, timeout, "", args...)
 	var native *nativeError
 	// Only an unknown lite-* command means the image predates Lite; other argument
 	// errors are the caller's.
 	if errors.As(err, &native) && native.Code == "invalid_arguments" && strings.Contains(native.Message, "invalid choice: 'lite-") {
-		return nil, errors.New("the sandbox's noca-agent image does not support Lite mode; recreate the sandbox with a newer agent image")
+		return nil, errors.New("the sandbox's oca-agent image does not support Lite mode; recreate the sandbox with a newer agent image")
 	}
 	if err != nil {
 		return nil, err

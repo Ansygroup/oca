@@ -3,7 +3,7 @@ title: Lite mode internals
 description: How Lite drives a target without a model, what it records, and how it reports errors.
 ---
 
-Lite lets you drive a target's controllers **without a model**. You, a script, or a local coding agent decide each action and send it as an HTTP request to the target's computer, browser, or terminal controller. The sandbox only validates the request, sends it, and records what happened. Use it for deterministic control, for building your own automation on NOCA, or to test a target's controllers without model costs.
+Lite lets you drive a target's controllers **without a model**. You, a script, or a local coding agent decide each action and send it as an HTTP request to the target's computer, browser, or terminal controller. The sandbox only validates the request, sends it, and records what happened. Use it for deterministic control, for building your own automation on OCA, or to test a target's controllers without model costs.
 
 Lite needs only the controller settings (`[services]`). It does not need a model, a model provider, or an API key. To set up a Lite sandbox and run sessions, see [Agent sandboxes](/docs/docs/managed#lite); this page covers what happens underneath. The commands there (`task session`, `task send`, `task view`) run the agent's `lite-*` commands inside the sandbox.
 

@@ -5,7 +5,7 @@ description: Execution boundaries, inference routing, controller requests, state
 
 <Markdown src="../../snippets/table-spacing.mdx" />
 
-NOCA separates **task execution in an agent sandbox** from **operations on a target machine**. The operator host manages both resources and provides inference routing. Target controllers expose HTTPS APIs for desktop, browser, shell, and file operations. A controller request can come from an autonomous agent, a Lite caller, or an independent HTTPS client.
+OCA separates **task execution in an agent sandbox** from **operations on a target machine**. The operator host manages both resources and provides inference routing. Target controllers expose HTTPS APIs for desktop, browser, shell, and file operations. A controller request can come from an autonomous agent, a Lite caller, or an independent HTTPS client.
 
 ## Processes and responsibilities
 
@@ -46,7 +46,7 @@ Creating a sandbox selects its runtime and image, provisions it through OpenShel
 
 Controller requests travel directly from sandbox to target over HTTPS. The inference router handles model traffic; it does not proxy controller actions. Target SSH supports deployment, lifecycle management, desktop tunneling, and native artifact transfers. Controller API calls do not travel through the SSH desktop tunnel.
 
-Before autonomous execution, `noca router probe <sandbox>` reconciles managed router access and sends a request from inside that sandbox to `noca/_probe`. The router returns a built-in response. This checks the sandbox-to-router path; the first actual model and controller requests exercise the remaining dependencies.
+Before autonomous execution, `oca router probe <sandbox>` reconciles managed router access and sends a request from inside that sandbox to `oca/_probe`. The router returns a built-in response. This checks the sandbox-to-router path; the first actual model and controller requests exercise the remaining dependencies.
 
 ## Inference and action selection
 
@@ -54,12 +54,12 @@ Sandboxes address the router at `http://host.openshell.internal:8090/v1`. The pa
 
 | Alias | Consumer | Request contract |
 | --- | --- | --- |
-| `noca/planning` | Native planner | Chat Completions by default |
-| `noca/general` | Native executor and vision roles through the default model entry | Chat Completions by default; image support is required for screenshot input |
-| `noca/general` | Codex task runner | Responses API |
-| `noca/parser` | Optional native/Lite screenshot parser | `/v1/completions` with an `image` field and a parser-capability route |
+| `oca/planning` | Native planner | Chat Completions by default |
+| `oca/general` | Native executor and vision roles through the default model entry | Chat Completions by default; image support is required for screenshot input |
+| `oca/general` | Codex task runner | Responses API |
+| `oca/parser` | Optional native/Lite screenshot parser | `/v1/completions` with an `image` field and a parser-capability route |
 
-A router alias resolves to a provider registration and upstream model ID. The router inserts the upstream credential and forwards the request using the selected protocol. The same alias is shared by all consumers of that router. If native and Codex use `noca/general`, its upstream must accept the APIs those runtimes send.
+A router alias resolves to a provider registration and upstream model ID. The router inserts the upstream credential and forwards the request using the selected protocol. The same alias is shared by all consumers of that router. If native and Codex use `oca/general`, its upstream must accept the APIs those runtimes send.
 
 Native execution separates planning, profile-specific execution, and completion assessment. The runtime validates proposed tool arguments and obtains approval when required before dispatch. Codex runs its own task loop through the common persisted task interface. Lite runs no autonomous model loop: its caller interprets an observation and submits the next explicit request.
 

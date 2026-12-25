@@ -29,7 +29,7 @@ type Service struct {
 
 func (s Service) Label() string {
 	sum := sha256.Sum256([]byte(s.Target + "\x00" + s.Instance))
-	return fmt.Sprintf("com.nvidia.noca.relay.%x", sum[:16])
+	return fmt.Sprintf("com.nvidia.oca.relay.%x", sum[:16])
 }
 func (s Service) command(ctx context.Context, name string, args ...string) error {
 	if s.Run != nil {
@@ -78,7 +78,7 @@ func (s Service) unit() string {
 	for i := range args {
 		args[i] = unitQuote(args[i])
 	}
-	return "[Unit]\nDescription=NOCA sandbox relay\nStartLimitIntervalSec=0\n[Service]\nExecStart=" + strings.Join(args, " ") + "\nRestart=always\nRestartSec=5\n[Install]\nWantedBy=default.target\n"
+	return "[Unit]\nDescription=OCA sandbox relay\nStartLimitIntervalSec=0\n[Service]\nExecStart=" + strings.Join(args, " ") + "\nRestart=always\nRestartSec=5\n[Install]\nWantedBy=default.target\n"
 }
 func (s Service) Ensure(ctx context.Context) error {
 	return s.ensure(ctx, false)

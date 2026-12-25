@@ -773,7 +773,7 @@ func TestParseDataURI(t *testing.T) {
 func TestAnthropicTranslator_TranslateRequest_Multimodal(t *testing.T) {
 	tr := &AnthropicTranslator{}
 	body := []byte(`{
-		"model": "noca/vision",
+		"model": "oca/vision",
 		"messages": [
 			{
 				"role": "user",

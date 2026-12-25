@@ -7,7 +7,7 @@ Identify the affected sandbox, gateway, target, and task before changing configu
 
 ## Boundary checks
 
-Commands below use `noca` as their prefix. Replace placeholders with the affected resource identifiers.
+Commands below use `oca` as their prefix. Replace placeholders with the affected resource identifiers.
 
 | Symptom or boundary | Inspect | Interpretation and next action |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Use the persisted views for the same sandbox instance and task ID:
 
 ## Evidence locations
 
-Host paths are relative to the configured state root, default `~/.noca`.
+Host paths are relative to the configured state root, default `~/.oca`.
 
 | Location | Evidence and limitation |
 | --- | --- |
@@ -49,7 +49,7 @@ Host paths are relative to the configured state root, default `~/.noca`.
 | `operations/` | Durable records for interrupted host operations |
 | `mcp/relay-control/` | Relay authorization and transfer records |
 | `relay/` on macOS; systemd user journal on Linux | Managed relay worker diagnostics |
-| `/app/.noca_runs` in a packaged native sandbox | Task database/events and artifacts; actual task-store location follows runtime configuration |
+| `/app/.oca_runs` in a packaged native sandbox | Task database/events and artifacts; actual task-store location follows runtime configuration |
 | Target package `logs/` | Controller/launcher diagnostics; Chromium recovery has its own log |
 
 The host's active-task pointer does not replace the sandbox database. Preserve the original sandbox and required artifacts while diagnosing persistence or recovery failures. Credentials should be inspected through non-secret metadata commands, not by copying whole configuration directories into a report.

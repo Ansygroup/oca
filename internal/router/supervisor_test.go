@@ -131,8 +131,8 @@ func TestSupervisor_Status_Healthy(t *testing.T) {
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusOK)
 			_ = json.NewEncoder(w).Encode(TelemetrySnapshot{
-				Recent:       []RecentRequest{{Alias: "noca/planning", Model: "m", LatMS: 12, Status: "ok"}},
-				RouteMetrics: map[string][]MetricSample{"noca/planning": {{ReqS: 1}}},
+				Recent:       []RecentRequest{{Alias: "oca/planning", Model: "m", LatMS: 12, Status: "ok"}},
+				RouteMetrics: map[string][]MetricSample{"oca/planning": {{ReqS: 1}}},
 			})
 			return
 		}
@@ -153,10 +153,10 @@ func TestSupervisor_Status_Healthy(t *testing.T) {
 	if !info.Healthy {
 		t.Error("expected Healthy=true")
 	}
-	if len(info.Recent) != 1 || info.Recent[0].Alias != "noca/planning" {
+	if len(info.Recent) != 1 || info.Recent[0].Alias != "oca/planning" {
 		t.Errorf("expected telemetry recent carried through, got %#v", info.Recent)
 	}
-	if len(info.RouteMetrics["noca/planning"]) != 1 {
+	if len(info.RouteMetrics["oca/planning"]) != 1 {
 		t.Errorf("expected route metrics carried through, got %#v", info.RouteMetrics)
 	}
 	if info.RouteCount != 3 {
@@ -218,7 +218,7 @@ func TestSupervisor_ReadPID(t *testing.T) {
 }
 
 func TestSupervisor_ReadPID_Missing(t *testing.T) {
-	s := &Supervisor{PIDPath: "/tmp/noca-supervisor-test-nonexistent-pid-file.pid"}
+	s := &Supervisor{PIDPath: "/tmp/oca-supervisor-test-nonexistent-pid-file.pid"}
 	_, err := s.readPID()
 	if err == nil {
 		t.Fatal("expected error for missing PID file, got nil")

@@ -44,7 +44,7 @@ func TestSecureGuardrailArguments(t *testing.T) {
 	if slices.Contains(got, "NVIDIA_API_KEY") || strings.Contains(strings.Join(got, " "), "synthetic-secret-value") {
 		t.Fatal("secret in arguments")
 	}
-	if !slices.Contains(got, "type=bind,src=/run/user/1000/key,dst=/run/noca-api-key,readonly") {
+	if !slices.Contains(got, "type=bind,src=/run/user/1000/key,dst=/run/oca-api-key,readonly") {
 		t.Fatal("read-only runtime mount missing")
 	}
 }
@@ -101,9 +101,9 @@ func TestFailedGuardrailStartReleasesOnlyUnusedRuntimeKey(t *testing.T) {
 		release     bool
 	}{
 		{"absent", `{}`, true},
-		{"stopped-owned", `{"present":true,"name":"noca-guardrail","label":"guardrails","tag":"noca/guardrails:0.24.1-py3.12"}`, true},
-		{"running", `{"present":true,"running":true,"name":"noca-guardrail","label":"guardrails","tag":"noca/guardrails:0.24.1-py3.12"}`, false},
-		{"foreign", `{"present":true,"name":"noca-guardrail","label":"someone-else"}`, false},
+		{"stopped-owned", `{"present":true,"name":"oca-guardrail","label":"guardrails","tag":"oca/guardrails:0.24.1-py3.12"}`, true},
+		{"running", `{"present":true,"running":true,"name":"oca-guardrail","label":"guardrails","tag":"oca/guardrails:0.24.1-py3.12"}`, false},
+		{"foreign", `{"present":true,"name":"oca-guardrail","label":"someone-else"}`, false},
 		{"inspect-failed", `invalid-json`, false},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

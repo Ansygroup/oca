@@ -33,7 +33,7 @@ import (
 )
 
 const (
-	// SchemaVersion versions NOCA's manifest, independently of OpenShell's TOML schema.
+	// SchemaVersion versions OCA's manifest, independently of OpenShell's TOML schema.
 	SchemaVersion         = 1
 	OwnershipOwned        = "owned"
 	LifecycleProvisioning = "provisioning"
@@ -245,7 +245,7 @@ func marshalManifest(value Manifest) ([]byte, error) {
 
 func (m Manifest) Validate() error {
 	if m.SchemaVersion != SchemaVersion {
-		return errors.New("unsupported gateway manifest schema; remove the old gateway with its matching NOCA executable and provision a fresh gateway")
+		return errors.New("unsupported gateway manifest schema; remove the old gateway with its matching OCA executable and provision a fresh gateway")
 	}
 	return m.validate(true)
 }
@@ -323,7 +323,7 @@ func (m Manifest) validateOwnedArtifacts() error {
 		return errors.New("invalid gateway binary or TLS metadata")
 	}
 	if m.SupervisorImage != SupervisorImage || !filepath.IsAbs(m.GatewayBinary) || !validHash(m.GatewayBinaryHash) || !filepath.IsAbs(m.SupervisorBinary) || !validHash(m.SupervisorHash) || !filepath.IsAbs(m.ConfigPath) || !validHash(m.ConfigHash) || !filepath.IsAbs(m.EnvPath) || !validHash(m.EnvHash) || !filepath.IsAbs(m.DataDir) || !filepath.IsAbs(m.JWTDir) {
-		return errors.New("incomplete NOCA-owned gateway manifest")
+		return errors.New("incomplete OCA-owned gateway manifest")
 	}
 	if m.ServiceManager != "launchd" && m.ServiceManager != systemdUserManager && m.ServiceManager != "standalone" {
 		return errors.New("invalid managed gateway service manager")
@@ -724,7 +724,7 @@ func (m *Manager) NewOwned(ctx context.Context, rt Runtime) (Manifest, error) {
 		return Manifest{}, err
 	}
 	now := m.Now().UTC()
-	value := Manifest{CallbackHost: callbackHost, SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleProvisioning, OpenShellVersion: openshell.Version, Name: "noca-" + suffix, Endpoint: fmt.Sprintf("https://127.0.0.1:%d", port), Port: port, CLIPath: cli, GatewayBinary: gateway, SupervisorBinary: supervisor, SupervisorImage: SupervisorImage, DockerHost: dockerHost, DockerArchitecture: arch, ConfigPath: filepath.Join(root, "gateway.toml"), EnvPath: filepath.Join(root, "gateway.env"), DataDir: filepath.Join(root, "data"), DatabasePath: filepath.Join(root, "data", gatewayDatabaseFilename), GatewayRootHash: hashString(root), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
+	value := Manifest{CallbackHost: callbackHost, SchemaVersion: SchemaVersion, Ownership: OwnershipOwned, Lifecycle: LifecycleProvisioning, OpenShellVersion: openshell.Version, Name: "oca-" + suffix, Endpoint: fmt.Sprintf("https://127.0.0.1:%d", port), Port: port, CLIPath: cli, GatewayBinary: gateway, SupervisorBinary: supervisor, SupervisorImage: SupervisorImage, DockerHost: dockerHost, DockerArchitecture: arch, ConfigPath: filepath.Join(root, "gateway.toml"), EnvPath: filepath.Join(root, "gateway.env"), DataDir: filepath.Join(root, "data"), DatabasePath: filepath.Join(root, "data", gatewayDatabaseFilename), GatewayRootHash: hashString(root), TLSDir: filepath.Join(root, "tls"), JWTDir: filepath.Join(root, "jwt"), CreatedAt: now, UpdatedAt: now}
 	if err := hashOwnedGatewayBinaries(&value); err != nil {
 		return Manifest{}, err
 	}
@@ -740,7 +740,7 @@ func (m *Manager) NewOwned(ctx context.Context, rt Runtime) (Manifest, error) {
 		return Manifest{}, fmt.Errorf("record gateway provisioning intent: %w", err)
 	}
 	if err := m.materializeProvisioning(plan); err != nil {
-		return Manifest{}, fmt.Errorf("gateway provisioning was recorded but artifact creation is incomplete; rerun `noca gateway start`: %w", err)
+		return Manifest{}, fmt.Errorf("gateway provisioning was recorded but artifact creation is incomplete; rerun `oca gateway start`: %w", err)
 	}
 	if err := m.ensureCredentials(ctx, value); err != nil {
 		return Manifest{}, err
@@ -1147,7 +1147,7 @@ func (m *Manager) renderServiceDefinition(value Manifest) (Manifest, []byte, err
 	if err != nil {
 		return Manifest{}, nil, err
 	}
-	data := fmt.Sprintf("[Unit]\nDescription=NOCA OpenShell gateway\nAfter=docker.service\n\n[Service]\n%sExecStart=%s\nRestart=always\nKillMode=mixed\nTimeoutStopSec=60\n%s\n[Install]\nWantedBy=default.target\n", preStart, execPath, environment)
+	data := fmt.Sprintf("[Unit]\nDescription=OCA OpenShell gateway\nAfter=docker.service\n\n[Service]\n%sExecStart=%s\nRestart=always\nKillMode=mixed\nTimeoutStopSec=60\n%s\n[Install]\nWantedBy=default.target\n", preStart, execPath, environment)
 	return value, []byte(data), nil
 }
 
@@ -1438,9 +1438,9 @@ func (m *Manager) Start(ctx context.Context, v *Manifest) error {
 func validateStartLifecycle(lifecycle string) error {
 	switch lifecycle {
 	case LifecycleStopping:
-		return errors.New("gateway stop is incomplete; rerun `noca gateway stop` before starting")
+		return errors.New("gateway stop is incomplete; rerun `oca gateway stop` before starting")
 	case LifecycleDestroying:
-		return errors.New("gateway destruction is incomplete; rerun `noca gateway destroy`")
+		return errors.New("gateway destruction is incomplete; rerun `oca gateway destroy`")
 	default:
 		return nil
 	}
@@ -1705,13 +1705,13 @@ func launchStandaloneProcess(v *Manifest) (int, error) {
 func (m *Manager) Stop(ctx context.Context, v *Manifest) error {
 	m.defaults()
 	if v.Lifecycle == LifecycleStarting {
-		return errors.New("gateway start is incomplete; rerun `noca gateway start` before stopping")
+		return errors.New("gateway start is incomplete; rerun `oca gateway start` before stopping")
 	}
 	if v.Lifecycle == LifecycleDestroying {
-		return errors.New("gateway destruction is incomplete; rerun `noca gateway destroy`")
+		return errors.New("gateway destruction is incomplete; rerun `oca gateway destroy`")
 	}
 	if v.Lifecycle == LifecycleProvisioning {
-		return errors.New("gateway provisioning is incomplete; rerun `noca gateway start`")
+		return errors.New("gateway provisioning is incomplete; rerun `oca gateway start`")
 	}
 	if err := m.Prepare(ctx, v); err != nil {
 		return err

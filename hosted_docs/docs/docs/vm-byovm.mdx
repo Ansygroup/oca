@@ -8,7 +8,7 @@ A target is the machine whose desktop, browser, and terminal the agent controls.
 ## Register an existing machine
 
 ```bash
-noca vm add
+oca vm add
 ```
 
 | Command | Target | Provisioning |
@@ -24,7 +24,7 @@ noca vm add
 With no flags, `vm add` is interactive. Supplying registration flags selects unattended setup, which requires `--name`, `--user`, and `--password-stdin`, plus `--host` for BYOVM or `--instance` for Multipass.
 
 ```bash
-noca vm add --kind byovm --name desktop-1 --host <address> \
+oca vm add --kind byovm --name desktop-1 --host <address> \
   --user <ssh-user> --password-stdin < /path/to/private-password-file
 ```
 
@@ -35,12 +35,12 @@ BYOVM registration installs controllers, not a desktop environment or noVNC serv
 ### Register the operator machine
 
 ```bash
-noca vm add local --name local-desktop
+oca vm add local --name local-desktop
 ```
 
 `--name` defaults to `local`. `--host` overrides the advertised controller address; otherwise the CLI detects an address. Choose an address reachable from the sandbox. `--service-tag` selects the signed package. Local registration does not establish SSH/SFTP transport for artifact transfers.
 
-On Linux, run `sudo -v` before registration if prompted for prerequisite-installation access, and run NOCA as the desktop user. On macOS, run as the logged-in desktop user without sudo.
+On Linux, run `sudo -v` before registration if prompted for prerequisite-installation access, and run OCA as the desktop user. On macOS, run as the logged-in desktop user without sudo.
 
 ### Desktop requirements
 
@@ -58,7 +58,7 @@ Check [managed deployment availability](/docs/quickstart/requirements#managed-de
 
 ### Browser installation
 
-Browser provisioning occurs on the target machine. The agent sandbox does not install the target's browser. Browser packages and downloads are separate from the signed NOCA controller archive.
+Browser provisioning occurs on the target machine. The agent sandbox does not install the target's browser. Browser packages and downloads are separate from the signed OCA controller archive.
 
 #### Linux
 
@@ -70,9 +70,9 @@ Linux controller startup checks for Chrome/Chromium and its dependencies; restar
 
 #### Windows
 
-Setup uses `BROWSER_EXECUTABLE_PATH` if it names an existing browser. Otherwise, setup downloads **Chromium for Windows x64** to `C:\noca-browsers\chromium\chrome-win\chrome.exe` when that dedicated copy is absent. An existing copy is reused.
+Setup uses `BROWSER_EXECUTABLE_PATH` if it names an existing browser. Otherwise, setup downloads **Chromium for Windows x64** to `C:\oca-browsers\chromium\chrome-win\chrome.exe` when that dedicated copy is absent. An existing copy is reused.
 
-`NOCA_BROWSER_ROOT` changes the installation root; `NOCA_CHROMIUM_URL` overrides the download URL.
+`OCA_BROWSER_ROOT` changes the installation root; `OCA_CHROMIUM_URL` overrides the download URL.
 
 #### macOS
 
@@ -94,7 +94,7 @@ Browser settings belong to the target controller environment. Setting them only 
 
 The CLI first requests release assets anonymously. If a private release returns HTTP 401, 403, or 404, it retries with `GH_TOKEN`, then `GITHUB_TOKEN`, then an available `gh auth` credential. Supply a token through your credential source when needed; installing GitHub CLI is optional. [Image registry authentication](/docs/docs/managed#image-registry-access) is separate.
 
-The CLI resolves signed controller packages from [NVIDIA/NOCA Releases](https://example.invalid/oca-private/releases), not from a package registry. Controller packages can use `services-v<version>` or CLI `v<version>` release tags. Archives are named `noca-controllers-<platform>-v<version>.tar.gz` for Linux/macOS or `.zip` for Windows, with a matching signed `.manifest.json`.
+The CLI resolves signed controller packages from [NVIDIA/OCA Releases](https://example.invalid/oca-private/releases), not from a package registry. Controller packages can use `services-v<version>` or CLI `v<version>` release tags. Archives are named `oca-controllers-<platform>-v<version>.tar.gz` for Linux/macOS or `.zip` for Windows, with a matching signed `.manifest.json`.
 
 Published package platforms are Linux amd64/arm64, Windows amd64, and macOS arm64. A release must contain the archive and manifest for the detected target platform. The CLI performs controller-package signature verification itself; this path does not require the Cosign executable used for native/Lite agent images.
 
@@ -103,7 +103,7 @@ Pin a version with `--service-tag` on either `vm add` or `vm create`, with or wi
 For example, select a published controller version when creating a local VM:
 
 ```bash
-noca vm create --service-tag '<controller-version>'
+oca vm create --service-tag '<controller-version>'
 ```
 
 Use the same `--service-tag` option with `vm add` or `vm add local` when provisioning an existing target. Replace the example version with the published controller release you intend to deploy.
@@ -113,10 +113,10 @@ Each archive must have its matching signed `.manifest.json` asset. The CLI verif
 ## Create a local Multipass VM
 
 ```bash
-noca vm create
+oca vm create
 ```
 
-`vm create` provisions a local Ubuntu 24.04 Multipass VM with Xfce, TigerVNC, noVNC, Epiphany, and the Chrome/Chromium browser required by controllers. It deploys the signed controllers, stores generated SSH/VNC credentials, and starts a detached localhost noVNC tunnel. It clones the reusable `noca-vm-base` and regenerates SSH, desktop, and controller credentials for each clone. The base must be stopped before reuse; a running base is rejected.
+`vm create` provisions a local Ubuntu 24.04 Multipass VM with Xfce, TigerVNC, noVNC, Epiphany, and the Chrome/Chromium browser required by controllers. It deploys the signed controllers, stores generated SSH/VNC credentials, and starts a detached localhost noVNC tunnel. It clones the reusable `oca-vm-base` and regenerates SSH, desktop, and controller credentials for each clone. The base must be stopped before reuse; a running base is rejected.
 
 ```text
 created vm vm-... at 192.168.2.x
@@ -128,8 +128,8 @@ The localhost tunnel avoids direct browser access to the Multipass guest IP on m
 ## Desktop credentials and tunnel
 
 ```bash
-noca vm credentials <vm-name>
-noca vm tunnel <vm-name>
+oca vm credentials <vm-name>
+oca vm tunnel <vm-name>
 ```
 
 `vm credentials` reveals the stored connection credentials and available desktop/tunnel details. Managed Multipass noVNC uses a localhost URL backed by `vm tunnel`. A BYOVM target needs its own VNC/noVNC installation; controller registration alone does not create one.
@@ -145,8 +145,8 @@ the base VM and every clone. BYOVM algorithm settings are left to the owner.
 To inspect the actual negotiated connection without running a remote command:
 
 ```bash
-noca vm test <vm-name> --ssh-details
-noca vm test <vm-name> --ssh-details --output json
+oca vm test <vm-name> --ssh-details
+oca vm test <vm-name> --ssh-details --output json
 ```
 
 SSH host keys are trusted on first use and subsequent mismatches are rejected.
@@ -155,7 +155,7 @@ key through a trusted console or administrator channel, verify its fingerprint,
 then pin it **before** registering or connecting to the target:
 
 ```bash
-noca vm trust --host <target-address> --port 22 --host-key-file ./vm-host.pub
+oca vm trust --host <target-address> --port 22 --host-key-file ./vm-host.pub
 ```
 
 Use the same address and port as registration. A conflicting existing pin is
@@ -164,8 +164,8 @@ never replaced. Do not use an unverified `ssh-keyscan` result as a trusted key.
 ## Link a sandbox
 
 ```bash
-noca sandbox create
-noca sandbox link <sandbox-name> <vm-name>
+oca sandbox create
+oca sandbox link <sandbox-name> <vm-name>
 ```
 
 A registered target may be linked to one sandbox at a time. Linking requires configured HTTPS controllers, their CA certificate, and a controller token. Desktop-only Multipass registration is insufficient for tool execution until controllers are deployed. `vm list` shows the associated sandbox.
@@ -173,9 +173,9 @@ A registered target may be linked to one sandbox at a time. Linking requires con
 ## Unlink or remove
 
 ```bash
-noca sandbox unlink <sandbox-name>
-noca vm remove <vm-name>
-noca vm destroy <vm-name>
+oca sandbox unlink <sandbox-name>
+oca vm remove <vm-name>
+oca vm destroy <vm-name>
 ```
 
 `unlink` removes the sandbox's controller policy and link configuration and restores the default controller host. `vm remove` unlinks associated sandboxes, updates their policy and relay state, removes stored controller CA material, and removes the target registration. It leaves the target machine running. If a later cleanup step fails, earlier successful unlink operations remain in effect.
@@ -185,10 +185,10 @@ noca vm destroy <vm-name>
 ## Dashboard
 
 ```bash
-noca vm dashboard
+oca vm dashboard
 ```
 
-Use this dashboard for **local Multipass VMs** provisioned with NOCA desktop access. The command starts a loopback web server and prints its URL. Open that URL in a browser and keep the command running while viewing the VM desktop.
+Use this dashboard for **local Multipass VMs** provisioned with OCA desktop access. The command starts a loopback web server and prints its URL. Open that URL in a browser and keep the command running while viewing the VM desktop.
 
 BYOVM and `vm add local` registrations provision controllers without the VNC desktop metadata required by this workflow. Use the target's separately configured remote-desktop client or its physical display for those targets.
 
@@ -197,12 +197,12 @@ BYOVM and `vm add local` registrations provision controllers without the VNC des
 ## Controller lifecycle and health
 
 ```bash
-noca vm list
-noca vm services status desktop-1
-noca vm services start desktop-1
-noca vm services restart desktop-1
-noca vm services stop desktop-1
-noca vm test desktop-1
+oca vm list
+oca vm services status desktop-1
+oca vm services start desktop-1
+oca vm services restart desktop-1
+oca vm services stop desktop-1
+oca vm test desktop-1
 ```
 
 `vm services status` reports the managed computer, browser, and terminal controllers. `start`, `stop`, and `restart` control those controllers; they do not create a target, install a desktop, or rerun Linux prerequisite installation.
@@ -214,9 +214,9 @@ Remote `vm test` checks SSH connectivity; local targets use controller-health ch
 3. From a linked Lite sandbox, capture the desktop and initiate a browser session:
 
 ```bash
-noca task session start lite-1
-noca task view lite-1
-noca task send lite-1 --service browser --method POST --path /session/initiate --json '{}'
+oca task session start lite-1
+oca task view lite-1
+oca task send lite-1 --service browser --method POST --path /session/initiate --json '{}'
 ```
 
 Replace `lite-1` with your linked Lite sandbox. Reuse a running Lite session instead of starting another. Inspect the returned HTTP status and browser session ID, then navigate and clean up using the [browser request workflow](/docs/how-it-works/controllers/browser#client-lifecycle). See [Lite sessions](/docs/docs/managed#lite) for session termination. A controller-health response alone does not verify screenshot permissions, browser launch, or browser navigation.

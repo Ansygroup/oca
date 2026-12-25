@@ -12,9 +12,9 @@ import (
 func TestTelemetrySnapshotAggregatesPerSecond(t *testing.T) {
 	tel := newTelemetry()
 	base := time.Date(2026, 5, 31, 12, 0, 0, 0, time.UTC)
-	tel.record(RequestRecord{Time: base, Alias: "noca/planning", Model: "m1", Provider: "p1", LatMS: 100, StatusCode: 200})
-	tel.record(RequestRecord{Time: base.Add(200 * time.Millisecond), Alias: "noca/planning", Model: "m1", Provider: "p1", LatMS: 300, StatusCode: 500})
-	tel.record(RequestRecord{Time: base.Add(time.Second), Alias: "noca/general", Model: "m2", Provider: "p1", LatMS: 50, StatusCode: 200})
+	tel.record(RequestRecord{Time: base, Alias: "oca/planning", Model: "m1", Provider: "p1", LatMS: 100, StatusCode: 200})
+	tel.record(RequestRecord{Time: base.Add(200 * time.Millisecond), Alias: "oca/planning", Model: "m1", Provider: "p1", LatMS: 300, StatusCode: 500})
+	tel.record(RequestRecord{Time: base.Add(time.Second), Alias: "oca/general", Model: "m2", Provider: "p1", LatMS: 50, StatusCode: 200})
 
 	snap := tel.snapshot(base.Add(2 * time.Second))
 
@@ -31,10 +31,10 @@ func TestTelemetrySnapshotAggregatesPerSecond(t *testing.T) {
 	if first.P50MS != 300 {
 		t.Errorf("first bucket p50_ms = %v, want 300", first.P50MS)
 	}
-	if got := len(snap.RouteMetrics["noca/planning"]); got != 1 {
+	if got := len(snap.RouteMetrics["oca/planning"]); got != 1 {
 		t.Errorf("route_metrics[planning] buckets = %d, want 1", got)
 	}
-	if got := len(snap.RouteMetrics["noca/general"]); got != 1 {
+	if got := len(snap.RouteMetrics["oca/general"]); got != 1 {
 		t.Errorf("route_metrics[general] buckets = %d, want 1", got)
 	}
 }

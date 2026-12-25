@@ -61,8 +61,8 @@ func installerFixtures(t *testing.T) []installerFixture {
 		}
 	}
 	return []installerFixture{
-		{"install.sh", "noca_%s_" + runtime.GOOS + "_" + runtime.GOARCH + ".tar.gz", "noca", "NOCA_INSTALL_BASE_URL", "NOCA_INSTALL_VERSION", "bin/noca"},
-		{"install-agent-skill.sh", "noca-cli.tar.gz", "SKILL.md", "NOCA_AGENT_SKILL_BASE_URL", "NOCA_AGENT_SKILL_VERSION", ".codex/skills/noca-cli/SKILL.md"},
+		{"install.sh", "oca_%s_" + runtime.GOOS + "_" + runtime.GOARCH + ".tar.gz", "oca", "OCA_INSTALL_BASE_URL", "OCA_INSTALL_VERSION", "bin/oca"},
+		{"install-agent-skill.sh", "oca-cli.tar.gz", "SKILL.md", "OCA_AGENT_SKILL_BASE_URL", "OCA_AGENT_SKILL_VERSION", ".codex/skills/oca-cli/SKILL.md"},
 	}
 }
 
@@ -82,9 +82,9 @@ func runInstallerFixture(t *testing.T, fixture installerFixture, version, outcom
 	t.Setenv("HOME", home)
 	t.Setenv(fixture.baseEnv, server.URL)
 	t.Setenv(fixture.tagEnv, version)
-	t.Setenv("NOCA_INSTALL_DIR", filepath.Join(home, "bin"))
-	t.Setenv("NOCA_AGENT_SKILL_AGENT", "codex")
-	t.Setenv("NOCA_AGENT_SKILL_NAME", "noca-cli")
+	t.Setenv("OCA_INSTALL_DIR", filepath.Join(home, "bin"))
+	t.Setenv("OCA_AGENT_SKILL_AGENT", "codex")
+	t.Setenv("OCA_AGENT_SKILL_NAME", "oca-cli")
 	command := exec.Command("sh", filepath.Join("..", "..", "scripts", fixture.script))
 	output, err := command.CombinedOutput()
 	assertInstallerResult(t, target, outcome, output, err)

@@ -389,7 +389,7 @@ func testManagedLogSourceWithoutActiveTask(t *testing.T, agentRuntime string, em
 func idleTaskResults(agentRuntime string, empty bool) []openshell.Result {
 	results := []openshell.Result{}
 	if agentRuntime == "native" {
-		results = append(results, openshell.Result{Stdout: "usage: noca_agent --mcp-registry PATH"})
+		results = append(results, openshell.Result{Stdout: "usage: oca_agent --mcp-registry PATH"})
 	}
 	if empty {
 		results = append(results, openshell.Result{Stdout: `{"ok":true,"data":{"tasks":[]}}`})

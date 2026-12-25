@@ -85,7 +85,7 @@ func TestOpenAITranslator_TranslateRequest_ResponsesKeepsResponsesPath(t *testin
 	}
 
 	input := map[string]any{
-		"model":        "noca/general",
+		"model":        "oca/general",
 		"instructions": "Be brief.",
 		"input":        "Hello",
 		"stream":       true,

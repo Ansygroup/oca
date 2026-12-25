@@ -63,7 +63,7 @@ func (s *Supervisor) IsOwnedRunning() bool {
 		return false
 	}
 	listener, err := s.findListenerPID()
-	return err == nil && listener == pid && s.isNOCARouter()
+	return err == nil && listener == pid && s.isOCARouter()
 }
 
 // Stop signals only a process whose PID file, listener and health agree.
@@ -121,10 +121,10 @@ func (s *Supervisor) killPID(pid int) bool {
 	return true
 }
 
-// isNOCARouter checks if the process on our port is actually the NOCA
+// isOCARouter checks if the process on our port is actually the OCA
 // router (not some other service). It hits /health and checks for the
 // "routes" field which is unique to our router's health response.
-func (s *Supervisor) isNOCARouter() bool {
+func (s *Supervisor) isOCARouter() bool {
 	resp, err := s.healthCheck()
 	if err != nil {
 		return false
@@ -272,7 +272,7 @@ func (s *Supervisor) ensureRunning() error {
 			return fmt.Errorf("router port %s is occupied by an unverified process (missing valid PID file)", s.ListenAddr)
 		}
 		listener, err := s.findListenerPID()
-		if err != nil || listener != pid || !s.isNOCARouter() {
+		if err != nil || listener != pid || !s.isOCARouter() {
 			return fmt.Errorf("router port %s is occupied by an unverified process", s.ListenAddr)
 		}
 		return nil

@@ -200,11 +200,11 @@ Keep the session until the download is assessed because cleanup clears tracking.
 
 ### Shared-CDP recovery
 
-On Linux, the service probes the configured Chromium endpoint and can invoke a discoverable `launch-persistent-chromium.sh` for local recovery. Inspect `chromium-recovery.log` under `NOCA_LOG_DIR` or the default log directory when recovery fails.
+On Linux, the service probes the configured Chromium endpoint and can invoke a discoverable `launch-persistent-chromium.sh` for local recovery. Inspect `chromium-recovery.log` under `OCA_LOG_DIR` or the default log directory when recovery fails.
 
 Recovery discards stale connection/target bindings. If the selected tab is missing, the service can create `about:blank` while keeping the API session ID. Rediscover tabs, navigate as necessary, and obtain new element indices; the interrupted page is not guaranteed to be restored.
 
-Outside shared-CDP mode, the default profile is `NOCA_BROWSER_ROOT/profile/default`, unless `BROWSER_USER_DATA_DIR` overrides it. Downloads default beneath that profile unless configured separately. These files can survive session cleanup or controller restart.
+Outside shared-CDP mode, the default profile is `OCA_BROWSER_ROOT/profile/default`, unless `BROWSER_USER_DATA_DIR` overrides it. Downloads default beneath that profile unless configured separately. These files can survive session cleanup or controller restart.
 
 ### Cleanup and restart
 

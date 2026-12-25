@@ -35,10 +35,10 @@ Transport Layer Security (TLS) encrypts the connection and authenticates the ser
 
 | Configuration | Consumer | Requirement |
 | --- | --- | --- |
-| `NOCA_SERVICE_TLS_CERT_FILE` | Server | Readable PEM certificate whose SANs cover the DNS name/IP used by clients |
-| `NOCA_SERVICE_TLS_KEY_FILE` | Server | Readable private key matching that certificate |
-| `NOCA_SERVICE_TLS_CA_FILE` | Package health/provisioning clients | CA/trust bundle used to validate the server; independent clients configure equivalent trust |
-| `NOCA_SERVICE_AUTH_TOKEN_FILE` | Server bearer middleware | Private text file containing accepted tokens; computer can additionally restrict scopes |
+| `OCA_SERVICE_TLS_CERT_FILE` | Server | Readable PEM certificate whose SANs cover the DNS name/IP used by clients |
+| `OCA_SERVICE_TLS_KEY_FILE` | Server | Readable private key matching that certificate |
+| `OCA_SERVICE_TLS_CA_FILE` | Package health/provisioning clients | CA/trust bundle used to validate the server; independent clients configure equivalent trust |
+| `OCA_SERVICE_AUTH_TOKEN_FILE` | Server bearer middleware | Private text file containing accepted tokens; computer can additionally restrict scopes |
 
 - **Server:** supply certificate/key files in PEM format. Uvicorn loads them at startup; missing files, invalid encoding, or a mismatched certificate/key prevent normal startup.
 - **Client:** configure trust and validate certificate dates and the actual server name. The client needs the trust anchor; the server's private key stays on the server.
@@ -69,7 +69,7 @@ Browser sessions and terminal operations are not partitioned by token. Computer 
 
 ## API-schema access
 
-`NOCA_SERVICE_AUTH_PUBLIC_DOCS` controls public access to `/docs`, `/redoc`, `/docs/oauth2-redirect`, and `/openapi.json`. Its default is false for computer and true for browser/terminal. Setting it explicitly to false makes those documentation routes require admission consistently. Operational endpoints, including health, remain protected regardless of the public-docs setting.
+`OCA_SERVICE_AUTH_PUBLIC_DOCS` controls public access to `/docs`, `/redoc`, `/docs/oauth2-redirect`, and `/openapi.json`. Its default is false for computer and true for browser/terminal. Setting it explicitly to false makes those documentation routes require admission consistently. Operational endpoints, including health, remain protected regardless of the public-docs setting.
 
 The running OpenAPI document describes request/response schemas. Computer clients must additionally inspect advertised runtime/provider capabilities: a valid schema alone does not establish that a native operation is available for the selected root or node.
 
@@ -126,13 +126,13 @@ The bundle runner manages user launchd jobs in `gui/<uid>`. It requires the logg
 | Browser automation profile | `logs/macos-browser` |
 | launchd job definitions | `logs/<controller>.plist` |
 | Launcher output | `logs/<controller>.stdout.log` with corresponding stderr/service logs |
-| Health hostname | `NOCA_SERVICE_HEALTH_HOST`, default `localhost`; certificate must cover it |
+| Health hostname | `OCA_SERVICE_HEALTH_HOST`, default `localhost`; certificate must cover it |
 
 The macOS bundle runner supplies the launchd environment:
 
 - Explicit credential environment variables override the default paths.
 - It loads the first existing `.env`, `config.env`, or `config.env.macos` in the package directory.
-- It forwards selected browser, NOCA, and computer-listener settings; launchd does not inherit an interactive shell's full environment.
+- It forwards selected browser, OCA, and computer-listener settings; launchd does not inherit an interactive shell's full environment.
 - Terminal initialization settings use its configuration file. Configurable terminal listener settings apply to the source runner.
 
 Jobs persist for the current login session; the runner does not install boot/login persistence. Stop removes this package's jobs. An interrupted launcher can leave `logs/macos-launcher.lock`; establish whether a launch is active before removing a stale lock.
@@ -141,11 +141,11 @@ Status prints authenticated service health and computer readiness separately. Gr
 
 ### Windows bundle operation
 
-The Windows runner starts the three executables with the configured console behavior and provisions cached Chromium under `C:\noca-browsers\chromium` when needed. It selects the browser through `BROWSER_EXECUTABLE_PATH`. Computer input and visible browser operation require the intended interactive session.
+The Windows runner starts the three executables with the configured console behavior and provisions cached Chromium under `C:\oca-browsers\chromium` when needed. It selects the browser through `BROWSER_EXECUTABLE_PATH`. Computer input and visible browser operation require the intended interactive session.
 
 A controller can also run independently from its executable with the same TLS/token environment. Use the owning process manager or the process's console for termination, and verify process identity when multiple installations exist. Listener health, session access, and native permissions are separate checks.
 
-## Optional NOCA CLI deployment
+## Optional OCA CLI deployment
 
 The CLI can register a local or SSH-accessible target, select a signed controller archive, verify it, provision TLS/token credentials, and start the bundle. Local registration bypasses SSH. Remote registration requires target SSH access independently of later controller HTTPS access. `--service-tag` pins the controller version used by provisioning.
 

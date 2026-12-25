@@ -279,7 +279,7 @@ func TestVerifyCheckUsesConfiguredModelAndPolicy(t *testing.T) {
 		if err != nil {
 			t.Errorf("read request body: %v", err)
 		}
-		if !strings.Contains(string(body), `"model":"safety-model"`) || !strings.Contains(string(body), `"config_id":"noca-input"`) {
+		if !strings.Contains(string(body), `"model":"safety-model"`) || !strings.Contains(string(body), `"config_id":"oca-input"`) {
 			t.Errorf("unexpected request body: %s", body)
 		}
 		_, _ = w.Write([]byte(`{"status":"passed","content":"Hello"}`))
