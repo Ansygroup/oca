@@ -3,6 +3,7 @@
  */
 
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 :root{--bg:#fbfbfd;--text:#1d1d1f;--muted:#6e6e73;--faint:#86868b;--line:#e8e8ed;--card:#fff;--accent:#0071e3;--green:#30d158;--orange:#b25e09}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--text:#f5f5f7;--muted:#a1a1a6;--faint:#86868b;--line:#2c2c2e;--card:#1c1c1e}}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
@@ -36,9 +37,17 @@ h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.025em;line-he
 .tl{width:12px;height:12px;border-radius:50%}.tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
 .addr{flex:1;text-align:center;background:var(--bg);border-radius:9px;padding:6px 12px;margin:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-dot{color:#248a3d;font-weight:600}
-.screen{position:relative;min-height:420px;background:#000}
+.screen{position:relative;min-height:420px;background:#000;overflow:hidden}
 #live-surface{position:absolute;inset:0}
 .screen-status{position:absolute;inset:0;display:grid;place-items:center;color:#f5f5f7;font-size:15px;background:rgba(0,0,0,.45)}
+.agent-cursor{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .25s ease}
+.agent-cursor[hidden]{display:none}
+.agent-cursor-arrow{display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.agent-cursor-label{position:absolute;left:16px;top:14px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;line-height:1;padding:4px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.agent-cursor-ring{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border:2px solid var(--accent);border-radius:50%;opacity:0}
+.agent-cursor.clicking .agent-cursor-ring{animation:cursor-click .55s ease-out}
+@keyframes cursor-click{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.agent-cursor{transition:none}.agent-cursor.clicking .agent-cursor-ring{animation:none}}
 footer{padding-top:26px}
 .pill{width:min(640px,100%);margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 24px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.10)}
 .pill .ph{flex:1;font-size:16px;color:var(--faint)}

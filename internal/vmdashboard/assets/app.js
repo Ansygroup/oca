@@ -83,7 +83,103 @@
     }
   }
 
+  // Agent cursor overlay.
+  //
+  // Honest limit: the dashboard API today (/api/vms + /ws/vm) carries no
+  // pointer-position events. The VNC stream can carry the cursor *shape*
+  // (rendered as your local cursor) and some servers draw the remote
+  // cursor into the framebuffer, but neither gives this page a labelled
+  // agent position. The agent itself records structured action points
+  // (interaction_models: capture_px/model_px/desktop_px/display_px);
+  // wiring those task events into the dashboard is a later batch.
+  //
+  // Until then this layer only consumes real point events delivered to
+  // the page, and never invents motion:
+  //   window.dispatchEvent(new CustomEvent("oca:agent-cursor", {
+  //     detail: { x, y, space: "desktop_px", width, height, action: "click" }
+  //   }))
+  //   window.OCACursor.show({ x: 0.5, y: 0.5, space: "normalized" })
+  // Spaces: "normalized" (0-1 fractions), or a *_px space with the
+  // frame width/height the point was measured in. The cursor hides
+  // itself after a few seconds without events so a stale position is
+  // never presented as live.
+  const cursorEl = document.getElementById("agent-cursor");
+  const cursorState = { timer: 0, point: null };
+
+  function normalizeCursorPoint(detail) {
+    if (!detail || typeof detail !== "object") return null;
+    const src = detail.point && typeof detail.point === "object" ? detail.point : detail;
+    const x = Number(src.x);
+    const y = Number(src.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const space = String(src.space || detail.space || "normalized");
+    let fx;
+    let fy;
+    if (space === "normalized" || space === "fraction") {
+      fx = x;
+      fy = y;
+    } else {
+      const width = Number(detail.width || detail.frameWidth || src.width);
+      const height = Number(detail.height || detail.frameHeight || src.height);
+      if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return null;
+      fx = x / width;
+      fy = y / height;
+    }
+    if (!Number.isFinite(fx) || !Number.isFinite(fy)) return null;
+    return { fx: Math.min(1, Math.max(0, fx)), fy: Math.min(1, Math.max(0, fy)) };
+  }
+
+  function placeAgentCursor() {
+    if (!cursorState.point || !cursorEl) return;
+    const screen = cursorEl.parentElement;
+    const screenRect = screen.getBoundingClientRect();
+    // noVNC letterboxes the framebuffer inside the surface when
+    // scaleViewport is on; map onto the canvas, not the whole screen.
+    const canvas = document.querySelector("#live-surface canvas");
+    const frameRect = canvas && canvas.getBoundingClientRect().width > 0 ? canvas.getBoundingClientRect() : screenRect;
+    const px = frameRect.left - screenRect.left + cursorState.point.fx * frameRect.width;
+    const py = frameRect.top - screenRect.top + cursorState.point.fy * frameRect.height;
+    cursorEl.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
+  }
+
+  function hideAgentCursor() {
+    if (cursorState.timer) globalThis.clearTimeout(cursorState.timer);
+    cursorState.timer = 0;
+    cursorState.point = null;
+    if (cursorEl) {
+      cursorEl.hidden = true;
+      cursorEl.classList.remove("clicking");
+    }
+  }
+
+  function showAgentCursor(detail) {
+    if (state.view !== "live" || !cursorEl) return false;
+    const point = normalizeCursorPoint(detail);
+    if (!point) return false;
+    cursorState.point = point;
+    cursorEl.hidden = false;
+    placeAgentCursor();
+    const action = String((detail && detail.action) || "");
+    if (action === "click" || action === "press" || action === "double_click") {
+      cursorEl.classList.remove("clicking");
+      void cursorEl.offsetWidth; // restart the ring animation
+      cursorEl.classList.add("clicking");
+    }
+    if (cursorState.timer) globalThis.clearTimeout(cursorState.timer);
+    cursorState.timer = globalThis.setTimeout(hideAgentCursor, 4000);
+    return true;
+  }
+
+  globalThis.addEventListener("oca:agent-cursor", (event) => { showAgentCursor(event.detail); });
+  globalThis.addEventListener("resize", () => { if (cursorEl && !cursorEl.hidden) placeAgentCursor(); });
+  globalThis.OCACursor = {
+    show: showAgentCursor,
+    click: (detail) => showAgentCursor({ ...(detail || {}), action: "click" }),
+    hide: hideAgentCursor,
+  };
+
   function disconnect() {
+    hideAgentCursor();
     if (state.connection && typeof state.connection.disconnect === "function") state.connection.disconnect();
     state.connection = null;
     state.liveId = null;
@@ -111,7 +207,7 @@
       connection.resizeSession = true;
       connection.addEventListener("connect", () => { status.hidden = true; });
       connection.addEventListener("disconnect", () => {
-        if (state.connection === connection) { state.connection = null; status.hidden = false; status.textContent = "Disconnected"; }
+        if (state.connection === connection) { state.connection = null; hideAgentCursor(); status.hidden = false; status.textContent = "Disconnected"; }
       });
       state.connection = connection;
       state.liveId = vm.id;

@@ -339,79 +339,54 @@ func TestServerServesDashboardStaticAssets(t *testing.T) {
 	}
 }
 
-func TestDashboardCSSMakes1x1GridFillViewport(t *testing.T) {
-	body, err := fs.ReadFile(assetFS, "app.css")
-	if err != nil {
-		t.Fatalf("ReadFile(app.css) error = %v", err)
-	}
-
-	css := string(body)
-	for _, fragment := range []string{
-		".app-shell {\n  min-height: 100vh;\n  display: grid;\n  grid-template-rows: auto minmax(0, 1fr) auto;",
-		".grid {\n  display: grid;\n  gap: 16px;\n  padding: 16px 20px 24px;\n  min-height: 0;\n  height: 100%;",
-		".grid-1x1 {\n  grid-template-columns: 1fr;\n  grid-template-rows: minmax(0, 1fr);\n  align-content: stretch;",
-		".grid-2x2 {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  grid-template-rows: repeat(2, minmax(0, 1fr));\n  align-content: stretch;",
-		".grid-3x3 {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  grid-template-rows: repeat(3, minmax(0, 1fr));\n  align-content: stretch;",
-		".grid-1x1 .tile {\n  min-height: 0;\n  height: 100%;",
-		".grid-2x2 .tile,\n.grid-3x3 .tile {\n  min-height: 0;\n  height: 100%;\n}",
-		".grid-1x1 .tile-body {\n  min-height: 0;\n}",
-		".grid-2x2 .tile-body,\n.grid-3x3 .tile-body {\n  min-height: 0;\n}",
-	} {
-		if !strings.Contains(css, fragment) {
-			t.Fatalf("app.css missing %q\n%s", fragment, css)
-		}
-	}
-}
-
-func TestDashboardAssetsIncludePlaceholderTileSupport(t *testing.T) {
-	jsBody, err := fs.ReadFile(assetFS, "app.js")
-	if err != nil {
-		t.Fatalf("ReadFile(app.js) error = %v", err)
-	}
-	js := string(jsBody)
-	for _, fragment := range []string{
-		"placeholderNames: new Map()",
-		"function randomPlaceholderName(index)",
-		"function placeholderVMs(visible)",
-		"if (state.grid === \"1x1\" || visible.length === 0 || visible.length >= size)",
-		"const key = `${state.grid}:${state.page}:${index}`;",
-		"displayName: name,",
-		"status: \"ready\"",
-		"const tiles = visible.concat(placeholderVMs(visible));",
-		"tile.className = vm.placeholder ? \"tile tile-placeholder\" : \"tile\";",
-		"meta.textContent = String(vm.status || \"\").toUpperCase();",
-		"statusNode.hidden = true;",
-	} {
-		if !strings.Contains(js, fragment) {
-			t.Fatalf("app.js missing %q\n%s", fragment, js)
-		}
-	}
-	for _, absent := range []string{
-		"const id = document.createElement(\"span\")",
-		"title.appendChild(id);",
-		"statusNode.textContent = \"Waiting for a registered VM\";",
-	} {
-		if strings.Contains(js, absent) {
-			t.Fatalf("app.js unexpectedly contains %q\n%s", absent, js)
-		}
-	}
-
+func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 	cssBody, err := fs.ReadFile(assetFS, "app.css")
 	if err != nil {
 		t.Fatalf("ReadFile(app.css) error = %v", err)
 	}
 	css := string(cssBody)
 	for _, fragment := range []string{
-		".tile-placeholder .tile-body {",
-		"background: #2d2d2d;",
-		".tile-placeholder .tile-screen {",
-		"background: #2d2d2d;",
-		".tile-meta {",
-		"color: #6de58a;",
-		"text-transform: uppercase;",
+		".hero{flex:1;",
+		".screen{position:relative;min-height:420px;background:#000;overflow:hidden}",
+		".agent-cursor{position:absolute;left:0;top:0;z-index:3;pointer-events:none;",
+		".agent-cursor.clicking .agent-cursor-ring{animation:cursor-click .55s ease-out}",
+		"@media (prefers-reduced-motion:reduce){.agent-cursor{transition:none}",
 	} {
 		if !strings.Contains(css, fragment) {
 			t.Fatalf("app.css missing %q\n%s", fragment, css)
+		}
+	}
+
+	jsBody, err := fs.ReadFile(assetFS, "app.js")
+	if err != nil {
+		t.Fatalf("ReadFile(app.js) error = %v", err)
+	}
+	js := string(jsBody)
+	for _, fragment := range []string{
+		`globalThis.addEventListener("oca:agent-cursor"`,
+		"globalThis.OCACursor = {",
+		"function normalizeCursorPoint(detail)",
+		"cursorState.timer = globalThis.setTimeout(hideAgentCursor, 4000);",
+		"connection.viewOnly = true;",
+	} {
+		if !strings.Contains(js, fragment) {
+			t.Fatalf("app.js missing %q\n%s", fragment, js)
+		}
+	}
+
+	htmlBody, err := fs.ReadFile(assetFS, "index.html")
+	if err != nil {
+		t.Fatalf("ReadFile(index.html) error = %v", err)
+	}
+	html := string(htmlBody)
+	for _, fragment := range []string{
+		`id="agent-cursor"`,
+		`class="agent-cursor-label">OCA</span>`,
+		"Show everything",
+		"Nothing here until you ask.",
+	} {
+		if !strings.Contains(html, fragment) {
+			t.Fatalf("index.html missing %q\n%s", fragment, html)
 		}
 	}
 }

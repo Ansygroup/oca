@@ -30,12 +30,17 @@
 
     <section id="view-live" class="panel wide" hidden>
       <h2 id="live-title" class="ptitle">Desktop</h2>
-      <p class="psub">Watching OCA work · view only</p>
+      <p class="psub">Watching OCA work · view only · its cursor appears when it acts</p>
       <div class="win">
         <div class="winbar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span id="live-addr" class="addr"></span><span class="live-dot">● live</span></div>
         <div class="screen">
           <div id="live-surface"></div>
           <div id="live-status" class="screen-status">Connecting…</div>
+          <div id="agent-cursor" class="agent-cursor" aria-hidden="true" hidden>
+            <span class="agent-cursor-ring"></span>
+            <svg class="agent-cursor-arrow" width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M5 3l14 7-6.2 1.8L9.5 18z" fill="#0071e3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span class="agent-cursor-label">OCA</span>
+          </div>
         </div>
       </div>
     </section>
