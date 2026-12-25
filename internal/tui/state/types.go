@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-// Package state owns the runtime snapshot model for the NOCA CLI TUI.
+// Package state owns the runtime snapshot model for the OCA CLI TUI.
 // The Runtime (see runtime.go) runs a background goroutine that
 // advances state on a tick and publishes immutable Snapshots to subscribers.
 package state

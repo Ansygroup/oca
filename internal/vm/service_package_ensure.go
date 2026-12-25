@@ -86,23 +86,23 @@ func (w *servicePackageEnsureWorkflow) resolveVersion(ctx context.Context) error
 		return validateServicePackageVersion(w.version)
 	}
 	if w.manager.AWS {
-		return fmt.Errorf("AWS S3 service package downloads require an explicit version; set noca_services_version or pass --service-tag")
+		return fmt.Errorf("AWS S3 service package downloads require an explicit version; set oca_services_version or pass --service-tag")
 	}
-	servicePackageProgress(w.progress, "Listing NOCA service releases on GitHub")
+	servicePackageProgress(w.progress, "Listing OCA service releases on GitHub")
 	version, release, err := w.github.resolveLatestVersion(ctx, w.platform)
 	if err != nil {
 		return err
 	}
 	w.version = version
 	w.release = release
-	servicePackageProgress(w.progress, "Latest NOCA services version selected: %s", w.version)
+	servicePackageProgress(w.progress, "Latest OCA services version selected: %s", w.version)
 	return nil
 }
 
 func (w *servicePackageEnsureWorkflow) initialCachedPackage(ctx context.Context) (ServicePackageRef, bool, error) {
 	ref, err := servicePackageRefFromCache(ctx, w.platform, w.version, w.fileName, w.localPath)
 	if err == nil {
-		servicePackageProgress(w.progress, "Using cached NOCA services package: %s", ref.LocalPath)
+		servicePackageProgress(w.progress, "Using cached OCA services package: %s", ref.LocalPath)
 		return ref, true, nil
 	}
 	if !errors.Is(err, os.ErrNotExist) && !isInvalidServicePackageCacheError(err) {
@@ -134,14 +134,14 @@ func (w *servicePackageEnsureWorkflow) ensureUnderLock(ctx context.Context) (Ser
 	if err := w.downloadPackage(ctx); err != nil {
 		return ServicePackageRef{}, err
 	}
-	servicePackageProgress(w.progress, "NOCA services package cached: %s", w.localPath)
+	servicePackageProgress(w.progress, "OCA services package cached: %s", w.localPath)
 	return servicePackageRefFromCache(ctx, w.platform, w.version, w.fileName, w.localPath)
 }
 
 func (w *servicePackageEnsureWorkflow) cachedPackageUnderLock(ctx context.Context) (ServicePackageRef, bool, error) {
 	ref, err := servicePackageRefFromCache(ctx, w.platform, w.version, w.fileName, w.localPath)
 	if err == nil {
-		servicePackageProgress(w.progress, "Using cached NOCA services package: %s", ref.LocalPath)
+		servicePackageProgress(w.progress, "Using cached OCA services package: %s", ref.LocalPath)
 		return ref, true, nil
 	}
 	if errors.Is(err, os.ErrNotExist) {
@@ -150,7 +150,7 @@ func (w *servicePackageEnsureWorkflow) cachedPackageUnderLock(ctx context.Contex
 	if !isInvalidServicePackageCacheError(err) {
 		return ServicePackageRef{}, false, err
 	}
-	servicePackageProgress(w.progress, "Removing invalid cached NOCA services package: %s", w.localPath)
+	servicePackageProgress(w.progress, "Removing invalid cached OCA services package: %s", w.localPath)
 	if removeErr := os.RemoveAll(w.localPath); removeErr != nil {
 		return ServicePackageRef{}, false, fmt.Errorf("remove invalid service package cache entry: %w", removeErr)
 	}
@@ -171,7 +171,7 @@ func (w *servicePackageEnsureWorkflow) downloadPackage(ctx context.Context) erro
 	if err := w.downloadPair(ctx, archivePath, manifestPath); err != nil {
 		return err
 	}
-	servicePackageProgress(w.progress, "Verifying signed NOCA services package: %s", w.fileName)
+	servicePackageProgress(w.progress, "Verifying signed OCA services package: %s", w.fileName)
 	ref := ServicePackageRef{Platform: w.platform, Version: w.version, FileName: w.fileName}
 	if err := verifySignedServicePackage(ctx, ref, archivePath, manifestPath); err != nil {
 		return fmt.Errorf("verify service package: %w", err)
@@ -203,7 +203,7 @@ func (w *servicePackageEnsureWorkflow) downloadPair(ctx context.Context, archive
 		return w.downloadDevelopmentPair(ctx, archivePath, manifestPath)
 	}
 	if w.manager.AWS {
-		servicePackageProgress(w.progress, "Downloading NOCA services package from S3: %s", w.fileName)
+		servicePackageProgress(w.progress, "Downloading OCA services package from S3: %s", w.fileName)
 		if err := w.manager.downloadS3Archive(ctx, w.fileName, archivePath); err != nil {
 			return err
 		}
@@ -228,7 +228,7 @@ func (w *servicePackageEnsureWorkflow) downloadGitHubPair(ctx context.Context, a
 	if !ok {
 		return fmt.Errorf("GitHub service release %s does not contain required signed manifest %s", w.release.TagName, w.fileName+servicePackageManifestSuffix)
 	}
-	servicePackageProgress(w.progress, "Downloading NOCA services package from GitHub: %s", w.fileName)
+	servicePackageProgress(w.progress, "Downloading OCA services package from GitHub: %s", w.fileName)
 	if err := w.github.downloadArchive(ctx, archive, archivePath, w.progress); err != nil {
 		return err
 	}

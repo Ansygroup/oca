@@ -20,7 +20,7 @@ esac
     GOOS=linux GOARCH="$arch" CGO_ENABLED=0 go test -c -o "$evidence/vm-linux.test" ./internal/vm
     GOOS=linux GOARCH="$arch" CGO_ENABLED=0 go build -o "$evidence/service-fixture" ./live_tests/credentials/fixture
 )
-work=$(multipass exec "$vm" -- mktemp -d /tmp/noca-credential-test.XXXXXXXX)
+work=$(multipass exec "$vm" -- mktemp -d /tmp/oca-credential-test.XXXXXXXX)
 tester=$(multipass exec "$vm" -- id -un)
 trap 'multipass exec "$vm" -- rm -rf -- "$work"' EXIT
 multipass transfer "$evidence/vm-linux.test" "$evidence/service-fixture" "$vm:$work/"
@@ -39,8 +39,8 @@ if python3 -c 'raise SystemExit(0)' 2>/dev/null; then
 fi
 echo 'Python execution is disabled in the test mount namespace.'
 runuser -u "$tester" -- env \
-    NOCA_CREDENTIAL_RUNTIME_LIVE=1 \
-    NOCA_CREDENTIAL_SERVICE_FIXTURE="$work/service-fixture" \
+    OCA_CREDENTIAL_RUNTIME_LIVE=1 \
+    OCA_CREDENTIAL_SERVICE_FIXTURE="$work/service-fixture" \
     "$work/vm-linux.test" \
     -test.run '^(TestLiveSecureCredentialDeployment|TestSecureLinuxVerifierFiles|TestSecureRuntimeTokenTransport|TestServiceTokenVerifiers|TestCredentialContractValidation|TestSecureReadinessUsesCanonicalRoutesOverTLS)$' \
     -test.v -test.timeout=4m

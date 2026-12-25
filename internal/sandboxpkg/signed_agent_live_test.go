@@ -22,8 +22,8 @@ import (
 // Opt-in only: needs Docker, Cosign, private registry access, and apt/pip access
 // for the derived image build. No gateway, VM, provider, or model call is made.
 func TestLiveSignedAgentSandboxBuildAndNativeProtocol(t *testing.T) {
-	if os.Getenv("NOCA_RUN_SIGNED_AGENT_SMOKE") != "1" {
-		t.Skip("set NOCA_RUN_SIGNED_AGENT_SMOKE=1 to run the Docker smoke test")
+	if os.Getenv("OCA_RUN_SIGNED_AGENT_SMOKE") != "1" {
+		t.Skip("set OCA_RUN_SIGNED_AGENT_SMOKE=1 to run the Docker smoke test")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Minute)
 	defer cancel()
@@ -36,14 +36,14 @@ func TestLiveSignedAgentSandboxBuildAndNativeProtocol(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	image := "noca-cli-signed-smoke:" + time.Now().Format("20060102150405")
+	image := "oca-cli-signed-smoke:" + time.Now().Format("20060102150405")
 	buildSignedSmokeImage(t, ctx, docker, image, ref)
-	container := "noca-cli-signed-smoke-" + time.Now().Format("20060102150405")
+	container := "oca-cli-signed-smoke-" + time.Now().Format("20060102150405")
 	t.Cleanup(func() { _ = exec.Command(docker, "rm", "--force", container).Run() })
 	smokeDocker(t, ctx, docker, "run", "--detach", "--network", "none", "--pull", "never", "--name", container, "--entrypoint", "sleep", image, "infinity")
 	assertSmokeNonRoot(t, ctx, docker, container)
-	smokeDocker(t, ctx, docker, "exec", container, "/usr/local/bin/noca-agent", "--config", "/app/config/config.toml", "config", "--check")
-	fixture := `from pathlib import Path; from noca_agent.store import Store; s=Store(Path('/app/.noca_runs'),create=True); s.create_task('smoke-task','offline inspection','parallel')`
+	smokeDocker(t, ctx, docker, "exec", container, "/usr/local/bin/oca-agent", "--config", "/app/config/config.toml", "config", "--check")
+	fixture := `from pathlib import Path; from oca_agent.store import Store; s=Store(Path('/app/.oca_runs'),create=True); s.create_task('smoke-task','offline inspection','parallel')`
 	smokeDocker(t, ctx, docker, "exec", container, "python3", "-c", fixture)
 	client := &harnesscli.Client{Runtime: smokeAgentRunner{docker: docker, container: container}, AgentRuntime: sandboxpkg.RuntimeNative}
 	assertLiveAgentProtocol(t, ctx, client)

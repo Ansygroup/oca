@@ -26,7 +26,7 @@ func signedGitHubReleaseFixture(t *testing.T, platform, version string) (githubR
 	if err != nil {
 		t.Fatal(err)
 	}
-	assetURL := "https://api.github.com/repos/NVIDIA/NOCA/releases/assets/"
+	assetURL := "https://api.github.com/repos/NVIDIA/OCA/releases/assets/"
 	return githubRelease{TagName: serviceReleaseTag(version), Assets: []githubReleaseAsset{
 		{Name: name, State: "uploaded", URL: assetURL + name, Digest: sha256Digest(archive)},
 		{Name: name + servicePackageManifestSuffix, State: "uploaded", URL: assetURL + name + servicePackageManifestSuffix, Digest: sha256Digest(manifest)},
@@ -85,10 +85,10 @@ func TestGitHubReleaseRequiresManifestAssetBeforeDownloadingArchive(t *testing.T
 }
 
 func TestGitHubServiceReleaseRequiresExactControllerPrefix(t *testing.T) {
-	for _, prefix := range []string{"other-controllers-", "other-services-", "noca-services-", "other-noca-controllers-"} {
+	for _, prefix := range []string{"other-controllers-", "other-services-", "oca-services-", "other-oca-controllers-"} {
 		release, _, _ := signedGitHubReleaseFixture(t, "windows", "1.2.3")
 		for i := range release.Assets {
-			release.Assets[i].Name = strings.Replace(release.Assets[i].Name, "noca-controllers-", prefix, 1)
+			release.Assets[i].Name = strings.Replace(release.Assets[i].Name, "oca-controllers-", prefix, 1)
 		}
 		if _, ok := githubServiceReleaseForPlatform(release, "windows"); ok {
 			t.Errorf("unexpected archive prefix %q matched the controller package lookup", prefix)

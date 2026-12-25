@@ -27,7 +27,7 @@ func TestLocalWindowsLockRoundTrip(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	// Give this test its own mutex and events, independent of installed services.
-	script := strings.ReplaceAll(windowsServiceLockScript, "NOCAService", "NOCATestService")
+	script := strings.ReplaceAll(windowsServiceLockScript, "OCAService", "OCATestService")
 	stream, err := openLocalServiceLockStream(encodedPowerShellCommand(script), "windows")
 	if err != nil {
 		t.Fatal(err)

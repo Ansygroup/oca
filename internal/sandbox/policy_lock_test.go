@@ -20,7 +20,7 @@ import (
 )
 
 func TestMain(m *testing.M) {
-	home, err := os.MkdirTemp("", "noca-sandbox-tests-*")
+	home, err := os.MkdirTemp("", "oca-sandbox-tests-*")
 	if err != nil {
 		_, _ = fmt.Fprintf(os.Stderr, "create sandbox test home: %v\n", err)
 		os.Exit(1)

@@ -84,7 +84,7 @@ func (m *Manager) prepareCreateManager() (func() time.Time, error) {
 }
 
 func newVMCreateWorkflow(m *Manager, opts CreateOptions, progress createProgressReporter, performanceNow func() time.Time) *vmCreateWorkflow {
-	requestedServicesVersion := strings.TrimSpace(opts.NOCAServicesVersion)
+	requestedServicesVersion := strings.TrimSpace(opts.OCAServicesVersion)
 	finalID := m.IDGenerator()
 	username := defaultCreateUsername
 	password := m.PasswordGenerator()
@@ -344,34 +344,34 @@ func (w *vmCreateWorkflow) refreshExistingServices(ctx context.Context) (bool, e
 	if w.manager.ServiceStatusChecker == nil {
 		return false, nil
 	}
-	w.progress(CreateProgressMilestone, CreateProgressStageDeployServices, fmt.Sprintf("checking NOCA services status on %s:%d", w.info.IPv4, defaultSSHPort))
+	w.progress(CreateProgressMilestone, CreateProgressStageDeployServices, fmt.Sprintf("checking OCA services status on %s:%d", w.info.IPv4, defaultSSHPort))
 	active, err := w.manager.ServiceStatusChecker.ServicesActive(ctx, ServiceStatusOptions{
 		Connection: w.connection,
 		Platform:   w.platform,
 	})
 	if err != nil {
-		return false, fmt.Errorf("check NOCA services status: %w", err)
+		return false, fmt.Errorf("check OCA services status: %w", err)
 	}
 	if !active && w.baseExists {
 		return w.startServicesFromStoppedBase(ctx)
 	}
 	if !active {
-		w.progress(CreateProgressDetail, CreateProgressStageDeployServices, "NOCA services are not currently running; deployment required")
+		w.progress(CreateProgressDetail, CreateProgressStageDeployServices, "OCA services are not currently running; deployment required")
 		return false, nil
 	}
-	w.progress(CreateProgressDetail, CreateProgressStageDeployServices, "NOCA services are already running; refreshing service auth token")
+	w.progress(CreateProgressDetail, CreateProgressStageDeployServices, "OCA services are already running; refreshing service auth token")
 	return true, w.refreshRunningServices(ctx)
 }
 
 func (w *vmCreateWorkflow) startServicesFromStoppedBase(ctx context.Context) (bool, error) {
-	w.progress(CreateProgressDetail, CreateProgressStageDeployServices, "NOCA services are not running on the cloned VM; starting the existing installation")
+	w.progress(CreateProgressDetail, CreateProgressStageDeployServices, "OCA services are not running on the cloned VM; starting the existing installation")
 	refresher, ok := w.manager.ServiceInstaller.(ServiceAuthRefresher)
 	if !ok {
-		return false, fmt.Errorf("service installer does not support starting cloned NOCA services")
+		return false, fmt.Errorf("service installer does not support starting cloned OCA services")
 	}
 	if err := refresher.RefreshServiceAuth(ctx, w.serviceAuthOptions(w.connection)); err != nil {
 		return false, fmt.Errorf(
-			"start NOCA services from cloned base: %w; the stopped base may use an obsolete service installation, remove %q and rerun vm create to rebuild it",
+			"start OCA services from cloned base: %w; the stopped base may use an obsolete service installation, remove %q and rerun vm create to rebuild it",
 			err,
 			defaultMultipassBaseName,
 		)
@@ -382,7 +382,7 @@ func (w *vmCreateWorkflow) startServicesFromStoppedBase(ctx context.Context) (bo
 func (w *vmCreateWorkflow) refreshRunningServices(ctx context.Context) error {
 	refresher, ok := w.manager.ServiceInstaller.(ServiceAuthRefresher)
 	if !ok {
-		return fmt.Errorf("service installer does not support refreshing NOCA service auth")
+		return fmt.Errorf("service installer does not support refreshing OCA service auth")
 	}
 	return refresher.RefreshServiceAuth(ctx, w.serviceAuthOptions(w.connection))
 }
@@ -398,15 +398,15 @@ func (w *vmCreateWorkflow) installServices(ctx context.Context) (string, error) 
 	if w.requestedServicesVersion == "" {
 		w.requestedServicesVersion = "latest"
 	}
-	w.progress(CreateProgressMilestone, CreateProgressStageDeployServices, fmt.Sprintf("resolving NOCA services package (platform=%s, version=%s)", w.platform, w.requestedServicesVersion))
+	w.progress(CreateProgressMilestone, CreateProgressStageDeployServices, fmt.Sprintf("resolving OCA services package (platform=%s, version=%s)", w.platform, w.requestedServicesVersion))
 	ref, err := ensureServicePackage(ctx, w.manager.ServicePackages, w.platform, w.requestedServicesVersion, func(message string) {
 		w.progress(CreateProgressDetail, CreateProgressStageDeployServices, message)
 	})
 	if err != nil {
 		return "", err
 	}
-	w.progress(CreateProgressDetail, CreateProgressStageDeployServices, fmt.Sprintf("NOCA services package resolved: %s", ref.FileName))
-	w.progress(CreateProgressStart, CreateProgressStageDeployServices, fmt.Sprintf("installing NOCA services package on %s:%d", w.info.IPv4, defaultSSHPort))
+	w.progress(CreateProgressDetail, CreateProgressStageDeployServices, fmt.Sprintf("OCA services package resolved: %s", ref.FileName))
+	w.progress(CreateProgressStart, CreateProgressStageDeployServices, fmt.Sprintf("installing OCA services package on %s:%d", w.info.IPv4, defaultSSHPort))
 	if err := w.manager.ServiceInstaller.Install(ctx, InstallOptions{
 		SecureCredentials: w.manager.Store.Secrets != nil,
 		Connection:        w.connection,
@@ -419,7 +419,7 @@ func (w *vmCreateWorkflow) installServices(ctx context.Context) (string, error) 
 	}); err != nil {
 		return "", err
 	}
-	w.progress(CreateProgressFinish, CreateProgressStageDeployServices, "NOCA services package deployed")
+	w.progress(CreateProgressFinish, CreateProgressStageDeployServices, "OCA services package deployed")
 	return ref.Version, nil
 }
 
@@ -468,14 +468,14 @@ func (w *vmCreateWorkflow) refreshServicesOnNewClone(ctx context.Context) error 
 	}
 	refresher, ok := w.manager.ServiceInstaller.(ServiceAuthRefresher)
 	if !ok {
-		return fmt.Errorf("service installer does not support starting cloned NOCA services")
+		return fmt.Errorf("service installer does not support starting cloned OCA services")
 	}
 	serviceTLS, err := generateServiceTLSMaterial(w.info.IPv4, w.manager.Now())
 	if err != nil {
 		return fmt.Errorf("generate service TLS certificate for cloned VM: %w", err)
 	}
 	w.serviceTLS = serviceTLS
-	w.progress(CreateProgressMilestone, CreateProgressStageDeployServices, fmt.Sprintf("starting NOCA services on cloned VM %s", w.id))
+	w.progress(CreateProgressMilestone, CreateProgressStageDeployServices, fmt.Sprintf("starting OCA services on cloned VM %s", w.id))
 	return refresher.RefreshServiceAuth(ctx, w.serviceAuthOptions(w.sshConnection()))
 }
 
@@ -517,7 +517,7 @@ func (w *vmCreateWorkflow) buildRecord(servicesVersion string) Record {
 		DesktopWebURL:       MultipassDesktopWebURL(w.id),
 		ServiceAuthToken:    w.serviceAuthToken,
 		ServicePlatform:     w.platform,
-		NOCAServicesVersion: servicesVersion,
+		OCAServicesVersion: servicesVersion,
 		ServiceTransport:    ServiceTransportHTTPS,
 		OS:                  strutil.FirstNonEmpty(w.platform, defaultCreateDisplayOS),
 		Status:              StatusReady,

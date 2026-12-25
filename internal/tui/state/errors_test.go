@@ -10,11 +10,11 @@ import (
 )
 
 func TestSummarizeLifecycleErrorPrefersCommandStderrDetail(t *testing.T) {
-	err := errors.New("noca --output json vm add --kind byovm --name doc-vm --user test-user --password <redacted> --port 22 --os ubuntu-24.04 --host 192.0.2.10 failed: exit status 1: ssh: handshake failed: unable to authenticate, attempted methods [none password], no supported methods remain")
+	err := errors.New("oca --output json vm add --kind byovm --name doc-vm --user test-user --password <redacted> --port 22 --os ubuntu-24.04 --host 192.0.2.10 failed: exit status 1: ssh: handshake failed: unable to authenticate, attempted methods [none password], no supported methods remain")
 
 	got := summarizeLifecycleError(err)
 
-	if strings.Contains(got, "noca --output json vm add") {
+	if strings.Contains(got, "oca --output json vm add") {
 		t.Fatalf("summary kept command wrapper instead of stderr detail: %q", got)
 	}
 	if !strings.Contains(got, "ssh: handshake failed") || !strings.Contains(got, "unable to authenticate") {

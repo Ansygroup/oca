@@ -150,7 +150,7 @@ func (m Model) commandPaletteEntriesForMode() []ui.PaletteCmd {
 	}
 	out = append(out,
 		ui.PaletteCmd{ID: helpOpenCommandID, Label: "Open help overlay", Hint: "?"},
-		ui.PaletteCmd{ID: "quit", Label: "Quit NOCA CLI", Hint: "q"},
+		ui.PaletteCmd{ID: "quit", Label: "Quit OCA CLI", Hint: "q"},
 	)
 	return out
 }
@@ -325,18 +325,18 @@ var commandCatalog = []commandSpec{
 	{ID: "toggle.follow", Label: "Toggle follow (Logs)", Hint: "f (Logs)", Handler: handlerToggleFollow},
 	{ID: helpOpenCommandID, Label: "Open help overlay", Hint: "?", Handler: handlerHelpOpen},
 
-	simpleCommand("cli.help", "CLI help", "noca help", state.SourceCLI, false, 16, "help"),
-	simpleCommand("cli.actions", "CLI actions list", "noca actions", state.SourceCLI, false, 32, "actions"),
-	simpleCommand("cli.status", "CLI status", "noca status", state.SourceCLI, false, 24, "status"),
-	simpleCommand("cli.version", "CLI version", "noca version", state.SourceCLI, false, 8, "version"),
-	simpleCommand("cli.login", "CLI login", "noca login", state.SourceCLI, true, 24, "login"),
-	simpleCommand("cli.logout", "CLI logout", "noca logout", state.SourceCLI, true, 24, "logout"),
-	simpleCommand("cli.upgrade", "CLI upgrade", "noca upgrade", state.SourceCLI, false, 24, "upgrade"),
+	simpleCommand("cli.help", "CLI help", "oca help", state.SourceCLI, false, 16, "help"),
+	simpleCommand("cli.actions", "CLI actions list", "oca actions", state.SourceCLI, false, 32, "actions"),
+	simpleCommand("cli.status", "CLI status", "oca status", state.SourceCLI, false, 24, "status"),
+	simpleCommand("cli.version", "CLI version", "oca version", state.SourceCLI, false, 8, "version"),
+	simpleCommand("cli.login", "CLI login", "oca login", state.SourceCLI, true, 24, "login"),
+	simpleCommand("cli.logout", "CLI logout", "oca logout", state.SourceCLI, true, 24, "logout"),
+	simpleCommand("cli.upgrade", "CLI upgrade", "oca upgrade", state.SourceCLI, false, 24, "upgrade"),
 	simpleCommand("cli.completion.bash", "Completion script: bash", "completion bash", state.SourceCLI, false, 32, "completion", "bash"),
 	simpleCommand("cli.completion.fish", "Completion script: fish", "completion fish", state.SourceCLI, false, 32, "completion", "fish"),
 	simpleCommand("cli.completion.powershell", "Completion script: powershell", "completion powershell", state.SourceCLI, false, 32, "completion", "powershell"),
 	simpleCommand("cli.completion.zsh", "Completion script: zsh", "completion zsh", state.SourceCLI, false, 32, "completion", "zsh"),
-	{ID: "cli.tui", Label: "TUI command", Hint: "noca tui", Handler: handlerTUIAlreadyRunning},
+	{ID: "cli.tui", Label: "TUI command", Hint: "oca tui", Handler: handlerTUIAlreadyRunning},
 
 	simpleCommand("cli.gateway.start", "Gateway start", "gateway start", state.SourceCLI, true, 32, "gateway", "start"),
 	simpleCommand("cli.gateway.status", "Gateway status", "gateway status", state.SourceCLI, true, 32, "gateway", "status"),
@@ -380,14 +380,14 @@ var commandCatalog = []commandSpec{
 	),
 	formCommand("cli.router.route.remove", "Router route remove", "route remove", state.SourceInference,
 		nil,
-		formFields(req("Route alias", "alias", "noca/planning")),
+		formFields(req("Route alias", "alias", "oca/planning")),
 		formTitle("Router Route Remove"),
 		selectedRouteAlias(),
 		withHandler(handlerRouterRouteRemove),
 	),
 	formCommand("cli.router.route.test", "Router route test selected", "route test", state.SourceInference,
 		argv(lit("router"), lit("route"), lit("test"), field("alias")),
-		formFields(req("Route alias", "alias", "noca/planning")),
+		formFields(req("Route alias", "alias", "oca/planning")),
 		formTitle("Router Route Test"),
 		runLabel("router route test"),
 		selectedRouteAlias(),
@@ -475,7 +475,7 @@ var commandCatalog = []commandSpec{
 		argv(lit("sandbox"), lit("model"), field("target"), lit("--set"), field("set")),
 		formFields(
 			req("Sandbox", "target", sandboxIDPlaceholder),
-			req("Alias mapping", "set", "noca/cua=nvidia/model"),
+			req("Alias mapping", "set", "oca/cua=nvidia/model"),
 		),
 		formTitle("Sandbox Model Set"),
 		runLabel("sandbox model set"),
@@ -632,7 +632,7 @@ var commandCatalog = []commandSpec{
 		selectedVMName(),
 		runWithInitial(),
 	),
-	{ID: "quit", Label: "Quit NOCA CLI", Hint: "q", Handler: handlerQuit},
+	{ID: "quit", Label: "Quit OCA CLI", Hint: "q", Handler: handlerQuit},
 }
 
 func (m Model) dispatchCatalogCommand(id string) (tea.Model, tea.Cmd) {

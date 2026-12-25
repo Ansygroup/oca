@@ -53,12 +53,12 @@ func patchOwnedNetworkPolicy(input []byte, key string, desired *yaml.Node) ([]by
 }
 
 func applyOwnedNetworkPolicy(ctx context.Context, runtime ConfigRuntime, target string, before, after []byte) error {
-	if err := applySandboxPolicy(ctx, runtime, target, after, "noca-policy-*.yaml"); err != nil {
+	if err := applySandboxPolicy(ctx, runtime, target, after, "oca-policy-*.yaml"); err != nil {
 		// A failed --wait can mean the candidate was accepted but could not
 		// activate. Restore the previous complete policy while still locked.
 		recovery, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
 		defer cancel()
-		if rollback := applySandboxPolicy(recovery, runtime, target, before, "noca-policy-rollback-*.yaml"); rollback != nil {
+		if rollback := applySandboxPolicy(recovery, runtime, target, before, "oca-policy-rollback-*.yaml"); rollback != nil {
 			return errors.Join(err, fmt.Errorf("restore previous sandbox policy: %w", rollback))
 		}
 		return err
@@ -78,7 +78,7 @@ func ReconcileRouterPolicy(ctx context.Context, runtime ConfigRuntime, target st
 		if err != nil {
 			return err
 		}
-		const key = "noca_router"
+		const key = "oca_router"
 		index, err := yamlMappingKeyIndex(policies, key)
 		if err != nil || index < 0 {
 			return fmt.Errorf("embedded router policy is missing or invalid")

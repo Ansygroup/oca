@@ -159,11 +159,11 @@ network_policies:
 
 func assertTLSVMLinkConfiguration(t *testing.T, runtime *fakeRuntime, caPath string) {
 	t.Helper()
-	if got := strings.Join(runtime.runArgs[0], " "); !strings.Contains(got, "sandbox upload sbx-1") || !strings.Contains(got, caPath) || !strings.Contains(got, "/app/config/noca-service-ca.pem --no-git-ignore") {
+	if got := strings.Join(runtime.runArgs[0], " "); !strings.Contains(got, "sandbox upload sbx-1") || !strings.Contains(got, caPath) || !strings.Contains(got, "/app/config/oca-service-ca.pem --no-git-ignore") {
 		t.Fatalf("upload args = %q", got)
 	}
 	configArgs := strings.Join(runtime.runArgs[1], " ")
-	for _, want := range []string{"[services]", "ca_file", "noca-service-ca.pem", "auth_header", "auth_token"} {
+	for _, want := range []string{"[services]", "ca_file", "oca-service-ca.pem", "auth_header", "auth_token"} {
 		if !strings.Contains(configArgs, want) {
 			t.Fatalf("config args missing %q: %s", want, configArgs)
 		}
@@ -1110,7 +1110,7 @@ func assertVMPolicyHost(t *testing.T, runtime *fakeRuntime, host string) {
 		t.Fatal("no policy applied")
 	}
 	policy := decodeSandboxPolicy(t, []byte(runtime.policySetContents[len(runtime.policySetContents)-1]))
-	block := policy.NetworkPolicies["noca_vm_services"]
+	block := policy.NetworkPolicies["oca_vm_services"]
 	if len(block.Endpoints) != 3 {
 		t.Fatalf("VM block = %+v", block)
 	}

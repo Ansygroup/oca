@@ -35,7 +35,7 @@ func TestEnsureExtractedWritesEmbeddedPackage(t *testing.T) {
 		t.Fatalf("EnsureExtracted() error = %v", err)
 	}
 
-	if pkg.Name != "noca-ubuntu-24.04" {
+	if pkg.Name != "oca-ubuntu-24.04" {
 		t.Fatalf("pkg.Name = %q", pkg.Name)
 	}
 
@@ -82,12 +82,12 @@ func TestCodexCustomImageKeepsRuntimeConfiguration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"ghcr.io/example/test-codex@sha256:abc", "mkdir -p /app/.codex-home", "chown -R sandbox:sandbox /app/.codex-home", "ENV NOCA_AGENT_STATE_DIR=/app/.noca_runs"} {
+	for _, want := range []string{"ghcr.io/example/test-codex@sha256:abc", "mkdir -p /app/.codex-home", "chown -R sandbox:sandbox /app/.codex-home", "ENV OCA_AGENT_STATE_DIR=/app/.oca_runs"} {
 		if !strings.Contains(files["Dockerfile"], want) {
 			t.Fatalf("Dockerfile missing %q", want)
 		}
 	}
-	for _, want := range []string{`approval_policy = "never"`, `wire_api = "responses"`, `model_provider = "noca_proxy"`} {
+	for _, want := range []string{`approval_policy = "never"`, `wire_api = "responses"`, `model_provider = "oca_proxy"`} {
 		if !strings.Contains(files[".codex/config.toml"], want) {
 			t.Fatalf("Codex config missing %q", want)
 		}
@@ -117,7 +117,7 @@ func testPackageRuntimeConfiguration(t *testing.T, runtime string) {
 	if strings.Contains(files["Dockerfile"], "RUN python3 /tmp/prepare_native_skills.py") != (runtime == RuntimeNative) {
 		t.Fatalf("wrong skills directory preparation for %s", runtime)
 	}
-	if strings.Contains(files["Dockerfile"], "noca_agent list --help") != (runtime == RuntimeNative) {
+	if strings.Contains(files["Dockerfile"], "oca_agent list --help") != (runtime == RuntimeNative) {
 		t.Fatalf("wrong compatibility check for %s", runtime)
 	}
 	registryInit := strings.Index(files["Dockerfile"], "printf 'servers: {}\\n'")
@@ -144,7 +144,7 @@ func TestExplicitCodexDigestRetainsProviderConfiguration(t *testing.T) {
 	if !strings.Contains(files["Dockerfile"], "RUN python3 /tmp/prepare_codex_runtime.py") || !strings.Contains(files["Dockerfile"], "--help | grep -q -- --state-dir") {
 		t.Fatal("Codex needs the OpenShell signal adapter and shared-store compatibility check")
 	}
-	if strings.Contains(files["Dockerfile"], "noca_agent list --help") {
+	if strings.Contains(files["Dockerfile"], "oca_agent list --help") {
 		t.Fatal("explicit Codex image was treated as native")
 	}
 }
@@ -194,7 +194,7 @@ func TestEmbeddedFilesIncludeRuntimeEnv(t *testing.T) {
 	if strings.Contains(runtimeEnv, "SANDBOX_NAME") {
 		t.Fatalf("runtime.env should not include sandbox-specific values: %q", runtimeEnv)
 	}
-	if strings.Contains(runtimeEnv, "NOCA_PROVIDER_API_KEY") {
+	if strings.Contains(runtimeEnv, "OCA_PROVIDER_API_KEY") {
 		t.Fatalf("runtime.env should not include Codex provider key by default: %q", runtimeEnv)
 	}
 	if !strings.Contains(runtimeEnv, `export all_proxy="$ALL_PROXY"`) {
@@ -327,7 +327,7 @@ func TestEmbeddedFilesIncludeCodexConfigWhenConfigured(t *testing.T) {
 
 	codexConfig := files[".codex/config.toml"]
 	for _, want := range []string{
-		`env_key = "NOCA_PROVIDER_API_KEY"`,
+		`env_key = "OCA_PROVIDER_API_KEY"`,
 		`sandbox_mode = "danger-full-access"`,
 		`model_context_window = 200000`,
 	} {
@@ -349,7 +349,7 @@ func TestCodexProviderKeyComesFromMainConfig(t *testing.T) {
 	}
 
 	runtimeEnv := files["runtime.env"]
-	if strings.Contains(runtimeEnv, `NOCA_PROVIDER_API_KEY`) {
+	if strings.Contains(runtimeEnv, `OCA_PROVIDER_API_KEY`) {
 		t.Fatalf("runtime.env must not override main-config credentials:\n%s", runtimeEnv)
 	}
 }
@@ -366,7 +366,7 @@ func TestEmbeddedConfigDefaultsParserThroughRouter(t *testing.T) {
 	for _, want := range []string{
 		"[parser]",
 		"enabled = false",
-		`model = "noca/parser"`,
+		`model = "oca/parser"`,
 		`base_url = "http://host.openshell.internal:8090/v1/completions"`,
 		`api_key = "dummy"`,
 	} {
@@ -798,7 +798,7 @@ func TestImageRegistry(t *testing.T) {
 		"ghcr.io/team/agent@sha256:abc":           "ghcr.io",
 		"registry.example.com:5000/agent:v1":      "registry.example.com:5000",
 		"localhost/agent:dev":                     "localhost",
-		"noca-agent:latest":                       "docker.io",
+		"oca-agent:latest":                       "docker.io",
 		"library/ubuntu:24.04":                    "docker.io",
 		"123.dkr.ecr.us-east-2.amazonaws.com/a:b": "123.dkr.ecr.us-east-2.amazonaws.com",
 	} {
@@ -873,17 +873,17 @@ func TestProtectedRuntimeKeepsWorkspaceHomeAndSkillsWritableOutsideCode(t *testi
 	if !strings.Contains(native["Dockerfile"], "WORKDIR /app/workspace") {
 		t.Fatal("native image must use a sandbox-writable OpenShell workspace")
 	}
-	if native[SandboxEnvFile] != "HOME=/sandbox\nNOCA_SKILLS_DIR=/app/skills\n" {
+	if native[SandboxEnvFile] != "HOME=/sandbox\nOCA_SKILLS_DIR=/app/skills\n" {
 		t.Fatalf("native sandbox env = %q, want protected HOME and external skills", native[SandboxEnvFile])
 	}
-	if !strings.Contains(native["runtime.env"], `export NOCA_SKILLS_DIR="/app/skills"`) {
+	if !strings.Contains(native["runtime.env"], `export OCA_SKILLS_DIR="/app/skills"`) {
 		t.Fatal("native runtime.env must point uploaded skills outside the agent package")
 	}
 	codex, err := EmbeddedFiles(PackageConfig{BaseImage: CodexSandboxBaseImage})
 	if err != nil {
 		t.Fatalf("EmbeddedFiles(codex) error = %v", err)
 	}
-	if codex[SandboxEnvFile] != "HOME=/app\n" || strings.Contains(codex["runtime.env"], "NOCA_SKILLS_DIR") {
+	if codex[SandboxEnvFile] != "HOME=/app\n" || strings.Contains(codex["runtime.env"], "OCA_SKILLS_DIR") {
 		t.Fatalf("codex keeps its /app home and no native skills setting: env=%q", codex[SandboxEnvFile])
 	}
 }

@@ -4,10 +4,10 @@
 
 set -eu
 
-base_url="${NOCA_AGENT_SKILL_BASE_URL:-https://example.invalid/oca-private}"
-version="${NOCA_AGENT_SKILL_VERSION:-latest}"
-skill_name="${NOCA_AGENT_SKILL_NAME:-noca-cli}"
-agent="${NOCA_AGENT_SKILL_AGENT:-all}"
+base_url="${OCA_AGENT_SKILL_BASE_URL:-https://example.invalid/oca-private}"
+version="${OCA_AGENT_SKILL_VERSION:-latest}"
+skill_name="${OCA_AGENT_SKILL_NAME:-oca-cli}"
+agent="${OCA_AGENT_SKILL_AGENT:-all}"
 mode="install"
 
 case "$skill_name" in

@@ -22,7 +22,7 @@ from state_backup import BACKUP_NAME, StateBackup
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 KEYS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY")
-STATE_DIR_NAME = ".noca"
+STATE_DIR_NAME = ".oca"
 GATEWAY_MANIFEST = Path("openshell/gateway/manifest.yaml")
 
 
@@ -273,7 +273,7 @@ def run_sandbox_task(runner, state, gateway, sandbox, config_path, output, vm):
         "filename": filename, "task_id": task_id, "token": token, "vm": vm}, indent=2) + "\n")
     query = (f"Use task_command to run `{write_command}`, then `{read_command}` "
              f"in the sandbox task directory. Verify the output is `{token}` and finish.")
-    print(f"[{config_path.stem}] Starting through noca task start", flush=True)
+    print(f"[{config_path.stem}] Starting through oca task start", flush=True)
     try:
         runner.cli_command("task", "start", sandbox, "--task-id", task_id, "--query", query,
                            "--approve-tools")
@@ -407,7 +407,7 @@ def main():
         env.pop(key, None)
     output = args.output.resolve()
     output.mkdir(parents=True, mode=0o700, exist_ok=True)
-    cli = args.cli.resolve() if args.cli else output / "noca"
+    cli = args.cli.resolve() if args.cli else output / "oca"
     if not args.cli:
         subprocess.run(["go", "build", "-o", str(cli), "."], cwd=REPO, check=True)
     return run_selected_providers(args, cli, env, output)

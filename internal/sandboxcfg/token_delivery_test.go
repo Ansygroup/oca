@@ -21,7 +21,7 @@ func TestDeliverServiceTokenUsesComputeIdentityAndStdin(t *testing.T) {
 		t.Skip("POSIX fake executable")
 	}
 	directory := t.TempDir()
-	script := "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$TEST_LOG\"\nif [ \"$3\" = ps ]; then printf '%s\\n' \"$TEST_CONTAINER_IDS\"; exit 0; fi\ncat > \"$TEST_LOG.stdin\"\n[ -z \"$TEST_FAILURE\" ] || { echo \"$TEST_FAILURE\" >&2; exit 1; }\necho NOCA_TOKEN_PLACED\n"
+	script := "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$TEST_LOG\"\nif [ \"$3\" = ps ]; then printf '%s\\n' \"$TEST_CONTAINER_IDS\"; exit 0; fi\ncat > \"$TEST_LOG.stdin\"\n[ -z \"$TEST_FAILURE\" ] || { echo \"$TEST_FAILURE\" >&2; exit 1; }\necho OCA_TOKEN_PLACED\n"
 	if err := os.WriteFile(filepath.Join(directory, "docker"), []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -83,7 +83,7 @@ func (r *recordingRunner) Run(_ context.Context, args ...string) (openshell.Resu
 
 func TestSetSecureNativeServicesOrdersTokenAndConfig(t *testing.T) {
 	const token = "synthetic-service-token"
-	ready := openshell.Result{Stdout: "NOCA_RUNTIME_CREDENTIAL_READY\n"}
+	ready := openshell.Result{Stdout: "OCA_RUNTIME_CREDENTIAL_READY\n"}
 	for _, tt := range []struct {
 		name          string
 		token         string

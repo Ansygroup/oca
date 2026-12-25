@@ -1,8 +1,8 @@
 version: 1
 
 network_policies:
-  noca_router:
-    name: noca-router
+  oca_router:
+    name: oca-router
     endpoints:
       - host: ROUTER_HOST
         port: ROUTER_PORT
@@ -20,8 +20,8 @@ network_policies:
       - path: /usr/local/bin/codex*
       - path: /usr/local/lib/node_modules/@openai/codex/**
       - path: /usr/bin/curl
-  allow_noca_services_downloads:
-    name: noca-services-downloads
+  allow_oca_services_downloads:
+    name: oca-services-downloads
     endpoints:
       - host: github.com
         port: 443

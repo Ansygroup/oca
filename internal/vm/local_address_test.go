@@ -37,7 +37,7 @@ func TestLocalAddressFallback(t *testing.T) {
 }
 
 func TestLocalAddressLiveDetection(t *testing.T) {
-	if os.Getenv("NOCA_TEST_LOCAL_ADDRESS") != "1" {
+	if os.Getenv("OCA_TEST_LOCAL_ADDRESS") != "1" {
 		t.Skip("opt-in host network detection")
 	}
 	address, err := detectLocalServiceAddress()

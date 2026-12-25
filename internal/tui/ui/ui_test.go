@@ -757,12 +757,12 @@ func assertAdvancedHeaderIdentity(t *testing.T, lines []string, view string) {
 		t.Fatalf("advanced header should render 4 rows (identity + workspace + tabs + rule), got %d:\n%s", len(lines), view)
 	}
 
-	for _, want := range []string{"NOCA CLI", "v 0.1.0", "gateway:", "running :8090", "router:", "ok"} {
+	for _, want := range []string{"OCA CLI", "v 0.1.0", "gateway:", "running :8090", "router:", "ok"} {
 		if !strings.Contains(lines[0], want) {
 			t.Errorf("identity row missing %q:\n%s", want, lines[0])
 		}
 	}
-	if !strings.HasPrefix(lines[0], " NOCA CLI  v 0.1.0") {
+	if !strings.HasPrefix(lines[0], " OCA CLI  v 0.1.0") {
 		t.Errorf("header brand/version should stay together on the left edge:\n%s", lines[0])
 	}
 }
@@ -832,7 +832,7 @@ func TestHeaderSimpleRendersTwoRowsWithoutTabStrip(t *testing.T) {
 	if len(lines) != 3 {
 		t.Fatalf("simple header should render 3 rows matching advanced header height, got %d:\n%s", len(lines), view)
 	}
-	if !strings.HasPrefix(lines[0], " NOCA CLI  v dev") || !strings.Contains(lines[0], "gateway:") || !strings.Contains(lines[0], "router:") {
+	if !strings.HasPrefix(lines[0], " OCA CLI  v dev") || !strings.Contains(lines[0], "gateway:") || !strings.Contains(lines[0], "router:") {
 		t.Errorf("identity row missing expected chips:\n%s", lines[0])
 	}
 	if strings.Contains(lines[1], "v dev") {
@@ -871,7 +871,7 @@ func TestHeaderWorkspaceStripIgnoresTabs(t *testing.T) {
 		t.Fatalf("advanced header should render identity + workspace + tabs + rule, got %d rows:\n%s", len(lines), view)
 	}
 
-	if !strings.HasPrefix(lines[0], " NOCA CLI  v dev") {
+	if !strings.HasPrefix(lines[0], " OCA CLI  v dev") {
 		t.Fatalf("header brand should remain left-aligned:\n%s", lines[0])
 	}
 	if !strings.Contains(lines[0], "router: ok") || !strings.Contains(lines[0], "gateway: running") {

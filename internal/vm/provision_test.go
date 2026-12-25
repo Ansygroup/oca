@@ -35,7 +35,7 @@ func TestBuildCloudInitStaysMinimalAndDoesNotProvisionDesktopPackages(t *testing
 		"lock_passwd: false",
 		"xfce4",
 		"tigervnc-standalone-server",
-		"noca-vnc.service",
+		"oca-vnc.service",
 		"vncpasswd -f",
 	} {
 		if strings.Contains(got, unwanted) {

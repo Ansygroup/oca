@@ -82,7 +82,7 @@ var renameCachedArchive = os.Rename
 var servicePackageLockAcquireTimeout = 2 * time.Second
 
 const maxHTTPErrorBodyBytes = 4096
-const DefaultServiceReleaseAPIURL = "https://api.github.com/repos/NVIDIA/NOCA/releases"
+const DefaultServiceReleaseAPIURL = "https://api.github.com/repos/NVIDIA/OCA/releases"
 const serviceReleaseTagPrefix = "services-v"
 const ServicePackageHTTPTimeout = 5 * time.Minute
 
@@ -116,7 +116,7 @@ func (m ServicePackageManager) downloadS3Archive(ctx context.Context, fileName, 
 	baseURI := strings.TrimSpace(m.S3BaseURI)
 	parsed, err := url.Parse(baseURI)
 	if err != nil || parsed.Scheme != "s3" || strings.TrimSpace(parsed.Host) == "" {
-		return fmt.Errorf("service package S3 base URI must be a valid s3:// URI; set NOCA_SERVICE_PACKAGE_S3_BASE_URI or service_package_s3_base_uri")
+		return fmt.Errorf("service package S3 base URI must be a valid s3:// URI; set OCA_SERVICE_PACKAGE_S3_BASE_URI or service_package_s3_base_uri")
 	}
 	sourceURI := strings.TrimRight(baseURI, "/") + "/" + fileName
 
@@ -286,7 +286,7 @@ func serviceArchiveFileName(platform, version string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("noca-controllers-%s-v%s.%s", platform, version, ext), nil
+	return fmt.Sprintf("oca-controllers-%s-v%s.%s", platform, version, ext), nil
 }
 
 func serviceArchiveExtension(platform string) (string, error) {

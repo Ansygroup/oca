@@ -85,7 +85,7 @@ type Record struct {
 	DesktopWebURL       string            `yaml:"desktop_web_url,omitempty"`
 	ServiceAuthToken    string            `yaml:"service_auth_token,omitempty"`
 	ServicePlatform     string            `yaml:"service_platform,omitempty"`
-	NOCAServicesVersion string            `yaml:"noca_services_version,omitempty"`
+	OCAServicesVersion string            `yaml:"oca_services_version,omitempty"`
 	ServiceTransport    ServiceTransport  `yaml:"service_transport,omitempty"`
 	WindowsPythonPath   string            `yaml:"windows_python_path,omitempty"`
 	OS                  string            `yaml:"os"`
@@ -129,7 +129,7 @@ type CreateProgressEvent struct {
 type CreateProgressFunc func(CreateProgressEvent)
 
 type CreateOptions struct {
-	NOCAServicesVersion string
+	OCAServicesVersion string
 	Progress            CreateProgressFunc
 }
 
@@ -144,7 +144,7 @@ type AddOptions struct {
 	Password            string
 	OS                  string
 	InstanceName        string
-	NOCAServicesVersion string
+	OCAServicesVersion string
 	Verbose             bool
 	Progress            AddProgressFunc
 }

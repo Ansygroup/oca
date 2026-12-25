@@ -10,8 +10,8 @@ import sys
 import tempfile
 import tomllib
 
-from noca_agent.config import ServiceSettings
-from noca_agent.credentials import read_runtime_file
+from oca_agent.config import ServiceSettings
+from oca_agent.credentials import read_runtime_file
 
 
 managed_fields = re.compile(
@@ -22,7 +22,7 @@ if "auth_token_file" not in ServiceSettings.model_fields:
     raise SystemExit("credential_delivery_unsupported")
 
 settings = json.loads(sys.argv[1])
-secret = Path("/dev/shm") / f"noca-credentials-{os.getuid()}" / "service-token"
+secret = Path("/dev/shm") / f"oca-credentials-{os.getuid()}" / "service-token"
 if settings["use_token"]:
     read_runtime_file(secret)
 
@@ -71,4 +71,4 @@ try:
     os.replace(temp_path, config)
 finally:
     Path(temp_path).unlink(missing_ok=True)
-print("NOCA_RUNTIME_CREDENTIAL_READY")
+print("OCA_RUNTIME_CREDENTIAL_READY")

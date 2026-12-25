@@ -10,14 +10,14 @@ import (
 
 func TestRepairManagedURLsPreservesDirectEndpointsAndFormatting(t *testing.T) {
 	input := `# keep comment
-models.default = { model = "noca/general", base_url = 'https://host.openshell.internal:1234/wrong' }
+models.default = { model = "oca/general", base_url = 'https://host.openshell.internal:1234/wrong' }
 [models.direct]
 base_url = "https://api.example.com/v1"
 [parser]
 base_url = "http://host.openshell.internal:1234/v1"
 [unrelated]
 base_url = "http://host.openshell.internal:4567/other"
-[model_providers.noca_proxy]
+[model_providers.oca_proxy]
 base_url = "http://host.openshell.internal:1234/v1"
 `
 	want := strings.Replace(input, "'https://host.openshell.internal:1234/wrong'", `"http://host.openshell.internal:8090/v1"`, 1)

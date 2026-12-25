@@ -143,7 +143,7 @@ func TestDevelopmentVersionContract(t *testing.T) {
 	}
 	// A release source_ref cannot authenticate a development package.
 	var payload signedServicePackagePayload
-	data := `{"artifact":{"version":"dev-1.2.3"},"build":{"system":"github-actions","project_id":"1","project_path":"NVIDIA/NOCA","source_commit":"abc","source_ref":"vdev-1.2.3","pipeline_id":"1","pipeline_url":"url","job_id":"sign","job_url":"url"}}`
+	data := `{"artifact":{"version":"dev-1.2.3"},"build":{"system":"github-actions","project_id":"1","project_path":"NVIDIA/OCA","source_commit":"abc","source_ref":"vdev-1.2.3","pipeline_id":"1","pipeline_url":"url","job_id":"sign","job_url":"url"}}`
 	if err := json.Unmarshal([]byte(data), &payload); err != nil {
 		t.Fatal(err)
 	}
@@ -177,7 +177,7 @@ func actionsTestArtifact(id int64, name string, expired bool) githubActionsArtif
 	return a
 }
 func actionsTestRun() map[string]any {
-	return map[string]any{"id": 1, "path": ".github/workflows/build-controllers-dev.yml", "event": "push", "status": "completed", "conclusion": "success", "head_sha": strings.Repeat("a", 40), "repository": map[string]string{"full_name": "NVIDIA/NOCA"}}
+	return map[string]any{"id": 1, "path": ".github/workflows/build-controllers-dev.yml", "event": "push", "status": "completed", "conclusion": "success", "head_sha": strings.Repeat("a", 40), "repository": map[string]string{"full_name": "NVIDIA/OCA"}}
 }
 
 func TestDevelopmentCreateReinstallsOnExistingBase(t *testing.T) {
@@ -225,15 +225,15 @@ func actionsSuccessTransport(t *testing.T, platform, version string, bundle []by
 		assertGitHubRequestHeader(t, req, "Authorization", "Bearer test-token")
 		assertGitHubRequestHeader(t, req, "Accept", "application/vnd.github+json")
 		switch req.URL.Path {
-		case "/repos/NVIDIA/NOCA/actions/artifacts":
+		case "/repos/NVIDIA/OCA/actions/artifacts":
 			want := "signed-controllers-" + version + "-" + platform
 			if req.URL.Query().Get("name") != want {
 				t.Fatalf("query: %s", req.URL)
 			}
 			return jsonValueResponse(t, req, 200, map[string]any{"artifacts": []githubActionsArtifact{actionsTestArtifact(1, want, false), actionsTestArtifact(2, want, false)}}), nil
-		case "/repos/NVIDIA/NOCA/actions/runs/1":
+		case "/repos/NVIDIA/OCA/actions/runs/1":
 			return jsonValueResponse(t, req, 200, actionsTestRun()), nil
-		case "/repos/NVIDIA/NOCA/actions/artifacts/2/zip":
+		case "/repos/NVIDIA/OCA/actions/artifacts/2/zip":
 			return byteResponse(req, 200, bundle), nil
 		default:
 			t.Fatalf("unexpected request: %s", req.URL)

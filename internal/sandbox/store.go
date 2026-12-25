@@ -32,7 +32,7 @@ type Record struct {
 	Mode               string                 `yaml:"mode"`
 	CreatedAt          time.Time              `yaml:"created_at"`
 	UpdatedAt          time.Time              `yaml:"updated_at"`
-	NOCAVersion        string                 `yaml:"noca_version"`
+	OCAVersion        string                 `yaml:"oca_version"`
 	OpenShellVersion   string                 `yaml:"openshell_version"`
 	SandboxPackage     string                 `yaml:"sandbox_package"`
 	SandboxPackageHash string                 `yaml:"sandbox_package_hash"`
@@ -66,7 +66,7 @@ func (r Record) ManagedGatewayWorkspace(name, endpoint string) (string, error) {
 		return "", fmt.Errorf("sandbox %q has an incomplete gateway binding", r.ID)
 	}
 	if recordedName != "" && (recordedName != strings.TrimSpace(name) || recordedEndpoint != strings.TrimSpace(endpoint)) {
-		return "", fmt.Errorf("sandbox %q gateway binding does not match the NOCA-managed gateway", r.ID)
+		return "", fmt.Errorf("sandbox %q gateway binding does not match the OCA-managed gateway", r.ID)
 	}
 	workspace := strings.TrimSpace(r.Workspace)
 	if workspace == "" {

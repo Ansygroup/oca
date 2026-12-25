@@ -85,7 +85,7 @@ func checkLocalRegistration(t *testing.T, platform string, packages ServicePacka
 	controller := &fakeServiceLifecycleController{}
 	manager := &Manager{Store: store, PlatformDetector: detector, ServicePackages: packages, ServiceInstaller: installer, ServiceController: controller}
 	var progress []string
-	record, err := manager.Add(context.Background(), AddOptions{Kind: KindLocal, DisplayName: "local", Address: "127.0.0.1", NOCAServicesVersion: "0.0.60", Progress: func(s string) { progress = append(progress, s) }})
+	record, err := manager.Add(context.Background(), AddOptions{Kind: KindLocal, DisplayName: "local", Address: "127.0.0.1", OCAServicesVersion: "0.0.60", Progress: func(s string) { progress = append(progress, s) }})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +110,7 @@ func assertLocalRecord(t *testing.T, record Record) {
 	if record.Kind != KindLocal || record.Password != "" || record.Port != 0 {
 		t.Fatal("invalid local record")
 	}
-	if record.ServiceAuthToken == "" || record.NOCAServicesVersion != "0.0.60" {
+	if record.ServiceAuthToken == "" || record.OCAServicesVersion != "0.0.60" {
 		t.Fatal("local registration lost credentials or package version")
 	}
 }

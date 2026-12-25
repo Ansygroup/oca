@@ -33,7 +33,7 @@ func (m *Manager) VerifyBaseImage(ctx context.Context, image string, env map[str
 		return "", err
 	}
 	m.progressf("  [progress] verifying agent image signature for %s\n", ref)
-	dir, err := os.MkdirTemp("", "noca-cosign-key-*")
+	dir, err := os.MkdirTemp("", "oca-cosign-key-*")
 	if err != nil {
 		return "", fmt.Errorf("prepare agent verification key: %w", err)
 	}
@@ -66,7 +66,7 @@ func cosignFailureHint(stderr []byte) string {
 	case strings.Contains(message, "unauthorized"), strings.Contains(message, "authentication required"), strings.Contains(message, "denied"), strings.Contains(message, "403 forbidden"):
 		return "registry access was denied; check Docker credentials and read permissions for the image and signature repositories"
 	case strings.Contains(message, "no signatures found"), strings.Contains(message, "manifest_unknown"), strings.Contains(message, "manifest unknown"), strings.Contains(message, "404 not found"):
-		return "the image or signature artifact was not found; check the selected digest and NOCA_AGENT_SIGNATURE_REPOSITORY"
+		return "the image or signature artifact was not found; check the selected digest and OCA_AGENT_SIGNATURE_REPOSITORY"
 	case strings.Contains(message, "no matching signatures"), strings.Contains(message, "invalid signature"), strings.Contains(message, "verification error"):
 		return "no matching valid signature was verified; use the approved image signed with the trusted key for this digest"
 	case strings.Contains(message, "x509:"), strings.Contains(message, "tls: failed to verify certificate"):
@@ -142,7 +142,7 @@ func signatureEnvironment(ref string, env map[string]string) map[string]string {
 	for key, value := range env {
 		result[key] = value
 	}
-	repository := strings.TrimSpace(os.Getenv("NOCA_AGENT_SIGNATURE_REPOSITORY"))
+	repository := strings.TrimSpace(os.Getenv("OCA_AGENT_SIGNATURE_REPOSITORY"))
 	if repository == "" {
 		repository = imageRepository(ref) + "/signatures"
 	}

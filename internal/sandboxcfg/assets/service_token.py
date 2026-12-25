@@ -34,7 +34,7 @@ def deliver(token):
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     os.umask(0o077)
     shm = os.open("/dev/shm", flags)
-    dirname = f"noca-credentials-{uid}"
+    dirname = f"oca-credentials-{uid}"
     if token:
         try:
             os.mkdir(dirname, 0o700, dir_fd=shm)
@@ -89,4 +89,4 @@ token = sys.stdin.buffer.read(limit + 1)
 if len(token) != int(sys.argv[1]) or len(token) > limit:
     raise SystemExit("credential input incomplete")
 deliver(token)
-print("NOCA_TOKEN_PLACED")
+print("OCA_TOKEN_PLACED")

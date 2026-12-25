@@ -22,12 +22,12 @@ func isMacOSServicePlatform(platform string) bool {
 // Mac services belong to the desktop user and run in that user's Aqua domain.
 // No sudo, Linux host provisioning, X11, system daemon, or bundled browser.
 func (i RemoteServiceInstaller) macOSServiceRoot(ctx context.Context, client sshClient) (string, error) {
-	output, err := i.runCommand()(ctx, client, `printf '%s' "$HOME/.noca/services"`)
+	output, err := i.runCommand()(ctx, client, `printf '%s' "$HOME/.oca/services"`)
 	if err != nil {
 		return "", fmt.Errorf("resolve macOS services directory: %w", err)
 	}
 	root := strings.TrimSpace(output)
-	if !path.IsAbs(root) || strings.ContainsAny(root, "\r\n\t") || path.Clean(root) != root || !strings.HasSuffix(root, "/.noca/services") {
+	if !path.IsAbs(root) || strings.ContainsAny(root, "\r\n\t") || path.Clean(root) != root || !strings.HasSuffix(root, "/.oca/services") {
 		return "", fmt.Errorf("invalid macOS services directory %q", root)
 	}
 	return root, nil
@@ -42,13 +42,13 @@ func macOSServiceStatusCommand() string {
 	// A developer's unrelated service on the same ports must not be adopted.
 	return shellCommandPrefix + shellQuote(`set -eu
 active=false
-if [ -s "$HOME/.noca/services/active-stage.json" ]; then
+if [ -s "$HOME/.oca/services/active-stage.json" ]; then
  active=true
  for port in 8000 8001 8002; do
   if ! /usr/sbin/lsof -nP -iTCP:"$port" -sTCP:LISTEN -t >/dev/null 2>&1; then active=false; fi
  done
 fi
-printf 'NOCA_SERVICES_ACTIVE=%s\n' "$active"
+printf 'OCA_SERVICES_ACTIVE=%s\n' "$active"
 `)
 }
 
@@ -57,14 +57,14 @@ printf 'NOCA_SERVICES_ACTIVE=%s\n' "$active"
 // for inspection rather than risking two concurrent service mutations.
 const macOSServiceLockScript = `set -eu
 umask 077
-root="$HOME/.noca/services"
+root="$HOME/.oca/services"
 mkdir -p "$root"
 lock="$root/.lifecycle-lock"
 mkdir "$lock" 2>/dev/null || { echo 'another service operation is in progress (or a stale .lifecycle-lock remains)'; exit 75; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"; rmdir "$lock"' EXIT
 trap 'exit 130' INT TERM HUP
-printf 'NOCA_LOCKED\n'
+printf 'OCA_LOCKED\n'
 while IFS= read -r encoded; do
  printf '%s' "$encoded" | base64 -D > "$work/command"
  code=0

@@ -4,19 +4,19 @@
 """Prepare the writable skill upload directory for the installed agent.
 
 Runs as root only during CLI sandbox image construction. Agents that read
-NOCA_SKILLS_DIR keep their package immutable: packaged skills are copied to
+OCA_SKILLS_DIR keep their package immutable: packaged skills are copied to
 /app/skills. Older agents without that setting get the previous adjacent link.
 """
 import importlib.util
 from pathlib import Path
 import shutil
 
-spec = importlib.util.find_spec("noca_agent")
+spec = importlib.util.find_spec("oca_agent")
 if spec is not None:
     adjacent = Path(spec.origin).parent / "skills"
     writable = Path("/app/skills")
     writable.mkdir(parents=True, exist_ok=True)
-    library = importlib.util.find_spec("noca_agent.skill_library")
+    library = importlib.util.find_spec("oca_agent.skill_library")
     configurable = library is not None and "SKILLS_DIR_ENV" in Path(library.origin).read_text()
     if adjacent.resolve() != writable and adjacent.is_dir():
         shutil.copytree(adjacent, writable, dirs_exist_ok=True)

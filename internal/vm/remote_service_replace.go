@@ -180,7 +180,7 @@ func (i RemoteServiceInstaller) stopMacOSReplacement(ctx context.Context, client
 func macOSReplacementStoppedCommand(stage string) string {
 	return "set -eu\nstage=" + shellQuote(stage) + `
 domain="gui/$(id -u)"
-label="com.noca.services.$(printf '%s' "$stage" | shasum -a 256 | cut -c1-12)"
+label="com.oca.services.$(printf '%s' "$stage" | shasum -a 256 | cut -c1-12)"
 attempt=0
 while [ "$attempt" -lt 40 ]; do
  remaining=false

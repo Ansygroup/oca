@@ -59,7 +59,7 @@ func newVMAddWorkflow(m *Manager, opts AddOptions, progress, detail addProgressR
 		opts:                     opts,
 		progress:                 progress,
 		detail:                   detail,
-		requestedServicesVersion: strings.TrimSpace(opts.NOCAServicesVersion),
+		requestedServicesVersion: strings.TrimSpace(opts.OCAServicesVersion),
 		address:                  opts.Address,
 		totalSteps:               addTotalSteps(opts.Kind),
 	}
@@ -195,22 +195,22 @@ func (w *vmAddWorkflow) refreshActiveServices(ctx context.Context, connection SS
 	if w.manager.ServiceStatusChecker == nil {
 		return false, false, nil
 	}
-	w.progress(fmt.Sprintf("[3/5] Checking NOCA services status on %s", w.targetDescription()))
+	w.progress(fmt.Sprintf("[3/5] Checking OCA services status on %s", w.targetDescription()))
 	active, err := w.manager.ServiceStatusChecker.ServicesActive(ctx, ServiceStatusOptions{
 		Connection: connection,
 		Platform:   platform,
 	})
 	if err != nil {
-		return false, true, fmt.Errorf("check NOCA services status: %w", err)
+		return false, true, fmt.Errorf("check OCA services status: %w", err)
 	}
 	if !active {
-		w.progress("[OK] NOCA services are not currently running; deployment required")
+		w.progress("[OK] OCA services are not currently running; deployment required")
 		return false, true, nil
 	}
-	w.progress("[OK] NOCA services are already running; refreshing service auth token")
+	w.progress("[OK] OCA services are already running; refreshing service auth token")
 	refresher, ok := w.manager.ServiceInstaller.(ServiceAuthRefresher)
 	if !ok {
-		return false, true, fmt.Errorf("service installer does not support refreshing NOCA service auth")
+		return false, true, fmt.Errorf("service installer does not support refreshing OCA service auth")
 	}
 	err = refresher.RefreshServiceAuth(ctx, ServiceAuthOptions{
 		SecureCredentials: w.manager.Store.Secrets != nil,
@@ -227,7 +227,7 @@ func (w *vmAddWorkflow) deployServices(ctx context.Context, connection SSHConnec
 	if w.requestedServicesVersion == "" {
 		w.requestedServicesVersion = "latest"
 	}
-	w.detail(fmt.Sprintf("Requested NOCA services version: %s", w.requestedServicesVersion))
+	w.detail(fmt.Sprintf("Requested OCA services version: %s", w.requestedServicesVersion))
 	w.reportServiceResolutionStart(platform, statusChecked)
 	ref, err := ensureServicePackage(ctx, w.manager.ServicePackages, platform, w.requestedServicesVersion, w.serviceProgress())
 	if err != nil {
@@ -246,9 +246,9 @@ func (w *vmAddWorkflow) deployServices(ctx context.Context, connection SSHConnec
 		return Record{}, err
 	}
 	if statusChecked {
-		w.progress("[OK] NOCA services package deployed")
+		w.progress("[OK] OCA services package deployed")
 	} else {
-		w.progress("[OK] NOCA services package installed")
+		w.progress("[OK] OCA services package installed")
 	}
 	record := w.serviceRecord(platform, serviceAuthToken, ref.Version)
 	return w.registerServiceRecord(record, serviceTLS)
@@ -256,28 +256,28 @@ func (w *vmAddWorkflow) deployServices(ctx context.Context, connection SSHConnec
 
 func (w *vmAddWorkflow) reportServiceResolutionStart(platform string, statusChecked bool) {
 	if statusChecked {
-		w.progress(fmt.Sprintf("[4/5] Deploying NOCA services package (platform=%s, version=%s)", platform, w.requestedServicesVersion))
-		w.progress("  - Resolving NOCA services package")
+		w.progress(fmt.Sprintf("[4/5] Deploying OCA services package (platform=%s, version=%s)", platform, w.requestedServicesVersion))
+		w.progress("  - Resolving OCA services package")
 		return
 	}
-	w.progress(fmt.Sprintf("[3/5] Resolving NOCA services package (platform=%s, version=%s)", platform, w.requestedServicesVersion))
+	w.progress(fmt.Sprintf("[3/5] Resolving OCA services package (platform=%s, version=%s)", platform, w.requestedServicesVersion))
 }
 
 func (w *vmAddWorkflow) reportResolvedServicePackage(ref ServicePackageRef, statusChecked bool) {
 	if statusChecked {
-		w.progress(fmt.Sprintf("  - NOCA services package resolved: %s", ref.FileName))
+		w.progress(fmt.Sprintf("  - OCA services package resolved: %s", ref.FileName))
 	} else {
-		w.progress(fmt.Sprintf("[OK] NOCA services package resolved: %s", ref.FileName))
+		w.progress(fmt.Sprintf("[OK] OCA services package resolved: %s", ref.FileName))
 	}
-	w.detail(fmt.Sprintf("Resolved NOCA services version: %s", ref.Version))
-	w.detail(fmt.Sprintf("NOCA services package cache path: %s", ref.LocalPath))
+	w.detail(fmt.Sprintf("Resolved OCA services version: %s", ref.Version))
+	w.detail(fmt.Sprintf("OCA services package cache path: %s", ref.LocalPath))
 }
 
 func (w *vmAddWorkflow) reportServiceInstallStart(ref ServicePackageRef, statusChecked bool) {
 	if statusChecked {
-		w.progress(fmt.Sprintf("  - Installing NOCA services package on %s", w.targetDescription()))
+		w.progress(fmt.Sprintf("  - Installing OCA services package on %s", w.targetDescription()))
 	} else {
-		w.progress(fmt.Sprintf("[4/5] Installing NOCA services package on %s", w.targetDescription()))
+		w.progress(fmt.Sprintf("[4/5] Installing OCA services package on %s", w.targetDescription()))
 	}
 	w.detail(fmt.Sprintf("Installing package %s from %s", ref.FileName, ref.LocalPath))
 }
@@ -309,7 +309,7 @@ func (w *vmAddWorkflow) serviceRecord(platform, serviceAuthToken, version string
 		Password:            w.opts.Password,
 		ServiceAuthToken:    serviceAuthToken,
 		ServicePlatform:     platform,
-		NOCAServicesVersion: version,
+		OCAServicesVersion: version,
 		ServiceTransport:    ServiceTransportHTTPS,
 		OS:                  platform,
 		Status:              StatusReady,
@@ -337,7 +337,7 @@ func (w *vmAddWorkflow) addDesktopVM(ctx context.Context) (Record, error) {
 		return Record{}, fmt.Errorf("desktop provisioner is required")
 	}
 	if w.opts.Kind == KindMultipass {
-		w.progress("[note] vm add --kind=multipass only provisions desktop access; use --kind=byovm to deploy NOCA services")
+		w.progress("[note] vm add --kind=multipass only provisions desktop access; use --kind=byovm to deploy OCA services")
 	}
 	w.progress(fmt.Sprintf("[2/%d] Provisioning desktop access on %s:%d", w.totalSteps, w.address, w.opts.Port))
 	provisioned, err := w.manager.DesktopProvisioner.Provision(ctx, AddOptions{

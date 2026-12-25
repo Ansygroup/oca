@@ -32,7 +32,7 @@ const (
 	defaultSSHValidateRetries  = 12
 	defaultSSHValidateDelay    = 5 * time.Second
 	rollbackCleanupTimeout     = 30 * time.Second
-	defaultMultipassBaseName   = "noca-vm-base"
+	defaultMultipassBaseName   = "oca-vm-base"
 )
 
 var (
@@ -148,7 +148,7 @@ func randomSecret(length int) string {
 
 	buf := make([]byte, length)
 	if _, err := rand.Read(buf); err != nil {
-		return fmt.Sprintf("noca-%d", time.Now().UnixNano())
+		return fmt.Sprintf("oca-%d", time.Now().UnixNano())
 	}
 	for i := range buf {
 		buf[i] = alphabet[int(buf[i])%len(alphabet)]
@@ -357,11 +357,11 @@ func guestPasswordSetupCommand(username, password string) string {
 }
 
 func guestSSHPasswordAuthCommand() string {
-	return "sudo install -d -m 0755 /etc/ssh/sshd_config.d && sudo rm -f /etc/ssh/sshd_config.d/99-noca-password-auth.conf && printf '%s\\n' 'PasswordAuthentication yes' 'KbdInteractiveAuthentication yes' " +
+	return "sudo install -d -m 0755 /etc/ssh/sshd_config.d && sudo rm -f /etc/ssh/sshd_config.d/99-oca-password-auth.conf && printf '%s\\n' 'PasswordAuthentication yes' 'KbdInteractiveAuthentication yes' " +
 		shellQuote("Ciphers "+managedSSHCiphers) + " " +
 		shellQuote("KexAlgorithms "+managedSSHKEX) + " " +
 		shellQuote("MACs "+managedSSHMACs) +
-		" | sudo tee /etc/ssh/sshd_config.d/00-noca-password-auth.conf >/dev/null && sudo sshd -t && sudo systemctl restart ssh"
+		" | sudo tee /etc/ssh/sshd_config.d/00-oca-password-auth.conf >/dev/null && sudo sshd -t && sudo systemctl restart ssh"
 }
 func (m *Manager) validateSSHConnectivity(ctx context.Context, progress func(CreateProgressKind, CreateProgressStage, string), host string, port int, username, password string) error {
 	var lastErr error

@@ -59,16 +59,16 @@ func TestSecureRuntimeTokenTransport(t *testing.T) {
 	}
 	token := "synthetic ' \" $() `false` \\ tab\tend"
 	i := (RemoteServiceInstaller{local: true}).withRuntimeToken(token)
-	got, err := i.RunCommand(context.Background(), nil, `printf '%s' "$NOCA_SERVICE_RUNTIME_TOKEN"`)
+	got, err := i.RunCommand(context.Background(), nil, `printf '%s' "$OCA_SERVICE_RUNTIME_TOKEN"`)
 	if err != nil || got != token {
 		t.Fatalf("token was not preserved: %q, %v", got, err)
 	}
-	if _, err := i.RunCommand(context.Background(), nil, `echo "$NOCA_SERVICE_RUNTIME_TOKEN" >&2; exit 7`); err == nil || strings.Contains(err.Error(), token) {
+	if _, err := i.RunCommand(context.Background(), nil, `echo "$OCA_SERVICE_RUNTIME_TOKEN" >&2; exit 7`); err == nil || strings.Contains(err.Error(), token) {
 		t.Fatal("failure did not suppress credential diagnostics", err)
 	}
 	for _, token := range []string{"", "injected\r\nheader", "nul\x00suffix"} {
 		i := (RemoteServiceInstaller{local: true}).withRuntimeToken(token)
-		if _, err := i.RunCommand(context.Background(), nil, `echo "$NOCA_SERVICE_RUNTIME_TOKEN"`); err == nil {
+		if _, err := i.RunCommand(context.Background(), nil, `echo "$OCA_SERVICE_RUNTIME_TOKEN"`); err == nil {
 			t.Fatal("invalid token reached shell")
 		}
 	}

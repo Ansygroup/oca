@@ -33,7 +33,7 @@ func TestReadModelOverridesExamples(t *testing.T) {
 func TestReadModelOverridesPreservesExplicitValues(t *testing.T) {
 	got, err := ReadModelOverrides(writeModelConfig(t, `
 [models.default]
-model = "noca/general"
+model = "oca/general"
 coordinate_scale = "pixels"
 flat_actions = false
 omit_tool_patterns = true
@@ -48,7 +48,7 @@ coordinate_scale = 1
 coordinate_scale = 1000000
 `))
 	want := ModelOverrides{
-		"default": {"model": "noca/general", "coordinate_scale": "pixels", "flat_actions": false,
+		"default": {"model": "oca/general", "coordinate_scale": "pixels", "flat_actions": false,
 			"omit_tool_patterns": true, "repair_json_arguments": false},
 		"planner":      {"constrained_planner_schema": false, "parallel_tool_calls": false, "force_tool_calls": true},
 		"computer_use": {"coordinate_scale": int64(1)},
@@ -64,7 +64,7 @@ func TestReadModelOverridesRejectsInvalidInputWithoutEchoingIt(t *testing.T) {
 	const valid = model + "flat_actions = true\n"
 	for name, input := range map[string]string{
 		"empty":        "",
-		"model only":   model + "model = 'noca/general'",
+		"model only":   model + "model = 'oca/general'",
 		"empty role":   valid + "[models.vision]",
 		"unknown role": valid + "[models.PRIVATE]\ncoordinate_scale = 1000",
 		"bad section":  valid + "[parser]\nenabled = true",

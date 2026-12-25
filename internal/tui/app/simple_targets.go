@@ -261,7 +261,7 @@ func (m Model) moveRosterSelection(delta int) Model {
 //
 //	▸① sbx-1 ●  ════▶  vm-1 ● idle
 //
-// The sandbox is the agent host (the noca agent runs inside it), so it is
+// The sandbox is the agent host (the oca agent runs inside it), so it is
 // the left node; the link arrow points at the VM (the target). On the focused
 // row the active roles are spelled out after the status label.
 func (m Model) renderTargetPipelineRow(num int, pair targetPair, focused bool, maxSbx, maxVM, width int) string {

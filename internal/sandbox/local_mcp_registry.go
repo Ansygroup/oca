@@ -15,7 +15,7 @@ import (
 	"ansy/oca/internal/openshell"
 )
 
-const sandboxLocalMCPRegistryPath = "/sandbox/.noca/mcp/servers.yaml"
+const sandboxLocalMCPRegistryPath = "/sandbox/.oca/mcp/servers.yaml"
 
 type localMCPRegistryRunner interface {
 	Run(context.Context, ...string) (openshell.Result, error)
@@ -86,7 +86,7 @@ func (m *Manager) syncLocalMCPUnlocked(ctx context.Context, sandboxID string) er
 }
 
 func snapshotLocalMCPRegistry(registry localmcp.Registry) (string, func(), error) {
-	tempDir, err := os.MkdirTemp("", "noca-local-mcp-registry-*")
+	tempDir, err := os.MkdirTemp("", "oca-local-mcp-registry-*")
 	if err != nil {
 		return "", nil, fmt.Errorf("create local MCP registry snapshot directory: %w", err)
 	}
@@ -106,7 +106,7 @@ func syncLocalMCPRegistry(ctx context.Context, runtime localMCPRegistryRunner, s
 		return fmt.Errorf("sync local MCP registry: sandbox runtime is required")
 	}
 
-	if _, err := runtime.Run(ctx, "sandbox", "exec", "-n", sandboxID, "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.noca/mcp"); err != nil {
+	if _, err := runtime.Run(ctx, "sandbox", "exec", "-n", sandboxID, "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.oca/mcp"); err != nil {
 		return fmt.Errorf("create sandbox local MCP registry directory: %w", err)
 	}
 	if _, err := runtime.Run(ctx, "sandbox", "upload", sandboxID, registryPath, sandboxLocalMCPRegistryPath); err != nil {

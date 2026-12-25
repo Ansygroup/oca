@@ -173,7 +173,7 @@ func verifyServicePackageSignature(envelope signedServicePackageEnvelope) error 
 	if err := decodeServiceManifestJSON(decoded, &header); err != nil {
 		return err
 	}
-	if header.Algorithm != "EdDSA" || header.KeyID != keyID || header.Type != "noca-service-package-manifest+jws" {
+	if header.Algorithm != "EdDSA" || header.KeyID != keyID || header.Type != "oca-service-package-manifest+jws" {
 		return errors.New("signed service manifest header does not match the trusted key")
 	}
 	signature, err := decodeServiceManifestBase64(envelope.Signature)

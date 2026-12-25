@@ -14,8 +14,8 @@ import (
 	"golang.org/x/crypto/ssh"
 )
 
-const testWindowsStage = `C:/Users/test/AppData/Local/Temp/noca-services/0.0.66-dev-v42`
-const testLinuxStage = `/opt/noca/services/0.0.66-dev-v42`
+const testWindowsStage = `C:/Users/test/AppData/Local/Temp/oca-services/0.0.66-dev-v42`
+const testLinuxStage = `/opt/oca/services/0.0.66-dev-v42`
 
 func TestObserveWindowsServicesReportsOwnedAuthenticatedHealth(t *testing.T) {
 	commands := []string{}
@@ -35,7 +35,7 @@ func TestObserveWindowsServicesReportsOwnedAuthenticatedHealth(t *testing.T) {
 		t.Fatalf("services = %#v", status.Services)
 	}
 
-	script := decodedPowerShellScriptContaining(t, commands, "Test-NOCAHealth")
+	script := decodedPowerShellScriptContaining(t, commands, "Test-OCAHealth")
 	for _, want := range []string{
 		"computer-interaction-service.exe", "browser-use-service.exe", "terminal-use-service.exe",
 		"/health/live", "/health/ready", "Authorization: Bearer ", "--cacert", "ExecutablePath",
@@ -44,7 +44,7 @@ func TestObserveWindowsServicesReportsOwnedAuthenticatedHealth(t *testing.T) {
 			t.Fatalf("observation script missing %q:\n%s", want, script)
 		}
 	}
-	for _, forbidden := range []string{"Add-NOCAServiceAuthToken", "AppendAllText", "WriteAllText"} {
+	for _, forbidden := range []string{"Add-OCAServiceAuthToken", "AppendAllText", "WriteAllText"} {
 		if strings.Contains(script, forbidden) {
 			t.Fatalf("observation script mutates credentials with %q:\n%s", forbidden, script)
 		}
@@ -86,7 +86,7 @@ func TestStartServicesLaunchesStoppedBundleWithoutChangingToken(t *testing.T) {
 		t.Fatalf("state = %q", status.State)
 	}
 	launch := decodedPowerShellScriptContaining(t, commands, "Start-ScheduledTask")
-	if !strings.Contains(launch, "NOCAServices-0-0-66-dev-v42") || !strings.Contains(launch, "noca-launch.ps1") || !strings.Contains(launch, "AddMinutes(1)") || !strings.Contains(launch, "-Trigger $trigger") {
+	if !strings.Contains(launch, "OCAServices-0-0-66-dev-v42") || !strings.Contains(launch, "oca-launch.ps1") || !strings.Contains(launch, "AddMinutes(1)") || !strings.Contains(launch, "-Trigger $trigger") {
 		t.Fatalf("launch script = %q", launch)
 	}
 	cleanup := decodedPowerShellScriptContaining(t, commands, "scheduled task retry cleared")
@@ -96,7 +96,7 @@ func TestStartServicesLaunchesStoppedBundleWithoutChangingToken(t *testing.T) {
 		}
 	}
 	joined := strings.Join(commands, "\n")
-	for _, forbidden := range []string{"Add-NOCAServiceAuthToken", "AppendAllText", "WriteAllText"} {
+	for _, forbidden := range []string{"Add-OCAServiceAuthToken", "AppendAllText", "WriteAllText"} {
 		if strings.Contains(joined, forbidden) {
 			t.Fatalf("start commands mutate credentials with %q", forbidden)
 		}
@@ -108,7 +108,7 @@ func TestStartServicesReconcilesOwnedPartialBundleBeforeLaunch(t *testing.T) {
 	installer := lifecycleTestInstaller(t, &commands,
 		activeStageJSON(),
 		lifecycleStatusJSON(ServiceStatePartial),
-		"NOCA_SERVICES_STOPPED=true",
+		"OCA_SERVICES_STOPPED=true",
 		"scheduled task started",
 		"",
 		"scheduled task retry cleared",
@@ -122,7 +122,7 @@ func TestStartServicesReconcilesOwnedPartialBundleBeforeLaunch(t *testing.T) {
 	if status.State != ServiceStateRunning {
 		t.Fatalf("state = %q", status.State)
 	}
-	stopIndex := encodedScriptIndex(t, commands, "NOCA_SERVICES_STOPPED=true")
+	stopIndex := encodedScriptIndex(t, commands, "OCA_SERVICES_STOPPED=true")
 	startIndex := encodedScriptIndex(t, commands, "Start-ScheduledTask")
 	if stopIndex < 0 || startIndex <= stopIndex {
 		t.Fatalf("commands did not stop before start: %#v", commands)
@@ -138,7 +138,7 @@ func TestStartServicesReturnsObservedStateWhenVerificationFails(t *testing.T) {
 		},
 		RunCommand: func(_ context.Context, _ sshClient, command string) (string, error) {
 			commands = append(commands, command)
-			if script, ok := decodedPowerShellCommand(t, command); ok && (strings.Contains(script, "missing launch asset") || strings.Contains(script, "Convert-NOCACompressedBase64ToString")) {
+			if script, ok := decodedPowerShellCommand(t, command); ok && (strings.Contains(script, "missing launch asset") || strings.Contains(script, "Convert-OCACompressedBase64ToString")) {
 				return "", nil
 			}
 			call++
@@ -188,7 +188,7 @@ func TestStopServicesKillsOnlyActiveStageProcessesAndIsVerifiable(t *testing.T) 
 	installer := lifecycleTestInstaller(t, &commands,
 		activeStageJSON(),
 		lifecycleStatusJSON(ServiceStateRunning),
-		"NOCA_SERVICES_STOPPED=true",
+		"OCA_SERVICES_STOPPED=true",
 		lifecycleStatusJSON(ServiceStateStopped),
 	)
 
@@ -199,7 +199,7 @@ func TestStopServicesKillsOnlyActiveStageProcessesAndIsVerifiable(t *testing.T) 
 	if status.State != ServiceStateStopped {
 		t.Fatalf("state = %q", status.State)
 	}
-	script := decodedPowerShellScriptContaining(t, commands, "NOCA_SERVICES_STOPPED=true")
+	script := decodedPowerShellScriptContaining(t, commands, "OCA_SERVICES_STOPPED=true")
 	for _, want := range []string{
 		"ExecutablePath", "expectedPaths.ContainsKey", "refusing to stop foreign listener",
 		"Stop-ScheduledTask", "Disable-ScheduledTask", "Unregister-ScheduledTask", "Stop-Process", "-Force", testWindowsStage,
@@ -218,7 +218,7 @@ func TestStopServicesIsIdempotentWhenAlreadyStopped(t *testing.T) {
 	installer := lifecycleTestInstaller(t, &commands,
 		activeStageJSON(),
 		lifecycleStatusJSON(ServiceStateStopped),
-		"NOCA_SERVICES_STOPPED=true",
+		"OCA_SERVICES_STOPPED=true",
 		lifecycleStatusJSON(ServiceStateStopped),
 	)
 
@@ -290,7 +290,7 @@ func TestStartLinuxServicesLaunchesStoppedBundleWithoutChangingCredentials(t *te
 	installer := lifecycleTestInstaller(t, &commands,
 		linuxActiveStageJSON(),
 		linuxLifecycleStatus(ServiceStateStopped),
-		"NOCA_SERVICES_LAUNCH_STARTED=true",
+		"OCA_SERVICES_LAUNCH_STARTED=true",
 		"",
 		linuxLifecycleStatus(ServiceStateRunning),
 	)
@@ -303,7 +303,7 @@ func TestStartLinuxServicesLaunchesStoppedBundleWithoutChangingCredentials(t *te
 		t.Fatalf("status = %#v", status)
 	}
 	joined := strings.Join(commands, "\n")
-	for _, want := range []string{"NOCA_SERVICE_START_MODE=background", "run_executables.sh", "noca-services-lifecycle.log", "/health/ready"} {
+	for _, want := range []string{"OCA_SERVICE_START_MODE=background", "run_executables.sh", "oca-services-lifecycle.log", "/health/ready"} {
 		if !strings.Contains(joined, want) {
 			t.Fatalf("Linux start commands missing %q:\n%s", want, joined)
 		}
@@ -320,8 +320,8 @@ func TestStartLinuxServicesReconcilesPartialBundleBeforeLaunch(t *testing.T) {
 	installer := lifecycleTestInstaller(t, &commands,
 		linuxActiveStageJSON(),
 		linuxLifecycleStatus(ServiceStatePartial),
-		"NOCA_SERVICES_STOPPED=true",
-		"NOCA_SERVICES_LAUNCH_STARTED=true",
+		"OCA_SERVICES_STOPPED=true",
+		"OCA_SERVICES_LAUNCH_STARTED=true",
 		"",
 		linuxLifecycleStatus(ServiceStateRunning),
 	)
@@ -331,10 +331,10 @@ func TestStartLinuxServicesReconcilesPartialBundleBeforeLaunch(t *testing.T) {
 	}
 	stopIndex, startIndex := -1, -1
 	for index, command := range commands {
-		if strings.Contains(command, "NOCA_SERVICES_STOPPED=true") {
+		if strings.Contains(command, "OCA_SERVICES_STOPPED=true") {
 			stopIndex = index
 		}
-		if strings.Contains(command, "NOCA_SERVICES_LAUNCH_STARTED=true") {
+		if strings.Contains(command, "OCA_SERVICES_LAUNCH_STARTED=true") {
 			startIndex = index
 		}
 	}
@@ -348,7 +348,7 @@ func TestStopLinuxServicesValidatesOwnershipAndKillsOnlyActiveStageBinaries(t *t
 	installer := lifecycleTestInstaller(t, &commands,
 		linuxActiveStageJSON(),
 		linuxLifecycleStatus(ServiceStateRunning),
-		"NOCA_SERVICES_STOPPED=true",
+		"OCA_SERVICES_STOPPED=true",
 		linuxLifecycleStatus(ServiceStateStopped),
 	)
 	status, err := installer.StopServices(context.Background(), linuxLifecycleOptions(linuxARM64ServicePlatform))
@@ -367,7 +367,7 @@ func TestStopLinuxServicesValidatesOwnershipAndKillsOnlyActiveStageBinaries(t *t
 }
 
 func TestParseLinuxServiceObservationRejectsMalformedValues(t *testing.T) {
-	_, err := parseLinuxServiceObservation("NOCA_STATE\trunning\t\nNOCA_SERVICE\tcomputer\tnot-a-port\t0\t\tfalse\tfalse\tfalse\tfalse\t")
+	_, err := parseLinuxServiceObservation("OCA_STATE\trunning\t\nOCA_SERVICE\tcomputer\tnot-a-port\t0\t\tfalse\tfalse\tfalse\tfalse\t")
 	if err == nil || !strings.Contains(err.Error(), "invalid service values") {
 		t.Fatalf("parseLinuxServiceObservation() error = %v", err)
 	}
@@ -440,7 +440,7 @@ func lifecycleTestInstaller(t *testing.T, commands *[]string, outputs ...string)
 			if strings.Contains(command, "missing launch asset") {
 				return "", nil
 			}
-			if script, ok := decodedPowerShellCommand(t, command); ok && (strings.Contains(script, "missing launch asset") || strings.Contains(script, "Convert-NOCACompressedBase64ToString")) {
+			if script, ok := decodedPowerShellCommand(t, command); ok && (strings.Contains(script, "missing launch asset") || strings.Contains(script, "Convert-OCACompressedBase64ToString")) {
 				return "", nil
 			}
 			if call >= len(outputs) {
@@ -487,7 +487,7 @@ func linuxLifecycleStatus(state ServiceLifecycleState) string {
 	if state == ServiceStateConflict {
 		diagnostic = "one or more required ports are owned by another executable"
 	}
-	lines := []string{fmt.Sprintf("NOCA_STATE\t%s\t%s", state, diagnostic)}
+	lines := []string{fmt.Sprintf("OCA_STATE\t%s\t%s", state, diagnostic)}
 	for index, service := range []struct {
 		name       string
 		port       int
@@ -499,7 +499,7 @@ func linuxLifecycleStatus(state ServiceLifecycleState) string {
 			pid = 201 + index
 			path = testLinuxStage + "/" + service.executable
 		}
-		lines = append(lines, fmt.Sprintf("NOCA_SERVICE\t%s\t%d\t%d\t%s\t%t\t%t\t%t\t%t\t", service.name, service.port, pid, path, listening, owned, live, ready))
+		lines = append(lines, fmt.Sprintf("OCA_SERVICE\t%s\t%d\t%d\t%s\t%t\t%t\t%t\t%t\t", service.name, service.port, pid, path, listening, owned, live, ready))
 	}
 	return strings.Join(lines, "\n")
 }

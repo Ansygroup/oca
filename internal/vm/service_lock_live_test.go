@@ -23,15 +23,15 @@ import (
 var liveTestHome, _ = os.UserHomeDir()
 
 // Explicit opt-in: these tests stop and restart the requested real VM.
-// NOCA_LIFECYCLE_TEST_VM=<registry name> go test ./internal/vm -run TestLiveServiceLifecycle -v
+// OCA_LIFECYCLE_TEST_VM=<registry name> go test ./internal/vm -run TestLiveServiceLifecycle -v
 func TestLiveServiceLifecycle(t *testing.T) {
-	id := os.Getenv("NOCA_LIFECYCLE_TEST_VM")
+	id := os.Getenv("OCA_LIFECYCLE_TEST_VM")
 	if id == "" {
-		t.Skip("set NOCA_LIFECYCLE_TEST_VM to authorize a live lifecycle test")
+		t.Skip("set OCA_LIFECYCLE_TEST_VM to authorize a live lifecycle test")
 	}
 	t.Setenv("HOME", liveTestHome)
 	home := liveTestHome
-	store := NewStore(filepath.Join(home, ".noca", "vms.yaml"))
+	store := NewStore(filepath.Join(home, ".oca", "vms.yaml"))
 	v, e := store.Get(id)
 	if e != nil {
 		t.Fatal(e)
@@ -56,7 +56,7 @@ func TestLiveServiceLifecycle(t *testing.T) {
 	liveCheckLockContention(t, ctx, i, c, opts)
 	liveCheckOwnerCancellation(t, ctx, i, c, opts)
 	liveCheckCommandCancellation(t, ctx, i, c, opts)
-	if os.Getenv("NOCA_LIFECYCLE_LOCK_ONLY") == "1" {
+	if os.Getenv("OCA_LIFECYCLE_LOCK_ONLY") == "1" {
 		return
 	}
 	// Always attempt recovery if a later assertion fails after stop.
@@ -203,7 +203,7 @@ func TestLiveWindowsRetry(t *testing.T) {
 	if e != nil || strings.TrimSpace(out) != "0" {
 		t.Fatalf("retry not cleared: %q %v", out, e)
 	}
-	wrapper := fmt.Sprintf(`powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File %s -LockOwner 00000000000000000000000000000000`, powershellDoubleQuote(before.ActiveStage+"/noca-launch.ps1"))
+	wrapper := fmt.Sprintf(`powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File %s -LockOwner 00000000000000000000000000000000`, powershellDoubleQuote(before.ActiveStage+"/oca-launch.ps1"))
 	// A retry must neither bypass another owner nor relaunch an already-live VM.
 	_, release, e = i.lockServices(ctx, c, opts.Platform)
 	if e != nil {
@@ -391,7 +391,7 @@ func liveCheckHealthyRetry(t *testing.T, ctx context.Context, i RemoteServiceIns
 		if e != nil {
 			t.Fatal(e)
 		}
-		out, e = i.runCommand()(ctx, c, fmt.Sprintf(`powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File %s -LockOwner 00000000000000000000000000000000`, powershellDoubleQuote(stage+"/noca-launch.ps1")))
+		out, e = i.runCommand()(ctx, c, fmt.Sprintf(`powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File %s -LockOwner 00000000000000000000000000000000`, powershellDoubleQuote(stage+"/oca-launch.ps1")))
 		if e != nil {
 			t.Fatalf("healthy retry: %s %v", out, e)
 		}
@@ -443,12 +443,12 @@ func assertLiveServicePIDs(t *testing.T, before, after ServiceLifecycleStatus) {
 
 func liveTestRecord(t *testing.T) Record {
 	t.Helper()
-	id := os.Getenv("NOCA_LIFECYCLE_TEST_VM")
+	id := os.Getenv("OCA_LIFECYCLE_TEST_VM")
 	if id == "" {
 		t.Skip("live VM opt in")
 	}
 	t.Setenv("HOME", liveTestHome)
-	v, err := NewStore(filepath.Join(liveTestHome, ".noca", "vms.yaml")).Get(id)
+	v, err := NewStore(filepath.Join(liveTestHome, ".oca", "vms.yaml")).Get(id)
 	if err != nil {
 		t.Fatal(err)
 	}

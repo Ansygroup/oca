@@ -14,7 +14,7 @@ import (
 	"ansy/oca/internal/tui/ui"
 )
 
-// simpleNode describes one entry in the static noca command tree used by
+// simpleNode describes one entry in the static oca command tree used by
 // simple mode's drill-down navigator. A node is either a group (Children
 // non-empty, CommandID empty) or a leaf (CommandID non-empty, Children nil).
 type simpleNode struct {
@@ -421,7 +421,7 @@ func (m *Model) handleSimpleLogScrollKey(msg tea.KeyMsg) bool {
 	return false
 }
 
-// simpleCommandTree returns the static noca command tree used by simple
+// simpleCommandTree returns the static oca command tree used by simple
 // mode. Leaves whose CommandID is not present in the catalog are dropped so
 // the navigator never shows unmapped rows.
 func simpleCommandTree() []simpleNode {

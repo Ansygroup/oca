@@ -1,4 +1,4 @@
-# Shared native NOCA agent settings; the CLI resolves backend profiles from routes.
+# Shared native OCA agent settings; the CLI resolves backend profiles from routes.
 [models.default]
 model = "live-test/file-writer"
 base_url = "http://host.openshell.internal:8090/v1"

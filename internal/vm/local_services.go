@@ -148,7 +148,7 @@ func writeLocalServiceFile(destination string, content io.Reader, mode os.FileMo
 	if err := os.MkdirAll(filepath.Dir(destination), 0o700); err != nil {
 		return err
 	}
-	file, err := os.CreateTemp(filepath.Dir(destination), ".noca-upload-*")
+	file, err := os.CreateTemp(filepath.Dir(destination), ".oca-upload-*")
 	if err != nil {
 		return err
 	}
@@ -217,8 +217,8 @@ func openLocalServiceLockStream(command, platform string) (*serviceLockStream, e
 
 func localLinuxHostSetupCommand(stage string) string {
 	return shellCommandPrefix + shellQuote("set -eu\ncd "+shellQuote(stage)+`
-if [ "$(id -u)" -eq 0 ]; then exec ./noca-host-setup.sh; fi
+if [ "$(id -u)" -eq 0 ]; then exec ./oca-host-setup.sh; fi
 sudo -n true || { echo 'Linux host setup needs sudo. Run sudo -v in this terminal, then retry vm add local; keep service execution under the desktop user.' >&2; exit 1; }
-exec sudo -n -E ./noca-host-setup.sh
+exec sudo -n -E ./oca-host-setup.sh
 `)
 }

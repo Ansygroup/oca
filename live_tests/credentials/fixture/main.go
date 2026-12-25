@@ -25,7 +25,7 @@ func main() {
 		candidate := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
 		digest := sha256.Sum256([]byte(candidate))
 		expected := "sha256:" + hex.EncodeToString(digest[:])
-		raw, err := os.ReadFile(os.Getenv("NOCA_SERVICE_AUTH_TOKEN_FILE"))
+		raw, err := os.ReadFile(os.Getenv("OCA_SERVICE_AUTH_TOKEN_FILE"))
 		if err != nil {
 			http.Error(w, "unavailable", http.StatusServiceUnavailable)
 			return
@@ -43,7 +43,7 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = fmt.Fprintln(w, `{"status":"ready","fixture":"credential-runtime"}`)
 	})
-	if http.ListenAndServeTLS(fmt.Sprintf("127.0.0.1:%d", port), os.Getenv("NOCA_SERVICE_TLS_CERT_FILE"), os.Getenv("NOCA_SERVICE_TLS_KEY_FILE"), server) != nil {
+	if http.ListenAndServeTLS(fmt.Sprintf("127.0.0.1:%d", port), os.Getenv("OCA_SERVICE_TLS_CERT_FILE"), os.Getenv("OCA_SERVICE_TLS_KEY_FILE"), server) != nil {
 		os.Exit(1)
 	}
 }

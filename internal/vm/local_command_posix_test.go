@@ -19,10 +19,10 @@ import (
 func TestLocalLockCancellationStopsChildrenAndReleasesLock(t *testing.T) {
 	root := t.TempDir()
 	script, platform := linuxServiceLockScript, "linux-x86_64"
-	script = strings.ReplaceAll(script, "lock=/tmp/noca-service-lifecycle.lock", "lock="+shellQuote(filepath.Join(root, "lock")))
+	script = strings.ReplaceAll(script, "lock=/tmp/oca-service-lifecycle.lock", "lock="+shellQuote(filepath.Join(root, "lock")))
 	if runtime.GOOS == "darwin" {
 		platform = macOSARM64ServicePlatform
-		script = strings.ReplaceAll(macOSServiceLockScript, `root="$HOME/.noca/services"`, "root="+shellQuote(root))
+		script = strings.ReplaceAll(macOSServiceLockScript, `root="$HOME/.oca/services"`, "root="+shellQuote(root))
 	}
 	command := shellCommandPrefix + shellQuote(script)
 	stream, err := openLocalServiceLockStream(command, platform)

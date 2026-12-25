@@ -640,7 +640,7 @@ func routeAddFields() []ui.Field {
 
 func routeUpdateFields() []ui.Field {
 	return []ui.Field{
-		{Label: "Current alias", Key: "old_alias", Placeholder: "noca/planning", Required: true},
+		{Label: "Current alias", Key: "old_alias", Placeholder: "oca/planning", Required: true},
 		routeAliasField(),
 		{Label: "Provider", Key: "provider", Placeholder: providerNamePlaceholder, Required: true},
 		routeModelField(),
@@ -649,7 +649,7 @@ func routeUpdateFields() []ui.Field {
 }
 
 func routeAliasField() ui.Field {
-	return ui.Field{Label: "Alias", Key: "alias", Placeholder: "noca/...", Required: true}
+	return ui.Field{Label: "Alias", Key: "alias", Placeholder: "oca/...", Required: true}
 }
 
 func routeModelField() ui.Field {
@@ -671,7 +671,7 @@ func (m inferenceScreen) editRouteForm(r state.Route) ui.Form {
 		capability = "chat"
 	}
 	return ui.NewForm("Edit Route", []ui.Field{
-		{Label: "Alias", Key: "alias", Placeholder: "noca/…", Required: true, Initial: r.Alias},
+		{Label: "Alias", Key: "alias", Placeholder: "oca/…", Required: true, Initial: r.Alias},
 		{Label: "Provider", Key: "provider", Placeholder: strings.Join(providers, "|"), Required: true, Initial: string(r.ProviderID), Options: providers},
 		{Label: "Model (provider-side)", Key: "model", Placeholder: "cua-vl-72b", Required: true, Initial: r.Model},
 		{Label: "Capability", Key: "capability", Required: true, Initial: capability, Options: []string{"chat", "parser"}},

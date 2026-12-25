@@ -39,7 +39,7 @@ func TestLifecycleMutationRequiresLockBeforeReadingStage(t *testing.T) {
 
 func TestRestartHoldsOneLockThroughVerification(t *testing.T) {
 	commands := []string{}
-	i := lifecycleTestInstaller(t, &commands, linuxActiveStageJSON(), linuxLifecycleStatus(ServiceStateRunning), "NOCA_SERVICES_STOPPED=true", linuxLifecycleStatus(ServiceStateStopped), linuxLifecycleStatus(ServiceStateStopped), "launched", "", linuxLifecycleStatus(ServiceStateRunning))
+	i := lifecycleTestInstaller(t, &commands, linuxActiveStageJSON(), linuxLifecycleStatus(ServiceStateRunning), "OCA_SERVICES_STOPPED=true", linuxLifecycleStatus(ServiceStateStopped), linuxLifecycleStatus(ServiceStateStopped), "launched", "", linuxLifecycleStatus(ServiceStateRunning))
 	acquired, released := 0, 0
 	i.LockServices = func(_ context.Context, _ sshClient, _ string, locked RemoteServiceInstaller) (RemoteServiceInstaller, func(), error) {
 		acquired++
@@ -133,7 +133,7 @@ func TestRestartDoesNotLaunchAfterStopConflict(t *testing.T) {
 		t.Fatalf("state=%s err=%v", status.State, err)
 	}
 	for _, command := range commands {
-		if strings.Contains(command, "NOCA_SERVICES_LAUNCH_STARTED") {
+		if strings.Contains(command, "OCA_SERVICES_LAUNCH_STARTED") {
 			t.Fatal("launched after stop failure")
 		}
 	}

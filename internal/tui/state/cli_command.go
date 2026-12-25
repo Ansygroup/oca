@@ -48,7 +48,7 @@ func (r subprocessCommandRunner) RunStreaming(ctx context.Context, progress Prog
 
 func (r subprocessCommandRunner) run(ctx context.Context, progress ProgressFunc, streamStdout bool, stdin string, args ...string) ([]byte, error) {
 	if strings.TrimSpace(r.Binary) == "" {
-		return nil, fmt.Errorf("noca binary path is empty")
+		return nil, fmt.Errorf("oca binary path is empty")
 	}
 	fullArgs := append(append([]string{}, r.BaseArgs...), args...)
 	cmd := exec.CommandContext(ctx, r.Binary, fullArgs...)
@@ -122,9 +122,9 @@ func commandWaitError(fullArgs []string, waitErr error, stderr, stdout string) e
 		detail = strings.TrimSpace(stdout)
 	}
 	if detail != "" {
-		return fmt.Errorf("noca %s failed: %w: %s", strings.Join(fullArgs, " "), waitErr, detail)
+		return fmt.Errorf("oca %s failed: %w: %s", strings.Join(fullArgs, " "), waitErr, detail)
 	}
-	return fmt.Errorf("noca %s failed: %w", strings.Join(fullArgs, " "), waitErr)
+	return fmt.Errorf("oca %s failed: %w", strings.Join(fullArgs, " "), waitErr)
 }
 
 func (b *CLIBackend) runCLIJSON(ctx context.Context, progress ProgressFunc, out any, args ...string) error {
@@ -169,7 +169,7 @@ func (b *CLIBackend) runCLIJSONWithGlobalOutput(ctx context.Context, progress Pr
 		return err
 	}
 	if err := json.Unmarshal(data, out); err != nil {
-		return fmt.Errorf("decode noca %s JSON: %w: %s", strings.Join(args, " "), err, strings.TrimSpace(string(data)))
+		return fmt.Errorf("decode oca %s JSON: %w: %s", strings.Join(args, " "), err, strings.TrimSpace(string(data)))
 	}
 	return nil
 }

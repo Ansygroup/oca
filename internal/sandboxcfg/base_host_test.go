@@ -29,7 +29,7 @@ func TestServicesRewriteConfiguresCA(t *testing.T) {
 		t.Fatalf("stdout = %q", stdout)
 	}
 	for _, want := range []string{
-		`ca_file = "/app/config/noca-service-ca.pem"`,
+		`ca_file = "/app/config/oca-service-ca.pem"`,
 	} {
 		if !strings.Contains(output, want) {
 			t.Fatalf("rewritten config missing %q:\n%s", want, output)
@@ -168,7 +168,7 @@ func TestParserEnabledRewriteUpdatesExistingEnabledAndPreservesFields(t *testing
 	input := strings.Join([]string{
 		"[parser]",
 		"enabled = false",
-		"model = \"noca/parser\"",
+		"model = \"oca/parser\"",
 		"base_url = \"https://parser.example.invalid/v1\"",
 		"api_key = \"not-needed\"",
 		"timeout = 30",
@@ -185,7 +185,7 @@ func TestParserEnabledRewriteUpdatesExistingEnabledAndPreservesFields(t *testing
 	}
 	for _, want := range []string{
 		"enabled = true",
-		"model = \"noca/parser\"",
+		"model = \"oca/parser\"",
 		"base_url = \"https://parser.example.invalid/v1\"",
 		"api_key = \"not-needed\"",
 		"timeout = 30",
@@ -203,7 +203,7 @@ func TestParserEnabledRewriteUpdatesExistingEnabledAndPreservesFields(t *testing
 func TestParserEnabledRewriteInsertsEnabledIntoExistingParserSection(t *testing.T) {
 	input := strings.Join([]string{
 		"[models]",
-		"default = \"noca/general\"",
+		"default = \"oca/general\"",
 		"",
 		"[parser]",
 		"model = \"omni-parser\"",
@@ -252,7 +252,7 @@ func TestParserEnabledRewriteAppendsMinimalParserSectionWhenMissing(t *testing.T
 func TestParserEnabledRewriteDisablesWithoutRemovingParserSection(t *testing.T) {
 	input := strings.Join([]string{
 		"[parser]",
-		"model = \"noca/parser\"",
+		"model = \"oca/parser\"",
 		"enabled = true",
 		"",
 	}, "\n")
@@ -263,7 +263,7 @@ func TestParserEnabledRewriteDisablesWithoutRemovingParserSection(t *testing.T) 
 		t.Fatalf("stdout = %q", stdout)
 	}
 	parserSection := section(t, output, "[parser]")
-	if !strings.Contains(parserSection, "enabled = false") || !strings.Contains(parserSection, "model = \"noca/parser\"") {
+	if !strings.Contains(parserSection, "enabled = false") || !strings.Contains(parserSection, "model = \"oca/parser\"") {
 		t.Fatalf("parser section not preserved while disabling:\n%s", parserSection)
 	}
 }

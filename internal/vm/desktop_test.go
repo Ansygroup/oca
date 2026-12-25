@@ -79,12 +79,12 @@ func runDesktopChromiumRetryCase(t *testing.T, failures, attempts string, wantEx
 		"count":            "0",
 		"sleep":            "#!/bin/sh\nexit 0\n",
 		"timeout":          "#!/bin/sh\nshift\nexec \"$@\"\n",
-		"chromium-browser": "#!/bin/sh\nprintf '%s\\n' \"$NOCA_TEST_BROWSER_VERSION\"\n",
+		"chromium-browser": "#!/bin/sh\nprintf '%s\\n' \"$OCA_TEST_BROWSER_VERSION\"\n",
 		"apt-get": `#!/bin/sh
-count=$(cat "$NOCA_TEST_APT_COUNT")
+count=$(cat "$OCA_TEST_APT_COUNT")
 count=$((count + 1))
-printf '%s' "$count" > "$NOCA_TEST_APT_COUNT"
-if [ "$count" -le "$NOCA_TEST_APT_FAILURES" ]; then
+printf '%s' "$count" > "$OCA_TEST_APT_COUNT"
+if [ "$count" -le "$OCA_TEST_APT_FAILURES" ]; then
   echo 'dpkg: chromium pre-installation failed: Snap Store HTTP 408' >&2
   exit 100
 fi
@@ -95,13 +95,13 @@ fi
 		}
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
-	t.Setenv("NOCA_TEST_APT_COUNT", counter)
-	t.Setenv("NOCA_TEST_APT_FAILURES", failures)
+	t.Setenv("OCA_TEST_APT_COUNT", counter)
+	t.Setenv("OCA_TEST_APT_FAILURES", failures)
 	version := "Chromium 157.0.0.0 snap"
 	if brokenBrowser {
 		version = "Content snap command-chain not found: ensure slot is connected"
 	}
-	t.Setenv("NOCA_TEST_BROWSER_VERSION", version)
+	t.Setenv("OCA_TEST_BROWSER_VERSION", version)
 	command := exec.Command("bash", "-c", "set -euo pipefail\n"+desktopChromiumInstaller+"\nrepair_chromium_content_dependencies() { return 0; }\nID=ubuntu\ninstall_debian_chromium")
 	output, err := command.CombinedOutput()
 	if command.ProcessState == nil || command.ProcessState.ExitCode() != wantExit {
@@ -129,8 +129,8 @@ func TestDesktopChromiumRepairsDeclaredContentProviders(t *testing.T) {
 	fixture := `#!/bin/sh
 case "$1:$2" in
   list:themes) exit 0 ;;
-  list:runtime-one) test -f "$NOCA_TEST_SNAP_TRACE" ;;
-  install:runtime-one) printf '%s\n' "$2" >> "$NOCA_TEST_SNAP_TRACE" ;;
+  list:runtime-one) test -f "$OCA_TEST_SNAP_TRACE" ;;
+  install:runtime-one) printf '%s\n' "$2" >> "$OCA_TEST_SNAP_TRACE" ;;
   *) exit 99 ;;
 esac
 `
@@ -138,7 +138,7 @@ esac
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
-	t.Setenv("NOCA_TEST_SNAP_TRACE", trace)
+	t.Setenv("OCA_TEST_SNAP_TRACE", trace)
 	for range 2 {
 		command := exec.Command("bash", "-c", "set -euo pipefail\n"+desktopChromiumInstaller+"\nrepair_chromium_content_dependencies \"$1\"", "fixture", manifest)
 		if output, err := command.CombinedOutput(); err != nil {
@@ -176,25 +176,25 @@ func runDesktopChromiumAssertionCase(t *testing.T, rejectAssertion bool) {
 case "$1" in
   install)
     if [ "$2" = runtime-one ]; then exit 1; fi
-    test -f "$NOCA_TEST_SNAP_STATE/verified" || exit 99
+    test -f "$OCA_TEST_SNAP_STATE/verified" || exit 99
     test -f "$2" || exit 98
-    touch "$NOCA_TEST_SNAP_STATE/installed"
+    touch "$OCA_TEST_SNAP_STATE/installed"
     ;;
   download)
     test "$2" = runtime-one && test "$3" = --basename && test "$4" = provider || exit 97
-    pwd > "$NOCA_TEST_SNAP_STATE/staging"
+    pwd > "$OCA_TEST_SNAP_STATE/staging"
     printf 'signed assertion' > "$4.assert"
     printf 'signed payload' > "$4.snap"
     ;;
   ack)
-    test "$NOCA_TEST_REJECT_ASSERTION" = false || exit 96
+    test "$OCA_TEST_REJECT_ASSERTION" = false || exit 96
     test -f "$2" || exit 95
-    touch "$NOCA_TEST_SNAP_STATE/verified"
+    touch "$OCA_TEST_SNAP_STATE/verified"
     ;;
   switch)
     test "$2" = --channel=latest/stable && test "$3" = runtime-one || exit 93
-    test -f "$NOCA_TEST_SNAP_STATE/installed" || exit 92
-    touch "$NOCA_TEST_SNAP_STATE/tracked"
+    test -f "$OCA_TEST_SNAP_STATE/installed" || exit 92
+    touch "$OCA_TEST_SNAP_STATE/tracked"
     ;;
   *) exit 94 ;;
 esac
@@ -203,8 +203,8 @@ esac
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
-	t.Setenv("NOCA_TEST_SNAP_STATE", dir)
-	t.Setenv("NOCA_TEST_REJECT_ASSERTION", fmt.Sprint(rejectAssertion))
+	t.Setenv("OCA_TEST_SNAP_STATE", dir)
+	t.Setenv("OCA_TEST_REJECT_ASSERTION", fmt.Sprint(rejectAssertion))
 	command := exec.Command("bash", "-c", desktopChromiumInstaller+"\ninstall_chromium_content_provider runtime-one")
 	output, err := command.CombinedOutput()
 	if (err != nil) != rejectAssertion {
@@ -232,7 +232,7 @@ func TestDesktopServiceScriptsRequireBothServicesActive(t *testing.T) {
 		t.Skip("Bash provisioning scripts")
 	}
 	for name, script := range map[string]string{"start": desktopStartScript, "restart": desktopRestartScript} {
-		for _, inactive := range []string{"", "noca-vnc.service", "noca-novnc.service", "both"} {
+		for _, inactive := range []string{"", "oca-vnc.service", "oca-novnc.service", "both"} {
 			t.Run(name+"/inactive="+inactive, func(t *testing.T) {
 				// Model systemctl is-active: success if any requested unit is active.
 				fixture := `systemctl() {
@@ -275,7 +275,7 @@ func TestBuildDesktopInstallScriptIncludesXFCEAndTigerVNC(t *testing.T) {
 		"apt-get install -y chromium-browser",
 		"ExecStart=/usr/bin/vncserver :1 -geometry 1920x1080 -depth 24 -localhost no",
 		"Environment=XDG_RUNTIME_DIR=/run/user/USER_UID_PLACEHOLDER",
-		"ExecStartPre=+/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/noca-vnc.conf",
+		"ExecStartPre=+/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/oca-vnc.conf",
 	} {
 		if !strings.Contains(script, fragment) {
 			t.Fatalf("script missing %q\n%s", fragment, script)
@@ -321,9 +321,9 @@ func TestBuildDesktopInstallScriptIncludesNoVNC(t *testing.T) {
 
 	for _, fragment := range []string{
 		"novnc python3-websockify",
-		"cat >/etc/systemd/system/noca-novnc.service <<'EOF'",
+		"cat >/etc/systemd/system/oca-novnc.service <<'EOF'",
 		"ExecStart=/usr/bin/websockify --web=/usr/share/novnc 0.0.0.0:6080 localhost:5901",
-		"Requires=noca-vnc.service",
+		"Requires=oca-vnc.service",
 	} {
 		if !strings.Contains(script, fragment) {
 			t.Fatalf("script missing %q\n%s", fragment, script)

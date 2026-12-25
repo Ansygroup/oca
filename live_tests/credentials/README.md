@@ -26,8 +26,8 @@ Evidence includes `backend-results.json`, `linux-integration-results.json`, `liv
 The installer check requires a disposable or explicitly selected Linux host with systemd 250 or newer as PID 1, `systemd-creds`, noninteractive sudo, Bash, curl, GNU coreutils, and `lsof`. It does not require Python or Docker. Run as the intended non-root desktop/service user. The installer test skips if ports 8000–8002 or an active deployment are already present. It creates a unique synthetic stage and unit, and cleans up only its own deployment. The separate Guardrails check below requires Docker.
 
 ```sh
-NOCA_CREDENTIAL_RUNTIME_LIVE=1 \
-NOCA_CREDENTIAL_SERVICE_FIXTURE=/absolute/evidence/service-fixture \
+OCA_CREDENTIAL_RUNTIME_LIVE=1 \
+OCA_CREDENTIAL_SERVICE_FIXTURE=/absolute/evidence/service-fixture \
 /absolute/evidence/vm-linux.test \
   -test.run '^TestLiveSecureCredentialDeployment$' -test.v -test.timeout=4m
 ```
@@ -37,18 +37,18 @@ This validates the real installer and signature verifier using a synthetic servi
 To run this qualification from a development host on a disposable Multipass VM:
 
 ```sh
-multipass launch 24.04 --name noca-credentials-test --cpus 2 --memory 4G --disk 20G
-multipass exec noca-credentials-test -- sudo -n apt-get update
-multipass exec noca-credentials-test -- sudo -n apt-get install -y curl lsof
-bash live_tests/credentials/multipass.sh noca-credentials-test /absolute/evidence
+multipass launch 24.04 --name oca-credentials-test --cpus 2 --memory 4G --disk 20G
+multipass exec oca-credentials-test -- sudo -n apt-get update
+multipass exec oca-credentials-test -- sudo -n apt-get install -y curl lsof
+bash live_tests/credentials/multipass.sh oca-credentials-test /absolute/evidence
 ```
 
-The runner cross-compiles the tests and native service fixture, then disables Python execution inside a private mount namespace for the test processes. It does not remove or modify the VM's installed interpreters. It runs the actual secure installer, rotation and lifecycle checks with Python disabled, rejects a skipped deployment test, and saves `multipass-no-python.log`. The VM must have free ports 8000–8002 and no existing NOCA deployment. The signed synthetic service runs through the VM's real systemd manager.
+The runner cross-compiles the tests and native service fixture, then disables Python execution inside a private mount namespace for the test processes. It does not remove or modify the VM's installed interpreters. It runs the actual secure installer, rotation and lifecycle checks with Python disabled, rejects a skipped deployment test, and saves `multipass-no-python.log`. The VM must have free ports 8000–8002 and no existing OCA deployment. The signed synthetic service runs through the VM's real systemd manager.
 
 The separate desktop provisioning check exercises the actual `vm create` provisioning method and stdin wrapper, then checks Xfce, ARM64 Chromium startup, VNC and noVNC. It installs desktop packages and sets a synthetic VNC password, so select only a disposable Ubuntu VM:
 
 ```sh
-NOCA_MULTIPASS_DESKTOP_LIVE=noca-credentials-test \
+OCA_MULTIPASS_DESKTOP_LIVE=oca-credentials-test \
   go test ./internal/vm -run '^TestLiveMultipassDesktop' -v -count=1 -timeout=25m
 ```
 
@@ -58,13 +58,13 @@ Desktop tools such as websockify still use Python. This desktop check is separat
 
 Multipass and SSH desktop provisioning share the same distribution selection. On ARM64 Debian, provisioning installs the native `chromium` APT package and checks `chromium --version`; it does not run Snap recovery. On Ubuntu (`ID=ubuntu`), it uses the `chromium-browser` path described below. The Multipass live check runs Ubuntu; Debian package selection and failure handling are exercised by shell tests with mocked package commands.
 
-On ARM64 Ubuntu, `chromium-browser` installs Chromium through Snap. Provisioning retries that installation up to three times because APT download retries do not cover Snap Store HTTP failures. It repairs missing default content providers declared in the installed snap metadata, falling back to `snap download`, `snap ack`, and installation of the asserted local package if the daemon's install API fails. Assertion verification remains mandatory, stable-channel updates are restored, and download staging is removed. Provisioning requires a valid Chromium version response: the wrapper can exit successfully while reporting a missing runtime. Desktop provisioning runs installation/configuration, VNC password setup, and service startup as separate operations. Installation and startup scripts contain no passwords. Their failures report the stage, command exit status and diagnostic tail, with a full log saved on the host before VM cleanup. The error prints the log's path (`noca-desktop-*.log` in the host temporary directory, mode `0600`). `noca vm create -v` and `noca vm add -v` print full public diagnostics when each operation finishes. Credential setup output remains suppressed even with `-v`. Local failure logs survive VM deletion but remain subject to the host's temporary-file cleanup policy.
+On ARM64 Ubuntu, `chromium-browser` installs Chromium through Snap. Provisioning retries that installation up to three times because APT download retries do not cover Snap Store HTTP failures. It repairs missing default content providers declared in the installed snap metadata, falling back to `snap download`, `snap ack`, and installation of the asserted local package if the daemon's install API fails. Assertion verification remains mandatory, stable-channel updates are restored, and download staging is removed. Provisioning requires a valid Chromium version response: the wrapper can exit successfully while reporting a missing runtime. Desktop provisioning runs installation/configuration, VNC password setup, and service startup as separate operations. Installation and startup scripts contain no passwords. Their failures report the stage, command exit status and diagnostic tail, with a full log saved on the host before VM cleanup. The error prints the log's path (`oca-desktop-*.log` in the host temporary directory, mode `0600`). `oca vm create -v` and `oca vm add -v` print full public diagnostics when each operation finishes. Credential setup output remains suppressed even with `-v`. Local failure logs survive VM deletion but remain subject to the host's temporary-file cleanup policy.
 
 Build the normal Guardrails image, then run the protected delivery check on the same Linux Docker host:
 
 ```sh
-docker build -t noca/guardrails:0.24.1-py3.12 examples/guardrails
-NOCA_GUARDRAIL_CREDENTIAL_LIVE=1 \
+docker build -t oca/guardrails:0.24.1-py3.12 examples/guardrails
+OCA_GUARDRAIL_CREDENTIAL_LIVE=1 \
 /absolute/evidence/guardrail-linux.test \
   -test.run '^TestLiveGuardrailRuntimeCredential$' -test.v -test.timeout=4m
 ```

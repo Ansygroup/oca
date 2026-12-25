@@ -15,7 +15,7 @@ import (
 // Package sandboxes renders the Sandboxes tab: managed sandbox list, a
 // VM-first assignment editor, and a detail panel beneath the editor row.
 // A multi-step provision form overlays the whole tab when opened.
-const managedSandboxPackageName = "noca-ubuntu-24.04"
+const managedSandboxPackageName = "oca-ubuntu-24.04"
 
 // sandboxesRuntimeAPI is the subset of *state.Runtime the Sandboxes tab needs.
 // It combines the sandbox lifecycle API with the binding-editor API.
@@ -626,7 +626,7 @@ func (e BindingEditor) vmAdvertisedRoles(vm state.BYOVM) []state.BindingRole {
 }
 
 // toggleSelectedVMLink links, unlinks, or replaces the sandbox↔VM link
-// based on the highlighted VM. The CLI's `noca sandbox link` is
+// based on the highlighted VM. The CLI's `oca sandbox link` is
 // whole-VM (no per-role granularity), so a single key affects every role
 // the VM advertises.
 func (e BindingEditor) toggleSelectedVMLink(forceReplace bool) BindingEditor {

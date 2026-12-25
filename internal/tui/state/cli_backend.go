@@ -183,7 +183,7 @@ func isActiveHarnessState(state, reason string) bool {
 
 func parseCLIVersion(raw []byte) string {
 	fields := strings.Fields(strings.TrimSpace(string(raw)))
-	if len(fields) >= 2 && fields[0] == "noca" {
+	if len(fields) >= 2 && fields[0] == "oca" {
 		return fields[1]
 	}
 	return ""

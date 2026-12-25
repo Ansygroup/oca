@@ -13,7 +13,7 @@ import (
 )
 
 // TestSimpleConfigDrillDown verifies that the Config panel starts at the
-// top-level of the noca command tree, descends into a group on Enter, and
+// top-level of the oca command tree, descends into a group on Enter, and
 // pops back out via Esc — the drill-down navigator pattern.
 func TestSimpleConfigDrillDown(t *testing.T) {
 	m := newSimpleDrillDownModel()
@@ -187,7 +187,7 @@ func TestSimpleRightPaneStaysReserved(t *testing.T) {
 		}
 	}
 	view := stripANSI(m.View())
-	for _, banned := range []string{"active target:", "no linked targets", "Selected", "Enter opens subcommands", "noca gateway"} {
+	for _, banned := range []string{"active target:", "no linked targets", "Selected", "Enter opens subcommands", "oca gateway"} {
 		if strings.Contains(view, banned) {
 			t.Fatalf("simple right pane found stale copy %q:\n%s", banned, limitLines(view, 60))
 		}
@@ -270,7 +270,7 @@ func TestSimpleProgressRendersReadinessCheckpoints(t *testing.T) {
 		Gateway:    "connected",
 		DefaultSbx: "sbx-live",
 		Providers:  []state.Provider{{Name: "openai"}},
-		Routes:     []state.Route{{Alias: "noca/planning", Model: "planning"}},
+		Routes:     []state.Route{{Alias: "oca/planning", Model: "planning"}},
 		Sandboxes:  []state.Sandbox{{ID: "sbx-live", Name: "sbx-live", State: state.SandboxReady}},
 		BYOVMs:     []state.BYOVM{{ID: "vm-live", Name: "vm-live", SSH: state.SSHUp}},
 		Bindings: []state.Binding{{
@@ -310,7 +310,7 @@ func TestSimpleReadinessRouterRequiresServiceProviderAndRoute(t *testing.T) {
 	}
 
 	m.snap.Providers = []state.Provider{{Name: "openai"}}
-	m.snap.Routes = []state.Route{{Alias: "noca/planning"}}
+	m.snap.Routes = []state.Route{{Alias: "oca/planning"}}
 	router = simpleReadyByLabel(t, m.simpleReadiness(), "router")
 	if !router.ok {
 		t.Fatalf("router reported not ready with service/provider/route configured (detail=%q)", router.detail)
@@ -354,7 +354,7 @@ func TestSimpleReadinessTargetRequiresLiveSandboxAndSSH(t *testing.T) {
 		AuthStatus: "ok",
 		Router:     "running :8090",
 		Providers:  []state.Provider{{Name: "openai"}},
-		Routes:     []state.Route{{Alias: "noca/planning"}},
+		Routes:     []state.Route{{Alias: "oca/planning"}},
 		Sandboxes:  []state.Sandbox{{ID: "sbx-1", Name: "sbx-1", State: state.SandboxProvisioning}},
 		BYOVMs:     []state.BYOVM{{ID: "vm-1", Name: "vm-1", SSH: state.SSHDown}},
 		Bindings: []state.Binding{{

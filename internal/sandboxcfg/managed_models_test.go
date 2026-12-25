@@ -12,17 +12,17 @@ import (
 )
 
 const managedConfig = `# Keep my settings
-state_dir = "/app/.noca_runs"
+state_dir = "/app/.oca_runs"
 
 [models.default]
-model = "noca/general"
+model = "oca/general"
 base_url = "http://host.openshell.internal:8090/v1"
 profile_model = "openai:qwen/qwen3.6-35b-a3b"
 api_key_ref = "my-reference"
 stream = true
 
 [models.planner]
-model = "noca/planning"
+model = "oca/planning"
 base_url = "http://host.openshell.internal:8090/v1"
 profile_model = "anthropic:claude-opus"
 
@@ -37,7 +37,7 @@ func TestOverrideRoundTrip(t *testing.T) {
 	original := []byte(managedConfig)
 	input := ModelOverrides{
 		"default": {"model": "qwen/qwen3.6-35b-a3b", "coordinate_scale": int64(1000), "flat_actions": false},
-		"planner": {"model": "noca/planning", "parallel_tool_calls": true},
+		"planner": {"model": "oca/planning", "parallel_tool_calls": true},
 	}
 	saved, err := replaceModelOverrides(original, input)
 	if err != nil || !bytes.HasSuffix(saved, original) {
@@ -72,7 +72,7 @@ func TestOverridesStayBoundAcrossProfileSync(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	updated, err := RewriteModelProfiles(saved, map[string]string{"noca/general": "openai:gpt-6", "noca/planning": "anthropic:claude-opus"})
+	updated, err := RewriteModelProfiles(saved, map[string]string{"oca/general": "openai:gpt-6", "oca/planning": "anthropic:claude-opus"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,11 +85,11 @@ func TestOverridesStayBoundAcrossProfileSync(t *testing.T) {
 func TestOverrideRejections(t *testing.T) {
 	for _, tc := range []struct{ cfg, role, hint string }{
 		{managedConfig, "default", "other-model"},
-		{strings.ReplaceAll(managedConfig, "openai:qwen/qwen3.6-35b-a3b", "openai:invalid id"), "default", "noca/general"},
-		{strings.ReplaceAll(managedConfig, "openai:qwen/qwen3.6-35b-a3b", "openai:sk-private"), "default", "noca/general"},
-		{managedConfig, "vision", "noca/general"},
-		{strings.ReplaceAll(managedConfig, "host.openshell.internal", "direct.example"), "default", "noca/general"},
-		{managedConfig + "\n[sandbox_model_overrides.default]\nflat_actions=true\n", "default", "noca/general"},
+		{strings.ReplaceAll(managedConfig, "openai:qwen/qwen3.6-35b-a3b", "openai:invalid id"), "default", "oca/general"},
+		{strings.ReplaceAll(managedConfig, "openai:qwen/qwen3.6-35b-a3b", "openai:sk-private"), "default", "oca/general"},
+		{managedConfig, "vision", "oca/general"},
+		{strings.ReplaceAll(managedConfig, "host.openshell.internal", "direct.example"), "default", "oca/general"},
+		{managedConfig + "\n[sandbox_model_overrides.default]\nflat_actions=true\n", "default", "oca/general"},
 	} {
 		updated, err := replaceModelOverrides([]byte(tc.cfg), ModelOverrides{tc.role: {"model": tc.hint, "flat_actions": true}})
 		if err == nil || updated != nil {

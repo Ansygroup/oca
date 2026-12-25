@@ -227,7 +227,7 @@ func (c *managedSandboxCreation) creationIntentRecord(installationID, gatewayNam
 		Mode:               "managed",
 		CreatedAt:          c.now,
 		UpdatedAt:          c.now,
-		NOCAVersion:        c.compat.NOCAVersion,
+		OCAVersion:        c.compat.OCAVersion,
 		OpenShellVersion:   c.compat.OpenShellVersion,
 		SandboxPackage:     c.pkg.Name,
 		SandboxPackageHash: c.pkg.Hash,

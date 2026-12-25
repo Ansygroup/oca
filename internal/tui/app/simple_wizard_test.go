@@ -35,7 +35,7 @@ func TestSubmitRouterSetupWizardCallsSetupRouteWithExistingProvider(t *testing.T
 		"capability":      "chat",
 		"provider_source": "openai-prod",
 		"model":           "gpt-4o",
-		"alias":           "noca/x",
+		"alias":           "oca/x",
 		"timeout":         "60",
 	})
 	if rt.setupCalls != 1 {
@@ -44,7 +44,7 @@ func TestSubmitRouterSetupWizardCallsSetupRouteWithExistingProvider(t *testing.T
 	if rt.lastNew != nil {
 		t.Fatalf("expected nil NewProvider when reusing an existing provider, got %#v", rt.lastNew)
 	}
-	if rt.lastAlias != "noca/x" || rt.lastModel != "gpt-4o" || rt.lastCap != "chat" || rt.lastTimeout != 60 {
+	if rt.lastAlias != "oca/x" || rt.lastModel != "gpt-4o" || rt.lastCap != "chat" || rt.lastTimeout != 60 {
 		t.Fatalf("unexpected SetupRoute args: %+v", rt)
 	}
 	if toast == "" {
@@ -58,7 +58,7 @@ func TestSubmitRouterSetupWizardTimeoutErrorSkipsSetupRoute(t *testing.T) {
 		"capability":      "chat",
 		"provider_source": "openai-prod",
 		"model":           "gpt-4o",
-		"alias":           "noca/x",
+		"alias":           "oca/x",
 		"timeout":         "not-a-number",
 	})
 	if rt.setupCalls != 0 {

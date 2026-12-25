@@ -53,7 +53,7 @@ func (m *Manager) runServiceLifecycle(ctx context.Context, id string, operation 
 		platform = strings.TrimSpace(record.OS)
 	}
 	if platform == "" {
-		err = fmt.Errorf("VM %q does not record a NOCA service platform", id)
+		err = fmt.Errorf("VM %q does not record a OCA service platform", id)
 		status := serviceLifecycleManagerFailure(id, err)
 		if strings.TrimSpace(record.DisplayName) != "" {
 			status.VM = record.DisplayName

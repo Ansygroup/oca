@@ -92,7 +92,7 @@ func TestLocalRegistrationReservationReleasedOnFailure(t *testing.T) {
 }
 
 func TestLocalRegistrationReservationAcrossProcesses(t *testing.T) {
-	if path := os.Getenv("NOCA_TEST_LOCAL_RESERVATION_PATH"); path != "" {
+	if path := os.Getenv("OCA_TEST_LOCAL_RESERVATION_PATH"); path != "" {
 		checkLocalReservationChild(t, path)
 		return
 	}
@@ -111,7 +111,7 @@ func TestLocalRegistrationReservationAcrossProcesses(t *testing.T) {
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		child := exec.CommandContext(ctx, executable, "-test.run=^TestLocalRegistrationReservationAcrossProcesses$")
-		child.Env = append(os.Environ(), "NOCA_TEST_LOCAL_RESERVATION_PATH="+path, "NOCA_TEST_LOCAL_RESERVATION_BUSY="+busy)
+		child.Env = append(os.Environ(), "OCA_TEST_LOCAL_RESERVATION_PATH="+path, "OCA_TEST_LOCAL_RESERVATION_BUSY="+busy)
 		if out, err := child.CombinedOutput(); err != nil {
 			t.Fatalf("child reservation: %v\n%s", err, out)
 		}
@@ -124,7 +124,7 @@ func TestLocalRegistrationReservationAcrossProcesses(t *testing.T) {
 func checkLocalReservationChild(t *testing.T, path string) {
 	t.Helper()
 	release, err := NewFileStore(path).reserveLocalAdd(context.Background())
-	if os.Getenv("NOCA_TEST_LOCAL_RESERVATION_BUSY") == "1" {
+	if os.Getenv("OCA_TEST_LOCAL_RESERVATION_BUSY") == "1" {
 		if err == nil {
 			release()
 			t.Fatal("child acquired parent's reservation")

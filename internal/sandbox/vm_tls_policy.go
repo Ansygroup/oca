@@ -59,7 +59,7 @@ func applySandboxPolicy(ctx context.Context, runtime ConfigRuntime, sandboxID st
 	return nil
 }
 
-// updateVMPolicy edits only NOCA's VM block. The caller holds the sandbox
+// updateVMPolicy edits only OCA's VM block. The caller holds the sandbox
 // policy lock. End-to-end service TLS cannot carry REST inspection rules.
 func updateVMPolicy(ctx context.Context, runtime ConfigRuntime, sandboxID, host string, enabled bool) error {
 	result, err := runtime.Run(ctx, "policy", "get", sandboxID, "--base")
@@ -69,7 +69,7 @@ func updateVMPolicy(ctx context.Context, runtime ConfigRuntime, sandboxID, host 
 	before := []byte(extractPolicyYAML(result.Stdout))
 	var desired *yaml.Node
 	if enabled {
-		policy := networkPolicy{Name: "noca_vm_services"}
+		policy := networkPolicy{Name: "oca_vm_services"}
 		for _, port := range vmTLSServicePorts {
 			policy.Endpoints = append(policy.Endpoints, networkEndpoint{Host: host, Port: port, TLS: "skip"})
 		}
@@ -81,7 +81,7 @@ func updateVMPolicy(ctx context.Context, runtime ConfigRuntime, sandboxID, host 
 			return err
 		}
 	}
-	after, changed, err := patchOwnedNetworkPolicy(before, "noca_vm_services", desired)
+	after, changed, err := patchOwnedNetworkPolicy(before, "oca_vm_services", desired)
 	if err != nil || !changed {
 		return err
 	}

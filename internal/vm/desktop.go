@@ -35,7 +35,7 @@ const desktopChromiumInstaller = `install_chromium_content_provider() (
     fi
     # Snap's signed-download API can remain available when the daemon's
     # refresh/install request times out. Keep assertion verification mandatory.
-    staging=$(mktemp -d /tmp/noca-snap.XXXXXXXX) || return 1
+    staging=$(mktemp -d /tmp/oca-snap.XXXXXXXX) || return 1
     trap 'rm -rf -- "$staging"' EXIT
     cd "$staging" || return 1
     snap download "$provider" --basename provider || return 1
@@ -82,7 +82,7 @@ install_ubuntu_chromium() {
             status=$?
         fi
         if [ "$attempt" -eq 3 ]; then
-            printf 'NOCA_DESKTOP_STAGE=chromium_retry_exhausted\n'
+            printf 'OCA_DESKTOP_STAGE=chromium_retry_exhausted\n'
             echo "Chromium installation failed after 3 attempts; check Ubuntu and Snap Store connectivity" >&2
             return "$status"
         fi
@@ -107,7 +107,7 @@ trap 'status=$?; printf "Command failed (exit %s): %s\n" "$status" "$BASH_COMMAN
 `
 
 const desktopInstallTemplate = desktopPublicPreamble + desktopChromiumInstaller + `
-printf 'NOCA_DESKTOP_STAGE=os\n'
+printf 'OCA_DESKTOP_STAGE=os\n'
 
 if [ ! -r /etc/os-release ]; then
     echo "Unsupported Linux desktop target: /etc/os-release is missing" >&2
@@ -130,7 +130,7 @@ install_debian_desktop() {
     apt-get install -y xfce4 xfce4-goodies xfce4-terminal dbus-x11 x11-xserver-utils tigervnc-standalone-server tigervnc-tools novnc python3-websockify build-essential curl git imagemagick lsof maim net-tools python3 python3-pip python3-tk python3-venv scrot xauth xdotool xfce4-screenshooter xterm xdg-utils shared-mime-info desktop-file-utils libglib2.0-bin exo-utils epiphany-browser
     case "$(uname -m)" in
         aarch64|arm64)
-            printf 'NOCA_DESKTOP_STAGE=chromium\n'
+            printf 'OCA_DESKTOP_STAGE=chromium\n'
             install_debian_chromium
             ;;
     esac
@@ -156,7 +156,7 @@ install_suse_desktop() {
     zypper --non-interactive install xfce4-session xfce4-terminal xfce4-settings xfwm4 tigervnc novnc websockify xdg-utils shared-mime-info desktop-file-utils glib2-tools exo epiphany gcc gcc-c++ make curl git ImageMagick lsof net-tools python3 python3-pip python3-tk python3-virtualenv xauth xdotool scrot xterm
 }
 
-printf 'NOCA_DESKTOP_STAGE=packages\n'
+printf 'OCA_DESKTOP_STAGE=packages\n'
 if has_desktop_id debian || has_desktop_id ubuntu; then
     install_debian_desktop
 elif has_desktop_id fedora || has_desktop_id rhel || has_desktop_id centos || has_desktop_id rocky || has_desktop_id almalinux; then
@@ -170,12 +170,12 @@ else
     exit 1
 fi
 
-printf 'NOCA_DESKTOP_STAGE=desktop_tools\n'
+printf 'OCA_DESKTOP_STAGE=desktop_tools\n'
 command -v xdg-open >/dev/null 2>&1 || { echo "Desktop provisioning failed: xdg-open was not installed" >&2; exit 1; }
 command -v vncserver >/dev/null 2>&1 || { echo "Desktop provisioning failed: vncserver was not installed" >&2; exit 1; }
 
 install -d -o {{.Username}} -g {{.Username}} -m 700 {{.HomeDir}}/.vnc
-printf 'NOCA_DESKTOP_STAGE=service_configuration\n'
+printf 'OCA_DESKTOP_STAGE=service_configuration\n'
 user_uid="$(id -u {{.Username}})"
 cat >{{.HomeDir}}/.vnc/xstartup <<'EOF'
 #!/bin/sh
@@ -205,13 +205,13 @@ alwaysshared
 EOF
 chown {{.Username}}:{{.Username}} {{.HomeDir}}/.vnc/config
 chmod 0644 {{.HomeDir}}/.vnc/config
-cat >/etc/tmpfiles.d/noca-vnc.conf <<EOF
+cat >/etc/tmpfiles.d/oca-vnc.conf <<EOF
 d /run/user/$user_uid 0700 {{.Username}} {{.Username}} -
 EOF
 install -d -o {{.Username}} -g {{.Username}} -m 700 "/run/user/$user_uid"
-cat >/etc/systemd/system/noca-vnc.service <<'EOF'
+cat >/etc/systemd/system/oca-vnc.service <<'EOF'
 [Unit]
-Description=TigerVNC desktop on :1 for NOCA
+Description=TigerVNC desktop on :1 for OCA
 After=network.target systemd-user-sessions.service
 [Service]
 Type=forking
@@ -227,7 +227,7 @@ Environment=XDG_CURRENT_DESKTOP=XFCE
 Environment=XDG_SESSION_DESKTOP=xfce
 Environment=DESKTOP_SESSION=xfce
 PIDFile={{.HomeDir}}/.vnc/%H:1.pid
-ExecStartPre=+/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/noca-vnc.conf
+ExecStartPre=+/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/oca-vnc.conf
 ExecStartPre=-/usr/bin/vncserver -kill :1
 ExecStart=/usr/bin/vncserver :1 -geometry 1920x1080 -depth 24 -localhost no
 ExecStop=/usr/bin/vncserver -kill :1
@@ -236,12 +236,12 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 EOF
-sed -i "s|USER_UID_PLACEHOLDER|$user_uid|g" /etc/systemd/system/noca-vnc.service
-cat >/etc/systemd/system/noca-novnc.service <<'EOF'
+sed -i "s|USER_UID_PLACEHOLDER|$user_uid|g" /etc/systemd/system/oca-vnc.service
+cat >/etc/systemd/system/oca-novnc.service <<'EOF'
 [Unit]
-Description=noVNC web desktop for NOCA
-After=network.target noca-vnc.service
-Requires=noca-vnc.service
+Description=noVNC web desktop for OCA
+After=network.target oca-vnc.service
+Requires=oca-vnc.service
 [Service]
 Type=simple
 ExecStart=/usr/bin/websockify --web=/usr/share/novnc 0.0.0.0:6080 localhost:5901
@@ -250,7 +250,7 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 EOF
-cat >/etc/profile.d/noca-display.sh <<'EOF'
+cat >/etc/profile.d/oca-display.sh <<'EOF'
 export DISPLAY=:1
 export XAUTHORITY={{.HomeDir}}/.Xauthority
 export XDG_CURRENT_DESKTOP=XFCE
@@ -258,9 +258,9 @@ export XDG_SESSION_DESKTOP=xfce
 export DESKTOP_SESSION=xfce
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
 EOF
-chmod 0644 /etc/profile.d/noca-display.sh
+chmod 0644 /etc/profile.d/oca-display.sh
 
-printf 'NOCA_DESKTOP_STAGE=browser_defaults\n'
+printf 'OCA_DESKTOP_STAGE=browser_defaults\n'
 browser_desktop=""
 for candidate in org.gnome.Epiphany.desktop epiphany.desktop firefox.desktop; do
     if [ -f "/usr/share/applications/$candidate" ]; then
@@ -309,17 +309,17 @@ fi
 `
 
 const desktopStartScript = desktopPublicPreamble + `
-printf 'NOCA_DESKTOP_STAGE=service_startup\n'
+printf 'OCA_DESKTOP_STAGE=service_startup\n'
 systemctl daemon-reload
-systemctl enable --now noca-vnc.service noca-novnc.service
-systemctl is-active --quiet noca-vnc.service
-systemctl is-active --quiet noca-novnc.service
+systemctl enable --now oca-vnc.service oca-novnc.service
+systemctl is-active --quiet oca-vnc.service
+systemctl is-active --quiet oca-novnc.service
 `
 
-const desktopRestartScript = desktopPublicPreamble + `printf 'NOCA_DESKTOP_STAGE=service_startup\n'
-systemctl restart noca-vnc.service noca-novnc.service
-systemctl is-active --quiet noca-vnc.service
-systemctl is-active --quiet noca-novnc.service
+const desktopRestartScript = desktopPublicPreamble + `printf 'OCA_DESKTOP_STAGE=service_startup\n'
+systemctl restart oca-vnc.service oca-novnc.service
+systemctl is-active --quiet oca-vnc.service
+systemctl is-active --quiet oca-novnc.service
 `
 
 // Translate public provisioning markers into readable failure stages.
@@ -338,7 +338,7 @@ func desktopProvisionFailureStage(output string) string {
 	}
 	stage := ""
 	for _, line := range strings.Split(output, "\n") {
-		if key, ok := strings.CutPrefix(strings.TrimSpace(line), "NOCA_DESKTOP_STAGE="); ok {
+		if key, ok := strings.CutPrefix(strings.TrimSpace(line), "OCA_DESKTOP_STAGE="); ok {
 			if label, known := stages[key]; known {
 				stage = label
 			}

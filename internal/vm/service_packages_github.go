@@ -502,7 +502,7 @@ func writeGitHubAssetResponse(file io.Writer, asset githubReleaseAsset, resp *ht
 	if manifest {
 		reader = io.LimitReader(reader, maxServicePackageManifestBytes+1)
 	}
-	written, err := copyWithProgress(file, reader, resp.ContentLength, "Downloaded NOCA services package", progress)
+	written, err := copyWithProgress(file, reader, resp.ContentLength, "Downloaded OCA services package", progress)
 	if err == nil && manifest && written > maxServicePackageManifestBytes {
 		return errors.New("signed service manifest exceeds size limit")
 	}

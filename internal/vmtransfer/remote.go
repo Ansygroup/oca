@@ -94,7 +94,7 @@ func Dial(ctx context.Context, record vm.Record) (Remote, string, error) {
 		_ = r.Close()
 		return nil, "", errors.New("transfer_home_unavailable")
 	}
-	return r, path.Join(home, ".noca-transfers"), nil
+	return r, path.Join(home, ".oca-transfers"), nil
 }
 
 // Check every existing component; reject links and special files. The destination

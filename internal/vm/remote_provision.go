@@ -130,7 +130,7 @@ func buildSudoProvisionCommand(password, script string) string {
 	scriptB64 := base64.StdEncoding.EncodeToString([]byte(script))
 	return fmt.Sprintf(`set -eu
 umask 077
-staging=$(mktemp -d /tmp/noca-desktop.XXXXXXXX)
+staging=$(mktemp -d /tmp/oca-desktop.XXXXXXXX)
 trap 'rm -rf -- "$staging"' EXIT
 printf '%%s' '%s' | base64 -d >"$staging/credentials.sh"
 { printf '%%s' '%s' | base64 -d; printf '\n'; } | sudo -S -p '' /bin/bash "$staging/credentials.sh"

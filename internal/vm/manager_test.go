@@ -18,7 +18,7 @@ import (
 )
 
 func TestMain(m *testing.M) {
-	home, err := os.MkdirTemp("", "noca-vm-tests-")
+	home, err := os.MkdirTemp("", "oca-vm-tests-")
 	if err != nil {
 		panic(err)
 	}
@@ -115,7 +115,7 @@ func TestManagerCreatePersistsValidatedMultipassVM(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 13, 16, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 	detector, packages, installer, _ := configureCreateServiceDeployment(t, manager, "linux-x86_64")
 
@@ -188,7 +188,7 @@ func assertMultipassProvisioningCommands(t *testing.T, mp *fakeMultipass) {
 	if got := mp.execs[7]; got.Name != "vm-alpha" || !strings.Contains(got.Stdin, "chpasswd") {
 		t.Fatalf("exec call[7] = %#v, want cloned VM SSH password setup", got)
 	}
-	if got := mp.execs[8]; got.Name != "vm-alpha" || !strings.Contains(strings.Join(got.Args, " "), "00-noca-password-auth.conf") {
+	if got := mp.execs[8]; got.Name != "vm-alpha" || !strings.Contains(strings.Join(got.Args, " "), "00-oca-password-auth.conf") {
 		t.Fatalf("exec call[8] = %#v, want cloned VM SSH auth override", got)
 	}
 }
@@ -212,7 +212,7 @@ func assertCreatedMultipassUsername(t *testing.T, record Record) {
 
 func assertCreatedServiceDeployment(t *testing.T, record Record, detector *fakePlatformDetector, packages *fakeServicePackages, installer *fakeServiceInstaller) {
 	t.Helper()
-	if record.ServicePlatform != "linux-x86_64" || record.NOCAServicesVersion != "0.0.60" || record.OS != "linux-x86_64" {
+	if record.ServicePlatform != "linux-x86_64" || record.OCAServicesVersion != "0.0.60" || record.OS != "linux-x86_64" {
 		t.Fatalf("record service metadata = %#v, want linux package deployment metadata", record)
 	}
 	if record.ServiceAuthToken == "" {
@@ -246,7 +246,7 @@ func assertPersistedServiceToken(t *testing.T, store *Store, record Record) {
 func TestGuestSSHPasswordAuthCommandPrecedesCloudInitConfiguration(t *testing.T) {
 	command := guestSSHPasswordAuthCommand()
 	for _, want := range []string{
-		"/etc/ssh/sshd_config.d/00-noca-password-auth.conf",
+		"/etc/ssh/sshd_config.d/00-oca-password-auth.conf",
 		"PasswordAuthentication yes",
 		"KbdInteractiveAuthentication yes",
 		"Ciphers " + managedSSHCiphers,
@@ -287,7 +287,7 @@ func TestManagerCreateClonesStoppedBaseWithoutReprovisioning(t *testing.T) {
 
 	var progress []CreateProgressEvent
 	record, err := manager.Create(context.Background(), CreateOptions{
-		NOCAServicesVersion: "0.0.66-dev-v29",
+		OCAServicesVersion: "0.0.66-dev-v29",
 		Progress: func(event CreateProgressEvent) {
 			progress = append(progress, event)
 		},
@@ -326,8 +326,8 @@ func assertStoppedBaseClone(t *testing.T, record Record, mp *fakeMultipass, pack
 	if packages.calls != 0 || installer.calls != 0 || installer.refreshCalls != 1 {
 		t.Fatalf("package/install/refresh calls = %d/%d/%d, want 0/0/1", packages.calls, installer.calls, installer.refreshCalls)
 	}
-	if record.NOCAServicesVersion != "0.0.66-dev-v29" {
-		t.Fatalf("record.NOCAServicesVersion = %q", record.NOCAServicesVersion)
+	if record.OCAServicesVersion != "0.0.66-dev-v29" {
+		t.Fatalf("record.OCAServicesVersion = %q", record.OCAServicesVersion)
 	}
 }
 
@@ -349,7 +349,7 @@ func assertMultipassCredentialArguments(t *testing.T, mp *fakeMultipass, secrets
 func assertStoppedBaseCloneProgress(t *testing.T, progress []CreateProgressEvent) {
 	t.Helper()
 	for _, want := range []CreateProgressEvent{
-		{Kind: CreateProgressStatistic, Stage: CreateProgressStagePrepareCloudInit, Message: "base VM creation: 0s (reused stopped noca-vm-base)"},
+		{Kind: CreateProgressStatistic, Stage: CreateProgressStagePrepareCloudInit, Message: "base VM creation: 0s (reused stopped oca-vm-base)"},
 		{Kind: CreateProgressStatistic, Stage: CreateProgressStageCloneVM, Message: "clone VM: 1.2s"},
 		{Kind: CreateProgressStatistic, Stage: CreateProgressStageCloneVM, Message: "start cloned VM: 14.8s"},
 	} {
@@ -370,7 +370,7 @@ func TestManagerCreateRejectsBaseThatIsNotStopped(t *testing.T) {
 	}
 
 	_, err := manager.Create(context.Background(), CreateOptions{})
-	if err == nil || !strings.Contains(err.Error(), `base VM "noca-vm-base" must be stopped`) {
+	if err == nil || !strings.Contains(err.Error(), `base VM "oca-vm-base" must be stopped`) {
 		t.Fatalf("Create() error = %v, want stopped-base error", err)
 	}
 	if got := strings.Join(mp.calls, ","); got != "check,state" {
@@ -588,7 +588,7 @@ func TestManagerCreateReportsProgressStages(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 13, 16, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 	configureCreateServiceDeployment(t, manager, "linux-x86_64")
 
@@ -604,19 +604,19 @@ func TestManagerCreateReportsProgressStages(t *testing.T) {
 
 	wantOrdered := []CreateProgressEvent{
 		{Kind: CreateProgressMilestone, Stage: CreateProgressStageCheckMultipass, Message: "checking Multipass availability"},
-		{Kind: CreateProgressMilestone, Stage: CreateProgressStagePrepareCloudInit, Message: "preparing cloud-init for noca-vm-base"},
-		{Kind: CreateProgressStart, Stage: CreateProgressStageLaunchVM, Message: "launching Multipass base VM noca-vm-base (this can take several minutes on first boot)"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageLaunchVM, Message: "launch complete for noca-vm-base"},
-		{Kind: CreateProgressStart, Stage: CreateProgressStageProvisionGuest, Message: "provisioning desktop and tools inside noca-vm-base (this can take several minutes)"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageProvisionGuest, Message: "provisioned desktop and tools inside noca-vm-base"},
-		{Kind: CreateProgressMilestone, Stage: CreateProgressStageDiscoverIP, Message: "discovering IP address for noca-vm-base"},
+		{Kind: CreateProgressMilestone, Stage: CreateProgressStagePrepareCloudInit, Message: "preparing cloud-init for oca-vm-base"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageLaunchVM, Message: "launching Multipass base VM oca-vm-base (this can take several minutes on first boot)"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageLaunchVM, Message: "launch complete for oca-vm-base"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageProvisionGuest, Message: "provisioning desktop and tools inside oca-vm-base (this can take several minutes)"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageProvisionGuest, Message: "provisioned desktop and tools inside oca-vm-base"},
+		{Kind: CreateProgressMilestone, Stage: CreateProgressStageDiscoverIP, Message: "discovering IP address for oca-vm-base"},
 		{Kind: CreateProgressStart, Stage: CreateProgressStageValidateSSH, Message: "validating SSH connectivity to 192.168.64.8:22"},
 		{Kind: CreateProgressFinish, Stage: CreateProgressStageValidateSSH, Message: "validated SSH connectivity to 192.168.64.8:22"},
 		{Kind: CreateProgressMilestone, Stage: CreateProgressStageDeployServices, Message: "detecting target platform over SSH"},
-		{Kind: CreateProgressMilestone, Stage: CreateProgressStageDeployServices, Message: "resolving NOCA services package (platform=linux-x86_64, version=latest)"},
-		{Kind: CreateProgressStart, Stage: CreateProgressStageDeployServices, Message: "installing NOCA services package on 192.168.64.8:22"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageDeployServices, Message: "NOCA services package deployed"},
-		{Kind: CreateProgressStart, Stage: CreateProgressStageCloneVM, Message: "stopping completed Multipass base VM noca-vm-base"},
+		{Kind: CreateProgressMilestone, Stage: CreateProgressStageDeployServices, Message: "resolving OCA services package (platform=linux-x86_64, version=latest)"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageDeployServices, Message: "installing OCA services package on 192.168.64.8:22"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageDeployServices, Message: "OCA services package deployed"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageCloneVM, Message: "stopping completed Multipass base VM oca-vm-base"},
 		{Kind: CreateProgressFinish, Stage: CreateProgressStageCloneVM, Message: "cloned and started Multipass VM vm-alpha"},
 		{Kind: CreateProgressMilestone, Stage: CreateProgressStageSaveRegistry, Message: "saving VM vm-alpha to the local registry"},
 	}
@@ -635,12 +635,12 @@ func TestManagerCreatePassesRequestedServiceVersionToPackages(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 5, 19, 10, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 	_, packages, _, _ := configureCreateServiceDeployment(t, manager, "linux-arm64")
 
 	record, err := manager.Create(context.Background(), CreateOptions{
-		NOCAServicesVersion: "0.0.77",
+		OCAServicesVersion: "0.0.77",
 	})
 	if err != nil {
 		t.Fatalf("Create() error = %v", err)
@@ -666,12 +666,12 @@ func TestManagerCreateDevelopmentWithoutBaseKeepsBaseUntouched(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 5, 19, 10, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 	_, packages, _, _ := configureCreateServiceDeployment(t, manager, "linux-arm64")
 
 	record, err := manager.Create(context.Background(), CreateOptions{
-		NOCAServicesVersion: "controllers-dev-1.2.3",
+		OCAServicesVersion: "controllers-dev-1.2.3",
 	})
 	if err != nil {
 		t.Fatalf("Create() error = %v", err)
@@ -702,7 +702,7 @@ func TestManagerCreateReportsStructuredProgressEvents(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 14, 12, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 	configureCreateServiceDeployment(t, manager, "linux-x86_64")
 
@@ -734,14 +734,14 @@ func TestManagerCreateReportsStructuredProgressEvents(t *testing.T) {
 
 	required := []CreateProgressEvent{
 		{Kind: CreateProgressMilestone, Stage: CreateProgressStageCheckMultipass, Message: "checking Multipass availability"},
-		{Kind: CreateProgressStart, Stage: CreateProgressStageLaunchVM, Message: "launching Multipass base VM noca-vm-base (this can take several minutes on first boot)"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageLaunchVM, Message: "launch complete for noca-vm-base"},
-		{Kind: CreateProgressStart, Stage: CreateProgressStageProvisionGuest, Message: "provisioning desktop and tools inside noca-vm-base (this can take several minutes)"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageProvisionGuest, Message: "provisioned desktop and tools inside noca-vm-base"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageLaunchVM, Message: "launching Multipass base VM oca-vm-base (this can take several minutes on first boot)"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageLaunchVM, Message: "launch complete for oca-vm-base"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageProvisionGuest, Message: "provisioning desktop and tools inside oca-vm-base (this can take several minutes)"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageProvisionGuest, Message: "provisioned desktop and tools inside oca-vm-base"},
 		{Kind: CreateProgressStart, Stage: CreateProgressStageValidateSSH, Message: "validating SSH connectivity to 192.168.64.8:22"},
 		{Kind: CreateProgressFinish, Stage: CreateProgressStageValidateSSH, Message: "validated SSH connectivity to 192.168.64.8:22"},
 		{Kind: CreateProgressMilestone, Stage: CreateProgressStageDeployServices, Message: "detecting target platform over SSH"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageDeployServices, Message: "NOCA services package deployed"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageDeployServices, Message: "OCA services package deployed"},
 		{Kind: CreateProgressFinish, Stage: CreateProgressStageCloneVM, Message: "cloned and started Multipass VM vm-alpha"},
 		{Kind: CreateProgressMilestone, Stage: CreateProgressStageSaveRegistry, Message: "saving VM vm-alpha to the local registry"},
 	}
@@ -774,7 +774,7 @@ func TestManagerCreateEmitsDetailEventsForVerboseDiagnostics(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 14, 12, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 	configureCreateServiceDeployment(t, manager, "linux-x86_64")
 
@@ -793,7 +793,7 @@ func TestManagerCreateEmitsDetailEventsForVerboseDiagnostics(t *testing.T) {
 	wantDetails := []CreateProgressEvent{
 		{Kind: CreateProgressDetail, Stage: CreateProgressStageDiscoverIP, Message: "resolved IP address: 192.168.64.8"},
 		{Kind: CreateProgressDetail, Stage: CreateProgressStageDeployServices, Message: "target platform detected: linux-x86_64"},
-		{Kind: CreateProgressDetail, Stage: CreateProgressStageDeployServices, Message: "NOCA services package resolved: noca-controllers-linux-x86_64-v0.0.60.tar.gz"},
+		{Kind: CreateProgressDetail, Stage: CreateProgressStageDeployServices, Message: "OCA services package resolved: oca-controllers-linux-x86_64-v0.0.60.tar.gz"},
 	}
 	for _, want := range wantDetails {
 		if !containsProgressEvent(details, want) {
@@ -813,7 +813,7 @@ func TestManagerCreateEmitsCleanupProgressWhenRollbackSucceeds(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 14, 12, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 
 	var progress []CreateProgressEvent
@@ -827,8 +827,8 @@ func TestManagerCreateEmitsCleanupProgressWhenRollbackSucceeds(t *testing.T) {
 	}
 
 	wantCleanup := []CreateProgressEvent{
-		{Kind: CreateProgressStart, Stage: CreateProgressStageCleanupVM, Message: "create failed; cleaning up Multipass VM noca-vm-base"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageCleanupVM, Message: "cleaned up Multipass VM noca-vm-base"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageCleanupVM, Message: "create failed; cleaning up Multipass VM oca-vm-base"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageCleanupVM, Message: "cleaned up Multipass VM oca-vm-base"},
 	}
 	if !containsOrderedProgressSubsequence(progress, wantCleanup) {
 		t.Fatalf("cleanup progress missing ordered subsequence %#v: %#v", wantCleanup, progress)
@@ -849,7 +849,7 @@ func TestManagerCreateEmitsCleanupFailureDetailWhenRollbackDeleteFails(t *testin
 		Now:               func() time.Time { return time.Date(2026, 4, 14, 12, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 
 	var progress []CreateProgressEvent
@@ -863,8 +863,8 @@ func TestManagerCreateEmitsCleanupFailureDetailWhenRollbackDeleteFails(t *testin
 	}
 
 	wantCleanup := []CreateProgressEvent{
-		{Kind: CreateProgressStart, Stage: CreateProgressStageCleanupVM, Message: "create failed; cleaning up Multipass VM noca-vm-base"},
-		{Kind: CreateProgressDetail, Stage: CreateProgressStageCleanupVM, Message: "failed to clean up Multipass VM noca-vm-base: delete failed"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageCleanupVM, Message: "create failed; cleaning up Multipass VM oca-vm-base"},
+		{Kind: CreateProgressDetail, Stage: CreateProgressStageCleanupVM, Message: "failed to clean up Multipass VM oca-vm-base: delete failed"},
 	}
 	if !containsOrderedProgressSubsequence(progress, wantCleanup) {
 		t.Fatalf("cleanup progress missing ordered subsequence %#v: %#v", wantCleanup, progress)
@@ -883,7 +883,7 @@ func TestManagerCreateCleansUpLaunchFailureWhenInstanceWasPartiallyCreated(t *te
 		Now:               func() time.Time { return time.Date(2026, 4, 14, 12, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 
 	var progress []CreateProgressEvent
@@ -903,8 +903,8 @@ func TestManagerCreateCleansUpLaunchFailureWhenInstanceWasPartiallyCreated(t *te
 	}
 
 	wantCleanup := []CreateProgressEvent{
-		{Kind: CreateProgressStart, Stage: CreateProgressStageCleanupVM, Message: "create failed; cleaning up Multipass VM noca-vm-base"},
-		{Kind: CreateProgressFinish, Stage: CreateProgressStageCleanupVM, Message: "cleaned up Multipass VM noca-vm-base"},
+		{Kind: CreateProgressStart, Stage: CreateProgressStageCleanupVM, Message: "create failed; cleaning up Multipass VM oca-vm-base"},
+		{Kind: CreateProgressFinish, Stage: CreateProgressStageCleanupVM, Message: "cleaned up Multipass VM oca-vm-base"},
 	}
 	if !containsOrderedProgressSubsequence(progress, wantCleanup) {
 		t.Fatalf("cleanup progress missing ordered subsequence %#v: %#v", wantCleanup, progress)
@@ -924,7 +924,7 @@ func TestManagerCreateDeletesMultipassVMWhenValidationFails(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 13, 16, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 
 	_, err := manager.Create(context.Background(), CreateOptions{})
@@ -961,7 +961,7 @@ func TestManagerCreateRetriesSSHValidationUntilSuccess(t *testing.T) {
 		Now:                     func() time.Time { return time.Date(2026, 4, 14, 12, 0, 0, 0, time.UTC) },
 		IDGenerator:             func() string { return "vm-alpha" },
 		PasswordGenerator:       func() string { return "secret123!" },
-		VNCPassword:             "noca-vnc",
+		VNCPassword:             "oca-vnc",
 		SSHValidationAttempts:   2,
 		SSHValidationRetryDelay: 0,
 	}
@@ -1036,14 +1036,14 @@ func TestManagerCreateReportsCleanupDeleteFailure(t *testing.T) {
 		Now:               func() time.Time { return time.Date(2026, 4, 13, 16, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 
 	_, err := manager.Create(context.Background(), CreateOptions{})
 	if err == nil {
 		t.Fatal("Create() error = nil, want validation failure with cleanup error")
 	}
-	if !strings.Contains(err.Error(), `cleanup multipass vm "noca-vm-base"`) {
+	if !strings.Contains(err.Error(), `cleanup multipass vm "oca-vm-base"`) {
 		t.Fatalf("Create() error = %v, want cleanup failure context", err)
 	}
 	if !strings.Contains(err.Error(), "delete failed") {
@@ -1072,7 +1072,7 @@ func TestManagerCreateRollsBackWithDetachedContextWhenCallerCanceled(t *testing.
 		Now:               func() time.Time { return time.Date(2026, 4, 13, 16, 0, 0, 0, time.UTC) },
 		IDGenerator:       func() string { return "vm-alpha" },
 		PasswordGenerator: func() string { return "secret123!" },
-		VNCPassword:       "noca-vnc",
+		VNCPassword:       "oca-vnc",
 	}
 
 	ctx, cancel := context.WithCancel(context.Background())
@@ -1131,8 +1131,8 @@ func TestManagerAddBYOVMUsesProvidedAddressWithoutMultipass(t *testing.T) {
 		ref: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.60.tar.gz"),
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.60.tar.gz"),
 		},
 	}
 	installer := &fakeServiceInstaller{}
@@ -1152,7 +1152,7 @@ func TestManagerAddBYOVMUsesProvidedAddressWithoutMultipass(t *testing.T) {
 		Port:                2222,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 	})
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
@@ -1221,8 +1221,8 @@ func TestManagerAddBYOVMAllowsLatestServiceVersionWhenConfigMissing(t *testing.T
 		ref: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.61",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.61.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.61.tar.gz"),
+			FileName:  "oca-controllers-linux-x86_64-v0.0.61.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.61.tar.gz"),
 		},
 	}
 	installer := &fakeServiceInstaller{}
@@ -1246,8 +1246,8 @@ func TestManagerAddBYOVMAllowsLatestServiceVersionWhenConfigMissing(t *testing.T
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
 	}
-	if record.NOCAServicesVersion != "0.0.61" {
-		t.Fatalf("NOCAServicesVersion = %q, want 0.0.61", record.NOCAServicesVersion)
+	if record.OCAServicesVersion != "0.0.61" {
+		t.Fatalf("OCAServicesVersion = %q, want 0.0.61", record.OCAServicesVersion)
 	}
 	if len(validator.calls) != 1 {
 		t.Fatalf("validator.calls = %#v, want one SSH validation", validator.calls)
@@ -1274,8 +1274,8 @@ func TestManagerAddBYOVMPersistsServiceMetadata(t *testing.T) {
 			ref: ServicePackageRef{
 				Platform:  "windows",
 				Version:   "0.0.60",
-				FileName:  "noca-controllers-windows-v0.0.60.zip",
-				LocalPath: filepath.Join(t.TempDir(), "noca-controllers-windows-v0.0.60.zip"),
+				FileName:  "oca-controllers-windows-v0.0.60.zip",
+				LocalPath: filepath.Join(t.TempDir(), "oca-controllers-windows-v0.0.60.zip"),
 			},
 		},
 		ServiceInstaller: &fakeServiceInstaller{},
@@ -1289,7 +1289,7 @@ func TestManagerAddBYOVMPersistsServiceMetadata(t *testing.T) {
 		Port:                22,
 		Username:            "Administrator",
 		Password:            "ssh-secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 	})
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
@@ -1300,8 +1300,8 @@ func TestManagerAddBYOVMPersistsServiceMetadata(t *testing.T) {
 	if record.ServicePlatform != "windows" {
 		t.Fatalf("record.ServicePlatform = %q, want windows", record.ServicePlatform)
 	}
-	if record.NOCAServicesVersion != "0.0.60" {
-		t.Fatalf("record.NOCAServicesVersion = %q, want 0.0.60", record.NOCAServicesVersion)
+	if record.OCAServicesVersion != "0.0.60" {
+		t.Fatalf("record.OCAServicesVersion = %q, want 0.0.60", record.OCAServicesVersion)
 	}
 	if record.WindowsPythonPath != "" {
 		t.Fatalf("record.WindowsPythonPath = %q, want empty auto-managed path", record.WindowsPythonPath)
@@ -1324,8 +1324,8 @@ func TestManagerAddBYOVMDoesNotRequireWindowsPythonPromptBeforeInstall(t *testin
 		ref: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-windows-v0.0.60.zip"),
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-windows-v0.0.60.zip"),
 		},
 	}
 	installer := &fakeServiceInstaller{}
@@ -1345,7 +1345,7 @@ func TestManagerAddBYOVMDoesNotRequireWindowsPythonPromptBeforeInstall(t *testin
 		Port:                22,
 		Username:            "Administrator",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 	})
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
@@ -1381,8 +1381,8 @@ func TestManagerAddBYOVMDeploysServicesAndPersistsRecord(t *testing.T) {
 		ref: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-windows-v0.0.60.zip"),
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-windows-v0.0.60.zip"),
 		},
 	}
 	installer := &fakeServiceInstaller{}
@@ -1405,7 +1405,7 @@ func TestManagerAddBYOVMDeploysServicesAndPersistsRecord(t *testing.T) {
 		Port:                22,
 		Username:            "Administrator",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 	})
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
@@ -1416,8 +1416,8 @@ func TestManagerAddBYOVMDeploysServicesAndPersistsRecord(t *testing.T) {
 	if record.WindowsPythonPath != "" {
 		t.Fatalf("WindowsPythonPath = %q, want empty auto-managed path", record.WindowsPythonPath)
 	}
-	if record.NOCAServicesVersion != "0.0.60" {
-		t.Fatalf("NOCAServicesVersion = %q, want 0.0.60", record.NOCAServicesVersion)
+	if record.OCAServicesVersion != "0.0.60" {
+		t.Fatalf("OCAServicesVersion = %q, want 0.0.60", record.OCAServicesVersion)
 	}
 	if record.OS != "windows" {
 		t.Fatalf("OS = %q, want windows", record.OS)
@@ -1451,8 +1451,8 @@ func TestManagerAddBYOVMRefreshesServiceAuthWhenPortsAlreadyActive(t *testing.T)
 		ref: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.60.tar.gz"),
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.60.tar.gz"),
 		},
 	}
 	installer := &fakeServiceInstaller{}
@@ -1475,7 +1475,7 @@ func TestManagerAddBYOVMRefreshesServiceAuthWhenPortsAlreadyActive(t *testing.T)
 		Port:                22,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 		Progress: func(message string) {
 			progress = append(progress, message)
 		},
@@ -1512,8 +1512,8 @@ func assertActiveServicesAuthRefresh(t *testing.T, store *Store, packages *fakeS
 	if statusChecker.lastPlatform != "linux-x86_64" {
 		t.Fatalf("statusChecker.lastPlatform = %q, want linux-x86_64", statusChecker.lastPlatform)
 	}
-	if record.NOCAServicesVersion != "" {
-		t.Fatalf("NOCAServicesVersion = %q, want empty because existing service version is unknown", record.NOCAServicesVersion)
+	if record.OCAServicesVersion != "" {
+		t.Fatalf("OCAServicesVersion = %q, want empty because existing service version is unknown", record.OCAServicesVersion)
 	}
 	if record.ServiceAuthToken == "" {
 		t.Fatal("record.ServiceAuthToken is empty")
@@ -1530,8 +1530,8 @@ func assertActiveServicesAuthRefresh(t *testing.T, store *Store, packages *fakeS
 func assertActiveServicesProgress(t *testing.T, progress []string) {
 	t.Helper()
 	for _, want := range []string{
-		"[3/5] Checking NOCA services status on 10.0.0.50:22",
-		"[OK] NOCA services are already running; refreshing service auth token",
+		"[3/5] Checking OCA services status on 10.0.0.50:22",
+		"[OK] OCA services are already running; refreshing service auth token",
 		"[5/5] Registering VM linux-host",
 		"[OK] VM linux-host registered",
 	} {
@@ -1547,8 +1547,8 @@ func TestManagerAddBYOVMDeploysServicesWhenPortsAreInactive(t *testing.T) {
 		ref: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.60.tar.gz"),
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.60.tar.gz"),
 		},
 	}
 	installer := &fakeServiceInstaller{}
@@ -1571,7 +1571,7 @@ func TestManagerAddBYOVMDeploysServicesWhenPortsAreInactive(t *testing.T) {
 		Port:                22,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 		Progress: func(message string) {
 			progress = append(progress, message)
 		},
@@ -1585,8 +1585,8 @@ func TestManagerAddBYOVMDeploysServicesWhenPortsAreInactive(t *testing.T) {
 	if installer.calls != 1 {
 		t.Fatalf("installer.calls = %d, want 1", installer.calls)
 	}
-	if record.NOCAServicesVersion != "0.0.60" {
-		t.Fatalf("NOCAServicesVersion = %q, want 0.0.60", record.NOCAServicesVersion)
+	if record.OCAServicesVersion != "0.0.60" {
+		t.Fatalf("OCAServicesVersion = %q, want 0.0.60", record.OCAServicesVersion)
 	}
 	if record.ServiceAuthToken == "" {
 		t.Fatal("record.ServiceAuthToken is empty")
@@ -1605,18 +1605,18 @@ func TestManagerAddBYOVMDeploysServicesWhenPortsAreInactive(t *testing.T) {
 		t.Fatalf("persisted.ServiceAuthToken = %q, want %q", persisted.ServiceAuthToken, record.ServiceAuthToken)
 	}
 	for _, want := range []string{
-		"[3/5] Checking NOCA services status on 10.0.0.50:22",
-		"[OK] NOCA services are not currently running; deployment required",
-		"[4/5] Deploying NOCA services package (platform=linux-x86_64, version=0.0.60)",
-		"  - Resolving NOCA services package",
-		"  - Installing NOCA services package on 10.0.0.50:22",
-		"[OK] NOCA services package deployed",
+		"[3/5] Checking OCA services status on 10.0.0.50:22",
+		"[OK] OCA services are not currently running; deployment required",
+		"[4/5] Deploying OCA services package (platform=linux-x86_64, version=0.0.60)",
+		"  - Resolving OCA services package",
+		"  - Installing OCA services package on 10.0.0.50:22",
+		"[OK] OCA services package deployed",
 	} {
 		if !containsString(progress, want) {
 			t.Fatalf("progress = %#v, want %q", progress, want)
 		}
 	}
-	if containsString(progress, "[3/5] Resolving NOCA services package") {
+	if containsString(progress, "[3/5] Resolving OCA services package") {
 		t.Fatalf("progress = %#v, want no duplicate [3/5] resolve step after status check", progress)
 	}
 }
@@ -1642,7 +1642,7 @@ func TestManagerAddBYOVMFailsWhenServiceStatusCheckFails(t *testing.T) {
 		Username:    "ubuntu",
 		Password:    "secret",
 	})
-	if err == nil || !strings.Contains(err.Error(), "check NOCA services status") || !strings.Contains(err.Error(), "status check failed") {
+	if err == nil || !strings.Contains(err.Error(), "check OCA services status") || !strings.Contains(err.Error(), "status check failed") {
 		t.Fatalf("Add() error = %v, want service status check failure", err)
 	}
 	if _, err := store.Get("linux-host"); err == nil {
@@ -1657,8 +1657,8 @@ func TestManagerAddBYOVMReportsVerboseProgress(t *testing.T) {
 		ref: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.60.tar.gz"),
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.60.tar.gz"),
 		},
 	}
 	manager := &Manager{
@@ -1678,7 +1678,7 @@ func TestManagerAddBYOVMReportsVerboseProgress(t *testing.T) {
 		Port:                22,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 		Progress: func(message string) {
 			progress = append(progress, message)
 		},
@@ -1694,10 +1694,10 @@ func TestManagerAddBYOVMReportsVerboseProgress(t *testing.T) {
 		"[OK] SSH connectivity validated",
 		"[2/5] Detecting target platform over SSH",
 		"[OK] Target platform detected: linux-x86_64",
-		"[3/5] Resolving NOCA services package (platform=linux-x86_64, version=0.0.60)",
-		"[OK] NOCA services package resolved: noca-controllers-linux-x86_64-v0.0.60.tar.gz",
-		"[4/5] Installing NOCA services package on 10.0.0.50:22",
-		"[OK] NOCA services package installed",
+		"[3/5] Resolving OCA services package (platform=linux-x86_64, version=0.0.60)",
+		"[OK] OCA services package resolved: oca-controllers-linux-x86_64-v0.0.60.tar.gz",
+		"[4/5] Installing OCA services package on 10.0.0.50:22",
+		"[OK] OCA services package installed",
 		"[5/5] Registering VM linux-host",
 		"[OK] VM linux-host registered",
 	} {
@@ -1713,8 +1713,8 @@ func TestManagerAddBYOVMPassesRequestedServiceVersionToPackages(t *testing.T) {
 		ref: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.77",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.77.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.77.tar.gz"),
+			FileName:  "oca-controllers-linux-x86_64-v0.0.77.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.77.tar.gz"),
 		},
 	}
 	manager := &Manager{
@@ -1733,7 +1733,7 @@ func TestManagerAddBYOVMPassesRequestedServiceVersionToPackages(t *testing.T) {
 		Port:                22,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.77",
+		OCAServicesVersion: "0.0.77",
 	})
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
@@ -1745,7 +1745,7 @@ func TestManagerAddBYOVMPassesRequestedServiceVersionToPackages(t *testing.T) {
 
 func TestManagerAddBYOVMReportsPackageAndInstallerProgress(t *testing.T) {
 	store := NewFileStore(filepath.Join(t.TempDir(), "vms.yaml"))
-	packagePath := filepath.Join(t.TempDir(), "noca-controllers-windows-v0.0.60.zip")
+	packagePath := filepath.Join(t.TempDir(), "oca-controllers-windows-v0.0.60.zip")
 	manager := &Manager{
 		Store:            store,
 		Validator:        &fakeValidator{},
@@ -1754,17 +1754,17 @@ func TestManagerAddBYOVMReportsPackageAndInstallerProgress(t *testing.T) {
 			ref: ServicePackageRef{
 				Platform:  "windows",
 				Version:   "0.0.60",
-				FileName:  "noca-controllers-windows-v0.0.60.zip",
+				FileName:  "oca-controllers-windows-v0.0.60.zip",
 				LocalPath: packagePath,
 			},
 			progressMessages: []string{
 				"Using service package cache: /tmp/cache",
-				"Downloading NOCA services package: noca-controllers-windows-v0.0.60.zip",
+				"Downloading OCA services package: oca-controllers-windows-v0.0.60.zip",
 			},
 		},
 		ServiceInstaller: &fakeServiceInstaller{
 			progressMessages: []string{
-				"Starting NOCA services",
+				"Starting OCA services",
 			},
 		},
 		Now: func() time.Time { return time.Date(2026, 4, 30, 19, 15, 0, 0, time.UTC) },
@@ -1778,7 +1778,7 @@ func TestManagerAddBYOVMReportsPackageAndInstallerProgress(t *testing.T) {
 		Port:                22,
 		Username:            "Administrator",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 		Progress: func(message string) {
 			progress = append(progress, message)
 		},
@@ -1788,8 +1788,8 @@ func TestManagerAddBYOVMReportsPackageAndInstallerProgress(t *testing.T) {
 	}
 	for _, want := range []string{
 		"  - Using service package cache: /tmp/cache",
-		"  - Downloading NOCA services package: noca-controllers-windows-v0.0.60.zip",
-		"  - Starting NOCA services",
+		"  - Downloading OCA services package: oca-controllers-windows-v0.0.60.zip",
+		"  - Starting OCA services",
 	} {
 		if !containsString(progress, want) {
 			t.Fatalf("progress = %#v, want %q", progress, want)
@@ -1799,7 +1799,7 @@ func TestManagerAddBYOVMReportsPackageAndInstallerProgress(t *testing.T) {
 
 func TestManagerAddBYOVMReportsVerboseDetailProgress(t *testing.T) {
 	store := NewFileStore(filepath.Join(t.TempDir(), "vms.yaml"))
-	packagePath := filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.60.tar.gz")
+	packagePath := filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.60.tar.gz")
 	manager := &Manager{
 		Store:            store,
 		Validator:        &fakeValidator{},
@@ -1808,7 +1808,7 @@ func TestManagerAddBYOVMReportsVerboseDetailProgress(t *testing.T) {
 			ref: ServicePackageRef{
 				Platform:  "linux-x86_64",
 				Version:   "0.0.60",
-				FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
+				FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
 				LocalPath: packagePath,
 			},
 		},
@@ -1824,7 +1824,7 @@ func TestManagerAddBYOVMReportsVerboseDetailProgress(t *testing.T) {
 		Port:                22,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 		Verbose:             true,
 		Progress: func(message string) {
 			progress = append(progress, message)
@@ -1834,10 +1834,10 @@ func TestManagerAddBYOVMReportsVerboseDetailProgress(t *testing.T) {
 		t.Fatalf("Add() error = %v", err)
 	}
 	for _, want := range []string{
-		"  [detail] Requested NOCA services version: 0.0.60",
-		"  [detail] Resolved NOCA services version: 0.0.60",
-		"  [detail] NOCA services package cache path: " + packagePath,
-		"  [detail] Installing package noca-controllers-linux-x86_64-v0.0.60.tar.gz from " + packagePath,
+		"  [detail] Requested OCA services version: 0.0.60",
+		"  [detail] Resolved OCA services version: 0.0.60",
+		"  [detail] OCA services package cache path: " + packagePath,
+		"  [detail] Installing package oca-controllers-linux-x86_64-v0.0.60.tar.gz from " + packagePath,
 	} {
 		if !containsString(progress, want) {
 			t.Fatalf("progress = %#v, want %q", progress, want)
@@ -1856,8 +1856,8 @@ func TestManagerAddBYOVMDoesNotPersistWhenServiceInstallFails(t *testing.T) {
 			ref: ServicePackageRef{
 				Platform:  "linux-x86_64",
 				Version:   "0.0.60",
-				FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
-				LocalPath: filepath.Join(t.TempDir(), "noca-controllers-linux-x86_64-v0.0.60.tar.gz"),
+				FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
+				LocalPath: filepath.Join(t.TempDir(), "oca-controllers-linux-x86_64-v0.0.60.tar.gz"),
 			},
 		},
 		ServiceInstaller: &fakeServiceInstaller{err: errors.New("install failed")},
@@ -1871,7 +1871,7 @@ func TestManagerAddBYOVMDoesNotPersistWhenServiceInstallFails(t *testing.T) {
 		Port:                22,
 		Username:            "ubuntu",
 		Password:            "secret",
-		NOCAServicesVersion: "0.0.60",
+		OCAServicesVersion: "0.0.60",
 	})
 	if err == nil || !strings.Contains(err.Error(), "install failed") {
 		t.Fatalf("Add() error = %v, want install failure", err)
@@ -1967,7 +1967,7 @@ func TestManagerAddMultipassDoesNotPersistServiceAuthToken(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Add() error = %v", err)
 	}
-	if !containsString(progress, "[note] vm add --kind=multipass only provisions desktop access; use --kind=byovm to deploy NOCA services") {
+	if !containsString(progress, "[note] vm add --kind=multipass only provisions desktop access; use --kind=byovm to deploy OCA services") {
 		t.Fatalf("progress = %#v, want multipass services note", progress)
 	}
 	if record.ServiceAuthToken != "" {
@@ -2465,7 +2465,7 @@ func (f *fakeMultipass) InstanceState(context.Context, string) (MultipassInstanc
 		return "", f.stateErr
 	}
 	if f.state == "" {
-		return "", errors.New("instance noca-vm-base does not exist")
+		return "", errors.New("instance oca-vm-base does not exist")
 	}
 	return f.state, nil
 }
@@ -2716,8 +2716,8 @@ func configureCreateServiceDeployment(t *testing.T, manager *Manager, platform s
 		ref: ServicePackageRef{
 			Platform:  platform,
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-" + platform + "-v0.0.60.tar.gz",
-			LocalPath: filepath.Join(t.TempDir(), "noca-controllers-"+platform+"-v0.0.60.tar.gz"),
+			FileName:  "oca-controllers-" + platform + "-v0.0.60.tar.gz",
+			LocalPath: filepath.Join(t.TempDir(), "oca-controllers-"+platform+"-v0.0.60.tar.gz"),
 		},
 	}
 	installer := &fakeServiceInstaller{}

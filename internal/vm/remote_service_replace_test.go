@@ -194,7 +194,7 @@ func testSecureInstallFailureOrder(t *testing.T, failure string) {
 			}
 		},
 	}
-	err := installer.Install(t.Context(), InstallOptions{SecureCredentials: true, ServiceAuthToken: "token", ServiceTLS: testServiceTLSMaterial(), Connection: SSHConnectionInfo{Host: "test", Port: 22, Username: "test"}, Package: ServicePackageRef{Platform: linuxARM64ServicePlatform, Version: "dev-1.2.3", FileName: "noca-controllers-linux-arm64-vdev-1.2.3.tar.gz", LocalPath: archive}})
+	err := installer.Install(t.Context(), InstallOptions{SecureCredentials: true, ServiceAuthToken: "token", ServiceTLS: testServiceTLSMaterial(), Connection: SSHConnectionInfo{Host: "test", Port: 22, Username: "test"}, Package: ServicePackageRef{Platform: linuxARM64ServicePlatform, Version: "dev-1.2.3", FileName: "oca-controllers-linux-arm64-vdev-1.2.3.tar.gz", LocalPath: archive}})
 	if locked {
 		t.Fatal("installation did not release lifecycle lock")
 	}
@@ -256,8 +256,8 @@ func replacementSelectionCommands(current string, inspected *[]string, stop *str
 			return "loaded", nil
 		}
 		*stop = command
-		if strings.Contains(command, "NOCA_SERVICES_STOPPED=true") {
-			return "NOCA_SERVICES_STOPPED=true", nil
+		if strings.Contains(command, "OCA_SERVICES_STOPPED=true") {
+			return "OCA_SERVICES_STOPPED=true", nil
 		}
 		return "", nil
 	}
@@ -297,7 +297,7 @@ func TestSecureReplacementStopsOldUnitWhenDestinationIsNew(t *testing.T) {
 				t.Fatal("checked destination listeners before stopping the current unit")
 			}
 			legacyStopped = true
-			return "NOCA_SERVICES_STOPPED=true", nil
+			return "OCA_SERVICES_STOPPED=true", nil
 		default:
 			stop = command
 			return "", nil
@@ -356,7 +356,7 @@ func testLinuxLegacyReplacement(t *testing.T, secure bool, current, outcome stri
 					return "", nil
 				}
 				pending = pending[1:]
-				return "NOCA_SERVICES_STOPPED=true", nil
+				return "OCA_SERVICES_STOPPED=true", nil
 			default:
 				t.Fatalf("unexpected replacement command: %s", command)
 				return "", nil

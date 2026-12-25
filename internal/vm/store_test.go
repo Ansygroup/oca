@@ -24,7 +24,7 @@ func TestStoreUpsertListGetDeleteRoundTrip(t *testing.T) {
 		DisplayName: "vm-alpha",
 		Address:     "10.0.0.4",
 		Port:        22,
-		Username:    "noca-abcd",
+		Username:    "oca-abcd",
 		Password:    "secret",
 		OS:          "ubuntu-24.04",
 		Status:      StatusReady,
@@ -349,7 +349,7 @@ func TestStoreSaveSeparatesAndHydratesCredentials(t *testing.T) {
 }
 
 func TestStoreLoadMigratesLegacyCredentials(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), ".noca")
+	dir := filepath.Join(t.TempDir(), ".oca")
 	if err := os.Mkdir(dir, 0o755); err != nil {
 		t.Fatalf("Mkdir() error = %v", err)
 	}

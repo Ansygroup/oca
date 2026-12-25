@@ -30,7 +30,7 @@ func DeliverServiceToken(ctx context.Context, dockerHost, instance, gateway, wor
 		container, "/usr/local/bin/python3", "-I", "-S", "-c", serviceTokenScript, strconv.Itoa(len(token)))
 	cmd.Stdin = strings.NewReader(token)
 	output, err := cmd.Output()
-	if err != nil || strings.TrimSpace(string(output)) != "NOCA_TOKEN_PLACED" {
+	if err != nil || strings.TrimSpace(string(output)) != "OCA_TOKEN_PLACED" {
 		return errors.New("managed Docker could not update the sandbox service token in private memory storage")
 	}
 	return nil

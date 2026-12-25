@@ -40,13 +40,13 @@ func testManagerUnavailableDevelopmentArtifact(t *testing.T, tag, operation, sce
 	}
 	var err error
 	if operation == "create" {
-		_, err = manager.Create(t.Context(), CreateOptions{NOCAServicesVersion: tag})
+		_, err = manager.Create(t.Context(), CreateOptions{OCAServicesVersion: tag})
 	} else {
 		kind := KindBYOVM
 		if operation == "add-local" {
 			kind = KindLocal
 		}
-		_, err = manager.Add(t.Context(), AddOptions{Kind: kind, DisplayName: "dev-artifact-host", Address: "192.0.2.10", Username: "ubuntu", Port: 22, NOCAServicesVersion: tag})
+		_, err = manager.Add(t.Context(), AddOptions{Kind: kind, DisplayName: "dev-artifact-host", Address: "192.0.2.10", Username: "ubuntu", Port: 22, OCAServicesVersion: tag})
 	}
 	want := "missing or expired"
 	wantRequests := 1
@@ -77,7 +77,7 @@ func unavailableDevelopmentArtifactTransport(t *testing.T, tag, scenario string,
 	return roundTripFunc(func(req *http.Request) (*http.Response, error) {
 		(*requests)++
 		switch req.URL.Path {
-		case "/repos/NVIDIA/NOCA/actions/artifacts":
+		case "/repos/NVIDIA/OCA/actions/artifacts":
 			name := "signed-controllers-" + normalizeDevelopmentServiceVersion(tag) + "-linux-arm64"
 			if req.URL.Query().Get("name") != name {
 				t.Fatalf("wrong artifact requested: %s", req.URL)
@@ -87,9 +87,9 @@ func unavailableDevelopmentArtifactTransport(t *testing.T, tag, scenario string,
 				artifacts = []githubActionsArtifact{actionsTestArtifact(1, name, scenario == "expired")}
 			}
 			return jsonValueResponse(t, req, 200, map[string]any{"artifacts": artifacts}), nil
-		case "/repos/NVIDIA/NOCA/actions/runs/1":
+		case "/repos/NVIDIA/OCA/actions/runs/1":
 			return jsonValueResponse(t, req, 200, actionsTestRun()), nil
-		case "/repos/NVIDIA/NOCA/actions/artifacts/1/zip":
+		case "/repos/NVIDIA/OCA/actions/artifacts/1/zip":
 			return byteResponse(req, http.StatusForbidden, []byte("artifact download denied")), nil
 		default:
 			t.Fatalf("unexpected artifact request: %s", req.URL)

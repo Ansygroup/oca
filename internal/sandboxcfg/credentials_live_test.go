@@ -16,10 +16,10 @@ import (
 )
 
 func TestLiveNativeCredentialDelivery(t *testing.T) {
-	if runtime.GOOS != "linux" || os.Getenv("NOCA_CREDENTIAL_CONSUMERS_LIVE") != "1" {
+	if runtime.GOOS != "linux" || os.Getenv("OCA_CREDENTIAL_CONSUMERS_LIVE") != "1" {
 		t.Skip("isolated Linux container with installed agent required")
 	}
-	python := os.Getenv("NOCA_CREDENTIAL_TEST_PYTHON")
+	python := os.Getenv("OCA_CREDENTIAL_TEST_PYTHON")
 	if python == "" {
 		python = "python3"
 	}
@@ -37,7 +37,7 @@ func TestLiveNativeCredentialDelivery(t *testing.T) {
 	if bytes.Contains(text, []byte("synthetic")) || !bytes.Contains(text, []byte("auth_token_file")) {
 		t.Fatal("sandbox TOML contains a literal or lacks runtime source")
 	}
-	check := exec.Command(python, "-c", "from pathlib import Path;from noca_agent.config import load_settings;s=load_settings(Path(__import__('sys').argv[1]));assert s.services.auth_token.get_secret_value()=='synthetic-native-runtime-token';assert 'synthetic-native-runtime-token' not in s.model_dump_json()", path)
+	check := exec.Command(python, "-c", "from pathlib import Path;from oca_agent.config import load_settings;s=load_settings(Path(__import__('sys').argv[1]));assert s.services.auth_token.get_secret_value()=='synthetic-native-runtime-token';assert 'synthetic-native-runtime-token' not in s.model_dump_json()", path)
 	if output, err := check.CombinedOutput(); err != nil {
 		t.Fatalf("agent runtime consumption failed: %v, %s", err, output)
 	}
@@ -50,7 +50,7 @@ func TestLiveNativeCredentialDelivery(t *testing.T) {
 	if bytes.Contains(text, []byte("auth_token_file")) {
 		t.Fatal("unlink retained runtime credential source")
 	}
-	tokenPath := filepath.Join("/dev/shm", "noca-credentials-"+strconv.Itoa(os.Getuid()), "service-token")
+	tokenPath := filepath.Join("/dev/shm", "oca-credentials-"+strconv.Itoa(os.Getuid()), "service-token")
 	if _, err := os.Lstat(tokenPath); !os.IsNotExist(err) {
 		t.Fatalf("unlink retained token file: %v", err)
 	}
@@ -62,7 +62,7 @@ func deliverLiveNativeToken(t *testing.T, python, token string) {
 	command := exec.Command(python, "-I", "-S", "-c", serviceTokenScript, strconv.Itoa(len(token)))
 	command.Stdin = strings.NewReader(token)
 	output, err := command.CombinedOutput()
-	if err != nil || strings.TrimSpace(string(output)) != "NOCA_TOKEN_PLACED" {
+	if err != nil || strings.TrimSpace(string(output)) != "OCA_TOKEN_PLACED" {
 		t.Fatalf("native delivery failed: %v, %s", err, output)
 	}
 }
@@ -72,7 +72,7 @@ func configureLiveNativeServices(t *testing.T, python, path string, useToken boo
 	public, _ := json.Marshal(map[string]any{"config": path, "host": "127.0.0.1", "header": "Authorization", "ca": "", "use_token": useToken})
 	command := exec.Command(python, "-c", configureServicesScript, string(public))
 	output, err := command.CombinedOutput()
-	if err != nil || !bytes.Contains(output, []byte("NOCA_RUNTIME_CREDENTIAL_READY")) {
+	if err != nil || !bytes.Contains(output, []byte("OCA_RUNTIME_CREDENTIAL_READY")) {
 		t.Fatalf("native configuration failed: %v, %s", err, output)
 	}
 }

@@ -41,7 +41,7 @@ func (m Model) dispatchNavigationHandler(spec commandSpec) (tea.Model, tea.Cmd, 
 	case handlerQuit:
 		return m, tea.Quit, true
 	case handlerTUIAlreadyRunning:
-		return m.toastOnly("already running noca tui"), nil, true
+		return m.toastOnly("already running oca tui"), nil, true
 	default:
 		return m, nil, false
 	}

@@ -119,7 +119,7 @@ func assertDashboardBootstrap(t *testing.T, fixture authenticatedDashboardFixtur
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("bootstrap status = %d, want 200", resp.StatusCode)
 	}
-	if !strings.Contains(string(body), "NOCA VM Dashboard") {
+	if !strings.Contains(string(body), "OCA VM Dashboard") {
 		t.Fatalf("bootstrap body missing dashboard shell:\n%s", body)
 	}
 }
@@ -296,7 +296,7 @@ func TestServerServesDashboardShell(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ReadAll() error = %v", err)
 	}
-	for _, fragment := range []string{"NOCA VM Dashboard", "grid-selector", "dashboard-grid"} {
+	for _, fragment := range []string{"OCA VM Dashboard", "grid-selector", "dashboard-grid"} {
 		if !strings.Contains(string(body), fragment) {
 			t.Fatalf("body missing %q\n%s", fragment, body)
 		}
@@ -428,7 +428,7 @@ func TestServerStartExposesLocalURLAndServesDashboardRoot(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ReadAll() error = %v", err)
 	}
-	if !strings.Contains(string(body), "NOCA VM Dashboard") {
+	if !strings.Contains(string(body), "OCA VM Dashboard") {
 		t.Fatalf("body = %q, want dashboard shell", body)
 	}
 }

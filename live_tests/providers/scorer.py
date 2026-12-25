@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Independent file scorer; inputs come from public noca task commands."""
+"""Independent file scorer; inputs come from public oca task commands."""
 import argparse
 import json
 import os

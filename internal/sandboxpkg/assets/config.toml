@@ -1,15 +1,15 @@
-state_dir = "/app/.noca_runs"
+state_dir = "/app/.oca_runs"
 
 [mcp]
-registry_file = "/sandbox/.noca/mcp/servers.yaml"
+registry_file = "/sandbox/.oca/mcp/servers.yaml"
 
 [models.default]
-model = "noca/general"
+model = "oca/general"
 base_url = "http://host.openshell.internal:8090/v1"
 api_key = "dummy"
 
 [models.planner]
-model = "noca/planning"
+model = "oca/planning"
 base_url = "http://host.openshell.internal:8090/v1"
 api_key = "dummy"
 
@@ -21,7 +21,7 @@ terminal_use_port = 8002
 
 [parser]
 enabled = false
-model = "noca/parser"
+model = "oca/parser"
 base_url = "http://host.openshell.internal:8090/v1/completions"
 api_key = "dummy"
 timeout_seconds = 30

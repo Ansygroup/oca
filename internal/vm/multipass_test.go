@@ -95,19 +95,19 @@ func TestMultipassLaunchWrapsTimeoutFailuresWithTimeoutMessage(t *testing.T) {
 func TestMultipassInstanceStateReadsStoppedStateFromJSON(t *testing.T) {
 	runner := &recordingCommandRunner{
 		results: []runnerResult{{
-			stdout: `{"info":{"noca-vm-base":{"state":"Stopped"}}}`,
+			stdout: `{"info":{"oca-vm-base":{"state":"Stopped"}}}`,
 		}},
 	}
 	client := &MultipassClient{Runner: runner}
 
-	state, err := client.InstanceState(context.Background(), "noca-vm-base")
+	state, err := client.InstanceState(context.Background(), "oca-vm-base")
 	if err != nil {
 		t.Fatalf("InstanceState() error = %v", err)
 	}
 	if state != MultipassStateStopped {
 		t.Fatalf("state = %q, want %q", state, MultipassStateStopped)
 	}
-	if got := strings.Join(runner.calls[0].Args, " "); got != "info noca-vm-base --format json" {
+	if got := strings.Join(runner.calls[0].Args, " "); got != "info oca-vm-base --format json" {
 		t.Fatalf("call = %q", got)
 	}
 }
@@ -116,20 +116,20 @@ func TestMultipassCloneStartAndStopBuildExpectedCommands(t *testing.T) {
 	runner := &recordingCommandRunner{}
 	client := &MultipassClient{Runner: runner}
 
-	if err := client.Clone(context.Background(), "noca-vm-base", "vm-alpha"); err != nil {
+	if err := client.Clone(context.Background(), "oca-vm-base", "vm-alpha"); err != nil {
 		t.Fatalf("Clone() error = %v", err)
 	}
 	if err := client.Start(context.Background(), "vm-alpha"); err != nil {
 		t.Fatalf("Start() error = %v", err)
 	}
-	if err := client.Stop(context.Background(), "noca-vm-base"); err != nil {
+	if err := client.Stop(context.Background(), "oca-vm-base"); err != nil {
 		t.Fatalf("Stop() error = %v", err)
 	}
 
 	want := []string{
-		"clone noca-vm-base --name vm-alpha",
+		"clone oca-vm-base --name vm-alpha",
 		"start vm-alpha",
-		"stop noca-vm-base",
+		"stop oca-vm-base",
 	}
 	if len(runner.calls) != len(want) {
 		t.Fatalf("calls = %#v, want %d", runner.calls, len(want))
@@ -267,18 +267,18 @@ func TestMultipassExecSurfacesNonNetworkAptErrors(t *testing.T) {
 	runner := &recordingCommandRunner{
 		results: []runnerResult{{
 			err: commandError{
-				Output: "Reading package lists...\nE: Unable to locate package noca-missing\n",
+				Output: "Reading package lists...\nE: Unable to locate package oca-missing\n",
 				Err:    errors.New("exit status 100"),
 			},
 		}},
 	}
 	client := &MultipassClient{Runner: runner}
 
-	err := client.Exec(context.Background(), "vm-alpha", "bash", "-lc", "apt-get install -y noca-missing")
+	err := client.Exec(context.Background(), "vm-alpha", "bash", "-lc", "apt-get install -y oca-missing")
 	if err == nil {
 		t.Fatal("Exec() error = nil, want apt failure")
 	}
-	if !strings.Contains(err.Error(), "E: Unable to locate package noca-missing") {
+	if !strings.Contains(err.Error(), "E: Unable to locate package oca-missing") {
 		t.Fatalf("Exec() error = %q, want package error", err)
 	}
 }

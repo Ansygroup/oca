@@ -9,16 +9,16 @@ from check import CLI, command, put, run
 
 
 def main():
-    home = Path(tempfile.mkdtemp(prefix="noca-credential-integration-"))
-    os.environ.update(HOME=str(home), XDG_RUNTIME_DIR=str(home / "runtime"), NOCA_CREDENTIAL_COMMAND=CLI)
+    home = Path(tempfile.mkdtemp(prefix="oca-credential-integration-"))
+    os.environ.update(HOME=str(home), XDG_RUNTIME_DIR=str(home / "runtime"), OCA_CREDENTIAL_COMMAND=CLI)
     Path(os.environ["XDG_RUNTIME_DIR"]).mkdir(mode=0o700)
-    root = home / ".noca"
-    os.environ["NOCA_CREDENTIAL_ROOT"] = str(root)
+    root = home / ".oca"
+    os.environ["OCA_CREDENTIAL_ROOT"] = str(root)
     run(["gnome-keyring-daemon", "--unlock", "--components=secrets"], b"synthetic-integration-password\n")
     command(root, "configure", "--backend", "secret-service")
     command(root, "doctor")
-    from noca_agent import credentials
-    from noca_agent.config import load_settings
+    from oca_agent import credentials
+    from oca_agent.config import load_settings
 
     ref = put(root, b"cross-language-synthetic")
     assert credentials.read(ref) == b"cross-language-synthetic"
@@ -70,7 +70,7 @@ def main():
         binary = Path("/evidence") / (name + "-linux.test")
         with (Path("/evidence") / ("live-" + name + ".log")).open("wb") as output:
             result = subprocess.run([str(binary), "-test.run", pattern, "-test.v", "-test.timeout=4m"],
-                                    env={**os.environ, "NOCA_CREDENTIAL_CONSUMERS_LIVE": "1", "NOCA_CREDENTIAL_TEST_PYTHON": "/venv/bin/python"},
+                                    env={**os.environ, "OCA_CREDENTIAL_CONSUMERS_LIVE": "1", "OCA_CREDENTIAL_TEST_PYTHON": "/venv/bin/python"},
                                     stdout=output, stderr=subprocess.STDOUT, timeout=250)
         if result.returncode:
             raise AssertionError(name + " live credential qualification failed")

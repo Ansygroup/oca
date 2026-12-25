@@ -41,7 +41,7 @@ class ProviderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             secret = "private'key"
-            runner = run.Runner('/fake/noca', {'OPENAI_API_KEY': secret}, output)
+            runner = run.Runner('/fake/oca', {'OPENAI_API_KEY': secret}, output)
             results = [subprocess.CompletedProcess([], 0, 'first ' + secret, ''),
                        subprocess.CompletedProcess([], 1, '', 'failed ' + secret)]
             with patch('run.subprocess.run', side_effect=results) as execute:
@@ -61,7 +61,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_command_timeout_preserves_partial_redacted_output(self):
         with tempfile.TemporaryDirectory() as directory:
-            runner = run.Runner('/fake/noca', {'OPENAI_API_KEY': 'secret'}, Path(directory))
+            runner = run.Runner('/fake/oca', {'OPENAI_API_KEY': 'secret'}, Path(directory))
             failure = subprocess.TimeoutExpired(['echo'], 3, output=b'partial secret', stderr=b'error secret')
             with patch('run.subprocess.run', side_effect=failure):
                 with self.assertRaisesRegex(RuntimeError, r'commands.log, command #1'):
@@ -74,12 +74,12 @@ class ProviderTests(unittest.TestCase):
 
     def test_command_launch_failure_is_logged(self):
         with tempfile.TemporaryDirectory() as directory:
-            runner = run.Runner('/missing/noca', {}, Path(directory))
+            runner = run.Runner('/missing/oca', {}, Path(directory))
             with patch('run.subprocess.run', side_effect=FileNotFoundError('missing executable')):
                 with self.assertRaisesRegex(RuntimeError, 'could not start'):
                     runner.cli_command('version')
             log = (Path(directory) / 'commands.log').read_text()
-            self.assertIn('$ /missing/noca version', log)
+            self.assertIn('$ /missing/oca version', log)
             self.assertIn('missing executable', log)
             self.assertIn('exit: could not start', log)
 
@@ -135,8 +135,8 @@ class ProviderTests(unittest.TestCase):
 
     def test_manifest_cli_scalar_is_bounded_to_one_line(self):
         for value, expected in (('/opt/openshell', '/opt/openshell'),
-                                ('/Users/Test User/.noca/openshell', '/Users/Test User/.noca/openshell'),
-                                ("/Users/O'Neil/.noca/openshell", "/Users/O'Neil/.noca/openshell"),
+                                ('/Users/Test User/.oca/openshell', '/Users/Test User/.oca/openshell'),
+                                ("/Users/O'Neil/.oca/openshell", "/Users/O'Neil/.oca/openshell"),
                                 ('/Users/dev#1/openshell', '/Users/dev#1/openshell'),
                                 ("'/Users/O''Neil/openshell'", "/Users/O'Neil/openshell"),
                                 ("'/Users/Test #1/openshell'", '/Users/Test #1/openshell'),
@@ -211,7 +211,7 @@ class ProviderTests(unittest.TestCase):
     def test_cleanup_failure_retains_backup_and_gateway_until_recovery(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
-            state = home / '.noca'
+            state = home / '.oca'
             state.mkdir(mode=0o700)
             router = state / 'router.yaml'
             router.write_text('original config')
@@ -232,7 +232,7 @@ class ProviderTests(unittest.TestCase):
                     patch('run.socket.socket') as sock, patch.object(run.Runner, 'command', command):
                 sock.return_value.__enter__.return_value.getsockname.return_value = ('127.0.0.1', 12345)
                 with self.assertRaisesRegex(RuntimeError, 'backup retained'):
-                    run.run_provider('/fake/noca', {}, run.HERE / 'configs/openai.json', home / 'output', 'local-mac')
+                    run.run_provider('/fake/oca', {}, run.HERE / 'configs/openai.json', home / 'output', 'local-mac')
             self.assertTrue(manifest.exists())
             self.assertNotEqual(router.read_text(), 'original config')
             backup = run.StateBackup(state)
@@ -248,9 +248,9 @@ class ProviderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
             def failed_provider(*args):
-                (home / '.noca' / run.BACKUP_NAME).mkdir(parents=True)
+                (home / '.oca' / run.BACKUP_NAME).mkdir(parents=True)
                 raise RuntimeError('cleanup failed')
-            argv = ['run.py', 'anthropic', 'openai', '--vm', 'local', '--cli', '/fake/noca',
+            argv = ['run.py', 'anthropic', 'openai', '--vm', 'local', '--cli', '/fake/oca',
                     '--output', str(home / 'output')]
             with patch('run.Path.home', return_value=home), patch('run.sys.argv', argv), \
                     patch('run.load_env', return_value={'ANTHROPIC_API_KEY': 'fake', 'OPENAI_API_KEY': 'fake'}) as load_env, \
@@ -280,7 +280,7 @@ class ProviderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
             argv = ['run.py', 'openai', 'anthropic', 'openai', '--vm', 'local',
-                    '--cli', '/fake/noca', '--output', str(home / 'output')]
+                    '--cli', '/fake/oca', '--output', str(home / 'output')]
             env = {'OPENAI_API_KEY': 'fake', 'ANTHROPIC_API_KEY': 'fake',
                    'OPENSHELL_GATEWAY': 'old', 'OPENSHELL_GATEWAY_ENDPOINT': 'old',
                    'OPENSHELL_WORKSPACE': 'old'}
@@ -339,12 +339,12 @@ class ProviderTests(unittest.TestCase):
         self.assertIn('reasoning_effort = "none"', (output / 'config.toml').read_text())
         start = next(cmd for cmd in commands if cmd[1:3] == ['task', 'start'])
         self.assertNotIn('--local', start)
-        self.assertIn(['/fake/noca', 'sandbox', 'link', 'fresh-sandbox', 'local-mac'], commands)
+        self.assertIn(['/fake/oca', 'sandbox', 'link', 'fresh-sandbox', 'local-mac'], commands)
         self.assertLess(commands.index(uploads[1]), commands.index(start))
         self.assertTrue(any(cmd[1:4] == ['router', 'provider', 'create'] for cmd in commands))
         self.assertTrue(any(cmd[1:4] == ['router', 'route', 'add'] for cmd in commands))
         self.assertIn('--approve-tools', start)
-        self.assertFalse(any('noca_agent' in cmd for cmd in commands))
+        self.assertFalse(any('oca_agent' in cmd for cmd in commands))
         destroy_index = next(i for i, cmd in enumerate(commands) if cmd[-3:] == ['gateway', 'destroy', '--yes'])
         self.assertEqual(commands[destroy_index - 1][-2:], ['router', 'stop'])
         self.assertEqual(destroy_index, len(commands) - 1)
@@ -367,7 +367,7 @@ class ProviderTests(unittest.TestCase):
                 patch('run.socket.socket') as sock, patch.object(run.Runner, 'command', command):
             sock.return_value.__enter__.return_value.getsockname.return_value = ('127.0.0.1', 12345)
             with outcome:
-                run.run_provider('/fake/noca', {}, run.HERE / 'configs/openai.json', home / 'output', 'local-mac')
+                run.run_provider('/fake/oca', {}, run.HERE / 'configs/openai.json', home / 'output', 'local-mac')
         self._assert_workflow_commands(commands, home / 'output', failure)
         if failure in ('gateway', 'router'):
             self.assertNotEqual(router.read_text(), 'original router config')

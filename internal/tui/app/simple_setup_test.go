@@ -27,7 +27,7 @@ func readyTargetSnapshot() state.Snapshot {
 		Gateway:    "connected",
 		AuthStatus: "ok",
 		Providers:  []state.Provider{{Name: "openai-prod", Type: "openai", Status: "ok"}},
-		Routes:     []state.Route{{Alias: "noca/general"}},
+		Routes:     []state.Route{{Alias: "oca/general"}},
 		Sandboxes:  []state.Sandbox{{ID: "sbx1", Name: "sbx1", State: state.SandboxReady}},
 		BYOVMs:     []state.BYOVM{{ID: "vm1", Name: "vm1", SSH: state.SSHUp, Agent: state.AgentInstalled}},
 		Bindings:   []state.Binding{{SandboxID: "sbx1", VMID: "vm1", Role: state.RoleTerminal, Status: state.BindingActive}},
@@ -49,7 +49,7 @@ func configuredRouterSnapshot() state.Snapshot {
 	return state.Snapshot{
 		Router:    "running",
 		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "ok"}},
-		Routes:    []state.Route{{Alias: "noca/general"}},
+		Routes:    []state.Route{{Alias: "oca/general"}},
 	}
 }
 
@@ -348,7 +348,7 @@ func TestRunAllAdvancesOnSnapshot(t *testing.T) {
 		Gateway:   "connected",
 		Router:    "running",
 		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "ok"}},
-		Routes:    []state.Route{{Alias: "noca/general"}},
+		Routes:    []state.Route{{Alias: "oca/general"}},
 	}))
 	got = model.(Model)
 	if got.setupWaitStageID != setupStageTarget {
@@ -424,7 +424,7 @@ func TestRunAllStopsWhenTargetFormCanceled(t *testing.T) {
 		Router:    "running",
 		Gateway:   "connected",
 		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "ok"}},
-		Routes:    []state.Route{{Alias: "noca/general"}},
+		Routes:    []state.Route{{Alias: "oca/general"}},
 	})
 	m.simplePath = []string{"setup wizard"}
 	m, _ = m.startSetupRunAll()

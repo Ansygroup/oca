@@ -74,7 +74,7 @@ func desktopDiagnosticTail(output string) string {
 }
 
 func saveDesktopProvisionLog(output string) (string, error) {
-	file, err := os.CreateTemp("", "noca-desktop-*.log")
+	file, err := os.CreateTemp("", "oca-desktop-*.log")
 	if err != nil {
 		return "", err
 	}

@@ -29,7 +29,7 @@ func SetSecureNativeServices(ctx context.Context, runner CommandRunner, deliver 
 	public, _ := json.Marshal(map[string]any{"config": ConfigPath, "host": host, "header": header, "ca": ca, "use_token": token != ""})
 	result, err := runner.Run(ctx, "sandbox", "exec", "-n", sandboxID, "--no-tty", "--timeout", "10", "--", "python", "-c", configureServicesScript, string(public))
 	var configErr error
-	if err != nil || !strings.Contains(result.Stdout, "NOCA_RUNTIME_CREDENTIAL_READY") {
+	if err != nil || !strings.Contains(result.Stdout, "OCA_RUNTIME_CREDENTIAL_READY") {
 		configErr = errors.New("sandbox service credential configuration failed; check the agent image and sandbox config")
 	}
 	if token == "" {

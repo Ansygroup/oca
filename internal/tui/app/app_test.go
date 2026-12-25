@@ -220,14 +220,14 @@ func TestHeaderBrandRendersAboveBodyWithoutSandboxChip(t *testing.T) {
 	}
 	header := strings.Join(lines[:3], "\n")
 	footer := strings.Join(lines[len(lines)-2:], "\n")
-	if !strings.Contains(header, "NOCA CLI") {
-		t.Fatalf("header missing NOCA brand:\n%s", header)
+	if !strings.Contains(header, "OCA CLI") {
+		t.Fatalf("header missing OCA brand:\n%s", header)
 	}
 	if strings.Contains(header, "sandbox:") || strings.Contains(header, "grace-pipeline-20260520132317") {
 		t.Fatalf("header should not render sandbox row:\n%s", header)
 	}
-	if strings.Contains(footer, "NOCA CLI") {
-		t.Fatalf("footer should not render NOCA brand:\n%s", footer)
+	if strings.Contains(footer, "OCA CLI") {
+		t.Fatalf("footer should not render OCA brand:\n%s", footer)
 	}
 	if strings.Contains(footer, "sandbox: grace-pipeline-20260520132317") {
 		t.Fatalf("footer should not add a sandbox context row:\n%s", footer)
@@ -247,7 +247,7 @@ func TestHeaderUsesSnapshotBuildVersion(t *testing.T) {
 	}
 
 	header := strings.Join(strings.Split(stripANSI(model.View()), "\n")[:3], "\n")
-	if !strings.Contains(header, "NOCA CLI  v 0.3.7") {
+	if !strings.Contains(header, "OCA CLI  v 0.3.7") {
 		t.Fatalf("header should use snapshot build version:\n%s", header)
 	}
 	if strings.Contains(header, "v dev") {
@@ -281,7 +281,7 @@ func TestSimpleHeaderShowsMutedTargetAndTaskContext(t *testing.T) {
 	if len(lines) < 2 {
 		t.Fatalf("rendered view too short:\n%s", strings.Join(lines, "\n"))
 	}
-	if !strings.Contains(lines[0], "NOCA CLI  v dev") || !strings.Contains(lines[0], "router: running") || !strings.Contains(lines[0], "gateway: running") {
+	if !strings.Contains(lines[0], "OCA CLI  v dev") || !strings.Contains(lines[0], "router: running") || !strings.Contains(lines[0], "gateway: running") {
 		t.Fatalf("identity row missing expected context:\n%s", lines[0])
 	}
 	if !strings.Contains(lines[1], "target: sbx-api-dev -> doc-vm") || !strings.Contains(lines[1], "task: 0 active · 0 queued") {
@@ -614,7 +614,7 @@ func TestFooterRendersOnlyHintsAndTime(t *testing.T) {
 	lines := strings.Split(stripANSI(model.View()), "\n")
 	footer := strings.Join(lines[len(lines)-2:], "\n")
 	statusLine := lines[len(lines)-1]
-	for _, banned := range []string{"NOCA CLI", "connected", "build dev"} {
+	for _, banned := range []string{"OCA CLI", "connected", "build dev"} {
 		if strings.Contains(footer, banned) {
 			t.Fatalf("footer should only show shortcuts and time, found %q:\n%s", banned, footer)
 		}
@@ -679,7 +679,7 @@ func TestSandboxInspectDoesNotMoveLowerLogPane(t *testing.T) {
 		Sandboxes: []state.Sandbox{{
 			ID:           "sbx-live",
 			Name:         "sbx-live",
-			Image:        "noca-ubuntu-24.04",
+			Image:        "oca-ubuntu-24.04",
 			Region:       "local",
 			Gateway:      "openshell",
 			State:        state.SandboxReady,
@@ -695,7 +695,7 @@ func TestSandboxInspectDoesNotMoveLowerLogPane(t *testing.T) {
 				Time:   now.Add(-8 * time.Second),
 				Level:  state.LogInfo,
 				Source: state.SourceSandboxMgr,
-				Msg:    "[progress] checking nvcr.io pull access for nvcr.io/noca:test",
+				Msg:    "[progress] checking nvcr.io pull access for nvcr.io/oca:test",
 				Fields: map[string]string{"sbx": "sbx-live"},
 			},
 			{
@@ -750,7 +750,7 @@ func TestInferenceLowerPaneMirrorsRecentRequestTelemetry(t *testing.T) {
 		AuthStatus: "ok",
 		Build:      "test",
 		Routes: []state.Route{{
-			Alias:      "noca/planning",
+			Alias:      "oca/planning",
 			ProviderID: state.ProviderOpenAI,
 			Model:      "aws/anthropic/bedrock-claude-opus-4-6",
 		}},
@@ -758,7 +758,7 @@ func TestInferenceLowerPaneMirrorsRecentRequestTelemetry(t *testing.T) {
 			Time:   now.Add(-3 * time.Second),
 			Method: "POST",
 			Path:   "/chat/completions",
-			Alias:  "noca/planning",
+			Alias:  "oca/planning",
 			Model:  "aws/anthropic/bedrock-claude-opus-4-6",
 			LatMS:  3278,
 			Status: "2xx",
@@ -772,13 +772,13 @@ func TestInferenceLowerPaneMirrorsRecentRequestTelemetry(t *testing.T) {
 	model, _ = model.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("4")})
 
 	view := stripANSI(model.View())
-	if !strings.Contains(view, "Logs · inference noca/planning") {
+	if !strings.Contains(view, "Logs · inference oca/planning") {
 		t.Fatalf("inference view missing route-scoped log pane:\n%s", limitLines(view, 60))
 	}
 	if strings.Contains(view, "no matching logs yet") {
 		t.Fatalf("inference lower log pane ignored recent request telemetry:\n%s", limitLines(view, 60))
 	}
-	if !strings.Contains(view, "POST /chat/completions") || !strings.Contains(view, "route=noca/planning") {
+	if !strings.Contains(view, "POST /chat/completions") || !strings.Contains(view, "route=oca/planning") {
 		t.Fatalf("inference lower log pane missing recent request details:\n%s", limitLines(view, 60))
 	}
 }
@@ -792,7 +792,7 @@ func TestLowerLogLineClampsLongOutputToOneTerminalRow(t *testing.T) {
 		Msg: strings.Repeat("2026-04-25 04:10:57.130 | WARNING | app.workflow.parallel_executor:stream_output:884 - ", 5) +
 			"Navigation attempt failed because browser startup timeout " + strings.Repeat("x", 400),
 		Fields: map[string]string{
-			"model": "noca/cua",
+			"model": "oca/cua",
 			"phase": "executing",
 			"sbx":   "cosmic-kernel-20260424222713",
 		},

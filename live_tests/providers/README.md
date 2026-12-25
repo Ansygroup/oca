@@ -1,7 +1,7 @@
-# Native NOCA agent router E2E
+# Native OCA agent router E2E
 
-Each provider gets a **fresh managed gateway, router process, and native NOCA
-sandbox**. The installed `noca-agent` plans and executes a task using its
+Each provider gets a **fresh managed gateway, router process, and native OCA
+sandbox**. The installed `oca-agent` plans and executes a task using its
 sandbox-local Bash tool (`task_command`), writes a nonce into a file in its task
 workspace, and exits. A separate sandbox exec scores the persisted native task
 observations and reads the file independently.
@@ -9,12 +9,12 @@ observations and reads the file independently.
 ```bash
 python3 live_tests/providers/run.py --vm local-mac                    # all three
 python3 live_tests/providers/run.py --vm local-mac openai anthropic   # selected providers
-python3 live_tests/providers/run.py --vm local-mac nvidia --cli ./noca
+python3 live_tests/providers/run.py --vm local-mac nvidia --cli ./oca
 ```
 
 Requires host Python 3.9+, Go (unless `--cli` is supplied), Docker, Cosign, and access to
-the native NOCA agent image. `--agent-image` overrides that image; it must have
-the real `noca_agent` package and `task_command` support installed. The sandbox
+the native OCA agent image. `--agent-image` overrides that image; it must have
+the real `oca_agent` package and `task_command` support installed. The sandbox
 must support the native agent's Landlock write guard. No custom model loop or
 replacement tools are installed by this test.
 
@@ -23,7 +23,7 @@ is unavailable, use a published signed version, for example
 `--agent-image ghcr.io/ansygroup/oca:v0.0.1-dev-v6`. Signature verification remains
 enabled. For a private GHCR image, provide Docker credentials with package-read
 access and keep its signature repository reachable. The NVIDIA test config uses
-the public `https://integrate.api.nvidia.com` endpoint; your key must have access
+the public `https://api.openai.com` endpoint; your key must have access
 to the configured model.
 
 The runner makes real, billable model requests and destroys its test resources.
@@ -38,7 +38,7 @@ The router listens only on `127.0.0.1:8090`; the container runtime must forward 
 ## Host state backup and recovery
 
 Before modifying host files, the runner creates
-`~/.noca/provider-live-backup/` with owner-only `0700` permissions. It saves
+`~/.oca/provider-live-backup/` with owner-only `0700` permissions. It saves
 `router.yaml`, `router.log`, `router.pid`, `sandboxes.yaml`, and `mcp/servers.yaml`,
 preserving their original permissions and recording files that were absent.
 The private manifest also records the previous active OpenShell gateway.
@@ -80,7 +80,7 @@ process termination, use the same recovery procedure.
 
 ## Credentials
 
-Only `NVIDIA_API_KEY`, `OPENAI_API_KEY`, and `ANTHROPIC_API_KEY` are parsed, as data
+Only `OPENAI_API_KEY`, `OPENAI_API_KEY`, and `ANTHROPIC_API_KEY` are parsed, as data
 without shell execution. Precedence, highest first:
 
 1. Exported environment variables.
@@ -104,12 +104,12 @@ router environment and are redacted from captured command logs.
   tokens and a 180-second request timeout; other limits use agent defaults.
   Requests follow the installed native agent's API behavior, rather than
   reproducing the sample curl bodies.
-- `run.py` provisions through `noca gateway start`, `router provider create`,
+- `run.py` provisions through `oca gateway start`, `router provider create`,
   `router route add`, `router start`, and `sandbox create`. It uploads the selected TOML
-  under a unique staging name and a nonce-bearing task input using `noca sandbox upload`.
+  under a unique staging name and a nonce-bearing task input using `oca sandbox upload`.
   A scoped OpenShell exec atomically installs the TOML over the packaged config
   inside the fresh test sandbox; public uploads retain their no-overwrite guard.
-- The task runs through **`noca task start --approve-tools`**, which passes
+- The task runs through **`oca task start --approve-tools`**, which passes
   the native agent's tool authorization option for this new isolated test task.
   Status polling uses `task status`. All available tools are pre-approved;
   any approval or human-input request fails the test. The wait has a
@@ -127,7 +127,7 @@ router environment and are redacted from captured command logs.
   cannot pass.
 
 Pass an existing, unlinked VM registration with `--vm` (for example `local-mac`).
-The runner links each fresh sandbox with `noca sandbox link` to satisfy the
+The runner links each fresh sandbox with `oca sandbox link` to satisfy the
 unchanged CLI's task-start requirement. It does not provision, start, or destroy
 the registered machine. The task asks for sandbox-local tools. Linking supplies the registered
 service configuration, but this test does not exercise those services. Sandboxes
@@ -170,10 +170,10 @@ automatically and checks fresh task execution; approval/resume and model switchi
 require separate scenarios. OpenAI Responses is a separate TOML API choice and
 is not exercised by these Chat Completions tests. Anthropic Responses is rejected.
 
-To test NVIDIA routing directly without a VM or sandbox, export `NVIDIA_API_KEY`
-and run `NOCA_NVIDIA_LIVE=1 go test ./internal/router -run '^TestNVIDIALiveRouter$' -v -count=1`
+To test NVIDIA routing directly without a VM or sandbox, export `OPENAI_API_KEY`
+and run `OCA_NVIDIA_LIVE=1 go test ./internal/router -run '^TestNVIDIALiveRouter$' -v -count=1`
 from the repository root. This opt-in test calls the default NVIDIA endpoint
 through an isolated HTTP router and checks chat, streaming, and tool calls.
 
 The live router test defaults to `minimaxai/minimax-m3.1-flash`. Set
-`NOCA_NVIDIA_LIVE_MODEL` to exercise another model authorized for your key.
+`OCA_NVIDIA_LIVE_MODEL` to exercise another model authorized for your key.

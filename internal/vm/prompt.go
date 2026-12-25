@@ -28,7 +28,7 @@ func (p TerminalPrompter) PromptAdd() (AddOptions, error) {
 		return AddOptions{}, err
 	}
 	if kind == KindMultipass {
-		if _, err := fmt.Fprintln(p.Out, "Note: vm add kind multipass only provisions desktop access; use kind byovm to deploy NOCA services."); err != nil {
+		if _, err := fmt.Fprintln(p.Out, "Note: vm add kind multipass only provisions desktop access; use kind byovm to deploy OCA services."); err != nil {
 			return AddOptions{}, err
 		}
 	}

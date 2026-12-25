@@ -27,9 +27,9 @@ func TestDesktopReplacementStopsBeforeExtraction(t *testing.T) {
 
 func testDesktopReplacement(t *testing.T, platform, current string, stopFails bool) {
 	t.Helper()
-	root := "/Users/test/.noca/services"
+	root := "/Users/test/.oca/services"
 	if platform == "windows" {
-		root = "C:/Temp/noca-services"
+		root = "C:/Temp/oca-services"
 	}
 	destination := root + "/dev-1.2.3"
 	var commands []string
@@ -83,7 +83,7 @@ func desktopReplacementCommands(t *testing.T, platform, current, root string, co
 				return "present", nil
 			}
 			return "", nil
-		case strings.Contains(script, "NOCA_SERVICES_STOPPED=true") || strings.Contains(script, "run_macos.sh"):
+		case strings.Contains(script, "OCA_SERVICES_STOPPED=true") || strings.Contains(script, "run_macos.sh"):
 			*commands = append(*commands, "STOP:"+script)
 			if stopFails {
 				return "", errors.New("stop failed")
@@ -122,11 +122,11 @@ func assertDesktopStoppedStages(t *testing.T, platform, current, root, commands 
 func TestDesktopReplacementRejectsForeignMarkerBeforeStop(t *testing.T) {
 	for _, platform := range []string{"windows", macOSARM64ServicePlatform} {
 		t.Run(platform, func(t *testing.T) {
-			root := "/Users/test/.noca/services"
-			foreign := "/Users/other/.noca/services/1.0.0"
+			root := "/Users/test/.oca/services"
+			foreign := "/Users/other/.oca/services/1.0.0"
 			if platform == "windows" {
-				root = "C:/Temp/noca-services"
-				foreign = "C:/Other/noca-services/1.0.0"
+				root = "C:/Temp/oca-services"
+				foreign = "C:/Other/oca-services/1.0.0"
 			}
 			installer := RemoteServiceInstaller{RunCommand: func(_ context.Context, _ sshClient, command string) (string, error) {
 				if strings.Contains(command, "run_macos.sh") {
@@ -143,7 +143,7 @@ func TestDesktopReplacementRejectsForeignMarkerBeforeStop(t *testing.T) {
 }
 
 func TestWindowsReplacementChecksOwnershipBeforeStoppingTasks(t *testing.T) {
-	stages := []string{"C:/Temp/noca-services/dev-1.2.3", "C:/Temp/noca-services/1.0.0"}
+	stages := []string{"C:/Temp/oca-services/dev-1.2.3", "C:/Temp/oca-services/1.0.0"}
 	script, _ := decodedPowerShellCommand(t, windowsServiceStopStagesCommand(stages))
 	ownership := strings.Index(script, "refusing to stop foreign listener")
 	stop := strings.Index(script, "Stop-ScheduledTask")
@@ -160,7 +160,7 @@ func TestWindowsReplacementChecksOwnershipBeforeStoppingTasks(t *testing.T) {
 			t.Fatalf("missing %s", required)
 		}
 	}
-	if strings.Contains(script, "NOCAServices-*") {
+	if strings.Contains(script, "OCAServices-*") {
 		t.Fatal("must not stop unrelated tasks")
 	}
 }
@@ -177,14 +177,14 @@ func TestMacOSReplacementWaitRejectsRemainingJobsAndWorkers(t *testing.T) {
 				"shasum":    "cat >/dev/null; echo 0123456789abcdef",
 				"launchctl": `[ "$STOP_CASE" = job ]`,
 				"ps": `if [ "$STOP_CASE" = inspection-failure ]; then exit 1; fi
-if [ "$STOP_CASE" = worker ]; then echo '/Users/test user/.noca/services/dev-1.2.3/dist/computer_controller'; fi`,
+if [ "$STOP_CASE" = worker ]; then echo '/Users/test user/.oca/services/dev-1.2.3/dist/computer_controller'; fi`,
 				"sleep": "exit 0",
 			} {
 				if err := os.WriteFile(filepath.Join(directory, name), []byte("#!/bin/sh\n"+body+"\n"), 0700); err != nil {
 					t.Fatal(err)
 				}
 			}
-			command := exec.Command("sh", "-c", macOSReplacementStoppedCommand("/Users/test user/.noca/services/dev-1.2.3"))
+			command := exec.Command("sh", "-c", macOSReplacementStoppedCommand("/Users/test user/.oca/services/dev-1.2.3"))
 			command.Env = append(os.Environ(), "PATH="+directory+string(os.PathListSeparator)+os.Getenv("PATH"), "STOP_CASE="+scenario)
 			output, err := command.CombinedOutput()
 			if (err != nil) != (scenario != "stopped") {

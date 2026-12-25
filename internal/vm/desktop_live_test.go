@@ -20,7 +20,7 @@ import (
 // Installs the desktop and replaces the VNC password in an explicitly selected
 // disposable Multipass VM. Uses the actual vm create workflow and stdin wrapper.
 func TestLiveMultipassDesktopProvisioning(t *testing.T) {
-	instance := os.Getenv("NOCA_MULTIPASS_DESKTOP_LIVE")
+	instance := os.Getenv("OCA_MULTIPASS_DESKTOP_LIVE")
 	if instance == "" {
 		t.Skip("explicit disposable Multipass VM required")
 	}
@@ -29,7 +29,7 @@ func TestLiveMultipassDesktopProvisioning(t *testing.T) {
 	multipass := NewMultipassClient()
 	// A reused disposable VM may still have VNC running with its previous
 	// password. Start cold, as vm create does on a newly launched base VM.
-	if err := multipass.Exec(ctx, instance, "bash", "-c", `if [ "$(systemctl show --property=LoadState --value noca-vnc.service)" = loaded ]; then sudo -n systemctl stop noca-novnc.service noca-vnc.service; fi`); err != nil {
+	if err := multipass.Exec(ctx, instance, "bash", "-c", `if [ "$(systemctl show --property=LoadState --value oca-vnc.service)" = loaded ]; then sudo -n systemctl stop oca-novnc.service oca-vnc.service; fi`); err != nil {
 		t.Fatal(err)
 	}
 	// VNC authentication uses only the first eight characters. These must
@@ -61,7 +61,7 @@ func TestLiveMultipassDesktopProvisioning(t *testing.T) {
 	assertLiveVNCAuthentication(t, ctx, address, rotatedPassword, true)
 	assertLiveVNCAuthentication(t, ctx, address, originalPassword, false)
 	for _, command := range [][]string{
-		{"systemctl", "is-active", "--quiet", "noca-vnc.service", "noca-novnc.service"},
+		{"systemctl", "is-active", "--quiet", "oca-vnc.service", "oca-novnc.service"},
 		{"bash", "-c", `for attempt in {1..30}; do pgrep -u ubuntu xfce4-session >/dev/null && exit 0; sleep 1; done; exit 1`},
 		{"bash", "-c", `set -o pipefail; case "$(uname -m)" in aarch64|arm64) timeout 60 chromium-browser --version | grep -E '^Chromium [0-9]+\.' ;; esac`},
 		{"curl", "-q", "--fail", "--silent", "--noproxy", "*", "--max-time", "10", "--retry", "5", "--retry-connrefused", "--retry-delay", "1", "--output", "/dev/null", "http://127.0.0.1:6080/vnc.html"},
@@ -170,14 +170,14 @@ func negotiateLiveVNC(conn net.Conn) error {
 // A real apt failure exercises transport, exit status and host-side evidence
 // without modifying installed packages or requiring a network outage.
 func TestLiveMultipassDesktopFailureDiagnostics(t *testing.T) {
-	instance := os.Getenv("NOCA_MULTIPASS_DESKTOP_LIVE")
+	instance := os.Getenv("OCA_MULTIPASS_DESKTOP_LIVE")
 	if instance == "" {
 		t.Skip("explicit disposable Multipass VM required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
-	const missing = "noca-deliberately-nonexistent-diagnostics-test"
-	script := desktopPublicPreamble + "printf 'NOCA_DESKTOP_STAGE=packages\\n'\napt-get install -y " + missing
+	const missing = "oca-deliberately-nonexistent-diagnostics-test"
+	script := desktopPublicPreamble + "printf 'OCA_DESKTOP_STAGE=packages\\n'\napt-get install -y " + missing
 	output, commandErr := NewMultipassClient().ExecProvisionScript(ctx, instance, script)
 	err := reportDesktopProvision(ctx, output, commandErr, nil)
 	if err == nil || !strings.Contains(err.Error(), "Unable to locate package "+missing) || !strings.Contains(err.Error(), "exit 100") {

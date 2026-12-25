@@ -56,9 +56,9 @@ type RemoteInstallProgressFunc func(string)
 const (
 	windowsServiceLaunchLogDeadlineSeconds = 30
 	windowsServiceLauncherHeartbeatSeconds = 5
-	windowsTempDirMarker                   = "NOCA_WINDOWS_TEMP_DIR="
+	windowsTempDirMarker                   = "OCA_WINDOWS_TEMP_DIR="
 	serviceReadinessTimeoutSeconds         = 900
-	linuxServiceInstallRoot                = "/opt/noca/services"
+	linuxServiceInstallRoot                = "/opt/oca/services"
 	serviceActiveStageFileName             = "active-stage.json"
 	linuxARM64ServicePlatform              = "linux-arm64"
 	linuxX8664ServicePlatform              = "linux-x86_64"
@@ -170,7 +170,7 @@ func (i RemoteServiceInstaller) RefreshServiceAuth(ctx context.Context, opts Ser
 }
 
 func (i RemoteServiceInstaller) runServiceAuthRefresh(ctx context.Context, client sshClient, opts ServiceAuthOptions, cmd string) error {
-	remoteInstallProgress(opts.Progress, "Writing NOCA services auth token file and restarting services")
+	remoteInstallProgress(opts.Progress, "Writing OCA services auth token file and restarting services")
 	output, err := i.runCommand()(ctx, client, cmd)
 	if err != nil {
 		if strings.TrimSpace(output) != "" {
@@ -179,7 +179,7 @@ func (i RemoteServiceInstaller) runServiceAuthRefresh(ctx context.Context, clien
 		return fmt.Errorf("refresh service auth on %s:%d: %w", opts.Connection.Host, opts.Connection.Port, err)
 	}
 	if stageDir := strings.TrimSpace(lastNonEmptyLine(output)); stageDir != "" {
-		remoteInstallProgress(opts.Progress, "NOCA services auth token refreshed in %s", stageDir)
+		remoteInstallProgress(opts.Progress, "OCA services auth token refreshed in %s", stageDir)
 	}
 	return nil
 }
@@ -204,7 +204,7 @@ func (i RemoteServiceInstaller) Install(ctx context.Context, opts InstallOptions
 		return err
 	}
 	defer release()
-	remoteInstallProgress(opts.Progress, "Verifying signed NOCA services package before deployment")
+	remoteInstallProgress(opts.Progress, "Verifying signed OCA services package before deployment")
 	verifyPackage := i.verifyPackage
 	if verifyPackage == nil {
 		verifyPackage = verifyCachedServicePackage
@@ -285,9 +285,9 @@ func (i RemoteServiceInstaller) prepareRemoteInstall(ctx context.Context, client
 		return fmt.Errorf("prepare remote staging dir %s: %w", plan.stageDir, err)
 	}
 	if i.local {
-		remoteInstallProgress(opts.Progress, "Copying cached NOCA services archive to %s", plan.remoteArchive)
+		remoteInstallProgress(opts.Progress, "Copying cached OCA services archive to %s", plan.remoteArchive)
 	} else {
-		remoteInstallProgress(opts.Progress, "Uploading NOCA services archive to %s", plan.remoteArchive)
+		remoteInstallProgress(opts.Progress, "Uploading OCA services archive to %s", plan.remoteArchive)
 	}
 	if isMacOSServicePlatform(opts.Package.Platform) {
 		remoteInstallProgress(opts.Progress, "Grant Screen Recording and Accessibility to: %s/computer_controller (computer-interaction-service in older packages)", plan.stageDir)
@@ -300,11 +300,11 @@ func (i RemoteServiceInstaller) prepareRemoteInstall(ctx context.Context, client
 	if stopErr != nil {
 		return stopErr
 	}
-	remoteInstallProgress(opts.Progress, "Extracting NOCA services archive in %s", plan.stageDir)
+	remoteInstallProgress(opts.Progress, "Extracting OCA services archive in %s", plan.stageDir)
 	if _, err := i.runCommand()(ctx, client, plan.extractCmd); err != nil {
 		return fmt.Errorf("extract service package in %s: %w", plan.stageDir, err)
 	}
-	remoteInstallProgress(opts.Progress, "Installing NOCA services TLS certificate")
+	remoteInstallProgress(opts.Progress, "Installing OCA services TLS certificate")
 	if opts.SecureCredentials && strings.HasPrefix(opts.Package.Platform, "linux-") {
 		if err := i.installSecureLinuxCredentials(ctx, client, opts, plan.stageDir); err != nil {
 			return err
@@ -314,7 +314,7 @@ func (i RemoteServiceInstaller) prepareRemoteInstall(ctx context.Context, client
 	if err := i.installServiceTLS(ctx, client, opts.Package.Platform, plan.stageDir, *opts.ServiceTLS); err != nil {
 		return err
 	}
-	remoteInstallProgress(opts.Progress, "Writing NOCA services auth token file")
+	remoteInstallProgress(opts.Progress, "Writing OCA services auth token file")
 	if _, err := i.runCommand()(ctx, client, plan.authCmd); err != nil {
 		return fmt.Errorf("write service auth token in %s: %w", plan.stageDir, err)
 	}
@@ -341,10 +341,10 @@ func (i RemoteServiceInstaller) launchRemoteServices(ctx context.Context, client
 		if err := i.verifySecureLinuxServices(ctx, client, plan.stageDir, opts.ServiceAuthToken); err != nil {
 			return "", err
 		}
-		return "NOCA_SECURE_SERVICES_READY", nil
+		return "OCA_SECURE_SERVICES_READY", nil
 	}
 
-	remoteInstallProgress(opts.Progress, "Starting NOCA services")
+	remoteInstallProgress(opts.Progress, "Starting OCA services")
 	if strings.TrimSpace(opts.Package.Platform) == "windows" {
 		taskName := windowsScheduledTaskName(opts.Package.Version)
 		if err := i.writeWindowsLaunchFiles(ctx, client, plan.stageDir, taskName); err != nil {
@@ -366,7 +366,7 @@ func (i RemoteServiceInstaller) verifyRemoteServices(ctx context.Context, client
 	if plan.verifyCmd == "" {
 		return nil
 	}
-	remoteInstallProgress(opts.Progress, "Waiting for NOCA services ports 8000, 8001, and 8002")
+	remoteInstallProgress(opts.Progress, "Waiting for OCA services ports 8000, 8001, and 8002")
 	if strings.TrimSpace(opts.Package.Platform) == "windows" {
 		if err := i.writeWindowsVerifierFile(ctx, client, plan.stageDir); err != nil {
 			return err
@@ -410,8 +410,8 @@ func remoteInstallProgress(progress RemoteInstallProgressFunc, format string, ar
 }
 
 const (
-	serviceStatusActiveMarker   = "NOCA_SERVICES_ACTIVE=true"
-	serviceStatusInactiveMarker = "NOCA_SERVICES_ACTIVE=false"
+	serviceStatusActiveMarker   = "OCA_SERVICES_ACTIVE=true"
+	serviceStatusInactiveMarker = "OCA_SERVICES_ACTIVE=false"
 )
 
 func serviceStatusCommand(platform string) (string, error) {
@@ -420,7 +420,7 @@ func serviceStatusCommand(platform string) (string, error) {
 	}
 	switch strings.TrimSpace(platform) {
 	case linuxX8664ServicePlatform, linuxARM64ServicePlatform:
-		return `sh -lc 'missing=""; for port in 8000 8001 8002; do if command -v ss >/dev/null 2>&1 && ss -ltn | grep -q ":${port} "; then continue; fi; if netstat -an 2>/dev/null | grep -q ":${port} .*LISTEN"; then continue; fi; missing="$missing $port"; done; if [ -z "$missing" ]; then echo NOCA_SERVICES_ACTIVE=true; else echo NOCA_SERVICES_ACTIVE=false; echo "missing_ports:$missing"; fi'`, nil
+		return `sh -lc 'missing=""; for port in 8000 8001 8002; do if command -v ss >/dev/null 2>&1 && ss -ltn | grep -q ":${port} "; then continue; fi; if netstat -an 2>/dev/null | grep -q ":${port} .*LISTEN"; then continue; fi; missing="$missing $port"; done; if [ -z "$missing" ]; then echo OCA_SERVICES_ACTIVE=true; else echo OCA_SERVICES_ACTIVE=false; echo "missing_ports:$missing"; fi'`, nil
 	case "windows":
 		return windowsServiceStatusCommand(), nil
 	default:
@@ -453,9 +453,9 @@ foreach ($port in 8000,8001,8002) {
     }
 }
 if ($missing.Count -eq 0) {
-    Write-Output 'NOCA_SERVICES_ACTIVE=true'
+    Write-Output 'OCA_SERVICES_ACTIVE=true'
 } else {
-    Write-Output 'NOCA_SERVICES_ACTIVE=false'
+    Write-Output 'OCA_SERVICES_ACTIVE=false'
     Write-Output ('missing_ports:' + ($missing -join ','))
 }
 `
@@ -513,7 +513,7 @@ func (i RemoteServiceInstaller) buildPlan(ctx context.Context, client sshClient,
 		if err != nil {
 			return "", "", "", "", "", "", "", "", fmt.Errorf("detect remote windows temp dir: %w", err)
 		}
-		stageDir := windowsJoinPath(stageRoot, "noca-services", version)
+		stageDir := windowsJoinPath(stageRoot, "oca-services", version)
 		remoteArchive := windowsJoinPath(stageDir, fileName)
 		taskName := windowsScheduledTaskName(version)
 		createCmd := fmt.Sprintf(`powershell -NoProfile -Command "& { New-Item -ItemType Directory -Force -LiteralPath %s }"`, powershellSingleQuote(stageDir))
@@ -607,7 +607,7 @@ func (i RemoteServiceInstaller) existingServiceStage(ctx context.Context, client
 		script := fmt.Sprintf("test -s %s && cat %s", shellQuote(markerPath), shellQuote(markerPath))
 		command = shellCommandPrefix + shellQuote(script)
 	case "windows":
-		command = encodedPowerShellCommand(`$root = Join-Path $env:TEMP 'noca-services'
+		command = encodedPowerShellCommand(`$root = Join-Path $env:TEMP 'oca-services'
 $marker = Join-Path $root 'active-stage.json'
 if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) { throw ('missing active service stage marker: ' + $marker) }
 Get-Content -LiteralPath $marker -Raw
@@ -617,11 +617,11 @@ Get-Content -LiteralPath $marker -Raw
 	}
 	output, err := i.runCommand()(ctx, client, command)
 	if err != nil {
-		return "", fmt.Errorf("read active NOCA services stage: %w", err)
+		return "", fmt.Errorf("read active OCA services stage: %w", err)
 	}
 	var marker activeServiceStage
 	if err := json.Unmarshal([]byte(strings.TrimSpace(output)), &marker); err != nil {
-		return "", fmt.Errorf("decode active NOCA services stage marker: %w", err)
+		return "", fmt.Errorf("decode active OCA services stage marker: %w", err)
 	}
 	return validateActiveServiceStage(marker, platform, macRoot)
 }
@@ -630,19 +630,19 @@ func validateActiveServiceStage(marker activeServiceStage, platform, macRoot str
 	marker.Version = strings.TrimSpace(marker.Version)
 	marker.Path = normalizeRemoteWindowsPath(marker.Path)
 	if marker.Version == "" || marker.Path == "" {
-		return "", fmt.Errorf("active NOCA services stage marker requires version and path")
+		return "", fmt.Errorf("active OCA services stage marker requires version and path")
 	}
 	if strings.TrimSpace(platform) == "windows" {
-		if !isWindowsDriveAbsolutePath(marker.Path) || !strings.Contains(strings.ToLower(marker.Path), "/noca-services/") {
-			return "", fmt.Errorf("active NOCA services stage marker contains invalid path %q", marker.Path)
+		if !isWindowsDriveAbsolutePath(marker.Path) || !strings.Contains(strings.ToLower(marker.Path), "/oca-services/") {
+			return "", fmt.Errorf("active OCA services stage marker contains invalid path %q", marker.Path)
 		}
 	} else if isMacOSServicePlatform(platform) && path.Dir(marker.Path) != macRoot {
 		return "", fmt.Errorf("active macOS services stage marker contains invalid path %q", marker.Path)
 	} else if !isMacOSServicePlatform(platform) && path.Dir(marker.Path) != linuxServiceInstallRoot {
-		return "", fmt.Errorf("active NOCA services stage marker contains invalid path %q", marker.Path)
+		return "", fmt.Errorf("active OCA services stage marker contains invalid path %q", marker.Path)
 	}
 	if path.Base(marker.Path) != marker.Version {
-		return "", fmt.Errorf("active NOCA services stage marker version %q does not match path %q", marker.Version, marker.Path)
+		return "", fmt.Errorf("active OCA services stage marker version %q does not match path %q", marker.Version, marker.Path)
 	}
 	return marker.Path, nil
 }
@@ -650,11 +650,11 @@ func validateActiveServiceStage(marker activeServiceStage, platform, macRoot str
 func (i RemoteServiceInstaller) writeActiveServiceStage(ctx context.Context, client sshClient, platform, version, stageDir string) error {
 	marker := activeServiceStage{Version: strings.TrimSpace(version), Path: normalizeRemoteWindowsPath(stageDir)}
 	if marker.Version == "" || marker.Path == "" {
-		return fmt.Errorf("active NOCA services stage requires version and path")
+		return fmt.Errorf("active OCA services stage requires version and path")
 	}
 	contents, err := json.Marshal(marker)
 	if err != nil {
-		return fmt.Errorf("encode active NOCA services stage marker: %w", err)
+		return fmt.Errorf("encode active OCA services stage marker: %w", err)
 	}
 	contents = append(contents, '\n')
 
@@ -678,7 +678,7 @@ func (i RemoteServiceInstaller) writeActiveServiceStage(ctx context.Context, cli
 	}
 	temporaryPath := markerPath + ".tmp"
 	if err := i.uploadText()(ctx, client, temporaryPath, string(contents), 0o600); err != nil {
-		return fmt.Errorf("write active NOCA services stage marker: %w", err)
+		return fmt.Errorf("write active OCA services stage marker: %w", err)
 	}
 	var activateCommand string
 	if strings.TrimSpace(platform) == "windows" {
@@ -687,7 +687,7 @@ func (i RemoteServiceInstaller) writeActiveServiceStage(ctx context.Context, cli
 		activateCommand = fmt.Sprintf("mv -f %s %s", shellQuote(temporaryPath), shellQuote(markerPath))
 	}
 	if _, err := i.runCommand()(ctx, client, activateCommand); err != nil {
-		return fmt.Errorf("activate NOCA services stage marker: %w", err)
+		return fmt.Errorf("activate OCA services stage marker: %w", err)
 	}
 	return nil
 }
@@ -742,7 +742,7 @@ func defaultRemoteArchiveUpload(ctx context.Context, client sshClient, localPath
 		return fmt.Errorf("create remote service archive: %w", err)
 	}
 
-	if _, err := copySFTPWithProgress(dst, src, stat.Size(), "Uploaded NOCA services archive", progress); err != nil {
+	if _, err := copySFTPWithProgress(dst, src, stat.Size(), "Uploaded OCA services archive", progress); err != nil {
 		_ = dst.Close()
 		_ = sftpClient.Remove(uploadPath)
 		return fmt.Errorf("copy remote service archive: %w", err)
@@ -888,10 +888,10 @@ func linuxServiceAuthRefreshCommand(stageDir, token string) string {
 	script := fmt.Sprintf(`set -eu
 stage=%s
 if [ ! -f "$stage/run_executables.sh" ]; then
-  echo "active NOCA services stage is missing run_executables.sh: $stage" >&2
+  echo "active OCA services stage is missing run_executables.sh: $stage" >&2
   exit 1
 fi
-echo "NOCA_SERVICE_AUTH_REFRESH_STAGE=$stage"
+echo "OCA_SERVICE_AUTH_REFRESH_STAGE=$stage"
 umask 077
 token_file="$stage/service-auth-token"
 if [ -s "$token_file" ]; then
@@ -901,7 +901,7 @@ else
 fi
 chmod 600 "$token_file"
 if ! command -v curl >/dev/null 2>&1; then
-  echo "curl is required to verify authenticated NOCA service health checks" >&2
+  echo "curl is required to verify authenticated OCA service health checks" >&2
   exit 1
 fi
 for port in 8000 8001 8002; do
@@ -916,7 +916,7 @@ for port in 8000 8001 8002; do
 done
 sleep 1
 cd "$stage"
-nohup env NOCA_SERVICE_AUTH_TOKEN_FILE="$stage/service-auth-token" NOCA_SERVICE_TLS_CERT_FILE="$stage/service-tls/server-cert.pem" NOCA_SERVICE_TLS_KEY_FILE="$stage/service-tls/server-key.pem" ./run_executables.sh > "$stage/noca-services-refresh.log" 2>&1 &
+nohup env OCA_SERVICE_AUTH_TOKEN_FILE="$stage/service-auth-token" OCA_SERVICE_TLS_CERT_FILE="$stage/service-tls/server-cert.pem" OCA_SERVICE_TLS_KEY_FILE="$stage/service-tls/server-key.pem" ./run_executables.sh > "$stage/oca-services-refresh.log" 2>&1 &
 auth_header=%s
 deadline=$(($(date +%%s)+%d))
 while true; do
@@ -931,9 +931,9 @@ while true; do
   done
   if [ -z "$missing" ]; then echo "$stage"; exit 0; fi
   if [ "$(date +%%s)" -ge "$deadline" ]; then
-    echo "NOCA services did not pass authenticated health checks on ports:$missing" >&2
+    echo "OCA services did not pass authenticated health checks on ports:$missing" >&2
     for log in \
-      "$stage/noca-services-refresh.log" \
+      "$stage/oca-services-refresh.log" \
       "$stage/logs/chromium.log" \
       "$stage/logs/browser_use.log" \
       "$stage/logs/computer_use.log" \
@@ -955,7 +955,7 @@ done`, shellQuote(stageDir), shellQuote(token), shellQuote(token), shellQuote("A
 func linuxServiceVerifyCommand(stageDir, token string) string {
 	token = strings.TrimSpace(token)
 	if token == "" {
-		script := fmt.Sprintf(`deadline=$(($(date +%%s)+%d)); while true; do missing=""; for port in 8000 8001 8002; do if command -v ss >/dev/null 2>&1 && ss -ltn | grep -q ":${port} "; then continue; fi; if netstat -an 2>/dev/null | grep -q ":${port} .*LISTEN"; then continue; fi; missing="$missing $port"; done; if [ -z "$missing" ]; then exit 0; fi; if [ "$(date +%%s)" -ge "$deadline" ]; then echo "NOCA services are not listening on ports:$missing" >&2; exit 1; fi; sleep 2; done`, serviceReadinessTimeoutSeconds)
+		script := fmt.Sprintf(`deadline=$(($(date +%%s)+%d)); while true; do missing=""; for port in 8000 8001 8002; do if command -v ss >/dev/null 2>&1 && ss -ltn | grep -q ":${port} "; then continue; fi; if netstat -an 2>/dev/null | grep -q ":${port} .*LISTEN"; then continue; fi; missing="$missing $port"; done; if [ -z "$missing" ]; then exit 0; fi; if [ "$(date +%%s)" -ge "$deadline" ]; then echo "OCA services are not listening on ports:$missing" >&2; exit 1; fi; sleep 2; done`, serviceReadinessTimeoutSeconds)
 		return shellCommandPrefix + shellQuote(script)
 	}
 	tlsCurlArgs := fmt.Sprintf("--cacert %s ", shellQuote(path.Join(stageDir, serviceTLSDirectoryName, "ca.pem")))
@@ -974,7 +974,7 @@ while true; do
     missing="$missing $port"
   done
   if [ -z "$missing" ]; then exit 0; fi
-  if [ "$(date +%%s)" -ge "$deadline" ]; then echo "NOCA services did not pass authenticated health checks on ports:$missing" >&2; exit 1; fi
+  if [ "$(date +%%s)" -ge "$deadline" ]; then echo "OCA services did not pass authenticated health checks on ports:$missing" >&2; exit 1; fi
   sleep 2
 done`, serviceReadinessTimeoutSeconds, shellQuote("Authorization: Bearer "+token), tlsCurlArgs)
 	return shellCommandPrefix + shellQuote(script)
@@ -984,14 +984,14 @@ func windowsServiceAuthTokenCommand(stageDir, token string) string {
 	script := fmt.Sprintf(`$ErrorActionPreference = 'Stop'
 %s
 $tokenPath = Join-Path %s 'service-auth-token'
-Add-NOCAServiceAuthToken $tokenPath %s
+Add-OCAServiceAuthToken $tokenPath %s
 `, windowsAppendServiceAuthTokenFunction(), powershellSingleQuote(stageDir), powershellSingleQuote(token))
 	return encodedPowerShellCommand(script)
 }
 
 func windowsAppendServiceAuthTokenFunction() string {
 	return `$utf8 = [System.Text.UTF8Encoding]::new($false)
-function Add-NOCAServiceAuthToken {
+function Add-OCAServiceAuthToken {
     param([string]$TokenPath, [string]$Token)
     if ((Test-Path -LiteralPath $TokenPath) -and ((Get-Item -LiteralPath $TokenPath).Length -gt 0)) {
         [System.IO.File]::AppendAllText($TokenPath, [Environment]::NewLine + $Token, $utf8)
@@ -1008,30 +1008,30 @@ $ProgressPreference = 'SilentlyContinue'
 %s
 $stage = Get-Item -LiteralPath %s -ErrorAction Stop
 if (-not (Test-Path -LiteralPath (Join-Path $stage.FullName 'run_executables.bat') -PathType Leaf)) {
-    throw ('active NOCA services stage is missing run_executables.bat: ' + $stage.FullName)
+    throw ('active OCA services stage is missing run_executables.bat: ' + $stage.FullName)
 }
-Write-Output ('NOCA_SERVICE_AUTH_REFRESH_STAGE=' + $stage.FullName)
+Write-Output ('OCA_SERVICE_AUTH_REFRESH_STAGE=' + $stage.FullName)
 $tokenPath = Join-Path $stage.FullName 'service-auth-token'
-Add-NOCAServiceAuthToken $tokenPath %s
-$taskName = 'NOCAServices-' + ($stage.Name -replace '[^A-Za-z0-9_-]', '-')
-Get-ScheduledTask -TaskName 'NOCAServices-*' -ErrorAction SilentlyContinue | Stop-ScheduledTask -ErrorAction SilentlyContinue
+Add-OCAServiceAuthToken $tokenPath %s
+$taskName = 'OCAServices-' + ($stage.Name -replace '[^A-Za-z0-9_-]', '-')
+Get-ScheduledTask -TaskName 'OCAServices-*' -ErrorAction SilentlyContinue | Stop-ScheduledTask -ErrorAction SilentlyContinue
 foreach ($port in 8000,8001,8002) {
     Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
         Select-Object -ExpandProperty OwningProcess -Unique |
         ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }
 }
-$wrapperPath = Join-Path $stage.FullName 'noca-launch.ps1'
+$wrapperPath = Join-Path $stage.FullName 'oca-launch.ps1'
 if (-not (Test-Path -LiteralPath $wrapperPath)) {
-    throw ('could not find NOCA services launcher wrapper: ' + $wrapperPath)
+    throw ('could not find OCA services launcher wrapper: ' + $wrapperPath)
 }
 $tlsCAPath = Join-Path $stage.FullName 'service-tls\ca.pem'
 if (-not (Test-Path -LiteralPath $tlsCAPath -PathType Leaf)) {
-    throw ('active NOCA services stage is missing TLS CA: ' + $tlsCAPath)
+    throw ('active OCA services stage is missing TLS CA: ' + $tlsCAPath)
 }
-$statusPath = Join-Path $stage.FullName 'noca-services.status.json'
-$exitCodePath = Join-Path $stage.FullName 'noca-services.exitcode'
-$pidPath = Join-Path $stage.FullName 'noca-services.pid'
-$logPath = Join-Path $stage.FullName 'noca-services.log'
+$statusPath = Join-Path $stage.FullName 'oca-services.status.json'
+$exitCodePath = Join-Path $stage.FullName 'oca-services.exitcode'
+$pidPath = Join-Path $stage.FullName 'oca-services.pid'
+$logPath = Join-Path $stage.FullName 'oca-services.log'
 Remove-Item -Force -LiteralPath $statusPath,$exitCodePath,$pidPath,$logPath -ErrorAction SilentlyContinue
 $startedAt = (Get-Date).ToUniversalTime().ToString('o')
 $payload = [ordered]@{
@@ -1041,11 +1041,11 @@ $payload = [ordered]@{
     stage = 'launcher'
     pid = $null
     exit_code = $null
-    message = 'NOCA services wrapper has not started yet'
+    message = 'OCA services wrapper has not started yet'
 }
 $payload | ConvertTo-Json -Compress | Set-Content -LiteralPath $statusPath -Encoding ASCII
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $wrapperPath + '"') -WorkingDirectory $stage.FullName
-$action.Arguments += ' -LockOwner ' + $env:NOCA_SERVICE_LOCK_OWNER
+$action.Arguments += ' -LockOwner ' + $env:OCA_SERVICE_LOCK_OWNER
 $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
@@ -1078,7 +1078,7 @@ do {
         exit 0
     }
     if ((Get-Date) -ge $deadline) {
-        throw ('NOCA services did not pass authenticated health checks on ports: ' + ($missing -join ' '))
+        throw ('OCA services did not pass authenticated health checks on ports: ' + ($missing -join ' '))
     }
     Start-Sleep -Seconds 2
 } while ($true)
@@ -1089,18 +1089,18 @@ do {
 func linuxHostSetupCommand(stageDir, sudoPassword string) string {
 	script := fmt.Sprintf(`set -eu
 cd %s
-if [ ! -x ./noca-host-setup.sh ]; then
-  echo "missing ./noca-host-setup.sh in $PWD" >&2
+if [ ! -x ./oca-host-setup.sh ]; then
+  echo "missing ./oca-host-setup.sh in $PWD" >&2
   exit 1
 fi
 if [ "$(id -u)" -eq 0 ]; then
-  ./noca-host-setup.sh 2>&1
+  ./oca-host-setup.sh 2>&1
 else
   if ! command -v sudo >/dev/null 2>&1; then
-    echo "sudo is required to install Linux host prerequisites. Run: sudo -E ./noca-host-setup.sh" >&2
+    echo "sudo is required to install Linux host prerequisites. Run: sudo -E ./oca-host-setup.sh" >&2
     exit 1
   fi
-  printf '%%s\n' %s | sudo -S -E -p '' ./noca-host-setup.sh 2>&1
+  printf '%%s\n' %s | sudo -S -E -p '' ./oca-host-setup.sh 2>&1
 fi
 `, shellQuote(stageDir), shellQuote(sudoPassword))
 	return shellCommandPrefix + shellQuote(script)
@@ -1109,18 +1109,18 @@ fi
 func linuxServiceLaunchCommand(stageDir string) string {
 	script := fmt.Sprintf(`set -eu
 cd %s
-env NOCA_SERVICE_AUTH_TOKEN_FILE="$PWD/service-auth-token" NOCA_SERVICE_TLS_CERT_FILE="$PWD/service-tls/server-cert.pem" NOCA_SERVICE_TLS_KEY_FILE="$PWD/service-tls/server-key.pem" ./run_executables.sh 2>&1
+env OCA_SERVICE_AUTH_TOKEN_FILE="$PWD/service-auth-token" OCA_SERVICE_TLS_CERT_FILE="$PWD/service-tls/server-cert.pem" OCA_SERVICE_TLS_KEY_FILE="$PWD/service-tls/server-key.pem" ./run_executables.sh 2>&1
 `, shellQuote(stageDir))
 	return shellCommandPrefix + shellQuote(script)
 }
 
 func windowsScheduledTaskName(version string) string {
-	return "NOCAServices-" + strings.NewReplacer(".", "-", "_", "-", "/", "-", `\`, "-").Replace(version)
+	return "OCAServices-" + strings.NewReplacer(".", "-", "_", "-", "/", "-", `\`, "-").Replace(version)
 }
 
 func (i RemoteServiceInstaller) writeWindowsLaunchFiles(ctx context.Context, client sshClient, stageDir, taskName string) error {
-	launcherPath := windowsJoinPath(stageDir, "noca-launch.cmd")
-	wrapperPath := windowsJoinPath(stageDir, "noca-launch.ps1")
+	launcherPath := windowsJoinPath(stageDir, "oca-launch.cmd")
+	wrapperPath := windowsJoinPath(stageDir, "oca-launch.ps1")
 	if err := i.writeWindowsTextFile(ctx, client, launcherPath, windowsLauncherScript()); err != nil {
 		return fmt.Errorf("write windows service launcher %s: %w", launcherPath, err)
 	}
@@ -1134,7 +1134,7 @@ func (i RemoteServiceInstaller) writeWindowsLaunchFiles(ctx context.Context, cli
 }
 
 func (i RemoteServiceInstaller) writeWindowsVerifierFile(ctx context.Context, client sshClient, stageDir string) error {
-	verifyPath := windowsJoinPath(stageDir, "noca-verify.ps1")
+	verifyPath := windowsJoinPath(stageDir, "oca-verify.ps1")
 	if err := i.writeWindowsTextFile(ctx, client, verifyPath, windowsServiceVerifyScript()); err != nil {
 		return fmt.Errorf("write windows service verifier %s: %w", verifyPath, err)
 	}
@@ -1208,7 +1208,7 @@ func windowsWriteASCIIFileCommand(remotePath, content string) string {
 	contentBase64 := gzipBase64String(content)
 	script := fmt.Sprintf(`$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-function Convert-NOCACompressedBase64ToString {
+function Convert-OCACompressedBase64ToString {
     param([string]$Value)
     $bytes = [Convert]::FromBase64String($Value)
     $inputStream = New-Object System.IO.MemoryStream
@@ -1224,7 +1224,7 @@ function Convert-NOCACompressedBase64ToString {
         $inputStream.Dispose()
     }
 }
-$content = Convert-NOCACompressedBase64ToString %s
+$content = Convert-OCACompressedBase64ToString %s
 Set-Content -LiteralPath %s -Value $content -Encoding ASCII
 $written = Get-Item -LiteralPath %s -ErrorAction Stop
 if ($written.Length -le 0) {
@@ -1244,11 +1244,11 @@ func windowsScheduledTaskStartCommand(stageDir, taskName string) string {
 $ProgressPreference = 'SilentlyContinue'
 $stageDir = %s
 $taskName = %s
-$wrapperPath = Join-Path $stageDir 'noca-launch.ps1'
-$statusPath = Join-Path $stageDir 'noca-services.status.json'
-$exitCodePath = Join-Path $stageDir 'noca-services.exitcode'
-$pidPath = Join-Path $stageDir 'noca-services.pid'
-$logPath = Join-Path $stageDir 'noca-services.log'
+$wrapperPath = Join-Path $stageDir 'oca-launch.ps1'
+$statusPath = Join-Path $stageDir 'oca-services.status.json'
+$exitCodePath = Join-Path $stageDir 'oca-services.exitcode'
+$pidPath = Join-Path $stageDir 'oca-services.pid'
+$logPath = Join-Path $stageDir 'oca-services.log'
 Remove-Item -Force -LiteralPath $statusPath,$exitCodePath,$pidPath,$logPath -ErrorAction SilentlyContinue
 $startedAt = (Get-Date).ToUniversalTime().ToString('o')
 $payload = [ordered]@{
@@ -1258,11 +1258,11 @@ $payload = [ordered]@{
     stage = 'launcher'
     pid = $null
     exit_code = $null
-    message = 'NOCA services wrapper has not started yet'
+    message = 'OCA services wrapper has not started yet'
 }
 $payload | ConvertTo-Json -Compress | Set-Content -LiteralPath $statusPath -Encoding ASCII
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $wrapperPath + '"') -WorkingDirectory $stageDir
-$action.Arguments += ' -LockOwner ' + $env:NOCA_SERVICE_LOCK_OWNER
+$action.Arguments += ' -LockOwner ' + $env:OCA_SERVICE_LOCK_OWNER
 $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
@@ -1297,17 +1297,17 @@ func gzipBase64String(value string) string {
 func windowsLauncherScript() string {
 	return `@echo off
 setlocal EnableExtensions EnableDelayedExpansion
-set "NOCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"
-set "NOCA_SERVICE_TLS_CERT_FILE=%~dp0service-tls\server-cert.pem"
-set "NOCA_SERVICE_TLS_KEY_FILE=%~dp0service-tls\server-key.pem"
-set "LOG_PATH=%~dp0noca-services.log"
+set "OCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"
+set "OCA_SERVICE_TLS_CERT_FILE=%~dp0service-tls\server-cert.pem"
+set "OCA_SERVICE_TLS_KEY_FILE=%~dp0service-tls\server-key.pem"
+set "LOG_PATH=%~dp0oca-services.log"
 cd /d "%~dp0"
 set "EXIT_CODE=0"
 (
-echo NOCA services launcher started at %DATE% %TIME%
+echo OCA services launcher started at %DATE% %TIME%
 call run_executables.bat
 set "EXIT_CODE=!ERRORLEVEL!"
-echo NOCA services launcher exited with !EXIT_CODE! at %DATE% %TIME%
+echo OCA services launcher exited with !EXIT_CODE! at %DATE% %TIME%
 ) > "%LOG_PATH%" 2>&1
 exit /b !EXIT_CODE!
 `
@@ -1319,16 +1319,16 @@ func windowsLauncherWrapperScript() string {
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 $stageDir = $PSScriptRoot
-$launcherPath = Join-Path $stageDir 'noca-launch.cmd'
-$statusPath = Join-Path $stageDir 'noca-services.status.json'
-$exitCodePath = Join-Path $stageDir 'noca-services.exitcode'
-$pidPath = Join-Path $stageDir 'noca-services.pid'
+$launcherPath = Join-Path $stageDir 'oca-launch.cmd'
+$statusPath = Join-Path $stageDir 'oca-services.status.json'
+$exitCodePath = Join-Path $stageDir 'oca-services.exitcode'
+$pidPath = Join-Path $stageDir 'oca-services.pid'
 $startedAt = (Get-Date).ToUniversalTime().ToString('o')
 $stalledAfterSeconds = %d
 $heartbeatMilliseconds = %d * 1000
 $deadline = (Get-Date).ToUniversalTime().AddSeconds($stalledAfterSeconds)
 
-function Write-NOCAStatus {
+function Write-OCAStatus {
     param(
         [string]$State,
         [string]$Stage,
@@ -1350,28 +1350,28 @@ function Write-NOCAStatus {
 try {
     Set-Content -LiteralPath $pidPath -Value $PID -Encoding ASCII
     Remove-Item -Force -LiteralPath $exitCodePath -ErrorAction SilentlyContinue
-    Write-NOCAStatus -State 'running' -Stage 'launcher' -Message 'Starting NOCA services launcher'
+    Write-OCAStatus -State 'running' -Stage 'launcher' -Message 'Starting OCA services launcher'
     $process = Start-Process -FilePath 'cmd.exe' -ArgumentList @('/d','/c',('"' + $launcherPath + '"')) -WorkingDirectory $stageDir -WindowStyle Hidden -PassThru
     while (-not $process.WaitForExit($heartbeatMilliseconds)) {
         if ((Get-Date).ToUniversalTime() -ge $deadline) {
             Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
             Set-Content -LiteralPath $exitCodePath -Value 124 -Encoding ASCII
-            Write-NOCAStatus -State 'stalled' -Stage 'launcher' -Message ('NOCA services launcher stalled after ' + $stalledAfterSeconds + ' seconds without completing') -ExitCode 124
+            Write-OCAStatus -State 'stalled' -Stage 'launcher' -Message ('OCA services launcher stalled after ' + $stalledAfterSeconds + ' seconds without completing') -ExitCode 124
             exit 124
         }
-        Write-NOCAStatus -State 'running' -Stage 'launcher' -Message 'NOCA services launcher still running'
+        Write-OCAStatus -State 'running' -Stage 'launcher' -Message 'OCA services launcher still running'
     }
     $exitCode = $process.ExitCode
     Set-Content -LiteralPath $exitCodePath -Value $exitCode -Encoding ASCII
     if ($exitCode -eq 0) {
-        Write-NOCAStatus -State 'succeeded' -Stage 'launcher' -Message 'NOCA services launcher completed' -ExitCode $exitCode
+        Write-OCAStatus -State 'succeeded' -Stage 'launcher' -Message 'OCA services launcher completed' -ExitCode $exitCode
     } else {
-        Write-NOCAStatus -State 'failed' -Stage 'launcher' -Message ('NOCA services launcher failed with exit code ' + $exitCode) -ExitCode $exitCode
+        Write-OCAStatus -State 'failed' -Stage 'launcher' -Message ('OCA services launcher failed with exit code ' + $exitCode) -ExitCode $exitCode
     }
     exit $exitCode
 } catch {
     Set-Content -LiteralPath $exitCodePath -Value 1 -Encoding ASCII
-    Write-NOCAStatus -State 'failed' -Stage 'launcher' -Message $_.Exception.Message -ExitCode 1
+    Write-OCAStatus -State 'failed' -Stage 'launcher' -Message $_.Exception.Message -ExitCode 1
     exit 1
 }
 } finally {
@@ -1384,7 +1384,7 @@ try {
 }
 
 func windowsServiceVerifyCommand(stageDir string) string {
-	verifyPath := windowsJoinPath(stageDir, "noca-verify.ps1")
+	verifyPath := windowsJoinPath(stageDir, "oca-verify.ps1")
 	return fmt.Sprintf(`powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File %s`, powershellDoubleQuote(verifyPath))
 }
 
@@ -1394,9 +1394,9 @@ func windowsServiceVerifyScript() string {
 	return fmt.Sprintf(`$ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $stageDir = $PSScriptRoot
-$logPath = Join-Path $stageDir 'noca-services.log'
-$statusPath = Join-Path $stageDir 'noca-services.status.json'
-$exitCodePath = Join-Path $stageDir 'noca-services.exitcode'
+$logPath = Join-Path $stageDir 'oca-services.log'
+$statusPath = Join-Path $stageDir 'oca-services.status.json'
+$exitCodePath = Join-Path $stageDir 'oca-services.exitcode'
 $authTokenPath = Join-Path $stageDir 'service-auth-token'
 $authToken = ''
 if (Test-Path -LiteralPath $authTokenPath) {
@@ -1409,10 +1409,10 @@ function Get-LogStatus {
     if (Test-Path -LiteralPath $logPath) {
         $logTail = (Get-Content -LiteralPath $logPath -Tail 80 -ErrorAction SilentlyContinue) -join [Environment]::NewLine
         if ($logTail) {
-            return ([Environment]::NewLine + 'noca-services.log tail:' + [Environment]::NewLine + $logTail)
+            return ([Environment]::NewLine + 'oca-services.log tail:' + [Environment]::NewLine + $logTail)
         }
     }
-    return '; noca-services.log was not created'
+    return '; oca-services.log was not created'
 }
 function Read-LauncherStatus {
     if (-not (Test-Path -LiteralPath $statusPath)) {
@@ -1467,7 +1467,7 @@ do {
     }
     $status = Read-LauncherStatus
     if ($null -ne $status -and $status.state -eq 'stalled') {
-        Write-Output ('NOCA services launcher stalled' + (Format-LauncherStatus $status) + (Get-LogStatus))
+        Write-Output ('OCA services launcher stalled' + (Format-LauncherStatus $status) + (Get-LogStatus))
         exit 1
     }
     if ($missing.Count -eq 0) {
@@ -1478,21 +1478,21 @@ do {
         $exitCode = 0
 	if ([int]::TryParse($exitCodeText, [ref]$exitCode)) {
 	    if ($exitCode -ne 0) {
-	        Write-Output ('NOCA services launcher failed with exit code ' + $exitCode + (Format-LauncherStatus $status) + (Get-LogStatus))
+	        Write-Output ('OCA services launcher failed with exit code ' + $exitCode + (Format-LauncherStatus $status) + (Get-LogStatus))
 	        exit 1
 	    }
 	}
     }
     if ($null -ne $status -and $status.state -eq 'failed') {
-        Write-Output ('NOCA services launcher failed' + (Format-LauncherStatus $status) + (Get-LogStatus))
+        Write-Output ('OCA services launcher failed' + (Format-LauncherStatus $status) + (Get-LogStatus))
         exit 1
     }
     if ($null -eq $status -and (Get-Date) -ge $statusDeadline) {
-        Write-Output ('NOCA services launcher status was not created within %d seconds' + (Get-LogStatus))
+        Write-Output ('OCA services launcher status was not created within %d seconds' + (Get-LogStatus))
         exit 1
     }
     if ((Get-Date) -ge $deadline) {
-        Write-Output ('NOCA services are not listening on ports: ' + ($missing -join ', ') + (Format-LauncherStatus $status) + (Get-LogStatus))
+        Write-Output ('OCA services are not listening on ports: ' + ($missing -join ', ') + (Format-LauncherStatus $status) + (Get-LogStatus))
         exit 1
     }
     Start-Sleep -Seconds 2

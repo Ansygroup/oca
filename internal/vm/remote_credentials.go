@@ -22,7 +22,7 @@ import (
 )
 
 func secureLinuxUnit(stage string) string {
-	return "noca-services-" + credentials.RuntimeName(stage)[:16] + ".service"
+	return "oca-services-" + credentials.RuntimeName(stage)[:16] + ".service"
 }
 func secureLinuxLaunchCommand(stage string) string {
 	return "sudo -n systemctl start " + shellQuote(secureLinuxUnit(stage))
@@ -63,7 +63,7 @@ func (i RemoteServiceInstaller) runCredentialInput(ctx context.Context, client s
 }
 
 func (i RemoteServiceInstaller) installSecureLinuxCredentials(ctx context.Context, client sshClient, opts InstallOptions, stage string) error {
-	if !regexp.MustCompile(`^/opt/noca/services/[A-Za-z0-9][A-Za-z0-9._-]*$`).MatchString(stage) {
+	if !regexp.MustCompile(`^/opt/oca/services/[A-Za-z0-9][A-Za-z0-9._-]*$`).MatchString(stage) {
 		return errors.New("invalid secure service stage")
 	}
 	if !regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.-]*$`).MatchString(opts.Connection.Username) {
@@ -85,7 +85,7 @@ func (i RemoteServiceInstaller) installSecureLinuxCredentials(ctx context.Contex
 	encrypted := path.Join(stage, serviceTLSDirectoryName, "server-key.cred")
 	temporary := encrypted + "." + randomSecret(16) + ".new"
 	cleanup := "sudo -n rm -f -- " + shellQuote(temporary)
-	encrypt := "trap " + shellQuote(cleanup) + " EXIT; sudo -n systemd-creds encrypt --with-key=host --name=noca-tls-key - " + shellQuote(temporary) + " && sudo -n mv -- " + shellQuote(temporary) + " " + shellQuote(encrypted)
+	encrypt := "trap " + shellQuote(cleanup) + " EXIT; sudo -n systemd-creds encrypt --with-key=host --name=oca-tls-key - " + shellQuote(temporary) + " && sudo -n mv -- " + shellQuote(temporary) + " " + shellQuote(encrypted)
 	if err := i.runCredentialInput(ctx, client, encrypt, []byte(tls.ServerPrivateKey)); err != nil {
 		return err
 	}
@@ -95,11 +95,11 @@ func (i RemoteServiceInstaller) installSecureLinuxCredentials(ctx context.Contex
 	launcher := `#!/bin/sh
 set -eu
 : "${CREDENTIALS_DIRECTORY:?systemd credential delivery is required}"
-export NOCA_SECURE_CREDENTIALS=1
-export NOCA_SERVICE_CREDENTIAL_FORMAT=sha256-v1
-export NOCA_SERVICE_AUTH_TOKEN_FILE=` + shellQuote(path.Join(stage, "service-auth-token")) + `
-export NOCA_SERVICE_TLS_CERT_FILE=` + shellQuote(path.Join(stage, serviceTLSDirectoryName, "server-cert.pem")) + `
-export NOCA_SERVICE_TLS_KEY_FILE="$CREDENTIALS_DIRECTORY/noca-tls-key"
+export OCA_SECURE_CREDENTIALS=1
+export OCA_SERVICE_CREDENTIAL_FORMAT=sha256-v1
+export OCA_SERVICE_AUTH_TOKEN_FILE=` + shellQuote(path.Join(stage, "service-auth-token")) + `
+export OCA_SERVICE_TLS_CERT_FILE=` + shellQuote(path.Join(stage, serviceTLSDirectoryName, "server-cert.pem")) + `
+export OCA_SERVICE_TLS_KEY_FILE="$CREDENTIALS_DIRECTORY/oca-tls-key"
 cd ` + shellQuote(stage) + `
 exec bash ./run_executables.sh
 `
@@ -110,7 +110,7 @@ exec bash ./run_executables.sh
 	quote := func(value string) string { return strconv.Quote(strings.ReplaceAll(value, "%", "%%")) }
 	// The package launcher backgrounds its controllers and exits. Track the
 	// entire cgroup so systemd keeps those children alive after launcher exit.
-	unit := fmt.Sprintf("[Unit]\nDescription=NOCA services with encrypted credentials\nAfter=network.target\n[Service]\nType=simple\nExitType=cgroup\nUser=%s\nWorkingDirectory=%s\nLoadCredentialEncrypted=noca-tls-key:%s\nExecStart=/bin/sh %s\nRestart=on-failure\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n", opts.Connection.Username, stage, encrypted, quote(launcherPath))
+	unit := fmt.Sprintf("[Unit]\nDescription=OCA services with encrypted credentials\nAfter=network.target\n[Service]\nType=simple\nExitType=cgroup\nUser=%s\nWorkingDirectory=%s\nLoadCredentialEncrypted=oca-tls-key:%s\nExecStart=/bin/sh %s\nRestart=on-failure\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n", opts.Connection.Username, stage, encrypted, quote(launcherPath))
 	unitPath := path.Join(stage, secureLinuxUnit(stage))
 	if err := i.uploadText()(ctx, client, unitPath, unit, 0o600); err != nil {
 		return err
@@ -331,7 +331,7 @@ func (i RemoteServiceInstaller) runCredentialCapture(ctx context.Context, client
 func (i RemoteServiceInstaller) withRuntimeToken(token string) RemoteServiceInstaller {
 	previous := i.runCommand()
 	i.RunCommand = func(ctx context.Context, client sshClient, script string) (string, error) {
-		if !strings.Contains(script, "auth_token") && !strings.Contains(script, "token=$(tail") && !strings.Contains(script, "NOCA_SERVICE_RUNTIME_TOKEN") {
+		if !strings.Contains(script, "auth_token") && !strings.Contains(script, "token=$(tail") && !strings.Contains(script, "OCA_SERVICE_RUNTIME_TOKEN") {
 			return previous(ctx, client, script)
 		}
 		if !validServiceToken(token) || strings.ContainsRune(script, '\x00') {
@@ -339,7 +339,7 @@ func (i RemoteServiceInstaller) withRuntimeToken(token string) RemoteServiceInst
 		}
 		// NUL framing preserves shell metacharacters without evaluating them. The
 		// token is exported only to the existing lifecycle child, never in argv.
-		wrapper := `set -eu; IFS= read -r -d '' NOCA_SERVICE_RUNTIME_TOKEN; IFS= read -r -d '' script; export NOCA_SERVICE_RUNTIME_TOKEN; exec sh -c "$script"`
+		wrapper := `set -eu; IFS= read -r -d '' OCA_SERVICE_RUNTIME_TOKEN; IFS= read -r -d '' script; export OCA_SERVICE_RUNTIME_TOKEN; exec sh -c "$script"`
 		return i.runCredentialCapture(ctx, client, "bash -c "+shellQuote(wrapper), []byte(token+"\x00"+script+"\x00"))
 	}
 	return i

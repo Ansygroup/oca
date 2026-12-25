@@ -25,7 +25,7 @@ class BackupTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.home = Path(self.temp.name)
-        self.state = self.home / '.noca'
+        self.state = self.home / '.oca'
         self.state.mkdir(mode=0o700)
         self.router = self.state / 'router.yaml'
         self.router.write_bytes(b'original\x00router\n')
@@ -232,7 +232,7 @@ else:
 """
         for phase in ('snapshot', 'before_publish', 'after_publish', 'retire', 'empty_retired'):
             with self.subTest(phase=phase), tempfile.TemporaryDirectory() as directory:
-                state = Path(directory) / '.noca'
+                state = Path(directory) / '.oca'
                 state.mkdir()
                 router = state / 'router.yaml'
                 router.write_text('original')

@@ -24,13 +24,13 @@ func TestDesktopDiagnosticsPreserveFailureEvidence(t *testing.T) {
 	t.Setenv("TMP", tmpDir)
 	t.Setenv("TEMP", tmpDir)
 	cause := errors.New("exit status 100")
-	output := "NOCA_DESKTOP_STAGE=chromium\n" + strings.Repeat("package progress\n", 30) + "Snap Store HTTP 408 downloading gnome-core26"
+	output := "OCA_DESKTOP_STAGE=chromium\n" + strings.Repeat("package progress\n", 30) + "Snap Store HTTP 408 downloading gnome-core26"
 	var details []string
 	err := reportDesktopProvision(context.Background(), output, cause, func(line string) { details = append(details, line) })
 	if !errors.Is(err, cause) || !strings.Contains(err.Error(), "HTTP 408") || !strings.Contains(err.Error(), "exit status 100") {
 		t.Fatalf("missing original failure: %v", err)
 	}
-	if strings.Contains(err.Error(), "NOCA_DESKTOP_STAGE=") || !strings.Contains(err.Error(), "Chromium installation") {
+	if strings.Contains(err.Error(), "OCA_DESKTOP_STAGE=") || !strings.Contains(err.Error(), "Chromium installation") {
 		t.Fatalf("expected bounded tail with identified stage: %v", err)
 	}
 	logPath := desktopFailureLogPath(t, err)
@@ -200,11 +200,11 @@ type failingDesktopMultipass struct {
 }
 
 func (m *failingDesktopMultipass) ExecProvisionScript(context.Context, string, string) (string, error) {
-	return "NOCA_DESKTOP_STAGE=chromium\nSnap Store HTTP 408", errors.New("exit status 100")
+	return "OCA_DESKTOP_STAGE=chromium\nSnap Store HTTP 408", errors.New("exit status 100")
 }
 
 func (m *failingDesktopMultipass) Delete(ctx context.Context, name string) error {
-	logs, err := filepath.Glob(filepath.Join(os.TempDir(), "noca-desktop-*.log"))
+	logs, err := filepath.Glob(filepath.Join(os.TempDir(), "oca-desktop-*.log"))
 	if err != nil || len(logs) != 1 {
 		m.t.Fatal("failure log must exist before VM cleanup")
 	}

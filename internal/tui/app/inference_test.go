@@ -66,27 +66,27 @@ func TestInferenceLivePanelShowsOnlySelectedRouteTraffic(t *testing.T) {
 	screen.SetSnapshot(state.Snapshot{
 		Now: now,
 		Routes: []state.Route{
-			{Alias: "noca/general"},
-			{Alias: "noca/planning"},
+			{Alias: "oca/general"},
+			{Alias: "oca/planning"},
 		},
 		Metrics: []state.InferenceMetric{
 			{Time: now.Add(-3 * time.Second), ReqS: 2, P50: 80},
 			{Time: now.Add(-2 * time.Second), ReqS: 4, P50: 120},
 		},
 		RouteMetrics: map[string][]state.InferenceMetric{
-			"noca/planning": {
+			"oca/planning": {
 				{Time: now.Add(-3 * time.Second), ReqS: 2, P50: 80},
 				{Time: now.Add(-2 * time.Second), ReqS: 4, P50: 120},
 			},
 		},
 		Recent: []state.RecentRequest{
-			{Time: now.Add(-2 * time.Second), Alias: "noca/planning", Status: "ok"},
+			{Time: now.Add(-2 * time.Second), Alias: "oca/planning", Status: "ok"},
 		},
 	})
 
 	view := stripANSI(screen.renderSparklines(80, 14))
 
-	if !strings.Contains(view, "Live Metrics · noca/general · last 60s") {
+	if !strings.Contains(view, "Live Metrics · oca/general · last 60s") {
 		t.Fatalf("graph should stay scoped to the highlighted route:\n%s", view)
 	}
 	if strings.ContainsAny(view, "▁▂▃▄▅▆▇█") {
@@ -100,23 +100,23 @@ func TestInferenceLivePanelScopesToSelectedRouteWithTraffic(t *testing.T) {
 	screen.SetSnapshot(state.Snapshot{
 		Now: now,
 		Routes: []state.Route{
-			{Alias: "noca/general"},
-			{Alias: "noca/planning"},
+			{Alias: "oca/general"},
+			{Alias: "oca/planning"},
 		},
 		RouteMetrics: map[string][]state.InferenceMetric{
-			"noca/planning": {
+			"oca/planning": {
 				{Time: now.Add(-2 * time.Second), ReqS: 4, P50: 120},
 			},
 		},
 		Recent: []state.RecentRequest{
-			{Time: now.Add(-2 * time.Second), Alias: "noca/planning", Status: "ok"},
+			{Time: now.Add(-2 * time.Second), Alias: "oca/planning", Status: "ok"},
 		},
 	})
 	screen.routeIdx = 1
 
 	view := stripANSI(screen.renderSparklines(80, 14))
 
-	if !strings.Contains(view, "Live Metrics · noca/planning · last 60s") {
+	if !strings.Contains(view, "Live Metrics · oca/planning · last 60s") {
 		t.Fatalf("selected route with traffic should scope to that route:\n%s", view)
 	}
 }
@@ -127,10 +127,10 @@ func TestInferenceLivePanelCountsRecentOnlySelectedRouteTraffic(t *testing.T) {
 	screen.SetSnapshot(state.Snapshot{
 		Now: now,
 		Routes: []state.Route{
-			{Alias: "noca/general"},
+			{Alias: "oca/general"},
 		},
 		Recent: []state.RecentRequest{
-			{Time: now.Add(-1 * time.Second), Alias: "noca/general", Model: "m", LatMS: 42, Status: "ok"},
+			{Time: now.Add(-1 * time.Second), Alias: "oca/general", Model: "m", LatMS: 42, Status: "ok"},
 		},
 	})
 
@@ -200,8 +200,8 @@ func TestTrafficSeriesUsesRecentRequestsBeforeRateSamples(t *testing.T) {
 		metrics[i] = state.InferenceMetric{Time: now.Add(time.Duration(i-7) * time.Second), ReqS: 2}
 	}
 	recent := []state.RecentRequest{
-		{Time: now.Add(-1 * time.Second), Alias: "noca/cua", Status: "2xx"},
-		{Time: now, Alias: "noca/cua", Status: "2xx"},
+		{Time: now.Add(-1 * time.Second), Alias: "oca/cua", Status: "2xx"},
+		{Time: now, Alias: "oca/cua", Status: "2xx"},
 	}
 
 	got := trafficSeries(metrics, recent)
@@ -365,7 +365,7 @@ func TestInferenceRoutesTableShowsCapabilityColumn(t *testing.T) {
 		Routes: []state.Route{
 			// alias/provider/model deliberately avoid the substring "parser"
 			// so finding it proves the cap column rendered the capability.
-			{Alias: "noca/vision", ProviderID: "local-omni", Model: "omni-vl", Capability: "parser", TimeoutSec: 30},
+			{Alias: "oca/vision", ProviderID: "local-omni", Model: "omni-vl", Capability: "parser", TimeoutSec: 30},
 		},
 	})
 
@@ -383,7 +383,7 @@ func TestInferenceRoutesTableDefaultsEmptyCapabilityToChat(t *testing.T) {
 	screen := newInferenceScreen(fakeInferenceRuntime{})
 	screen.SetSnapshot(state.Snapshot{
 		Routes: []state.Route{
-			{Alias: "noca/general", ProviderID: "openai-prod", Model: "nemotron", Capability: "", TimeoutSec: 60},
+			{Alias: "oca/general", ProviderID: "openai-prod", Model: "nemotron", Capability: "", TimeoutSec: 60},
 		},
 	})
 
@@ -516,7 +516,7 @@ func TestSetupWizardParserBranchEndToEnd(t *testing.T) {
 	screen, _ = screen.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("https://parser.example.invalid/v1")})
 
 	screen = advanceWizard(screen) // provider_new → model (omni-parser default)
-	screen = advanceWizard(screen) // model → route (noca/parser, 30)
+	screen = advanceWizard(screen) // model → route (oca/parser, 30)
 	screen = advanceWizard(screen) // route → review
 	screen = advanceWizard(screen) // review → complete
 
@@ -535,8 +535,8 @@ func TestSetupWizardParserBranchEndToEnd(t *testing.T) {
 	if rt.lastModel != "omni-parser" {
 		t.Fatalf("expected omni-parser model, got %q", rt.lastModel)
 	}
-	if rt.lastAlias != "noca/parser" {
-		t.Fatalf("expected noca/parser alias, got %q", rt.lastAlias)
+	if rt.lastAlias != "oca/parser" {
+		t.Fatalf("expected oca/parser alias, got %q", rt.lastAlias)
 	}
 	if rt.lastTimeout != 30 {
 		t.Fatalf("expected timeout 30, got %d", rt.lastTimeout)
@@ -555,7 +555,7 @@ func TestSetupWizardSubmitSubstitutesCustomModel(t *testing.T) {
 		"provider_source": "openai-prod",
 		"model":           customModelLabel,
 		"model_custom":    "my/custom-model",
-		"alias":           "noca/x",
+		"alias":           "oca/x",
 		"timeout":         "60",
 	})
 
@@ -575,13 +575,13 @@ func TestSetupWizardRouteStepBlocksDuplicateAlias(t *testing.T) {
 	screen := newInferenceScreen(rt)
 	screen.SetSnapshot(state.Snapshot{
 		Providers: []state.Provider{{Name: "openai-prod", Type: "openai"}},
-		Routes:    []state.Route{{Alias: "noca/general"}},
+		Routes:    []state.Route{{Alias: "oca/general"}},
 	})
 
 	screen, _ = screen.Update(wkey("n")) // Capability (chat)
 	screen = advanceWizard(screen)       // → provider_source (existing openai-prod)
 	screen = advanceWizard(screen)       // → model
-	screen = advanceWizard(screen)       // → route (default alias noca/general)
+	screen = advanceWizard(screen)       // → route (default alias oca/general)
 	// Attempting to advance past route must be blocked by the duplicate-alias Validate.
 	screen = advanceWizard(screen) // route → blocked (stays on route)
 	screen = advanceWizard(screen) // still blocked; never reaches review/complete

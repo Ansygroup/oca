@@ -1,5 +1,5 @@
 # Model and endpoint are supplied by the harness from the main config.toml.
-model_provider = "noca_proxy"
+model_provider = "oca_proxy"
 # Headless Codex runs tools without human approval prompts by default.
 # "never" means never ask, not override denied actions or OpenShell restrictions.
 approval_policy = "never"
@@ -7,7 +7,7 @@ sandbox_mode = "danger-full-access"
 model_reasoning_effort = "high"
 model_context_window = 200000
 
-[model_providers.noca_proxy]
-name = "NOCA OpenAI-Compatible Provider"
-env_key = "NOCA_PROVIDER_API_KEY"
+[model_providers.oca_proxy]
+name = "OCA OpenAI-Compatible Provider"
+env_key = "OCA_PROVIDER_API_KEY"
 wire_api = "responses"

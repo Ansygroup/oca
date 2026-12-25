@@ -11,7 +11,7 @@ import (
 // Header renders the top chrome of the TUI: two shared information rows, an
 // optional tab strip, and a separator. The rows show:
 //
-//	row 1: NOCA CLI  v <version>                       router: <status> · gateway: <status>
+//	row 1: OCA CLI  v <version>                       router: <status> · gateway: <status>
 //	row 2: target: <sandbox -> vm>                         task: <a> active · <q> queued
 //	row 3 (advanced only): [1]Tasks  [2]Sandboxes  [3]VMs  [4]Inference  [5]Logs  [6]Settings
 //
@@ -56,7 +56,7 @@ func (h Header) View(width int) string {
 
 // lineIdentity keeps the product name anchored left and status clustered right.
 func (h Header) lineIdentity(width int) string {
-	brand := styles.Brand.Render("NOCA CLI")
+	brand := styles.Brand.Render("OCA CLI")
 	version := styles.Mute.Render(fmt.Sprintf("v %s", orDefaultStr(h.Context.Version, "dev")))
 	router := healthChip("router", h.Context.Router)
 	gateway := healthChip("gateway", h.Context.Gateway)

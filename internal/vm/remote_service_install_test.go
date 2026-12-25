@@ -41,8 +41,8 @@ func TestRemoteServiceInstallerInstallLinuxRunsTarAndLauncher(t *testing.T) {
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, cmd)
 			return "", nil
@@ -61,7 +61,7 @@ func TestRemoteServiceInstallerInstallLinuxRunsTarAndLauncher(t *testing.T) {
 		Package: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -76,7 +76,7 @@ func assertLinuxServiceInstall(t *testing.T, commands []string, uploadedLocalPat
 	if uploadedLocalPath != "/tmp/archive.tgz" {
 		t.Fatalf("uploadedLocalPath = %q, want /tmp/archive.tgz", uploadedLocalPath)
 	}
-	if !strings.Contains(uploadedRemotePath, "noca-controllers-linux-x86_64-v0.0.60.tar.gz") {
+	if !strings.Contains(uploadedRemotePath, "oca-controllers-linux-x86_64-v0.0.60.tar.gz") {
 		t.Fatalf("uploadedRemotePath = %q, want archive name", uploadedRemotePath)
 	}
 	if !containsCommand(commands, "sudo install -d") ||
@@ -90,7 +90,7 @@ func assertLinuxServiceInstall(t *testing.T, commands []string, uploadedLocalPat
 	if !containsCommand(commands, "tar -xzf") {
 		t.Fatalf("commands = %#v, want tar extraction", commands)
 	}
-	if !containsCommand(commands, "./noca-host-setup.sh") {
+	if !containsCommand(commands, "./oca-host-setup.sh") {
 		t.Fatalf("commands = %#v, want Linux host setup script", commands)
 	}
 	if !containsCommand(commands, "sudo -S -E -p") {
@@ -109,7 +109,7 @@ func assertLinuxServiceInstall(t *testing.T, commands []string, uploadedLocalPat
 		"PLAYWRIGHT_BROWSERS_PATH",
 		"PYTHON_CMD=",
 		"PYTHON_PATH=",
-		"/opt/noca/python311/bin/python3.11",
+		"/opt/oca/python311/bin/python3.11",
 		"https://www.python.org/ftp/python/3.11.15/Python-3.11.15.tgz",
 		".cache/ms-playwright",
 	} {
@@ -120,7 +120,7 @@ func assertLinuxServiceInstall(t *testing.T, commands []string, uploadedLocalPat
 	if !containsCommand(commands, "8000 8001 8002") {
 		t.Fatalf("commands = %#v, want service port verification", commands)
 	}
-	assertCommandOrder(t, commands, "sudo install -d", "tar -xzf", "./noca-host-setup.sh", "./run_executables.sh", "8000 8001 8002")
+	assertCommandOrder(t, commands, "sudo install -d", "tar -xzf", "./oca-host-setup.sh", "./run_executables.sh", "8000 8001 8002")
 }
 
 func TestRemoteServiceInstallerInstallLinuxConfiguresTLSForBrowserAndTerminal(t *testing.T) {
@@ -136,8 +136,8 @@ func TestRemoteServiceInstallerInstallLinuxConfiguresTLSForBrowserAndTerminal(t 
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, command string) (string, error) {
-			if strings.Contains(command, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(command, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, command)
 			return "", nil
@@ -161,15 +161,15 @@ func TestRemoteServiceInstallerInstallLinuxConfiguresTLSForBrowserAndTerminal(t 
 			t.Fatalf("TLS uploads missing %q:\n%s", want, joinedUploads)
 		}
 	}
-	if !strings.Contains(joinedUploads, `active-stage.json.tmp:{"version":"0.0.70","path":"/opt/noca/services/0.0.70"}`) {
+	if !strings.Contains(joinedUploads, `active-stage.json.tmp:{"version":"0.0.70","path":"/opt/oca/services/0.0.70"}`) {
 		t.Fatalf("uploads missing active stage marker:\n%s", joinedUploads)
 	}
 	joinedCommands := strings.Join(commands, "\n")
 	for _, want := range []string{
-		"NOCA_SERVICE_TLS_CERT_FILE",
-		"NOCA_SERVICE_TLS_KEY_FILE",
+		"OCA_SERVICE_TLS_CERT_FILE",
+		"OCA_SERVICE_TLS_KEY_FILE",
 		`https://127.0.0.1:${port}/${health_path}`,
-		`/opt/noca/services/0.0.70/service-tls/ca.pem`,
+		`/opt/oca/services/0.0.70/service-tls/ca.pem`,
 		`health_path=health/ready`,
 	} {
 		if !strings.Contains(joinedCommands, want) {
@@ -228,8 +228,8 @@ func TestRemoteServiceInstallerInstallLinuxWritesServiceAuthToken(t *testing.T) 
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, command string) (string, error) {
-			if strings.Contains(command, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(command, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, command)
 			return "", nil
@@ -257,7 +257,7 @@ func TestRemoteServiceInstallerInstallLinuxWritesServiceAuthToken(t *testing.T) 
 	if !strings.Contains(joined, ">> \"$token_file\"") {
 		t.Fatalf("commands should append service auth token when token file exists:\n%s", joined)
 	}
-	if !strings.Contains(joined, `NOCA_SERVICE_AUTH_TOKEN_FILE="$PWD/service-auth-token"`) {
+	if !strings.Contains(joined, `OCA_SERVICE_AUTH_TOKEN_FILE="$PWD/service-auth-token"`) {
 		t.Fatalf("commands missing service auth token file environment for fresh Linux launch:\n%s", joined)
 	}
 	if !strings.Contains(joined, "Authorization: Bearer service-token") {
@@ -282,11 +282,11 @@ func TestRemoteServiceInstallerInstallReportsLinuxHostSetupOutput(t *testing.T) 
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			switch {
-			case strings.Contains(cmd, "./noca-host-setup.sh"):
+			case strings.Contains(cmd, "./oca-host-setup.sh"):
 				return "sudo: authentication failure", errors.New("Process exited with status 1")
 			case strings.Contains(cmd, "./run_executables.sh"):
 				t.Fatal("Install() should not launch services after host setup failure")
@@ -307,7 +307,7 @@ func TestRemoteServiceInstallerInstallReportsLinuxHostSetupOutput(t *testing.T) 
 		Package: ServicePackageRef{
 			Platform:  "linux-arm64",
 			Version:   "0.0.63",
-			FileName:  "noca-controllers-linux-arm64-v0.0.63.tar.gz",
+			FileName:  "oca-controllers-linux-arm64-v0.0.63.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -315,7 +315,7 @@ func TestRemoteServiceInstallerInstallReportsLinuxHostSetupOutput(t *testing.T) 
 		t.Fatal("Install() error = nil, want host setup failure")
 	}
 	for _, want := range []string{
-		"run Linux host setup in /opt/noca/services/0.0.63",
+		"run Linux host setup in /opt/oca/services/0.0.63",
 		"Process exited with status 1",
 		"setup output: sudo: authentication failure",
 	} {
@@ -335,8 +335,8 @@ func TestRemoteServiceInstallerInstallReportsLinuxLaunchOutput(t *testing.T) {
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			switch {
 			case strings.Contains(cmd, "./run_executables.sh"):
@@ -359,7 +359,7 @@ func TestRemoteServiceInstallerInstallReportsLinuxLaunchOutput(t *testing.T) {
 		Package: ServicePackageRef{
 			Platform:  "linux-arm64",
 			Version:   "0.0.63",
-			FileName:  "noca-controllers-linux-arm64-v0.0.63.tar.gz",
+			FileName:  "oca-controllers-linux-arm64-v0.0.63.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -367,7 +367,7 @@ func TestRemoteServiceInstallerInstallReportsLinuxLaunchOutput(t *testing.T) {
 		t.Fatal("Install() error = nil, want launch failure")
 	}
 	for _, want := range []string{
-		"launch service package in /opt/noca/services/0.0.63",
+		"launch service package in /opt/oca/services/0.0.63",
 		"Process exited with status 1",
 		"launch output: browser-use-service failed: missing libEGL.so",
 		"terminal-use-service not started",
@@ -387,7 +387,7 @@ func TestRemoteServiceInstallerServicesActiveLinux(t *testing.T) {
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
 			commands = append(commands, cmd)
-			return "NOCA_SERVICES_ACTIVE=true\n", nil
+			return "OCA_SERVICES_ACTIVE=true\n", nil
 		},
 	}
 
@@ -406,7 +406,7 @@ func TestRemoteServiceInstallerServicesActiveLinux(t *testing.T) {
 	if !active {
 		t.Fatal("ServicesActive() = false, want true")
 	}
-	if len(commands) != 1 || !strings.Contains(commands[0], "8000 8001 8002") || !strings.Contains(commands[0], "NOCA_SERVICES_ACTIVE") {
+	if len(commands) != 1 || !strings.Contains(commands[0], "8000 8001 8002") || !strings.Contains(commands[0], "OCA_SERVICES_ACTIVE") {
 		t.Fatalf("commands = %#v, want linux service status command", commands)
 	}
 }
@@ -420,7 +420,7 @@ func TestRemoteServiceInstallerServicesActiveWindowsInactive(t *testing.T) {
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
 			commands = append(commands, cmd)
-			return "NOCA_SERVICES_ACTIVE=false\nmissing_ports:8002\n", nil
+			return "OCA_SERVICES_ACTIVE=false\nmissing_ports:8002\n", nil
 		},
 	}
 
@@ -443,7 +443,7 @@ func TestRemoteServiceInstallerServicesActiveWindowsInactive(t *testing.T) {
 		t.Fatalf("commands = %#v, want encoded PowerShell status command", commands)
 	}
 	script := decodedPowerShellScriptContaining(t, commands, "Get-NetTCPConnection")
-	if !strings.Contains(script, "8000,8001,8002") || !strings.Contains(script, "NOCA_SERVICES_ACTIVE=true") {
+	if !strings.Contains(script, "8000,8001,8002") || !strings.Contains(script, "OCA_SERVICES_ACTIVE=true") {
 		t.Fatalf("status script = %q, want Windows service status checks", script)
 	}
 }
@@ -478,14 +478,14 @@ func TestExistingServiceStageUsesExactActiveStageMarker(t *testing.T) {
 	installer := RemoteServiceInstaller{verifyPackage: fixtureServicePackageVerifier, LockServices: noOpServiceLock,
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
 			command = cmd
-			return `{"version":"0.0.66-dev-v29","path":"/opt/noca/services/0.0.66-dev-v29"}`, nil
+			return `{"version":"0.0.66-dev-v29","path":"/opt/oca/services/0.0.66-dev-v29"}`, nil
 		},
 	}
 	stage, err := installer.existingServiceStage(context.Background(), &fakeSSHClient{}, "linux-x86_64")
 	if err != nil {
 		t.Fatalf("existingServiceStage() error = %v", err)
 	}
-	if stage != "/opt/noca/services/0.0.66-dev-v29" {
+	if stage != "/opt/oca/services/0.0.66-dev-v29" {
 		t.Fatalf("existingServiceStage() = %q", stage)
 	}
 	if !strings.Contains(command, serviceActiveStageFileName) || strings.Contains(command, "sort -V") {
@@ -496,7 +496,7 @@ func TestExistingServiceStageUsesExactActiveStageMarker(t *testing.T) {
 func TestExistingServiceStageRejectsMarkerVersionPathMismatch(t *testing.T) {
 	installer := RemoteServiceInstaller{verifyPackage: fixtureServicePackageVerifier, LockServices: noOpServiceLock,
 		RunCommand: func(context.Context, sshClient, string) (string, error) {
-			return `{"version":"0.0.65","path":"/opt/noca/services/0.0.66"}`, nil
+			return `{"version":"0.0.65","path":"/opt/oca/services/0.0.66"}`, nil
 		},
 	}
 	_, err := installer.existingServiceStage(context.Background(), &fakeSSHClient{}, "linux-x86_64")
@@ -518,9 +518,9 @@ func TestRemoteServiceInstallerRefreshServiceAuthLinuxWritesExistingStageToken(t
 			}
 			commands = append(commands, command)
 			if len(commands) == 1 {
-				return `{"version":"0.0.63","path":"/opt/noca/services/0.0.63"}`, nil
+				return `{"version":"0.0.63","path":"/opt/oca/services/0.0.63"}`, nil
 			}
-			return "/opt/noca/services/0.0.63", nil
+			return "/opt/oca/services/0.0.63", nil
 		},
 	}
 
@@ -535,12 +535,12 @@ func TestRemoteServiceInstallerRefreshServiceAuthLinuxWritesExistingStageToken(t
 	}
 	joined := strings.Join(commands, "\n")
 	for _, want := range []string{
-		"/opt/noca/services",
+		"/opt/oca/services",
 		"service-auth-token",
 		"service-token",
 		">> \"$token_file\"",
 		"lsof -ti TCP:",
-		"nohup env NOCA_SERVICE_AUTH_TOKEN_FILE",
+		"nohup env OCA_SERVICE_AUTH_TOKEN_FILE",
 		"Authorization: Bearer service-token",
 		"date +%s",
 		"===== tail: $log =====",
@@ -572,9 +572,9 @@ func TestRemoteServiceInstallerRefreshServiceAuthWindowsWritesExistingStageToken
 		RunCommand: func(_ context.Context, _ sshClient, command string) (string, error) {
 			commands = append(commands, command)
 			if len(commands) == 1 {
-				return `{"version":"0.0.63","path":"C:/Temp/noca-services/0.0.63"}`, nil
+				return `{"version":"0.0.63","path":"C:/Temp/oca-services/0.0.63"}`, nil
 			}
-			return "C:/Temp/noca-services/0.0.63", nil
+			return "C:/Temp/oca-services/0.0.63", nil
 		},
 	}
 
@@ -589,7 +589,7 @@ func TestRemoteServiceInstallerRefreshServiceAuthWindowsWritesExistingStageToken
 	}
 	joined := decodedPowerShellScriptContaining(t, commands, "AppendAllText")
 	for _, want := range []string{
-		"noca-services",
+		"oca-services",
 		"service-auth-token",
 		"service-token",
 		"AppendAllText",
@@ -609,9 +609,9 @@ func TestRemoteServiceInstallerRefreshServiceAuthWindowsWritesExistingStageToken
 	assertComputerHTTPSReadiness(t, joined)
 	launcher := decodedPowerShellLaunchScript(t, commands)
 	for _, want := range []string{
-		`set "NOCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"`,
-		`set "NOCA_SERVICE_TLS_CERT_FILE=%~dp0service-tls\server-cert.pem"`,
-		`set "NOCA_SERVICE_TLS_KEY_FILE=%~dp0service-tls\server-key.pem"`,
+		`set "OCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"`,
+		`set "OCA_SERVICE_TLS_CERT_FILE=%~dp0service-tls\server-cert.pem"`,
+		`set "OCA_SERVICE_TLS_KEY_FILE=%~dp0service-tls\server-key.pem"`,
 	} {
 		if !strings.Contains(launcher, want) {
 			t.Fatalf("windows refresh launcher missing %q:\n%s", want, launcher)
@@ -639,8 +639,8 @@ func TestRemoteServiceInstallerInstallLinuxSkipsPythonSetupForExecutablePackage(
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, cmd)
 			return "", nil
@@ -659,7 +659,7 @@ func TestRemoteServiceInstallerInstallLinuxSkipsPythonSetupForExecutablePackage(
 		Package: ServicePackageRef{
 			Platform:  "linux-arm64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-arm64-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-linux-arm64-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 		Progress: func(message string) {
@@ -671,7 +671,7 @@ func TestRemoteServiceInstallerInstallLinuxSkipsPythonSetupForExecutablePackage(
 	}
 	for _, forbidden := range []string{
 		"https://www.python.org/ftp/python/3.11.15/Python-3.11.15.tgz",
-		"/opt/noca/python311/bin/python3.11",
+		"/opt/oca/python311/bin/python3.11",
 		"PYTHON_CMD=",
 		"PYTHON_PATH=",
 		"PLAYWRIGHT_BROWSERS_PATH",
@@ -681,15 +681,15 @@ func TestRemoteServiceInstallerInstallLinuxSkipsPythonSetupForExecutablePackage(
 			t.Fatalf("commands = %#v, want no Python/Playwright setup %q", commands, forbidden)
 		}
 	}
-	if !containsCommand(commands, "./noca-host-setup.sh") {
+	if !containsCommand(commands, "./oca-host-setup.sh") {
 		t.Fatalf("commands = %#v, want Linux host setup before launch", commands)
 	}
-	if !containsCommand(commands, `NOCA_SERVICE_TLS_CERT_FILE="$PWD/service-tls/server-cert.pem"`) ||
-		!containsCommand(commands, `NOCA_SERVICE_TLS_KEY_FILE="$PWD/service-tls/server-key.pem"`) ||
+	if !containsCommand(commands, `OCA_SERVICE_TLS_CERT_FILE="$PWD/service-tls/server-cert.pem"`) ||
+		!containsCommand(commands, `OCA_SERVICE_TLS_KEY_FILE="$PWD/service-tls/server-key.pem"`) ||
 		!containsCommand(commands, `./run_executables.sh 2>&1`) {
 		t.Fatalf("commands = %#v, want direct executable runner launch", commands)
 	}
-	assertCommandOrder(t, commands, "tar -xzf", "./noca-host-setup.sh", "./run_executables.sh", "8000 8001 8002")
+	assertCommandOrder(t, commands, "tar -xzf", "./oca-host-setup.sh", "./run_executables.sh", "8000 8001 8002")
 	for _, forbidden := range []string{
 		"Checking Linux Python 3.11 on target",
 		"Linux Python 3.11 not found",
@@ -703,7 +703,7 @@ func TestRemoteServiceInstallerInstallLinuxSkipsPythonSetupForExecutablePackage(
 	if !containsString(progress, "Installing Linux host prerequisites with sudo") {
 		t.Fatalf("progress = %#v, want Linux host setup progress", progress)
 	}
-	if !containsString(progress, "Starting NOCA services") {
+	if !containsString(progress, "Starting OCA services") {
 		t.Fatalf("progress = %#v, want service start progress", progress)
 	}
 }
@@ -752,7 +752,7 @@ func installWindowsBatchLauncher(t *testing.T) ([]string, string) {
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: `C:\Python312\python.exe`,
@@ -765,13 +765,13 @@ func installWindowsBatchLauncher(t *testing.T) ([]string, string) {
 
 func assertWindowsPackageStaging(t *testing.T, commands []string, uploadedRemotePath string) {
 	t.Helper()
-	if uploadedRemotePath != "C:/Temp/noca-services/0.0.60/noca-controllers-windows-v0.0.60.zip" {
+	if uploadedRemotePath != "C:/Temp/oca-services/0.0.60/oca-controllers-windows-v0.0.60.zip" {
 		t.Fatalf("uploadedRemotePath = %q, want forward-slash SFTP path", uploadedRemotePath)
 	}
 	if !containsCommand(commands, "Expand-Archive") {
 		t.Fatalf("commands = %#v, want windows archive extraction", commands)
 	}
-	if !containsCommand(commands, "C:/Temp/noca-services/0.0.60") {
+	if !containsCommand(commands, "C:/Temp/oca-services/0.0.60") {
 		t.Fatalf("commands = %#v, want forward-slash Windows staging path", commands)
 	}
 }
@@ -789,32 +789,32 @@ func assertWindowsLaunchScript(t *testing.T, launchScript string) {
 		"New-ScheduledTaskAction -Execute 'powershell.exe'",
 		`-Argument ('-NoLogo -NoProfile -ExecutionPolicy Bypass -File "' + $wrapperPath + '"')`,
 		"Write-Output ('scheduled task ' + $taskName + ' started')",
-		"noca-launch.ps1",
-		"noca-services.status.json",
-		"noca-services.exitcode",
-		"noca-services.pid",
-		"$logPath = Join-Path $stageDir 'noca-services.log'",
+		"oca-launch.ps1",
+		"oca-services.status.json",
+		"oca-services.exitcode",
+		"oca-services.pid",
+		"$logPath = Join-Path $stageDir 'oca-services.log'",
 		"state = 'never-started'",
-		"message = 'NOCA services wrapper has not started yet'",
+		"message = 'OCA services wrapper has not started yet'",
 		"ConvertTo-Json -Compress",
-		"noca-launch.cmd",
+		"oca-launch.cmd",
 		"run_executables.bat",
-		"noca-services.log",
-		`set "NOCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"`,
+		"oca-services.log",
+		`set "OCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"`,
 		"FromBase64String",
 		"call run_executables.bat",
 		"$stalledAfterSeconds = 900",
 		"Start-Process -FilePath 'cmd.exe'",
 		"WaitForExit($heartbeatMilliseconds)",
-		"Write-NOCAStatus -State 'running' -Stage 'launcher' -Message 'NOCA services launcher still running'",
-		"Write-NOCAStatus -State 'stalled' -Stage 'launcher'",
+		"Write-OCAStatus -State 'running' -Stage 'launcher' -Message 'OCA services launcher still running'",
+		"Write-OCAStatus -State 'stalled' -Stage 'launcher'",
 	})
 	for _, forbidden := range []string{"AddYears("} {
 		if strings.Contains(launchScript, forbidden) {
 			t.Fatalf("launch script contains automatic trigger %q:\n%s", forbidden, launchScript)
 		}
 	}
-	assertScriptOmits(t, "launch script", launchScript, "Python setup token", []string{"PYTHON_PATH", "PYTHON_CMD", "-m venv", "Resolve-ExistingNOCAPython311", "Install-NOCAPython311"})
+	assertScriptOmits(t, "launch script", launchScript, "Python setup token", []string{"PYTHON_PATH", "PYTHON_CMD", "-m venv", "Resolve-ExistingOCAPython311", "Install-OCAPython311"})
 	assertWindowsLaunchOrdering(t, launchScript)
 	if strings.Contains(launchScript, "LeastPrivilege") {
 		t.Fatalf("launch script = %q, want no unsupported RunLevel LeastPrivilege", launchScript)
@@ -824,13 +824,13 @@ func assertWindowsLaunchScript(t *testing.T, launchScript string) {
 }
 
 func TestWindowsScheduledTaskClearRetryCommandRemovesOnlyTheTrigger(t *testing.T) {
-	command := windowsScheduledTaskClearRetryCommand(`C:/Temp/noca services/0.0.60`, `NOCAServices-0-0-60`)
+	command := windowsScheduledTaskClearRetryCommand(`C:/Temp/oca services/0.0.60`, `OCAServices-0-0-60`)
 	script, ok := decodedPowerShellCommand(t, command)
 	if !ok {
 		t.Fatalf("command is not encoded PowerShell: %q", command)
 	}
 	assertScriptContains(t, "retry cleanup", script, []string{
-		"Get-ScheduledTask -TaskName 'NOCAServices-0-0-60'",
+		"Get-ScheduledTask -TaskName 'OCAServices-0-0-60'",
 		"$task.Triggers = @()",
 		"Set-ScheduledTask -InputObject $task",
 		"scheduled task retry cleared",
@@ -867,25 +867,25 @@ func assertWindowsVerifyScript(t *testing.T, verifyScript string) {
 	assertScriptContains(t, "verify script", verifyScript, []string{
 		"$startedAt = Get-Date",
 		"$deadline = $startedAt.AddSeconds(900)",
-		"$statusPath = Join-Path $stageDir 'noca-services.status.json'",
-		"$exitCodePath = Join-Path $stageDir 'noca-services.exitcode'",
+		"$statusPath = Join-Path $stageDir 'oca-services.status.json'",
+		"$exitCodePath = Join-Path $stageDir 'oca-services.exitcode'",
 		"select -Last 1",
 		"ConvertFrom-Json",
-		"NOCA services launcher status was not created within 30 seconds",
-		"NOCA services launcher failed",
-		"NOCA services launcher stalled",
+		"OCA services launcher status was not created within 30 seconds",
+		"OCA services launcher failed",
+		"OCA services launcher stalled",
 		"foreach ($port in 8000,8001,8002)",
 		"$missing += $port",
-		"noca-services.log",
+		"oca-services.log",
 		"Get-Content -LiteralPath $logPath -Tail 80",
-		"Write-Output ('NOCA services are not listening on ports: '",
+		"Write-Output ('OCA services are not listening on ports: '",
 	})
 	assertComputerHTTPSReadiness(t, verifyScript)
 	assertWindowsVerifyOrdering(t, verifyScript)
-	if strings.Contains(verifyScript, "NOCA services launcher exited before ports were ready") {
+	if strings.Contains(verifyScript, "OCA services launcher exited before ports were ready") {
 		t.Fatalf("verify script = %q, want launcher success to wait for service readiness deadline", verifyScript)
 	}
-	if strings.Contains(verifyScript, "Write-Error ('NOCA services are not listening on ports: '") {
+	if strings.Contains(verifyScript, "Write-Error ('OCA services are not listening on ports: '") {
 		t.Fatalf("verify script = %q, want plain stdout failure instead of CLIXML-prone Write-Error", verifyScript)
 	}
 }
@@ -960,7 +960,7 @@ func TestRemoteServiceInstallerInstallWindowsTrimsQuotedTempDir(t *testing.T) {
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.63",
-			FileName:  "noca-controllers-windows-v0.0.63.zip",
+			FileName:  "oca-controllers-windows-v0.0.63.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: `C:\Python312\python.exe`,
@@ -968,7 +968,7 @@ func TestRemoteServiceInstallerInstallWindowsTrimsQuotedTempDir(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Install() error = %v", err)
 	}
-	want := "C:/Users/perflab1/AppData/Local/Temp/noca-services/0.0.63/noca-controllers-windows-v0.0.63.zip"
+	want := "C:/Users/perflab1/AppData/Local/Temp/oca-services/0.0.63/oca-controllers-windows-v0.0.63.zip"
 	if uploadedRemotePath != want {
 		t.Fatalf("uploadedRemotePath = %q, want %q", uploadedRemotePath, want)
 	}
@@ -1005,7 +1005,7 @@ func TestRemoteServiceInstallerInstallWindowsIgnoresSSHBannerWhenDetectingTempDi
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.63",
-			FileName:  "noca-controllers-windows-v0.0.63.zip",
+			FileName:  "oca-controllers-windows-v0.0.63.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: `C:\Python312\python.exe`,
@@ -1013,7 +1013,7 @@ func TestRemoteServiceInstallerInstallWindowsIgnoresSSHBannerWhenDetectingTempDi
 	if err != nil {
 		t.Fatalf("Install() error = %v", err)
 	}
-	want := "C:/Users/perflab1/AppData/Local/Temp/noca-services/0.0.63/noca-controllers-windows-v0.0.63.zip"
+	want := "C:/Users/perflab1/AppData/Local/Temp/oca-services/0.0.63/oca-controllers-windows-v0.0.63.zip"
 	if uploadedRemotePath != want {
 		t.Fatalf("uploadedRemotePath = %q, want %q", uploadedRemotePath, want)
 	}
@@ -1030,8 +1030,8 @@ func TestRemoteServiceInstallerInstallLeavesDeploymentDirectoryAfterLaunch(t *te
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, cmd)
 			return "", nil
@@ -1050,7 +1050,7 @@ func TestRemoteServiceInstallerInstallLeavesDeploymentDirectoryAfterLaunch(t *te
 		Package: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -1076,8 +1076,8 @@ func TestRemoteServiceInstallerInstallLinuxDoesNotRequirePythonForExecutablePack
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, cmd)
 			return "", nil
@@ -1096,14 +1096,14 @@ func TestRemoteServiceInstallerInstallLinuxDoesNotRequirePythonForExecutablePack
 		Package: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
 	if err != nil {
 		t.Fatalf("Install() error = %v", err)
 	}
-	if containsCommand(commands, "https://www.python.org/ftp/python/3.11.15/Python-3.11.15.tgz") || containsCommand(commands, "/opt/noca/python311/bin/python3.11") {
+	if containsCommand(commands, "https://www.python.org/ftp/python/3.11.15/Python-3.11.15.tgz") || containsCommand(commands, "/opt/oca/python311/bin/python3.11") {
 		t.Fatalf("commands = %#v, want no Linux Python install or detection", commands)
 	}
 	if !containsCommand(commands, "./run_executables.sh") {
@@ -1142,7 +1142,7 @@ func TestRemoteServiceInstallerInstallWindowsIgnoresProvidedPythonPath(t *testin
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: `C:\Python312\python.exe & echo %TEMP%`,
@@ -1198,7 +1198,7 @@ func TestRemoteServiceInstallerInstallWindowsSkipsPythonSetup(t *testing.T) {
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: "   ",
@@ -1209,17 +1209,17 @@ func TestRemoteServiceInstallerInstallWindowsSkipsPythonSetup(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Install() error = %v", err)
 	}
-	if uploadedRemotePath != "C:/Temp/noca-services/0.0.60/noca-controllers-windows-v0.0.60.zip" {
+	if uploadedRemotePath != "C:/Temp/oca-services/0.0.60/oca-controllers-windows-v0.0.60.zip" {
 		t.Fatalf("uploadedRemotePath = %q, want forward-slash SFTP path", uploadedRemotePath)
 	}
 	joined := strings.Join(commands, "\n")
-	for _, forbidden := range []string{"Resolve-ExistingNOCAPython311", "Install-NOCAPython311", `C:\noca-envs\python311\python.exe`, "PYTHON_PATH", "PYTHON_CMD"} {
+	for _, forbidden := range []string{"Resolve-ExistingOCAPython311", "Install-OCAPython311", `C:\oca-envs\python311\python.exe`, "PYTHON_PATH", "PYTHON_CMD"} {
 		if strings.Contains(joined, forbidden) {
 			t.Fatalf("commands = %#v, want no Windows Python setup token %q", commands, forbidden)
 		}
 	}
 	launchScript := decodedPowerShellLaunchScript(t, commands)
-	if !strings.Contains(launchScript, `set "NOCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"`) || !strings.Contains(launchScript, "call run_executables.bat") {
+	if !strings.Contains(launchScript, `set "OCA_SERVICE_AUTH_TOKEN_FILE=%~dp0service-auth-token"`) || !strings.Contains(launchScript, "call run_executables.bat") {
 		t.Fatalf("launch script = %q, want direct binary launcher", launchScript)
 	}
 	for _, forbidden := range []string{"Checking Windows Python 3.11", "Windows Python 3.11 not found", "Downloading and extracting Python 3.11", "Windows Python 3.11 ready"} {
@@ -1227,20 +1227,20 @@ func TestRemoteServiceInstallerInstallWindowsSkipsPythonSetup(t *testing.T) {
 			t.Fatalf("progress = %#v, want no Windows Python progress %q", progress, forbidden)
 		}
 	}
-	if !containsString(progress, "Starting NOCA services") || !containsString(progress, "Waiting for NOCA services ports 8000, 8001, and 8002") {
+	if !containsString(progress, "Starting OCA services") || !containsString(progress, "Waiting for OCA services ports 8000, 8001, and 8002") {
 		t.Fatalf("progress = %#v, want service start and verify progress", progress)
 	}
 }
 
 func TestWindowsServiceLaunchCommandFitsWindowsCommandLineLimit(t *testing.T) {
-	command := windowsServiceLaunchCommand("C:/Users/perflab1/AppData/Local/Temp/noca-services/0.0.63", "NOCAServices-0-0-63")
+	command := windowsServiceLaunchCommand("C:/Users/perflab1/AppData/Local/Temp/oca-services/0.0.63", "OCAServices-0-0-63")
 	if len(command) >= 8000 {
 		t.Fatalf("windowsServiceLaunchCommand length = %d, want below Windows cmd.exe limit", len(command))
 	}
 }
 
 func TestWindowsWriteASCIIFileCommandReturnsDecodedContent(t *testing.T) {
-	command := windowsWriteASCIIFileCommand("C:/Temp/noca-launch.ps1", "Write-Output 'hello'")
+	command := windowsWriteASCIIFileCommand("C:/Temp/oca-launch.ps1", "Write-Output 'hello'")
 	script, ok := decodedPowerShellCommand(t, command)
 	if !ok {
 		t.Fatalf("command = %q, want encoded PowerShell command", command)
@@ -1248,7 +1248,7 @@ func TestWindowsWriteASCIIFileCommandReturnsDecodedContent(t *testing.T) {
 	if !strings.Contains(script, "return $reader.ReadToEnd()") {
 		t.Fatalf("script = %q, want decode helper to return file content", script)
 	}
-	if !strings.Contains(script, "Get-Item -LiteralPath 'C:/Temp/noca-launch.ps1' -ErrorAction Stop") {
+	if !strings.Contains(script, "Get-Item -LiteralPath 'C:/Temp/oca-launch.ps1' -ErrorAction Stop") {
 		t.Fatalf("script = %q, want staged file existence check", script)
 	}
 	if !strings.Contains(script, "staged file is empty") {
@@ -1267,7 +1267,7 @@ func TestWindowsWriteASCIIFileCommandFitsWindowsCommandLineLimitForVerifier(t *t
 	if !strings.Contains(verifyScript, "--ssl-no-revoke --cacert") {
 		t.Fatalf("windows verifier must tolerate unavailable private-CA revocation status:\n%s", verifyScript)
 	}
-	command := windowsWriteASCIIFileCommand("C:/Users/local-abpillai/AppData/Local/Temp/noca-services/0.0.63/noca-verify.ps1", verifyScript)
+	command := windowsWriteASCIIFileCommand("C:/Users/local-abpillai/AppData/Local/Temp/oca-services/0.0.63/oca-verify.ps1", verifyScript)
 	if len(command) >= 8000 {
 		t.Fatalf("windowsWriteASCIIFileCommand verifier length = %d, want below Windows cmd.exe limit", len(command))
 	}
@@ -1284,14 +1284,14 @@ func TestRemoteServiceInstallerWritesWindowsScriptsBeforeLaunch(t *testing.T) {
 	}
 
 	client := &fakeSSHClient{}
-	err := installer.writeWindowsLaunchFiles(context.Background(), client, "C:/Temp/noca-services/0.0.63", "NOCAServices-0-0-63")
+	err := installer.writeWindowsLaunchFiles(context.Background(), client, "C:/Temp/oca-services/0.0.63", "OCAServices-0-0-63")
 	if err != nil {
 		t.Fatalf("writeWindowsLaunchFiles() error = %v", err)
 	}
 	for _, want := range []string{
-		"C:/Temp/noca-services/0.0.63/noca-launch.cmd",
-		"C:/Temp/noca-services/0.0.63/noca-launch.ps1",
-		"C:/Temp/noca-services/0.0.63/noca-verify.ps1",
+		"C:/Temp/oca-services/0.0.63/oca-launch.cmd",
+		"C:/Temp/oca-services/0.0.63/oca-launch.ps1",
+		"C:/Temp/oca-services/0.0.63/oca-verify.ps1",
 		"Set-Content -LiteralPath",
 		"staged file is empty",
 	} {
@@ -1309,18 +1309,18 @@ func TestSFTPRemotePathUsesWindowsOpenSSHAbsolutePath(t *testing.T) {
 	}{
 		{
 			name: "windows drive path",
-			in:   `C:/Users/local-samirn/AppData/Local/Temp/noca-services/archive.zip`,
-			want: `/C:/Users/local-samirn/AppData/Local/Temp/noca-services/archive.zip`,
+			in:   `C:/Users/local-samirn/AppData/Local/Temp/oca-services/archive.zip`,
+			want: `/C:/Users/local-samirn/AppData/Local/Temp/oca-services/archive.zip`,
 		},
 		{
 			name: "windows backslash path",
-			in:   `C:\Users\local-samirn\AppData\Local\Temp\noca-services\archive.zip`,
-			want: `/C:/Users/local-samirn/AppData/Local/Temp/noca-services/archive.zip`,
+			in:   `C:\Users\local-samirn\AppData\Local\Temp\oca-services\archive.zip`,
+			want: `/C:/Users/local-samirn/AppData/Local/Temp/oca-services/archive.zip`,
 		},
 		{
 			name: "unix path",
-			in:   `/tmp/noca-services/archive.tgz`,
-			want: `/tmp/noca-services/archive.tgz`,
+			in:   `/tmp/oca-services/archive.tgz`,
+			want: `/tmp/oca-services/archive.tgz`,
 		},
 		{
 			name: "relative path",
@@ -1402,7 +1402,7 @@ func TestRemoteServiceInstallerInstallWindowsDoesNotCheckPythonWhenStartingExecu
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		Progress: func(message string) {
@@ -1413,7 +1413,7 @@ func TestRemoteServiceInstallerInstallWindowsDoesNotCheckPythonWhenStartingExecu
 		t.Fatalf("Install() error = %v", err)
 	}
 	joined := strings.Join(commands, "\n")
-	for _, forbidden := range []string{"Resolve-ExistingNOCAPython311", "Install-NOCAPython311", `C:\Python311\python.exe`, "PYTHON_PATH", "PYTHON_CMD"} {
+	for _, forbidden := range []string{"Resolve-ExistingOCAPython311", "Install-OCAPython311", `C:\Python311\python.exe`, "PYTHON_PATH", "PYTHON_CMD"} {
 		if strings.Contains(joined, forbidden) {
 			t.Fatalf("commands = %#v, want no Windows Python setup %q", commands, forbidden)
 		}
@@ -1455,7 +1455,7 @@ func TestRemoteServiceInstallerInstallFailsWhenUploadFails(t *testing.T) {
 		Package: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -1481,8 +1481,8 @@ func TestRemoteServiceInstallerInstallFailsWhenLinuxExtractionFails(t *testing.T
 			return nil
 		},
 		RunCommand: func(_ context.Context, _ sshClient, cmd string) (string, error) {
-			if strings.Contains(cmd, "NOCA_SERVICES_STOPPED=true") {
-				return "NOCA_SERVICES_STOPPED=true", nil
+			if strings.Contains(cmd, "OCA_SERVICES_STOPPED=true") {
+				return "OCA_SERVICES_STOPPED=true", nil
 			}
 			commands = append(commands, cmd)
 			if strings.Contains(cmd, "tar -xzf") {
@@ -1504,7 +1504,7 @@ func TestRemoteServiceInstallerInstallFailsWhenLinuxExtractionFails(t *testing.T
 		Package: ServicePackageRef{
 			Platform:  "linux-x86_64",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-linux-x86_64-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-linux-x86_64-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -1537,9 +1537,9 @@ func TestRemoteServiceInstallerInstallFailsWhenWindowsLaunchFails(t *testing.T) 
 			switch {
 			case isWindowsTempDirDetectTestCommand(cmd):
 				return `C:\Temp`, nil
-			case cmd == `powershell -NoProfile -Command "& { New-Item -ItemType Directory -Force -LiteralPath 'C:/Temp/noca-services/0.0.60' }"`:
+			case cmd == `powershell -NoProfile -Command "& { New-Item -ItemType Directory -Force -LiteralPath 'C:/Temp/oca-services/0.0.60' }"`:
 				return "", nil
-			case cmd == `powershell -NoProfile -Command "& { Expand-Archive -ErrorAction Stop -Force -LiteralPath 'C:/Temp/noca-services/0.0.60/noca-controllers-windows-v0.0.60.zip' -DestinationPath 'C:/Temp/noca-services/0.0.60' }"`:
+			case cmd == `powershell -NoProfile -Command "& { Expand-Archive -ErrorAction Stop -Force -LiteralPath 'C:/Temp/oca-services/0.0.60/oca-controllers-windows-v0.0.60.zip' -DestinationPath 'C:/Temp/oca-services/0.0.60' }"`:
 				return "", nil
 			case strings.Contains(cmd, "-EncodedCommand"):
 				script, ok := decodedPowerShellCommand(t, cmd)
@@ -1565,7 +1565,7 @@ func TestRemoteServiceInstallerInstallFailsWhenWindowsLaunchFails(t *testing.T) 
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: `C:\Python312\python.exe`,
@@ -1596,8 +1596,8 @@ func TestRemoteServiceInstallerInstallFailsWhenWindowsServiceVerificationFails(t
 			switch {
 			case isWindowsTempDirDetectTestCommand(cmd):
 				return `C:\Temp`, nil
-			case strings.Contains(cmd, "noca-verify.ps1"):
-				return "verifier saw missing port 8000", errors.New("NOCA services are not listening on ports: 8000")
+			case strings.Contains(cmd, "oca-verify.ps1"):
+				return "verifier saw missing port 8000", errors.New("OCA services are not listening on ports: 8000")
 			case strings.Contains(cmd, "-EncodedCommand"):
 				return "", nil
 			default:
@@ -1618,7 +1618,7 @@ func TestRemoteServiceInstallerInstallFailsWhenWindowsServiceVerificationFails(t
 		Package: ServicePackageRef{
 			Platform:  "windows",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-windows-v0.0.60.zip",
+			FileName:  "oca-controllers-windows-v0.0.60.zip",
 			LocalPath: `C:\Temp\archive.zip`,
 		},
 		WindowsPythonPath: `C:\Python312\python.exe`,
@@ -1628,7 +1628,7 @@ func TestRemoteServiceInstallerInstallFailsWhenWindowsServiceVerificationFails(t
 	}
 	for _, want := range []string{
 		"verify service package",
-		"NOCA services are not listening on ports: 8000",
+		"OCA services are not listening on ports: 8000",
 		"verify output: verifier saw missing port 8000",
 	} {
 		if !strings.Contains(err.Error(), want) {
@@ -1659,7 +1659,7 @@ func TestRemoteServiceInstallerRejectsUnsupportedPlatform(t *testing.T) {
 		Package: ServicePackageRef{
 			Platform:  "plan9",
 			Version:   "0.0.60",
-			FileName:  "noca-controllers-plan9-v0.0.60.tar.gz",
+			FileName:  "oca-controllers-plan9-v0.0.60.tar.gz",
 			LocalPath: "/tmp/archive.tgz",
 		},
 	})
@@ -1723,7 +1723,7 @@ func decodedPowerShellLaunchScript(t *testing.T, commands []string) string {
 	var scripts []string
 	for _, cmd := range commands {
 		script, ok := decodedPowerShellCommand(t, cmd)
-		if !ok || !strings.Contains(script, "noca-launch") {
+		if !ok || !strings.Contains(script, "oca-launch") {
 			continue
 		}
 		scripts = append(scripts, script, decodedASCIIBase64PowerShellLiterals(t, script))
@@ -1737,7 +1737,7 @@ func decodedPowerShellLaunchScript(t *testing.T, commands []string) string {
 func decodedASCIIBase64PowerShellLiterals(t *testing.T, script string) string {
 	t.Helper()
 
-	const marker = "Convert-NOCACompressedBase64ToString '"
+	const marker = "Convert-OCACompressedBase64ToString '"
 	var decoded []string
 	remaining := script
 	for {

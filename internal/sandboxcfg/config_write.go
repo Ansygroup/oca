@@ -18,7 +18,7 @@ from pathlib import Path
 p=Path(sys.argv[1])
 lock=os.open(str(p)+".lock",os.O_CREAT|os.O_RDWR,0o600)
 fcntl.flock(lock,fcntl.LOCK_EX)
-result=subprocess.run(["sh","-c",sys.argv[2]],env=dict(os.environ,NOCA_CONFIG=str(p)),capture_output=True)
+result=subprocess.run(["sh","-c",sys.argv[2]],env=dict(os.environ,OCA_CONFIG=str(p)),capture_output=True)
 sys.stderr.buffer.write(result.stderr)
 if result.returncode:
     sys.exit(result.returncode)

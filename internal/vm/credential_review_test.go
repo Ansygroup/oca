@@ -83,7 +83,7 @@ func TestLifecycleUsesRemoteCredentialMode(t *testing.T) {
 				}
 				return tt.mode, tt.failure
 			}}
-			_, err := installer.prepareLifecycleCredentials(context.Background(), &fakeSSHClient{}, ServiceLifecycleOptions{SecureCredentials: tt.controllerSecure, ServiceAuthToken: "token"}, linuxARM64ServicePlatform, "/opt/noca/services/1.0.0")
+			_, err := installer.prepareLifecycleCredentials(context.Background(), &fakeSSHClient{}, ServiceLifecycleOptions{SecureCredentials: tt.controllerSecure, ServiceAuthToken: "token"}, linuxARM64ServicePlatform, "/opt/oca/services/1.0.0")
 			if (err != nil) != tt.wantError {
 				t.Fatal(err)
 			}

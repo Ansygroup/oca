@@ -109,7 +109,7 @@ func TestRuntimeReconcileDoesNotDuplicateTrackedTask(t *testing.T) {
 func TestCLIBackendRefreshReportsActiveTask(t *testing.T) {
 	runner := mappedCommandRunner{
 		responses: map[string][]byte{
-			"version":                            []byte("noca 0.3.7\n"),
+			"version":                            []byte("oca 0.3.7\n"),
 			"--output json sandbox list":         []byte(`{"sandboxes":[{"id":"sbx1","name":"sbx1","state":"ready"}],"bindings":[]}`),
 			"--output json vm list":              []byte(`{"vms":[]}`),
 			"--output json router status":        []byte(`{"healthy":true,"listen":":8090","metrics":[],"provider_stats":{},"route_metrics":{},"recent":[]}`),
@@ -138,7 +138,7 @@ func TestCLIBackendRefreshReportsActiveTask(t *testing.T) {
 func TestCLIBackendRefreshIgnoresTerminalTasks(t *testing.T) {
 	runner := mappedCommandRunner{
 		responses: map[string][]byte{
-			"version":                            []byte("noca 0.3.7\n"),
+			"version":                            []byte("oca 0.3.7\n"),
 			"--output json sandbox list":         []byte(`{"sandboxes":[{"id":"sbx1","name":"sbx1","state":"ready"}],"bindings":[]}`),
 			"--output json vm list":              []byte(`{"vms":[]}`),
 			"--output json router status":        []byte(`{"healthy":true,"listen":":8090","metrics":[],"provider_stats":{},"route_metrics":{},"recent":[]}`),
@@ -161,7 +161,7 @@ func TestCLIBackendRefreshIgnoresTerminalTasks(t *testing.T) {
 func TestCLIBackendRefreshIgnoresPausedTaskStoppedByOperator(t *testing.T) {
 	runner := mappedCommandRunner{
 		responses: map[string][]byte{
-			"version":                            []byte("noca 0.3.7\n"),
+			"version":                            []byte("oca 0.3.7\n"),
 			"--output json sandbox list":         []byte(`{"sandboxes":[{"id":"sbx1","name":"sbx1","state":"ready"}],"bindings":[]}`),
 			"--output json vm list":              []byte(`{"vms":[]}`),
 			"--output json router status":        []byte(`{"healthy":true,"listen":":8090","metrics":[],"provider_stats":{},"route_metrics":{},"recent":[]}`),

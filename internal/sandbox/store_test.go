@@ -31,9 +31,9 @@ func TestStoreRoundTrip(t *testing.T) {
 		Mode:               "managed",
 		CreatedAt:          now,
 		UpdatedAt:          now,
-		NOCAVersion:        "dev",
+		OCAVersion:        "dev",
 		OpenShellVersion:   "v0.0.25",
-		SandboxPackage:     "noca-ubuntu-24.04",
+		SandboxPackage:     "oca-ubuntu-24.04",
 		SandboxPackageHash: "abc",
 		HostPlatform:       "darwin-arm64",
 		State:              "created",
@@ -275,13 +275,13 @@ func TestRecordManagedGatewayWorkspace(t *testing.T) {
 	}{
 		{name: "legacy unbound defaults", record: Record{ID: "legacy"}, workspace: "default"},
 		{name: "legacy unbound workspace", record: Record{ID: "legacy", Workspace: "other"}, workspace: "other"},
-		{name: "exact", record: Record{ID: "exact", GatewayName: "noca-owned", GatewayEndpoint: "https://127.0.0.1:18080", Workspace: "other"}, workspace: "other"},
-		{name: "incomplete", record: Record{ID: "incomplete", GatewayName: "noca-owned"}, wantErr: "incomplete gateway binding"},
+		{name: "exact", record: Record{ID: "exact", GatewayName: "oca-owned", GatewayEndpoint: "https://127.0.0.1:18080", Workspace: "other"}, workspace: "other"},
+		{name: "incomplete", record: Record{ID: "incomplete", GatewayName: "oca-owned"}, wantErr: "incomplete gateway binding"},
 		{name: "mismatch", record: Record{ID: "mismatch", GatewayName: "external", GatewayEndpoint: "https://external"}, wantErr: "does not match"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			workspace, err := tc.record.ManagedGatewayWorkspace("noca-owned", "https://127.0.0.1:18080")
+			workspace, err := tc.record.ManagedGatewayWorkspace("oca-owned", "https://127.0.0.1:18080")
 			if tc.wantErr != "" {
 				if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
 					t.Fatalf("error = %v, want %q", err, tc.wantErr)
@@ -299,9 +299,9 @@ func TestManagerCreateManagedInvokesOpenShellWithNameAndFrom(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
 			},
@@ -309,9 +309,9 @@ func TestManagerCreateManagedInvokesOpenShellWithNameAndFrom(t *testing.T) {
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -324,7 +324,7 @@ func TestManagerCreateManagedInvokesOpenShellWithNameAndFrom(t *testing.T) {
 		t.Fatalf("CreateManaged() error = %v", err)
 	}
 
-	wantArgs := []string{"sandbox", "create", "--name", "sbx_fixed", "--from", "/tmp/noca-ubuntu-24.04/Dockerfile", "--policy", "/tmp/noca-ubuntu-24.04/policy.yaml"}
+	wantArgs := []string{"sandbox", "create", "--name", "sbx_fixed", "--from", "/tmp/oca-ubuntu-24.04/Dockerfile", "--policy", "/tmp/oca-ubuntu-24.04/policy.yaml"}
 	if !reflect.DeepEqual(runtime.runArgs[0], wantArgs) {
 		t.Fatalf("run args = %#v, want %#v", runtime.runArgs[0], wantArgs)
 	}
@@ -342,9 +342,9 @@ func TestManagerCreateManagedRetriesWhenGeneratedNameAlreadyExists(t *testing.T)
 
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
 			},
@@ -352,9 +352,9 @@ func TestManagerCreateManagedRetriesWhenGeneratedNameAlreadyExists(t *testing.T)
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -376,7 +376,7 @@ func TestManagerCreateManagedRetriesWhenGeneratedNameAlreadyExists(t *testing.T)
 		t.Fatalf("record ID = %q, want sbx_fresh", view.Record.ID)
 	}
 
-	wantArgs := []string{"sandbox", "create", "--name", "sbx_fresh", "--from", "/tmp/noca-ubuntu-24.04/Dockerfile", "--policy", "/tmp/noca-ubuntu-24.04/policy.yaml"}
+	wantArgs := []string{"sandbox", "create", "--name", "sbx_fresh", "--from", "/tmp/oca-ubuntu-24.04/Dockerfile", "--policy", "/tmp/oca-ubuntu-24.04/policy.yaml"}
 	if !reflect.DeepEqual(runtime.runArgs[0], wantArgs) {
 		t.Fatalf("run args = %#v, want %#v", runtime.runArgs[0], wantArgs)
 	}
@@ -447,9 +447,9 @@ func TestManagerCreateManagedUsesReadyAwareCreateWhenAvailable(t *testing.T) {
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				NOCAVersion:      "dev",
+				OCAVersion:      "dev",
 				OpenShellVersion: "v0.0.25",
-				SandboxPackage:   "noca-ubuntu-24.04",
+				SandboxPackage:   "oca-ubuntu-24.04",
 				Assets: map[string]openshell.Asset{
 					"darwin-arm64": {Platform: "darwin-arm64"},
 				},
@@ -458,9 +458,9 @@ func TestManagerCreateManagedUsesReadyAwareCreateWhenAvailable(t *testing.T) {
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -479,7 +479,7 @@ func TestManagerCreateManagedUsesReadyAwareCreateWhenAvailable(t *testing.T) {
 	if runtime.createID != "sbx_managed" {
 		t.Fatalf("createID = %q, want sbx_managed", runtime.createID)
 	}
-	if runtime.createFrom != "/tmp/noca-ubuntu-24.04" {
+	if runtime.createFrom != "/tmp/oca-ubuntu-24.04" {
 		t.Fatalf("createFrom = %q", runtime.createFrom)
 	}
 	for _, args := range runtime.runArgs {
@@ -498,15 +498,15 @@ func TestManagerCreateManagedPassesRegistryDockerConfigToOpenShell(t *testing.T)
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				SandboxPackage: "noca-ubuntu-24.04",
+				SandboxPackage: "oca-ubuntu-24.04",
 			},
 		},
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -532,16 +532,16 @@ func TestManagerCreateManagedWithCodexUsesCodexBaseImageAndPreparesRegistry(t *t
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				SandboxPackage: "noca-ubuntu-24.04",
+				SandboxPackage: "oca-ubuntu-24.04",
 			},
 		},
 	}
 	var packageConfigs []sandboxpkg.PackageConfig
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 		configs: &packageConfigs,
 	}
@@ -577,7 +577,7 @@ func TestManagerCreateManagedWithCodexUsesCodexBaseImageAndPreparesRegistry(t *t
 	if !reflect.DeepEqual(preparedPolicies, []sandboxpkg.PullPolicy{""}) {
 		t.Fatalf("prepared policies = %#v, want automatic policy", preparedPolicies)
 	}
-	if view.Record.SandboxPackage != "noca-ubuntu-24.04" {
+	if view.Record.SandboxPackage != "oca-ubuntu-24.04" {
 		t.Fatalf("SandboxPackage = %q, want default package name", view.Record.SandboxPackage)
 	}
 	if view.Record.AgentRuntime != "codex" {
@@ -590,16 +590,16 @@ func TestManagerCreateManagedOnAWSUsesLocalImageAndSkipsRegistry(t *testing.T) {
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				SandboxPackage: "noca-ubuntu-24.04",
+				SandboxPackage: "oca-ubuntu-24.04",
 			},
 		},
 	}
 	var packageConfigs []sandboxpkg.PackageConfig
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 		configs: &packageConfigs,
 	}
@@ -639,16 +639,16 @@ func TestManagerCreateManagedWithBaseTagUsesTaggedBaseImageAndPreparesRegistry(t
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				SandboxPackage: "noca-ubuntu-24.04",
+				SandboxPackage: "oca-ubuntu-24.04",
 			},
 		},
 	}
 	var packageConfigs []sandboxpkg.PackageConfig
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 		configs: &packageConfigs,
 	}
@@ -709,9 +709,9 @@ func TestManagerCreateManagedPersistsManagedMetadata(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
 			},
@@ -719,9 +719,9 @@ func TestManagerCreateManagedPersistsManagedMetadata(t *testing.T) {
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -743,9 +743,9 @@ func TestManagerCreateManagedWithParserPersistsAndRewritesConfig(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
 			},
@@ -759,9 +759,9 @@ func TestManagerCreateManagedWithParserPersistsAndRewritesConfig(t *testing.T) {
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -805,9 +805,9 @@ func TestManagerCreateManagedSynchronizesLocalMCPPolicyAndDiscovery(t *testing.T
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				NOCAVersion:      "dev",
+				OCAVersion:      "dev",
 				OpenShellVersion: "v0.0.25",
-				SandboxPackage:   "noca-ubuntu-24.04",
+				SandboxPackage:   "oca-ubuntu-24.04",
 				Assets: map[string]openshell.Asset{
 					"darwin-arm64": {Platform: "darwin-arm64"},
 				},
@@ -823,7 +823,7 @@ func TestManagerCreateManagedSynchronizesLocalMCPPolicyAndDiscovery(t *testing.T
 				case len(args) == 6 && args[0] == "policy" && args[1] == "set" && args[2] == "--policy" && args[3] != "" && args[4] == "--wait" && args[5] == "sbx_fixed":
 					syncStages = append(syncStages, "policy apply")
 					return openshell.Result{}, nil
-				case reflect.DeepEqual(args, []string{"sandbox", "exec", "-n", "sbx_fixed", "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.noca/mcp"}):
+				case reflect.DeepEqual(args, []string{"sandbox", "exec", "-n", "sbx_fixed", "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.oca/mcp"}):
 					syncStages = append(syncStages, "registry mkdir")
 					return openshell.Result{}, nil
 				case len(args) == 5 && args[0] == "sandbox" && args[1] == "upload" && args[2] == "sbx_fixed" && args[3] != "" && args[4] == sandboxLocalMCPRegistryPath:
@@ -838,9 +838,9 @@ func TestManagerCreateManagedSynchronizesLocalMCPPolicyAndDiscovery(t *testing.T
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -889,13 +889,13 @@ func TestManagerCreateManagedContinuesWithWarningWhenLocalMCPSyncFails(t *testin
 	var syncStages []string
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
-			compat: openshell.Compatibility{SandboxPackage: "noca-ubuntu-24.04"},
+			compat: openshell.Compatibility{SandboxPackage: "oca-ubuntu-24.04"},
 			runFunc: func(args ...string) (openshell.Result, error) {
 				switch {
 				case reflect.DeepEqual(args, []string{"policy", "get", "sbx_sync_failure", "--base"}):
 					syncStages = append(syncStages, "policy read")
 					return openshell.Result{}, wantErr
-				case reflect.DeepEqual(args, []string{"sandbox", "exec", "-n", "sbx_sync_failure", "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.noca/mcp"}):
+				case reflect.DeepEqual(args, []string{"sandbox", "exec", "-n", "sbx_sync_failure", "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.oca/mcp"}):
 					syncStages = append(syncStages, "registry mkdir")
 					return openshell.Result{}, nil
 				case len(args) == 5 && args[0] == "sandbox" && args[1] == "upload" && args[2] == "sbx_sync_failure" && args[4] == sandboxLocalMCPRegistryPath:
@@ -908,7 +908,7 @@ func TestManagerCreateManagedContinuesWithWarningWhenLocalMCPSyncFails(t *testin
 			},
 		},
 	}
-	packages := fakePackages{pkg: sandboxpkg.ExtractedPackage{Name: "noca-ubuntu-24.04", Hash: "pkg-hash", Path: "/tmp/noca-ubuntu-24.04"}}
+	packages := fakePackages{pkg: sandboxpkg.ExtractedPackage{Name: "oca-ubuntu-24.04", Hash: "pkg-hash", Path: "/tmp/oca-ubuntu-24.04"}}
 	var stdout bytes.Buffer
 	manager := NewManager(store, runtime, packages, &stdout)
 	manager.IDGenerator = func() string { return "sbx_sync_failure" }
@@ -938,10 +938,10 @@ func TestManagerCreateManagedReconcilesMissingLocalMCPRegistryWithoutWarning(t *
 	var syncStages []string
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
-			compat: openshell.Compatibility{SandboxPackage: "noca-ubuntu-24.04"},
+			compat: openshell.Compatibility{SandboxPackage: "oca-ubuntu-24.04"},
 			runFunc: func(args ...string) (openshell.Result, error) {
 				switch {
-				case reflect.DeepEqual(args, []string{"sandbox", "exec", "-n", "sbx_empty", "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.noca/mcp"}):
+				case reflect.DeepEqual(args, []string{"sandbox", "exec", "-n", "sbx_empty", "--no-tty", "--timeout", "20", "--", "mkdir", "-p", "/sandbox/.oca/mcp"}):
 					syncStages = append(syncStages, "registry mkdir")
 					return openshell.Result{}, nil
 				case len(args) == 5 && args[0] == "sandbox" && args[1] == "upload" && args[2] == "sbx_empty" && args[4] == sandboxLocalMCPRegistryPath:
@@ -961,7 +961,7 @@ func TestManagerCreateManagedReconcilesMissingLocalMCPRegistryWithoutWarning(t *
 			},
 		},
 	}
-	packages := fakePackages{pkg: sandboxpkg.ExtractedPackage{Name: "noca-ubuntu-24.04", Hash: "pkg-hash", Path: "/tmp/noca-ubuntu-24.04"}}
+	packages := fakePackages{pkg: sandboxpkg.ExtractedPackage{Name: "oca-ubuntu-24.04", Hash: "pkg-hash", Path: "/tmp/oca-ubuntu-24.04"}}
 	var stdout bytes.Buffer
 	manager := NewManager(store, runtime, packages, &stdout)
 	manager.IDGenerator = func() string { return "sbx_empty" }
@@ -985,9 +985,9 @@ func TestManagerCreateManagedWithParserRewriteFailureSavesParserDisabled(t *test
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
 			},
@@ -1005,9 +1005,9 @@ func TestManagerCreateManagedWithParserRewriteFailureSavesParserDisabled(t *test
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 
@@ -1051,7 +1051,7 @@ func TestManagerRequiresCodexForKnownImage(t *testing.T) {
 			t.Fatalf("opts=%+v: expected rejection before runtime initialization, got %v", opts, err)
 		}
 	}
-	const want = "noca-codex:local"
+	const want = "oca-codex:local"
 	if got := selectedBaseImageForCreateOptions(CreateOptions{Codex: true}); got != want {
 		t.Fatalf("default Codex image = %q, want %q", got, want)
 	}
@@ -1062,9 +1062,9 @@ func TestManagerCreateManagedRecordsLiteMetadata(t *testing.T) {
 	runtime := &fakeReadyRuntime{
 		fakeRuntime: fakeRuntime{
 			compat: openshell.Compatibility{
-				NOCAVersion:      "dev",
+				OCAVersion:      "dev",
 				OpenShellVersion: "v0.0.25",
-				SandboxPackage:   "noca-ubuntu-24.04",
+				SandboxPackage:   "oca-ubuntu-24.04",
 				Assets: map[string]openshell.Asset{
 					"darwin-arm64": {Platform: "darwin-arm64"},
 				},
@@ -1073,9 +1073,9 @@ func TestManagerCreateManagedRecordsLiteMetadata(t *testing.T) {
 	}
 	packages := fakePackages{
 		pkg: sandboxpkg.ExtractedPackage{
-			Name: "noca-ubuntu-24.04",
+			Name: "oca-ubuntu-24.04",
 			Hash: "pkg-hash",
-			Path: "/tmp/noca-ubuntu-24.04",
+			Path: "/tmp/oca-ubuntu-24.04",
 		},
 	}
 	manager := NewManager(store, runtime, packages, io.Discard)
@@ -1243,9 +1243,9 @@ func TestManagerCreateManagedReturnsOpenShellOutputOnFailure(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
-			SandboxPackage:   "noca-ubuntu-24.04",
+			SandboxPackage:   "oca-ubuntu-24.04",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
 			},
@@ -1772,9 +1772,9 @@ func TestManagerListUsesOpenShellInventoryAndUpdatesRegistry(t *testing.T) {
 		Mode:               "managed",
 		CreatedAt:          time.Date(2026, 4, 7, 12, 0, 0, 0, time.UTC),
 		UpdatedAt:          time.Date(2026, 4, 7, 12, 0, 0, 0, time.UTC),
-		NOCAVersion:        "dev",
+		OCAVersion:        "dev",
 		OpenShellVersion:   "v0.0.25",
-		SandboxPackage:     "noca-ubuntu-24.04",
+		SandboxPackage:     "oca-ubuntu-24.04",
 		SandboxPackageHash: "pkg-hash",
 		HostPlatform:       "darwin-arm64",
 		State:              "created",
@@ -1787,7 +1787,7 @@ func TestManagerListUsesOpenShellInventoryAndUpdatesRegistry(t *testing.T) {
 
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
@@ -1816,7 +1816,7 @@ func TestManagerListUsesOpenShellInventoryAndUpdatesRegistry(t *testing.T) {
 	if views[0].Record.ID != "sbx_live" || views[0].Record.State != "ready" {
 		t.Fatalf("first view = %#v", views[0].Record)
 	}
-	if views[0].Record.SandboxPackage != "noca-ubuntu-24.04" {
+	if views[0].Record.SandboxPackage != "oca-ubuntu-24.04" {
 		t.Fatalf("existing metadata was not preserved: %#v", views[0].Record)
 	}
 	if !views[0].Record.ParserEnabled {
@@ -1879,7 +1879,7 @@ func TestManagerListRetainsMissingLocalRecords(t *testing.T) {
 
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.25",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
@@ -1927,7 +1927,7 @@ func TestManagerListMatchesCompleteSandboxIdentity(t *testing.T) {
 
 	runtime := &fakeRuntime{runResult: openshell.Result{Stdout: `[
   {"id":"obj-other-workspace","name":"shared-name","workspace":"other","phase":"Running","labels":{}},
-  {"id":"obj-replacement","name":"shared-name","workspace":"default","phase":"Running","labels":{"noca.dev/managed-by":"noca-cli","noca.dev/installation-id":"installation-one"}}
+  {"id":"obj-replacement","name":"shared-name","workspace":"default","phase":"Running","labels":{"oca.dev/managed-by":"oca-cli","oca.dev/installation-id":"installation-one"}}
 ]`}}
 	manager := NewManager(store, runtime, fakePackages{}, io.Discard)
 	manager.Now = func() time.Time { return time.Date(2026, 9, 1, 12, 0, 0, 0, time.UTC) }
@@ -1956,7 +1956,7 @@ func TestManagerListRecoversOnlySandboxOwnedByThisInstallation(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
 	runtime := &fakeRuntime{
 		compat: openshell.Compatibility{
-			NOCAVersion:      "dev",
+			OCAVersion:      "dev",
 			OpenShellVersion: "v0.0.106",
 			Assets: map[string]openshell.Asset{
 				"darwin-arm64": {Platform: "darwin-arm64"},
@@ -2508,7 +2508,7 @@ func (p insertingPackages) EnsureExtracted(sandboxpkg.PackageConfig) (sandboxpkg
 	if err := p.store.UpsertSandbox(p.record); err != nil {
 		return sandboxpkg.ExtractedPackage{}, err
 	}
-	return sandboxpkg.ExtractedPackage{Name: "noca-ubuntu-24.04", Hash: "hash", Path: "/tmp/pkg"}, nil
+	return sandboxpkg.ExtractedPackage{Name: "oca-ubuntu-24.04", Hash: "hash", Path: "/tmp/pkg"}, nil
 }
 
 func (f fakePackages) EnsureExtracted(cfg sandboxpkg.PackageConfig) (sandboxpkg.ExtractedPackage, error) {
@@ -2516,7 +2516,7 @@ func (f fakePackages) EnsureExtracted(cfg sandboxpkg.PackageConfig) (sandboxpkg.
 		*f.configs = append(*f.configs, cfg)
 	}
 	if f.pkg.Name == "" {
-		return sandboxpkg.ExtractedPackage{Name: "noca-ubuntu-24.04", Hash: "hash", Path: "/tmp/pkg"}, nil
+		return sandboxpkg.ExtractedPackage{Name: "oca-ubuntu-24.04", Hash: "hash", Path: "/tmp/pkg"}, nil
 	}
 	return f.pkg, nil
 }
@@ -2594,9 +2594,9 @@ func TestStoreDoesNotMigrateObsoleteLiteSchema(t *testing.T) {
 
 func TestManagerCreateManagedUsesExplicitCodexImage(t *testing.T) {
 	store := NewStore(filepath.Join(t.TempDir(), "sandboxes.yaml"))
-	runtime := &fakeReadyRuntime{fakeRuntime: fakeRuntime{compat: openshell.Compatibility{SandboxPackage: "noca-ubuntu-24.04"}}}
+	runtime := &fakeReadyRuntime{fakeRuntime: fakeRuntime{compat: openshell.Compatibility{SandboxPackage: "oca-ubuntu-24.04"}}}
 	var configs []sandboxpkg.PackageConfig
-	packages := fakePackages{pkg: sandboxpkg.ExtractedPackage{Name: "noca-ubuntu-24.04", Hash: "hash", Path: "/tmp/package"}, configs: &configs}
+	packages := fakePackages{pkg: sandboxpkg.ExtractedPackage{Name: "oca-ubuntu-24.04", Hash: "hash", Path: "/tmp/package"}, configs: &configs}
 	manager := NewManager(store, runtime, packages, io.Discard)
 	manager.RegistryPreparer = fakeRegistryPreparer{}
 	manager.IDGenerator = func() string { return "codex-image" }

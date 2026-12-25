@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import time
 
-CLI = os.environ.get("CREDENTIAL_TEST_CLI", "/evidence/noca")
+CLI = os.environ.get("CREDENTIAL_TEST_CLI", "/evidence/oca")
 RESULTS = []
 
 
@@ -32,7 +32,7 @@ def put(root, value, family="provider", resource="synthetic-resource"):
 def check_backend(root, name):
     command(root, "configure", "--backend", name)
     command(root, "doctor")
-    secret = b"NOCA_SYNTHETIC_BINARY_SECRET_20261016\x00\xff"
+    secret = b"OCA_SYNTHETIC_BINARY_SECRET_20261016\x00\xff"
     first = put(root, secret)
     assert command(root, "read", first, "--raw") == secret
     second = put(root, b"rotated-synthetic-value")
@@ -49,7 +49,7 @@ def check_backend(root, name):
 
 
 def main():
-    home = Path(tempfile.mkdtemp(prefix="noca-credential-live-"))
+    home = Path(tempfile.mkdtemp(prefix="oca-credential-live-"))
     os.environ["HOME"] = str(home)
     os.environ["XDG_RUNTIME_DIR"] = str(home / "runtime")
     Path(os.environ["XDG_RUNTIME_DIR"]).mkdir(mode=0o700)

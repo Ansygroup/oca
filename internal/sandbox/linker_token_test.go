@@ -126,7 +126,7 @@ func credentialLinkRuntime(t *testing.T, fail *string) *fakeRuntime {
 		if strings.HasPrefix(line, "policy get") {
 			return policyCommandOutput("version: 1\nnetwork_policies: {}\n"), nil
 		}
-		return openshell.Result{Stdout: "NOCA_RUNTIME_CREDENTIAL_READY"}, nil
+		return openshell.Result{Stdout: "OCA_RUNTIME_CREDENTIAL_READY"}, nil
 	}}
 }
 

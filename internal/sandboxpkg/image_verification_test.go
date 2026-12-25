@@ -36,7 +36,7 @@ func inspectDigestRunner(ref string) DockerCommandRunner {
 }
 
 func TestVerifyBaseImagePinsDigestAndUsesEmbeddedKey(t *testing.T) {
-	t.Setenv("NOCA_AGENT_SIGNATURE_REPOSITORY", "")
+	t.Setenv("OCA_AGENT_SIGNATURE_REPOSITORY", "")
 	ref := DefaultAgentImageRepo + "@" + signedTestDigest
 	var keyPath string
 	var progress bytes.Buffer
@@ -192,8 +192,8 @@ func TestSelectImageDigestRejectsMissingAndWrongRepository(t *testing.T) {
 }
 
 func TestAWSVerificationUsesECRAndMirroredClaims(t *testing.T) {
-	t.Setenv("NOCA_AGENT_SIGNATURE_REPOSITORY", "")
-	repo := "111122223333.dkr.ecr.us-east-2.amazonaws.com/noca/agent"
+	t.Setenv("OCA_AGENT_SIGNATURE_REPOSITORY", "")
+	repo := "111122223333.dkr.ecr.us-east-2.amazonaws.com/oca/agent"
 	ref := repo + "@" + signedTestDigest
 	manager := &Manager{CommandRunner: inspectDigestRunner(ref)}
 	manager.CosignRunner = func(_ context.Context, env map[string]string, args ...string) ([]byte, []byte, error) {
@@ -211,7 +211,7 @@ func TestAWSVerificationUsesECRAndMirroredClaims(t *testing.T) {
 }
 
 func TestSignatureRepositoryOverride(t *testing.T) {
-	t.Setenv("NOCA_AGENT_SIGNATURE_REPOSITORY", "private.example/approved-signatures")
+	t.Setenv("OCA_AGENT_SIGNATURE_REPOSITORY", "private.example/approved-signatures")
 	env := signatureEnvironment(DefaultAgentImageRepo+"@"+signedTestDigest, nil)
 	if env["COSIGN_REPOSITORY"] != "private.example/approved-signatures" {
 		t.Fatalf("signature repository = %q", env["COSIGN_REPOSITORY"])
@@ -219,22 +219,22 @@ func TestSignatureRepositoryOverride(t *testing.T) {
 }
 
 func TestCosignBinaryRequiresAbsoluteExecutable(t *testing.T) {
-	if _, err := cosignBinary("cosign"); err == nil || !strings.Contains(err.Error(), "NOCA_COSIGN_BIN") {
-		t.Errorf("relative path should report NOCA_COSIGN_BIN, got %v", err)
+	if _, err := cosignBinary("cosign"); err == nil || !strings.Contains(err.Error(), "OCA_COSIGN_BIN") {
+		t.Errorf("relative path should report OCA_COSIGN_BIN, got %v", err)
 	}
 	file := filepath.Join(t.TempDir(), "cosign")
 	if err := os.WriteFile(file, []byte("#!/bin/sh\nexit 0\n"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("NOCA_COSIGN_BIN", file)
+	t.Setenv("OCA_COSIGN_BIN", file)
 	manager := NewManager()
 	if manager.CosignBinary != file {
-		t.Fatalf("CosignBinary = %q, want %q from NOCA_COSIGN_BIN", manager.CosignBinary, file)
+		t.Fatalf("CosignBinary = %q, want %q from OCA_COSIGN_BIN", manager.CosignBinary, file)
 	}
 	if got, err := cosignBinary(manager.CosignBinary); err != nil || got != file {
 		t.Fatalf("cosignBinary() = %q, %v", got, err)
 	}
-	if _, err := cosignBinary(filepath.Dir(file)); err == nil || !strings.Contains(err.Error(), "NOCA_COSIGN_BIN") {
-		t.Errorf("directory should report NOCA_COSIGN_BIN, got %v", err)
+	if _, err := cosignBinary(filepath.Dir(file)); err == nil || !strings.Contains(err.Error(), "OCA_COSIGN_BIN") {
+		t.Errorf("directory should report OCA_COSIGN_BIN, got %v", err)
 	}
 }
