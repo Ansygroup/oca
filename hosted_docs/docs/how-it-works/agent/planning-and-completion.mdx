@@ -1,0 +1,39 @@
+---
+title: Planning and completion
+description: How the agent plans and replans a task, shares information between steps, and decides the work is done.
+---
+
+## The life of a task
+
+1. **Plan.** `run` creates a task from your query and a mode, `sequential` or `parallel`. The planner proposes a plan: a set of steps, each with a description, a profile, and its dependencies. The orchestrator validates it and rejects unknown references and cycles.
+2. **Execute.** Steps whose dependencies are done run. Sequential mode runs one at a time. Parallel mode runs independent steps together, up to the configured concurrency, and serializes steps that would conflict on the target.
+3. **Pause for people when needed.** If a step needs approval or an answer, the whole task pauses at a safe point and the request is saved. It survives a process exit. You respond, then resume.
+4. **Replan when reality differs.** New instructions from you, a failed or unexpected result, or a failed completion check can lead to a replacement plan. The old plan stays in place until the new one is validated, and work already verified is reused.
+5. **Assess and finish.** When the work is done, the assessor checks the result against your requirements. Only if every check passes is the task marked `succeeded`.
+
+The commands that drive this are described in [Tasks](/docs/cua-task-management).
+
+## How steps share information
+
+Steps do not receive each other's raw tool output. The store keeps every observation and stays the source of truth, but each model sees a compact **ledger** of earlier steps.
+
+| Role | What it sees about earlier steps |
+| --- | --- |
+| Executor | Each step's outcome, the state it left on the target, and the facts it recorded. For the steps it depends on, directly or indirectly, cited evidence up to 2,000 characters each, plus their last three observations shortened to 240 characters. For other steps, cited evidence shortened to 240 characters. Steps that did not complete also show their last three observations. |
+| Planner | Outcome, state, facts, and brief cited evidence for every step. |
+| Assessor | Full observations for steps in the current plan, which it may cite. Earlier steps are compact. |
+
+When an executor finishes a step it records a short **state** (what it left on the target) and **facts** (exact values later steps need, citing observations). Later steps can read full observations with the read-only `step_details` tool, in pages of 6,000 characters. What that tool returns is history: a step cannot cite it as its own evidence.
+
+## How the agent decides a task is done
+
+A task is marked `succeeded` only when all of these hold:
+
+1. Every required step in the active plan succeeded, and none is pending, failed, or blocked.
+2. No step or action has an unresolved, unknown outcome.
+3. Every requirement and constraint you gave, including later updates, is supported by evidence, and no question or response is still open.
+4. A final typed result lists the conclusion and, for each requirement, whether it was satisfied, unmet, or unknown, with references to the evidence.
+
+The model proposes the assessment. The orchestrator checks that it covers every requirement and that the evidence it cites exists and is eligible. If only the citations or the requirement coverage are wrong, the assessor is asked to correct them, up to twice. After that, a task driven from the CLI pauses with `assessment_evidence_invalid` and resumes into a fresh assessment. (A program that embeds the orchestrator can run it unattended, and the task then fails instead.) Before pausing, the agent once per task restores completed steps that were dropped from the plan and assesses again. If the work is incomplete, the agent continues or replans within its budget. A model ending its own turn does not count as success.
+
+Limits on steps, predictions, and model requests bound how long this can go on. They are listed in [Configuration](/docs/docs/configuration#execution-budgets). They bound requests, not tokens, cost, or wall-clock time.

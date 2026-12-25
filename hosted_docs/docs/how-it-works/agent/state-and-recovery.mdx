@@ -1,0 +1,59 @@
+---
+title: State and recovery
+description: Task states, what the agent persists, how it recovers from a crash, and its safety boundaries.
+---
+
+## Task states
+
+```mermaid
+stateDiagram-v2
+  [*] --> planning: run
+  planning --> running: plan activated
+  running --> planning: replan
+  planning --> pausing: pause / input needed
+  running --> pausing: pause / input needed
+  pausing --> paused
+  pausing --> awaiting_input
+  paused --> running: resume
+  awaiting_input --> running: respond + resume
+  planning --> interrupted: runner died
+  running --> interrupted: runner died
+  interrupted --> awaiting_input: resume (recovery question)
+  interrupted --> running: resume
+  interrupted --> planning: resume
+  running --> succeeded
+  running --> failed
+  planning --> failed
+  paused --> stopped: stop
+  running --> stopped: stop
+  succeeded --> [*]
+  failed --> [*]
+  stopped --> [*]
+```
+
+`succeeded`, `failed`, and `stopped` are final. The diagram shows the main paths. A stop can be applied from any state that is not final. A crashed runner leaves the task in its last state until the next runner starts or `resume` runs, which marks the abandoned task `interrupted`. The store rejects transitions it does not allow, and a stop or pause that was recorded first is always honored before a task can finish. Commands that do not apply to the current state, such as resuming a stopped task, fail without changing anything.
+
+## What is stored
+
+Everything a task needs to continue lives under the agent's state directory (`~/.noca-agent` by default, `state_dir` in [Configuration](/docs/docs/configuration)):
+
+- A SQLite database with the task, plan, step results, human requests and responses, control requests, events, and consumed usage.
+- Files for large artifacts such as screenshots and archived history.
+
+Writes are short transactions, and no model or tool call ever runs inside one, so a crash loses only the work in flight. In a managed sandbox these files are under `/app/.noca_runs`; see [Task lifecycle](/docs/docs/lifecycles#persistence-and-recovery).
+
+## Crash recovery
+
+If a runner dies, the task becomes `interrupted` and keeps its committed progress. On `resume` the agent revalidates the target (comparing its identity, screen geometry, and browser URL) and earlier results. A read-only call that was cut off is simply answered again. A step that was in flight, or whose outcome is uncertain, is marked interrupted: the agent asks you what took effect, and fresh approval is required before anything is repeated, so an action is never blindly replayed. (An embedding program running unattended replans to verify instead of asking.) Consumed budget carries over; resuming never resets it.
+
+**Configuration is part of a task.** A task remembers the configuration it started with. Resuming with different models (including their token settings), controllers, parser, skills, transfer, or MCP settings is refused, so a continuation never silently runs under a different setup. Only `[limits]` and the state directory may differ, and API keys are not part of the check. For limits, on resume, the request, step, and substep limits become the stricter of the saved and current values.
+
+## Safety boundaries
+
+- **Approvals** gate anything that can change the target. See [Agent overview](/docs/how-it-works/agent#approvals).
+- **Write guard.** File writes by commands the agent runs on its own side are limited to the active task's directory (plus `/dev/null` and `/dev/shm`) using Linux Landlock. Reads are not restricted, and metadata changes such as permissions and timestamps are not covered. Without Landlock support (non-Linux systems), these commands are refused rather than run unguarded. On Linux, a small supervisor process cleans up a command's descendants when it finishes, times out, or is cancelled. Task directories are not separate sandboxes.
+- **Secrets.** API keys and tokens are redacted from configuration output and audit events. Host credentials for MCP servers stay on the host and never enter the sandbox. See [MCP](/docs/docs/mcp) and [Credentials](/docs/docs/credentials).
+- **TLS.** Controller connections verify certificates. Set `ca_file` to trust a private CA.
+- **Bounded work.** Step, prediction, and request limits keep a task from running without end.
+
+For inspecting a task that stopped unexpectedly, see [Diagnostics and Recovery](/docs/docs/diagnostics).

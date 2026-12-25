@@ -1,0 +1,49 @@
+---
+title: Limits, retries, and audit
+description: What the native agent's limits count, how it retries model and tool failures, and what the audit trace records.
+---
+
+This page explains how the native agent behaves; the setting names, defaults, and accepted ranges are in [Configuration](/docs/docs/configuration#execution-budgets).
+
+## What the limits count
+
+- **`max_steps`** counts plan-step attempts across all of a task's plans.
+- **`max_substeps`** counts model predictions **per executor**. A substep is one attempted executor prediction, which is not the same as a click or a tool run. A prediction that asks for several tools is one substep. Final answers, clarification requests, and retries after invalid output count too. Running a tool that was already approved, after a resume, does not use a new prediction. Transient provider failures retried within a prediction are charged to the request allowance, not as extra substeps.
+- **`max_model_requests`** is an optional cap on all model requests in the task: planner, executor, vision, assessment, and compaction summaries. Every request is counted, and the cap is enforced only when it is set.
+
+Each concurrent executor in `parallel` mode has its own `max_substeps` allowance, and the remaining budget is not split between them. With `max_model_requests` set, one request is kept in reserve for planning and completion. When an executor runs out, its step ends with `substep_budget_exhausted` and normal failure handling applies. The agent never reports success because a budget ran out. Limits bound requests, not tokens, cost, or wall-clock time.
+
+**Limits and resume.** Counts carry across pauses, approvals, and restarts. A task remembers the limits it started with: raising a limit in configuration does not give a running task more allowance, and lowering one applies the stricter value. An uncapped task may adopt a `max_model_requests` cap when resumed, checked against everything already used. If the process crashes after a request is reserved but before it is sent, that request may still be counted.
+
+## Retries
+
+### Model providers
+
+Transient provider failures are retried within the same logical request, for planner, assessor, executor, vision, and compaction calls. Retried failures are HTTP 408, 409, 425, 429, 500, 502, 503, 504, and 529, plus connection errors and timeouts. HTTP 401 is eligible for the first two retries with at least 15 seconds of backoff. A response with `finish_reason = "content_filter"` can trigger up to two immediate retries. All retry reasons share the same limit and time window.
+
+`model_retries` sets how many retries follow the first attempt, and `model_retry_seconds` is the window after the first attempt in which a retry may start. For errors, backoff is exponential with jitter, honors a numeric `Retry-After` header within that window, and stops when the task is cancelled. Every retry reserves a request against `max_model_requests`. The provider SDK's own retries are off.
+
+Errors produce a `model_error` event before `model_retry`. For filtered responses, `model_retry` records the discarded response's usage. Step totals already include those tokens, even if the next attempt fails or the request budget runs out.
+
+### Output token limits
+
+If the output limit cuts off a tool call or leaves the executor without an answer, it can continue the step up to twice with a request for a shorter response. For truncated plans, the planner asks for brevity and tries lower effort levels when configured for `max` or `xhigh`. These calls use the task's request budget separately from provider retries.
+
+### Tools
+
+Tool failures are handled by what the tool could have changed:
+
+- **Read-only tools** cannot change the target: screenshots, accessibility reads, zoom, image analysis, archive recall, step details, transfer status, waits, and read-only terminal, browser, and local-file operations such as reading, listing, and existence checks. If one fails, the model is asked to observe again, and the step fails only if those corrections exceed `tool_retries`. Running a command with the agent's `task_command` tool is not read-only.
+- **Possibly mutating tools** are the cautious case, and unknown tools and commands are treated as mutating. If the outcome of such a call is unknown, or a controller reports a possible side effect, the step ends with `uncertain_call_id` and the agent reconciles the target's state before continuing. Calls rejected before they are sent are never marked uncertain.
+
+`tool_retries` caps consecutive corrections per tool. When they run out, the step fails with the last read-tool failure code (for example `service_transport_error`), or `tool_retries_exhausted` if the corrections were for something else, such as invalid arguments.
+
+## Audit trace
+
+Model and tool exchanges are recorded in the sandbox's task store, with audit fields under each event's `data`. Read the full log with `noca task events <sandbox> --task-id <id>`, or add `--limit N` for the latest N events. For [incremental polling](/docs/cua-task-management#poll-for-new-events), add `--after SEQ`; the limit then selects the first N newer events.
+
+Events with `kind = "audit"` include a UTC timestamp, the phase (`planner`, `executor`, `vision`, `compaction`, or `assessment`), the step ID when there is one, a request ID, and a turn number. Executor turns are cumulative substep numbers; planner and vision turn numbers are local to each invocation, so use the request ID to tell invocations apart.
+
+The trace records new request messages and instructions, model responses and usage, tool starts and results, validation, provider and tool error types, and executor outcomes. Screenshot results point to the saved image artifacts. Binary request content and encrypted reasoning signatures are left out. Events are written as they happen, independently of the final result.
+
+**Privacy.** Configured credentials, sensitive structured fields, bearer tokens, and URL credentials or query parameters are filtered out of audit events, and error bodies are not logged. Free-form task text, chat content, and screenshots can still contain private data, so treat the task store as sensitive. Audit records are for diagnosis: they do not authorize replaying actions and do not prove a task succeeded. If an audit write fails, the run reports the failure instead of continuing without a trace.

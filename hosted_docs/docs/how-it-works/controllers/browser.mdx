@@ -1,0 +1,250 @@
+---
+title: Browser controller
+description: Browser sessions, CDP, indexed interaction, tabs, and downloads.
+---
+
+<Markdown src="../../../snippets/table-spacing.mdx" />
+
+The browser controller exposes navigation, page interaction, tabs, clipboard operations, and download tracking over HTTPS on port 8001. It uses browser-use, a browser automation library, and the Chrome DevTools Protocol (CDP) to operate Chrome/Chromium.
+
+## Prerequisites
+
+- **Transport:** server TLS certificate/key, bearer-token configuration, and client trust for the target address. Authentication permits access to the whole service.
+- **Browser:** an installed Chrome/Chromium executable or a configured browser connection. The controller package does not embed Chromium.
+- **Session:** visible browser launch needs the intended desktop session; headless launch does not require a visible window.
+- **Profile:** use a dedicated automation profile. API sessions do not guarantee separate cookies, storage, or browser processes.
+
+| Connection setting | Behavior |
+| --- | --- |
+| `BROWSER_EXECUTABLE_PATH` | Select an installed executable for launch |
+| `BROWSER_CDP_URL` | Connect through CDP; Linux shared-CDP mode also supports local recovery |
+| `BROWSER_WSS_URL` | Configure a browser WebSocket connection |
+| `BROWSER_HEADLESS` | Select headless operation when launching a browser |
+| `BROWSER_USER_DATA_DIR` | Select a profile outside externally owned Linux shared-CDP mode |
+
+The HTTPS listener and Chromium's debugging endpoint are separate connections with different access controls. Configuring the controller does not reconfigure an already running browser.
+
+The shipped browser configuration enables `disable_security` and Content Security Policy bypass (`bypass_csp`), and includes the Chromium argument `--no-sandbox`. Boolean overrides do not remove independent launch arguments. [Controller configuration](/docs/how-it-works/controllers/configuration#browser-configuration) lists effective settings. Direct entrypoints read their environment at startup without automatically loading environment files.
+
+## Request and response contract
+
+### Full API schema
+
+See the [Browser controller API reference](/reference/controllers/browser) for every endpoint's inputs, nested schemas, responses, and errors.
+
+Fetch the full OpenAPI document with `GET https://<target>:8001/openapi.json`. It describes each endpoint's request body, required fields, declared types, and query/path parameters. `/docs` provides the interactive Swagger UI. Use the controller's trusted CA and supply its bearer token when schema access is protected; public schema access is enabled by default.
+
+Request schemas are defined, but most successful response bodies do not have explicit response schemas. Use this guide's result-field descriptions alongside OpenAPI when interpreting those responses.
+
+### Terms and identifiers
+
+| Term | Meaning |
+| --- | --- |
+| API session / `session_id` | An in-memory controller object holding a browser connection, selected tab, operation lock, and download tracking; creation alone does not connect Chromium |
+| Tab / `target_id` | A Chromium page target; use its full ID to select or close it |
+| DOM / `index` | The document object model represents the page; an integer index identifies an element in the current interactive-element listing |
+| Profile | Browser storage and configuration, including cookies and downloaded files; multiple API sessions can share it |
+| Shared-CDP mode | Linux operation connected to an externally managed Chromium instance, with one currently selected tab recorded per API session |
+| Download ID | A session-local tracking identifier whose format and result fields depend on the source of the record |
+
+### Request bodies
+
+Most browser POST operations require `session_id` in their JSON body. The
+following fields are additional to it:
+
+| Operation | Additional fields |
+| --- | --- |
+| Navigate | `url` |
+| Back, refresh, page content, current state | None |
+| Click element, get dropdown options, copy/paste element text | `index` from current state |
+| Input text | `index`, `text` |
+| Scroll | Optional `x` and `y` integer deltas |
+| Scroll to text | `text` |
+| Select dropdown | `index`, `option_index` (string) |
+| New tab | Optional `url` |
+| Switch/close tab | `target_id` from the tab list |
+| Download status/progress | `download_id` |
+
+Session initiation accepts an empty JSON object or an optional `browser_args` string list without a session ID. Registry list/count use GET. Clipboard read/clear put the session ID
+in the URL. Use the route table below for exact paths and methods.
+
+### Response fields
+
+| Operation | Successful response |
+| --- | --- |
+| Session initiation | `session_id` |
+| Page content, click, text input, and clipboard | String under `result` |
+| Current state | Object under `result`, plus separate base64 `screenshot` or null |
+| Tab operations | Object under `result` with selected/created/closed tab metadata |
+| Download listing | List under `result` |
+| Download status/progress | Object under `result`; fields depend on the tracking source |
+
+Check HTTP status before interpreting the body. The current-state object is already JSON; it does not need a second JSON decode.
+
+### Current-state payload
+
+`POST /state/get_current_state` returns an outer `result` object and a separate
+`screenshot` field. The object contains:
+
+| Field | Meaning |
+| --- | --- |
+| `url`, `title` | Current page information reported by browser-use. |
+| `tabs` | Tab descriptors, including full `target_id` values. |
+| `current_target_id` | Focus target from browser-use's `agent_focus`, or null when that attribute is unavailable. |
+| `interactive_elements` | Text representation of indexed DOM elements, not an array of element objects. |
+| `help` | Explanation of the displayed clickable indices. |
+| `scroll_info` | `pixels_above`, `pixels_below`, and calculated `total_height`. |
+| `viewport_height`, `tab_count` | Reported viewport height and tab count. |
+
+There is no separate list-tabs route. Read `result.tabs` from current state.
+`screenshot` contains base64 image data when available and otherwise null. Page
+content uses the browser-use DOM representation cleaned into text; it is not the
+raw HTML source and is not guaranteed to include all page content.
+
+## Operation flow
+
+### Client lifecycle
+
+1. **Create a session:** submit `POST /session/initiate` and retain `session_id`.
+2. **Navigate:** send `POST /navigation/go_to_url` with that ID and the destination `url`. This establishes the lazy browser connection if needed.
+3. **Inspect:** request `POST /state/get_current_state`; use `result.tabs`, the page URL/title, and `interactive_elements` to identify the target. `POST /state/get_page_content` supplies cleaned page text.
+4. **Act:** send an indexed interaction with the current integer `index`; text input also requires `text`. For dropdowns, obtain options first and submit the chosen `option_index` as a string.
+5. **Assess and clean up:** inspect the page after mutation, finish any download assessment, then call `POST /session/cleanup`, including after a failed operation if the session still exists.
+
+The registry defaults to five sessions. At capacity it cleans up the oldest created session; use does not update its position. `GET /session/list` and `GET /session/count` inspect registration, not browser readiness. A Lite session ID is separate, and stopping Lite does not implicitly clean up this browser session.
+
+Most foreground operations use a per-session lock. Linux shared-CDP mode additionally coordinates local startup and tab selection. Navigation, observation, and action remain separate requests; these locks do not exclude manual browser activity or other CDP clients.
+
+Element indices are valid only in the current page context. Refresh state after navigation, tab switching, or DOM changes; there is no retained-state freshness precondition on an indexed action. Scrolling uses signed integer `x` and `y` deltas, defaulting to 0 and 500. Explicit `y=0` also selects the 500 fallback, so zero deltas do not produce a no-op.
+
+### Inspect state and manage tabs
+
+1. Create a tab with `POST /navigation/create_new_tab`, supplying the API `session_id` and optional `url`.
+2. Retain the returned `result.target_id` and select it with `POST /navigation/switch_tab`. Confirm `result.switched_to_target_id` matches the intended full ID.
+3. Request fresh current state, inspect `result.tabs`, URL/title, and interactive-element indices, then issue page operations.
+4. Close the intended tab with `POST /navigation/close_tab` and inspect the returned remaining-tab list.
+
+| Tab operation | Fields under `result` |
+| --- | --- |
+| Create | `target_id`, `new_tab_url`, initial/current tab counts, `all_tabs`, `success`, and message |
+| Switch | `switched_to_target_id`, `current_tab`, `available_tabs` |
+| Close | `closed_tab`, `remaining_tabs`, `remaining_tab_count` |
+
+An explicit switch makes the intended target clear across launch modes.
+
+Use the full target ID. Switch/close accept substring matches and choose the
+first matching tab; a shortened ID can be ambiguous. These operations can see
+shared browser tabs, so a session's tab preference is not a tab-authorization
+boundary. A failed request must be inspected before retrying creation or closing:
+those operations can have taken effect before the response was lost.
+
+### Clipboard operations
+
+Clipboard operations bring the selected page forward and require browser clipboard permission and focus. They can affect the browser/system clipboard; the service does not allocate private clipboard storage per API session.
+
+| Route | Implemented behavior |
+| --- | --- |
+| `POST /interaction/copy_element_text` | Resolves `index`, reads the element's descendant text, writes it to `navigator.clipboard`, and checks readback. No element returns 404; empty text returns 422. |
+| `POST /interaction/paste_text` | Clicks the indexed element, requires the active element to be `INPUT` or `TEXTAREA`, reads clipboard text, replaces `.value`, emits bubbling `input`/`change` events, and checks the assigned value. |
+| `GET /interaction/clipboard/{session_id}` | Returns a human-readable string such as `Clipboard content: 'example'` or `Clipboard is empty` under `result`. |
+| `DELETE /interaction/clipboard/{session_id}` | Writes an empty string and checks readback; success returns `Clipboard cleared`. |
+
+- Paste replaces the field value; it does not insert at the caret, send a native paste shortcut, or support arbitrary contenteditable elements.
+- Check the page after mutation because application frameworks can handle input events differently.
+- Success messages can include a text preview. Use `/interaction/input_text` to enter known text without depending on clipboard contents; there is no arbitrary clipboard-write endpoint.
+
+### Downloads and polling
+
+Click handling recognizes likely downloads from a `download` attribute or common
+file extensions in a link. For that path, the click response places a descriptive message under `result`, including the clicked element index and an ID of the form `download_<session>_<number>`.
+
+Retain the ID from the result text or inspect `/download/get_all`. There is no top-level `download_id` in that click response. An ordinary click can instead return a downloaded path without allocating a controller-tracked ID.
+
+Records combine browser-use's download monitor (its “watchdog”), completed-file entries, and controller tracking. They do not have one uniform shape:
+
+| Route | `result` shape |
+| --- | --- |
+| `/download/get_all` | List combining browser watchdog records, completed browser files, and controller-tracked downloads. Each record carries `id` and `status`, with additional source-specific fields. |
+| `/download/get_status` | An object for the requested `download_id`. Completed browser-file records include `id`, `path`, `file_name`, `status`, and `automatic`; controller records can instead include timing and element information. |
+| `/download/get_progress` | An object. Watchdog progress can be the string `"unknown"`; completed browser-file records report 100 and file metadata. Controller-tracked records use `download_id` and may return `file_path` rather than `path`. |
+
+Statuses include `started`, `in_progress`, `completed`, and `failed`. A completed-file record uses an ID such as `session_download_0`, an index into this browser object's completed-file list. Its `automatic` flag is true. That ID is not durable across restart or recovery.
+
+A controller-tracked download without an immediately returned path is
+checked every two seconds for up to five minutes; if no file is observed, its
+status becomes failed. This internal monitor is separate from an HTTP client's
+request timeout or polling deadline.
+
+Poll with a client-side deadline:
+
+1. Send `/download/get_status` with the intended download ID and the same session ID.
+2. On `failed`, inspect the error. On `completed`, require a target path from `path` or `file_path`, according to the record source.
+3. Retrieve the file through an appropriate file transport; these endpoints return metadata, not file bytes.
+4. If polling expires, inspect existing records and page state before clicking again. A polling timeout does not cancel the transfer.
+
+Keep the session until the download is assessed because cleanup clears tracking. Shared directories and overlapping downloads can weaken attribution between a click and a file; sequence downloads when that association matters.
+
+## Outcomes and recovery
+
+### Failed requests and stale elements
+
+| Condition | Interpretation and next step |
+| --- | --- |
+| HTTP 404 for a session | The ID is absent, possibly after cleanup, eviction, or restart. Create a session and inspect current browser state. |
+| HTTP 404 for an element | The index cannot be resolved. Obtain fresh state and select the element again. |
+| Request validation failure | Correct fields and types before retrying. |
+| Browser/provider HTTP error | Inspect connection, focus, and page state. A failed response does not establish that the action had no effect. |
+| Timeout or lost mutation response | Inspect the page, tabs, or download records before repeating. There is no keyed duplicate replay or rollback. |
+
+`GET /health` checks HTTP-service availability. A current-state request exercises the browser connection and selected page; neither check guarantees a later application outcome.
+
+### Shared-CDP recovery
+
+On Linux, the service probes the configured Chromium endpoint and can invoke a discoverable `launch-persistent-chromium.sh` for local recovery. Inspect `chromium-recovery.log` under `NOCA_LOG_DIR` or the default log directory when recovery fails.
+
+Recovery discards stale connection/target bindings. If the selected tab is missing, the service can create `about:blank` while keeping the API session ID. Rediscover tabs, navigate as necessary, and obtain new element indices; the interrupted page is not guaranteed to be restored.
+
+Outside shared-CDP mode, the default profile is `NOCA_BROWSER_ROOT/profile/default`, unless `BROWSER_USER_DATA_DIR` overrides it. Downloads default beneath that profile unless configured separately. These files can survive session cleanup or controller restart.
+
+### Cleanup and restart
+
+`POST /session/cleanup` attempts resource cleanup and removes the registry entry:
+
+- **Linux shared-CDP mode:** it closes the currently recorded tab and leaves external Chromium running. It does not close every tab created or visited; close extra tabs explicitly.
+- **Other connection modes:** it calls the browser library's stop operation. Profile directories and downloaded files remain.
+- **Background work:** tracking is cleared without explicitly cancelling and joining every download task. Cleanup is not proof that all transfers or external processes stopped.
+- **Repeated cleanup:** a removed ID returns 404. Application shutdown attempts cleanup of all registered sessions; restart loses the registry.
+
+[Browser architecture and implementation](/docs/how-it-works/controllers/browser-architecture) explains lazy connection creation, CDP recovery, event dispatch, locks, and download tracking.
+
+## Endpoint reference
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | `/download/get_status` | Get the status of a specific download. |
+| POST | `/download/get_all` | Get all downloads for a session. |
+| POST | `/download/get_progress` | Get the progress of a specific download. |
+| POST | `/interaction/click_element` | Click on an element by its index. |
+| POST | `/interaction/input_text` | Input text into an element by its index. |
+| POST | `/interaction/scroll` | Scroll the page by specified amount. |
+| POST | `/interaction/get_dropdown_options` | Get dropdown options for an element by its index. |
+| POST | `/interaction/select_dropdown_option` | Select a dropdown option by index. |
+| POST | `/interaction/copy_element_text` | Copy text content from an element to clipboard. |
+| POST | `/interaction/paste_text` | Paste previously copied text to an element. |
+| GET | `/interaction/clipboard/{session_id}` | Get current clipboard content. |
+| DELETE | `/interaction/clipboard/{session_id}` | Clear the clipboard content. |
+| POST | `/navigation/go_to_url` | Navigate to a specific URL. |
+| POST | `/navigation/go_back` | Navigate back in browser history. |
+| POST | `/navigation/refresh` | Refresh the current page. |
+| POST | `/navigation/scroll_to_text` | Scroll to specific text on the page. |
+| POST | `/navigation/create_new_tab` | Create a new tab within the current browser session. |
+| POST | `/navigation/switch_tab` | Switch to a specific tab by target ID. |
+| POST | `/navigation/close_tab` | Close a specific tab by target ID. |
+| POST | `/session/initiate` | Initiate a new browser session with optional browser arguments. |
+| POST | `/session/cleanup` | Clean up a specific browser session. |
+| GET | `/session/list` | List all active sessions. |
+| GET | `/session/count` | Get the number of active sessions. |
+| POST | `/state/get_page_content` | Get the content of the current page. |
+| POST | `/state/get_current_state` | Get the current state of the browser including URL, title, and screenshot. |
+
+Application routes additionally include `GET /`, `GET /health`, `GET /test`, and `POST /test-browser`; the test routes report API reachability and do not execute a browser operation. `/docs` and `/openapi.json` expose the running schema according to the public-docs setting.

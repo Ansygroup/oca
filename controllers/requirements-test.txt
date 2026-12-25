@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+-r requirements.txt
+-r computer_controller/requirements-test.txt
+-r ssh_requirements.txt
+PyYAML>=6.0,<7
+pyinstaller==6.22.3

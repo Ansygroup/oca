@@ -1,0 +1,86 @@
+---
+title: Gateway
+description: Operate the managed OpenShell service that creates and controls agent sandboxes.
+---
+
+The gateway manages OpenShell sandboxes and execution transport. NOCA owns one gateway per operator state directory, using pinned OpenShell **v0.1.4**. The service runs under systemd's user manager on Linux or the logged-in user's launchd domain on macOS. The inference router and target controllers have separate lifecycles.
+
+## Prerequisites
+
+Use a supported operator host, a working user service manager, and a Docker engine running Linux containers. Docker commands must succeed as the operator user. The gateway accepts an absolute Unix Docker endpoint: `DOCKER_HOST` when set, otherwise `unix:///var/run/docker.sock`. Selecting a Docker context alone does not change that default.
+
+For Colima's default profile, configure the socket before starting the gateway:
+
+```bash
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+docker info
+docker ps
+```
+
+For another Docker installation, use its actual socket path. Continue using that engine for sandbox image operations. The gateway persists the selected endpoint; setting a different shell variable later does not reconfigure an existing manifest.
+
+OpenShell does not need a separate installation. Startup resolves exact-version CLI, gateway, and supervisor assets, downloading and checking their release checksums when needed. Cached assets live under `~/.noca/openshell`. The pinned runtime supports Linux amd64/arm64 and macOS arm64.
+
+## Start and inspect
+
+```bash
+noca gateway start
+noca gateway status
+noca gateway info
+```
+
+Startup creates or reconciles the managed service, prepares TLS and gateway credentials, and waits for a connected runtime. It does not create a sandbox or target. User RPCs use mutual TLS; OpenShell manages sandbox bearer-token lifecycle. The service uses a recorded Docker Unix endpoint and digest-pinned supervisor image.
+
+`status` and `info` use the same scoped status view:
+
+| Field | Meaning |
+| --- | --- |
+| Gateway / Server | Name and endpoint of this managed gateway |
+| Status | OpenShell connection state; successful startup reports `connected` |
+| Version | Observed runtime version when reachable |
+| Ownership | NOCA-managed ownership recorded in the manifest |
+| Lifecycle | Persisted transition such as `provisioning`, `starting`, `running`, `stopping`, `stopped`, or `destroying` |
+| Service state | Observed managed-service state when inspection succeeds |
+| Diagnostic / Destroy stage | Failure context or progress through interrupted destruction, when present |
+
+The expected steady state is a connected gateway with lifecycle `running`. Lifecycle is durable operation state; service state describes what is currently observed. After an interrupted start, they can differ. Inspect both before attempting recovery.
+
+## Identity and selection
+
+The manifest under `~/.noca/openshell/gateway` binds the service identity, endpoint, database, configuration, and trust material. Sandbox operations use that binding and the sandbox's recorded workspace. An unrelated active OpenShell registration does not replace it.
+
+```bash
+noca gateway select '<managed-gateway-name>'
+```
+
+Use the name shown by `gateway status`. `select` restores/selects that managed registration; it does not attach an arbitrary external gateway.
+
+## Stop and restart
+
+```bash
+noca gateway stop
+noca gateway status
+noca gateway start
+```
+
+Stop reconciles the owned service, process, listener, and database holders before recording `stopped`. It preserves gateway state and cached runtime assets. Restart uses that state. Gateway stop is not task completion or target rollback: inspect task/controller outcomes separately, particularly when a stop interrupted execution. The router and target controllers can remain running.
+
+## Recover an interrupted lifecycle operation
+
+| Recorded lifecycle | Next operation |
+| --- | --- |
+| `provisioning` or `starting` | Rerun `gateway start` to reconcile the recorded configuration and start the service |
+| `stopping` | Rerun `gateway stop` to finish stopping the owned service |
+| `destroying` | Inspect the diagnostic/stage, then rerun `gateway destroy` to continue resource deletion |
+
+Lifecycle mutations check executable, user, configuration, listener, and database ownership. Conflicting or unrecognized processes are not adopted merely because they use the expected port. Preserve the manifest and operation records when diagnosing a failure; removing them discards the evidence used to identify owned resources.
+
+## Destroy the gateway
+
+```bash
+noca gateway destroy
+```
+
+The command requests confirmation; `--yes` supplies it for noninteractive use. Destruction inventories every workspace, deletes **every sandbox hosted by this gateway**, clears the local sandbox registry, and removes the managed service, registration, and gateway state. The versioned OpenShell cache remains.
+
+This is broader than deleting one sandbox. Save required task artifacts first. Target machines and the independently managed inference router are separate resources; use their own lifecycle commands to remove or stop them.

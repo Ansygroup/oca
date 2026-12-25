@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOCA VSIX Downloads</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; padding: 2rem; }
+    h1 { margin-bottom: 1rem; }
+    ul { line-height: 1.8; }
+    a { color: #0b63f6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>NOCA Executable Downloads</h1>
+  <h2>Stable Run Executables Scripts</h2>
+  <ul id="stable-run-scripts-list">
+    <!-- Stable run executables scripts will be listed here -->
+  </ul>
+
+  <h2>Dev Run Executables Scripts</h2>
+  <ul id="dev-run-scripts-list">
+    <!-- Dev run executables scripts will be listed here -->
+  </ul>
+
+  <h2>Windows Stable Release Executables</h2>
+  <ul id="stable-windows-download-list">
+    <!-- Stable Windows executable files will be listed here -->
+  </ul>
+
+  <h2>Windows Dev Release Executables</h2>
+  <ul id="dev-windows-download-list">
+    <!-- Dev Windows executable files will be listed here -->
+  </ul>
+
+  <h2>Linux Stable Release Executables</h2>
+  <ul id="stable-linux-download-list">
+    <!-- Stable Linux executable files will be listed here -->
+  </ul>
+
+  <h2>Linux Dev Release Executables</h2>
+  <ul id="dev-linux-download-list">
+    <!-- Dev Linux executable files will be listed here -->
+  </ul>
+
+  <h2>Linux Arm64 Stable Release Executables</h2>
+  <ul id="stable-linux-arm64-download-list">
+    <!-- Stable Linux arm64 executable files will be listed here -->
+  </ul>
+
+  <h2>Linux Arm64 Dev Release Executables</h2>
+  <ul id="dev-linux-arm64-download-list">
+    <!-- Dev Linux arm64 executable files will be listed here -->
+  </ul>
+
+  <script>
+    const stableRunScriptsList = document.getElementById('stable-run-scripts-list');
+    const devRunScriptsList = document.getElementById('dev-run-scripts-list');
+    const stableWindowsDownloadList = document.getElementById('stable-windows-download-list');
+    const devWindowsDownloadList = document.getElementById('dev-windows-download-list');
+    const stableLinuxDownloadList = document.getElementById('stable-linux-download-list');
+    const devLinuxDownloadList = document.getElementById('dev-linux-download-list');
+    const stableLinuxArm64DownloadList = document.getElementById('stable-linux-arm64-download-list');
+    const devLinuxArm64DownloadList = document.getElementById('dev-linux-arm64-download-list');
+
+    const stableWindowsFiles = [];
+    const devWindowsFiles = [];
+    const stableLinuxFiles = [];
+    const devLinuxFiles = [];
+    const stableLinuxArm64Files = [];
+    const devLinuxArm64Files = [];
+    const stableRunScripts = [];
+    const devRunScripts = [];
+
+    function populateList(listElement, files, basePath, emptyMessage) {
+      if (!listElement) {
+        throw new Error(`populateList expected a target list element for ${basePath}.`);
+      }
+
+      if (files && files.length > 0) {
+        listElement.innerHTML = files.map(filename =>
+          `<li><a href="${basePath}/${filename}">${filename}</a></li>`
+        ).join('');
+        return;
+      }
+
+      listElement.innerHTML = `<li>${emptyMessage}</li>`;
+    }
+
+    populateList(stableRunScriptsList, stableRunScripts, 'scripts', 'No stable run executables scripts found.');
+    populateList(devRunScriptsList, devRunScripts, 'scripts-dev', 'No dev run executables scripts found.');
+    populateList(stableWindowsDownloadList, stableWindowsFiles, 'windows', 'No stable Windows executable files found.');
+    populateList(devWindowsDownloadList, devWindowsFiles, 'windows-dev', 'No dev Windows executable files found.');
+    populateList(stableLinuxDownloadList, stableLinuxFiles, 'linux', 'No stable Linux executable files found.');
+    populateList(devLinuxDownloadList, devLinuxFiles, 'linux-dev', 'No dev Linux executable files found.');
+    populateList(stableLinuxArm64DownloadList, stableLinuxArm64Files, 'linux-arm64', 'No stable Linux arm64 executable files found.');
+    populateList(devLinuxArm64DownloadList, devLinuxArm64Files, 'linux-arm64-dev', 'No dev Linux arm64 executable files found.');
+  </script>
+</body>
+</html>

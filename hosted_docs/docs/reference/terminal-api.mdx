@@ -1,0 +1,22 @@
+---
+title: Terminal controller API
+description: Every endpoint's request parameters, body, response variants, and errors.
+---
+
+See the [API reference overview](/reference/controllers) for field conventions, authentication, and live schema access.
+
+## Terminal contract
+
+- Commands share one persistent shell and working-directory state. Asynchronous submission returns an `operation_id`; it does not create an isolated execution environment.
+- Command/file responses use `success`, `output`, `error`, `return_code`, and `working_directory`. HTTP 200 can contain a command or helper failure; file-read and file-write routes instead translate helper failures to HTTP 404 and 400 respectively.
+- Submitting a background command returns status `started`. Polling returns `pending`, `running`, `completed`, `failed`, or `cancelled`; `running` can include waiting for access to the shared shell.
+- The working-directory setter takes `path` in the query string. Command/file endpoints take JSON bodies.
+- Cancelling an operation cancels its Python task without explicitly stopping the shell command. Removing completed operation records does not reset the shell.
+
+See the [Terminal controller guide](/docs/how-it-works/controllers/terminal) for shared-state behavior, timeouts, and recovery.
+
+## Copy schema
+
+<Download src="../../apis/terminal.openapi.json" filename="terminal.openapi.json">Download complete OpenAPI JSON</Download>
+
+<Markdown src="../../snippets/controller-schemas/terminal.mdx" />

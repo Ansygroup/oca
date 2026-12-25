@@ -1,0 +1,299 @@
+---
+title: Browser architecture and implementation
+description: Session ownership, browser-use and CDP integration, tabs, events, downloads, concurrency, and cleanup.
+---
+
+<Markdown src="../../../snippets/table-spacing.mdx" />
+
+The browser controller translates HTTPS requests into browser-use events and Chrome DevTools Protocol (CDP) calls. The web process owns API sessions; Chromium owns page execution and browser storage. A session creates its browser connection lazily, when an operation first needs it.
+
+## Execution terms
+
+| Term | Meaning in this implementation |
+| --- | --- |
+| Browser-use | The automation library that supplies browser objects, events, DOM inspection, and download monitoring |
+| API session | An in-memory adapter with a connection object, selected tab, operation lock, and download records |
+| CDP target | A browser page/tab identified by `target_id`; the selected target determines where operations run |
+| DOM index | An integer lookup into the current document object model's interactive elements; not a durable node identity |
+| Browser profile | Cookies, storage, configuration, and download locations associated with the browser |
+| Shared-CDP mode | Linux connection to externally managed Chromium; the controller tracks a selected tab without owning the whole browser process |
+| Watchdog | Browser-use's download-monitoring subsystem; one source of download records |
+
+## Runtime components
+
+| Component | Responsibility | Boundary |
+| --- | --- | --- |
+| HTTPS admission and routes | Validate bearer token and request body; resolve session and translate errors | Service-level authorization shared by all admitted tokens |
+| Ordered session registry | Create IDs, retain sessions, evict the oldest at capacity, and initiate cleanup | Process-local; session creation does not connect Chromium |
+| Session browser adapter | Maintain lazy browser object, selected target, operation lock, and download records | Most foreground calls serialize per session |
+| Browser-use event layer | Navigation, indexed clicks/text, scrolling, dropdowns, and tab-close operations | Event results/errors are translated into the route's response |
+| Direct CDP operations | Target creation/focus, clipboard evaluation, and browser connectivity | Acts on the selected Chromium instance and its shared profile |
+| Download tracking | Merge watchdog, completed-file, and controller-tracked records | Status metadata; files remain on the target |
+
+The browser adapter returns an operation result containing arbitrary output, an optional error, an error status code, and optional screenshot data. HTTP routes put successful output under `result` and convert operation errors to HTTP errors. This keeps protocol handling separate from browser interaction while preserving route-specific result shapes.
+
+## Startup and admission
+
+The launcher performs four startup steps:
+
+1. Initialize multiprocessing and select the Windows Proactor event-loop policy when needed.
+2. Establish browser-root and profile defaults.
+3. Load the application and mandatory TLS arguments.
+4. Start one Uvicorn process at fixed `0.0.0.0:8001`.
+
+Startup does not construct a browser connection. This launcher does not configure a worker pool or alternate listener port.
+
+The application registers session, navigation, interaction, state, and download routes. Bearer middleware reads nonempty
+literal token lines on each request and checks the bearer value using
+`hmac.compare_digest`. Public schema/docs access defaults to enabled unless
+explicitly disabled. Operational routes, including health, require admission.
+
+Authentication is service-wide: it does not bind sessions to individual tokens.
+The registry is shared by all admitted clients. A session ID is a lookup key,
+not a separate authorization identity or isolated browser profile.
+
+## Session registry and object state
+
+The registry is an insertion-ordered dictionary. Session initiation:
+
+1. Generates a numeric ID from microsecond wall time, incrementing it on collision.
+2. Constructs the session adapter with that ID and any session-specific browser arguments.
+3. Returns `session_id` without performing navigation or a readiness probe.
+
+At the configured capacity, initiation awaits cleanup of the oldest inserted
+entry, removes it, then creates the new session. Registry access does not update
+insertion order, so eviction is not least-recently-used. There is no separate
+registry lock around the awaited cleanup and insertion sequence; do not treat
+this implementation as an atomic concurrent admission queue.
+
+| `BrowserUseUtil` field | Meaning |
+| --- | --- |
+| `lock` | Serializes most foreground operations for this API session. |
+| `browser` | Browser-use object; absent until lazy initialization, reset by cleanup/recovery. |
+| `session_id` | Registry and download-correlation identity. |
+| `session_target_id` | Selected/owned CDP target in Linux shared-CDP mode. |
+| `browser_args` | Session-specific Chromium arguments appended during construction. |
+| `downloads_path` | Optional object-level path, followed by effective configuration processing. |
+| `active_downloads` | Controller download records and internal completion-task references. |
+
+`/session/list` reports registry metadata, not a live browser probe. In particular,
+`has_browser` only tests whether the object exists. Its `has_context` probe does
+not establish a browser-use context lifecycle because this service does not
+maintain a separate `context` field.
+
+## Lazy browser construction
+
+Most methods acquire `self.lock` and call `_ensure_browser()`. That method:
+
+1. Checks Linux shared-CDP availability and performs recovery when needed.
+2. Discards the cached browser and selected target if that recovery relaunched
+   Chromium.
+3. Builds profile arguments when `self.browser` is absent.
+4. Creates `BrowserProfile`, constructs `Browser`, assigns it to the session, and
+   awaits `browser.start()`.
+5. Ensures the session's selected tab in Linux shared-CDP mode.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Route
+    participant Registry
+    participant Session as BrowserUseUtil
+    participant Browser as browser-use
+    participant Chromium
+    Client->>Route: session_id and operation fields
+    Route->>Registry: get_session(session_id)
+    Registry-->>Route: BrowserUseUtil or missing
+    Route->>Session: Operation
+    Session->>Session: Session lock and ensure browser
+    opt No cached browser
+        Session->>Browser: Construct profile and start
+        Browser->>Chromium: Launch or connect through CDP
+    end
+    Session->>Browser: Event dispatch or direct state/CDP call
+    Browser->>Chromium: Native browser protocol
+    Browser-->>Session: Result or exception
+    Session-->>Route: BrowserOpsResult
+    Route-->>Client: result/screenshot or HTTP error
+```
+
+The config singleton reads TOML and supported environment overrides once.
+`_ensure_browser()` then builds the actual browser profile. These are distinct
+steps: a parsed setting is not necessarily passed to browser-use.
+
+Default profile storage is under `NOCA_BROWSER_ROOT/profile/default`, and the
+default downloads folder is beneath that profile. Effective config overrides
+include executable, CDP/WSS connection, headless/security flags, download path,
+and extra Chromium arguments. Session arguments are appended. `extra_chromium_args`
+maps to the profile's `args` field.
+
+The browser profile is constructed with `keep_alive=false`. Linux shared-CDP construction removes
+`user_data_dir`, `executable_path`, and `chromium_sandbox` to leave profile/process
+ownership with external Chromium. Without CDP or an explicit executable, Linux
+searches common host Chromium/Chrome paths before browser-use resolution.
+
+The shipped security flags/arguments are described in
+[configuration](/docs/how-it-works/controllers/configuration#browser-configuration). Boolean overrides do
+not remove independent Chromium command-line arguments. The browser-use integration must supply compatible profile, event, DOM-index, and CDP-session interfaces on the target platform.
+
+Assignment of `self.browser` precedes `await browser.start()`. An initialization
+exception is surfaced by the operation, but there is no general atomic rollback
+of every partially initialized browser object. Cleanup/recreation and shared-CDP
+recovery are explicit paths, not a promise that every subsequent call retries
+initialization from scratch.
+
+## Linux shared-CDP recovery and tab ownership
+
+`_is_linux_shared_cdp_mode()` requires Linux plus a configured CDP URL. The browser
+service probes `<cdp_url>/json/version` in a thread. If unavailable, it acquires
+the process-global Chromium-start lock and probes again before launching recovery.
+
+Recovery selects and launches a local helper:
+
+- **Lookup:** executable `BROWSER_CDP_LAUNCHER`, then `launch-persistent-chromium.sh` under the executable/source working root or its browser subdirectory.
+- **Launch:** a new process session, debug address/port arguments, and the restored host child environment.
+- **Logs:** `chromium-recovery.log` beneath `NOCA_LOG_DIR` or the default log root.
+- **Readiness:** up to 30 probes, separated by one-second sleeps.
+
+This mechanism launches local Chromium; it does not orchestrate arbitrary remote CDP hosts.
+
+`_ensure_session_tab_focus()` uses the global tab lock, obtains current tabs,
+reuses `session_target_id` if present, or creates `about:blank` with
+`Target.createTarget`. It then focuses that CDP session and records its target.
+Missing tabs or recovered Chromium can therefore change the selected target and
+lose the previous page. DOM indices from before recovery cannot be assumed valid.
+
+Tab operations share the session adapter and selected-target state:
+
+- `create_new_tab()` sends `Target.createTarget`; in shared mode it records and
+  focuses the new target. The previous target is not automatically closed.
+- `switch_tab()` resolves the first available target containing the supplied
+  string, then focuses it. Full IDs avoid ambiguous substring matches.
+- `close_tab()` resolves similarly and dispatches `CloseTabEvent`; closing the
+  tracked shared-mode target clears `session_target_id`. The next ensured
+  operation can allocate another blank tab.
+
+The session tracks one selected target, not an exclusive inventory of every tab
+it has ever created. Switching to another visible target is not blocked by an
+ownership authorization check. Shared cookies/profile state and other targets
+remain properties of the external browser.
+
+## Locks and concurrent work
+
+| Lock or path | Coverage |
+| --- | --- |
+| Per-session `lock` | Most navigation, interaction, state, clipboard, tab, and cleanup methods. |
+| Global Chromium-start lock | Double-checked Linux recovery launch within this web process. |
+| Global tab lock | Shared target allocation/focus and selected tab operations. |
+| Download status/list/progress | Call `_ensure_browser()` without taking the per-session lock. |
+| Background download tasks | Execute after the initiating click has returned and released its lock. |
+
+The locks are process-local. They do not coordinate with another web worker,
+manual browser use, or unrelated CDP clients. The tab lock protects selection
+operations, not every subsequent browser event across all sessions. Requests
+spanning navigation, inspection, interaction, and download retrieval are separate
+operations rather than one transaction.
+
+## Event translation, state, and indexed interaction
+
+Navigation dispatches `NavigateToUrlEvent`, `GoBackEvent`, or `RefreshEvent` and
+awaits the event result with errors enabled. Indexed methods resolve the current
+DOM entry through `get_dom_element_by_index()`. Missing elements produce explicit
+404 results. There is no retained observation ID or epoch check binding a later
+index to a previous state response.
+
+| Operation | Translation and failure behavior |
+| --- | --- |
+| Input text | Dispatch `TypeTextEvent` for the resolved element |
+| Select dropdown | Read options, accepting dictionary or JSON-string representation; map the requested string index to option text and dispatch `SelectDropdownOptionEvent`. Invalid options/indices return 422. |
+| Scroll | Dispatch vertical then horizontal `ScrollEvent`s. Signed values select direction; `scroll_y or 500` makes zero vertical input scroll by 500. Null can fail numeric direction comparison. |
+
+`get_page_content()` takes the DOM's `llm_representation()`, applies `cleantext`,
+and strips markup through BeautifulSoup/lxml. `get_current_state()` requests a
+browser summary including screenshot and returns an object with URL/title, tab
+metadata, indexed interactive text, and scroll/viewport information. The
+screenshot is separate base64 data or null. `current_target_id` reads
+`agent_focus` when available, so a null field does not by itself prove no CDP
+session exists. Clients obtain screenshot data through `POST /state/get_current_state`.
+
+## Clipboard implementation
+
+Clipboard evaluation prepares the browser context before running JavaScript:
+
+1. Resolve the selected CDP client and bring its page forward.
+2. Query the origin and grant clipboard permission for HTTP(S) origins.
+3. Poll document focus up to 20 times with 50 ms sleeps.
+4. Evaluate with promise waiting, returned values, and user-gesture context enabled. JavaScript exception details become operation failures.
+
+Copy reads indexed-element descendant text, writes `navigator.clipboard`, and
+compares readback. Clear also checks readback. Paste first clicks the target,
+then requires an active `INPUT` or `TEXTAREA`, reads the clipboard, assigns
+`el.value`, dispatches input/change events, and checks that value. It does not
+send an OS paste shortcut or implement arbitrary contenteditable editing.
+These browser operations have their own permissions/focus behavior, separate
+from the computer service's native input authority.
+
+## Download execution and result sources
+
+`click_element()` chooses between ordinary click and an anticipated-download
+path. A `download` attribute or selected file extensions in a link's URL trigger
+the anticipated path. This is a heuristic, not proof that the target will download.
+
+The anticipated-download path:
+
+1. Allocates `download_<session>_<monotonic-ms>` and snapshots the completed-file list.
+2. Starts the click task and records a separate completion task.
+3. Returns descriptive text containing the download ID.
+4. Marks completion immediately when the event returns a path; otherwise polls completed files every two seconds for up to 300 seconds.
+5. Marks failure if no file is observed within that monitoring window.
+
+When several new files appear, selecting from the set difference cannot establish which file was caused by this click.
+
+Ordinary clicks snapshot download-directory filenames and modification times.
+If awaiting the click event times out, `_new_downloads()` can identify a changed
+file while excluding `.crdownload`, `.part`, and `.tmp`. An observed file yields
+a download result instead of replaying the click. This filesystem fallback is
+not the same monitoring mechanism as the anticipated-download path, and shared
+directories can contain unrelated writes.
+
+Status/list/progress combine three sources:
+
+| Source | Identity and evidence |
+| --- | --- |
+| browser-use download watchdog | Native download ID, URL/name metadata, active status; percentage can be `"unknown"`. |
+| `browser.downloaded_files` | Synthetic `session_download_<index>` for a completed-path list entry. Progress can inspect path existence/size. |
+| `active_downloads` | Controller ID, element metadata, monotonic timestamps, completion/failure and tracked path. |
+
+List merges these records, preferring detailed controller records for matching
+paths and omitting internal task objects. Fields differ by source: `id` versus
+`download_id`, and `path` versus `file_path`, for example. These are runtime
+tracking records, not a durable download queue or binary-transfer service.
+
+## Cleanup, errors, and observability
+
+Cleanup acquires the session lock and performs mode-specific resource release:
+
+- In shared-CDP mode, attempt to close the currently tracked tab while leaving Chromium running.
+- Otherwise, invoke the browser library's stop operation.
+- Log stop failures, clear connection/target references, and clear download records.
+
+Profile files persist. Stored download completion tasks are not explicitly cancelled and joined, and previously created tabs are not inventoried for closure. These boundaries limit what a cleanup response proves.
+
+The cleanup route removes the registry entry after cleanup; application shutdown
+attempts cleanup for every entry and clears the registry. `__del__` also attempts
+async cleanup, but explicit route/lifespan cleanup is the understandable lifecycle
+boundary; object finalization is not a reliable asynchronous shutdown mechanism.
+
+Routes resolve sessions, call the service, raise HTTP errors for a nonempty
+`BrowserOpsResult.error`, and otherwise return `result.output` under `result`.
+The default internal `status_code=500` is used on errors; it does not make a
+successful result an HTTP 500. Output may be text, a dictionary, or a list.
+State routes additionally return `screenshot`. There is no computer-style
+idempotency, execution-fact envelope, or rollback on a lost response.
+
+The service logs configuration paths, state summaries, URLs, and errors. Text
+operation responses can include the supplied or copied text. It does not apply
+the computer controller's redacted diagnostics schema. Health and the diagnostic
+`/test`/`/test-browser` endpoints do not establish Chromium readiness.
+
+The [Browser controller](/docs/how-it-works/controllers/browser) page describes the client workflow and recovery decisions. Session/target locks explain local serialization; they do not establish that another session, manual browser action, or external CDP client left the page unchanged between requests.

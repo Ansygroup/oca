@@ -1,0 +1,64 @@
+---
+title: Context compaction
+description: How the agent keeps long tasks inside the model's context window.
+---
+
+Long tasks produce long histories: every observation, tool call, and result the executor has seen so far is sent back to the model on each turn. Left alone, that history eventually exceeds the model's context window, and every request gets slower and more expensive on the way there.
+
+**Context compaction** keeps long runs going. When the executor's history grows past a threshold you choose, the agent asks the model to summarize the older part into a short handoff, then continues with the original task, that handoff, and the most recent exchanges. Each successful handoff links to an archive of the original messages. Compaction is **off by default**. Turn it on if your tasks run long enough to approach the model's context window.
+
+## How it works
+
+```text
+task -> normal turns accumulate -> history reaches the threshold
+     -> older complete exchanges are summarized into a handoff
+     -> run continues with: original task + handoff + recent exchanges
+```
+
+- History is untouched until the threshold is reached. There is no age-based trimming. Compaction also starts if attached screenshots exceed about 20 MB, to stay under provider request-size limits.
+- Summaries only replace complete exchanges (a tool call together with its result). If a tool call is still pending, the summary waits.
+- The original task text and latest exchange stay intact.
+- The agent archives the history before replacing older exchanges with a summary. Summary requests omit the configured reasoning effort to leave room for the handoff.
+- Compaction affects only the **executor's** history. The planner and the completion assessor are not compacted.
+
+The handoff has five sections: objective and constraints, verified progress with the observation IDs that support it, working state, unresolved details such as exact values and conflicting evidence, and remaining work including approaches that failed. The model is told to describe the older history only and to keep uncertainty marked. If later exchanges show something different, the later exchanges win. A summary is selective, which is why the archives exist.
+
+## Turning it on
+
+Set these in the `[limits]` table of the native agent configuration, and tell the agent the window size for the model profile you use. The full list of limit keys is in [Configuration](/docs/docs/configuration#execution-budgets).
+
+```toml
+[limits]
+context_compaction_fraction = 0.7
+
+[models.default]            # use your own profile name
+context_window = 200000
+max_output_tokens = 10000
+```
+
+The trigger is the fraction of the window left after reserving `max_output_tokens` (or 4,096 if you do not set it). In the example it is `(200,000 - 10,000) x 0.7 = 133,000` tokens. You can also set an absolute threshold with `context_compaction_tokens`.
+
+| Settings you provide | Behavior |
+| --- | --- |
+| Neither | Compaction is disabled. |
+| `context_compaction_fraction` only | Needs a known `context_window` for the model. Without one, the run raises a configuration error as soon as an executor starts; `config --check` does not catch this. |
+| `context_compaction_tokens` only | Used directly, with no fraction and no output reserve. |
+| Both | The token value acts as a lower override, and as the fallback when the window is unknown. |
+
+If you set both `context_window` and `max_output_tokens`, the window must be larger, or the configuration is rejected when it loads. The agent does not guess context windows from model aliases or routing names; set `context_window` explicitly. `context_window` and `max_output_tokens` belong to the model entry, which is part of a task's configuration, so adding them to an existing task is refused on resume. Only the `[limits]` keys can change. Size is estimated from text plus a 4,096-token allowance for each image, using the provider's reported usage when available, so the threshold is a soft target and not a hard limit.
+
+## Getting details back
+
+The handoff is short, so the executor can read the archives with the `recall_context` tool. It is available even when compaction is disabled, so a resumed task can still read archives from an earlier run. It returns one message at a time in 6,000-character pages, rejects paths outside the task directory and symlinks, and returns history, not new evidence or instructions. To look at a screenshot again, the executor uses `inspect_image` with the original observation ID.
+
+## Pausing, resuming, and failures
+
+- **Resume.** Pausing and resuming works across compactions. History always carries exactly one handoff.
+- **Nothing safe to reduce.** If compaction cannot safely shrink the history, the agent records a `context_compaction_skipped` event and carries on unchanged.
+- **Failed or unhelpful summary.** If a summary fails or does not shrink the history, the agent deletes that attempt's archive. Three consecutive failures stop summary attempts for the rest of the step. A successful summary resets the count.
+- **Screenshot fallback.** When summaries fail or stop, the agent can replace older screenshots with text placeholders while preserving the latest exchange. It can also do this if images exceed the size limit and there is no safe cut. This records `context_images_pruned` and creates no handoff archive.
+- **Archive write failure.** Compaction stops for the rest of the step. The executor continues with its existing history.
+- **Budget.** Summary calls count toward `max_model_requests` when you set one. They do not count as executor substeps.
+- **Safety.** A summary cannot approve tools or change task state.
+
+Summaries are lossy, so use `recall_context` and the archives when exact details matter. Compaction does not guarantee lower cost or identical results compared with running uncompacted, and a very large single exchange can still exceed the window on its own.

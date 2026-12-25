@@ -1,0 +1,22 @@
+---
+title: Browser controller API
+description: Every endpoint's request parameters, body, response variants, and errors.
+---
+
+See the [API reference overview](/reference/controllers) for field conventions, authentication, and live schema access.
+
+## Browser contract
+
+- Most operation bodies select `session_id`. Indexed element actions use the current page's integer `index`; tab actions use `target_id`.
+- Responses vary by endpoint: text, an object, or a list under `result`. Current state also returns a separate nullable `screenshot`.
+- Download schemas enumerate the distinct browser-monitor, completed-file, and controller-tracked variants. Their IDs and fields are not interchangeable.
+- Dropdown event outputs pass through browser-use without a fixed controller response model. Their schema explicitly permits provider-dependent JSON; the controller cannot promise a narrower shape.
+- HTTP errors contain `detail`; request-model validation returns a list of field errors. Failed or lost responses do not prove that a browser action had no effect.
+
+See the [Browser controller guide](/docs/how-it-works/controllers/browser) for session, tab, clipboard, and download workflows.
+
+## Copy schema
+
+<Download src="../../apis/browser.openapi.json" filename="browser.openapi.json">Download complete OpenAPI JSON</Download>
+
+<Markdown src="../../snippets/controller-schemas/browser.mdx" />

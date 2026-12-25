@@ -1,0 +1,39 @@
+---
+title: Lite mode internals
+description: How Lite drives a target without a model, what it records, and how it reports errors.
+---
+
+Lite lets you drive a target's controllers **without a model**. You, a script, or a local coding agent decide each action and send it as an HTTP request to the target's computer, browser, or terminal controller. The sandbox only validates the request, sends it, and records what happened. Use it for deterministic control, for building your own automation on NOCA, or to test a target's controllers without model costs.
+
+Lite needs only the controller settings (`[services]`). It does not need a model, a model provider, or an API key. To set up a Lite sandbox and run sessions, see [Agent sandboxes](/docs/docs/managed#lite); this page covers what happens underneath. The commands there (`task session`, `task send`, `task view`) run the agent's `lite-*` commands inside the sandbox.
+
+## How it works
+
+- Every command is a separate process that prints one JSON result and exits. There is no server to start or stop.
+- A **session** groups related requests, and only one runs at a time.
+- Each request goes to one controller, using a route from the list that `sandbox tools` prints. Lite uses the controller URL, CA file, auth header, and bearer token from the configuration, the same as native tasks. Redirects are not followed.
+- `--timeout` (1–600 seconds) overrides `limits.request_timeout_seconds` for one request.
+
+## Responses
+
+The result's `data` holds `status_code`, `headers` (without `set-cookie`), and `body`. The body is parsed JSON, text, or `{"media_type", "base64"}` for binary content, up to 32 MiB. HTTP error statuses are returned as data, not as command errors. A request that times out may still have run on the target, so check the target's state before repeating a request that changes something.
+
+## What is stored
+
+Lite keeps its own database, `lite.sqlite3`, separate from native task state. It holds sessions and one row per request: time, duration, controller, method, path, parameters, a redacted request body, status code, any error, and the screenshot path when there is one.
+
+- A row is written before the call and completed after it, so an interrupted call is still visible.
+- Request bodies and query parameters are redacted by key name, bearer token, and URL credentials, as in the [audit trace](/docs/how-it-works/agent/limits-retries-and-audit#audit-trace), then JSON-encoded and cut at 4,000 characters (so a truncated body is no longer valid JSON). Unlike the audit trace, Lite does not scrub configured secret values, so do not put secrets in free-form request fields such as a terminal command.
+- Response bodies are not stored.
+- Screenshots from `task view` are saved as PNG files under the Lite session's directory.
+
+## Errors
+
+Errors use the standard result envelope, and the exit code tells you where the problem is:
+
+| Exit code | Cause | Error codes |
+| --- | --- | --- |
+| `2` | Your input | `invalid_arguments`, `unknown_route`, `invalid_path`, `invalid_json`, `invalid_param`, `invalid_request`, `invalid_status`, `invalid_configuration`, `missing_service_url`, `session_running`, `session_exists`, `no_running_session`, `session_not_found` |
+| `4` | Local storage | `storage_busy`, `storage_error`, `storage_unavailable`, `unsupported_schema`, `artifact_write_failed` |
+| `5` | The controllers | `service_timeout`, `service_transport_error`, `response_too_large`, screenshot validation errors, and usually the computer controller's own code when it rejects a `task view` screenshot, such as `state_expired` |
+| `130` | Interrupted | You pressed Ctrl-C (`interrupted`). |

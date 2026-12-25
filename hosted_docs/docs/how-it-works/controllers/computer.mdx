@@ -1,0 +1,332 @@
+---
+title: Computer controller
+description: State-bound observations, native actions, scheduling, outcomes, and retries.
+---
+
+<Markdown src="../../../snippets/table-spacing.mdx" />
+
+The computer controller observes and operates an interactive desktop. Clients capture a screenshot or accessibility tree, select a target from that observation, and submit actions bound to it. The service checks ownership, freshness, and native capability before execution.
+
+## Prerequisites
+
+- **Transport:** server TLS credentials, bearer-token configuration, and client trust for the target address. The listener defaults to `0.0.0.0:8000`; `COMPUTER_INTERACTION_HOST` and `COMPUTER_INTERACTION_PORT` override it.
+- **Linux:** X11 with the intended `DISPLAY` and X authority for visual capture/input; the desktop session's D-Bus and AT-SPI accessibility services for semantic operations.
+- **Windows:** the intended logged-in interactive desktop and sufficient integrity/UI Automation access. Capture and input use geometry that accounts for display dots-per-inch (DPI) scaling.
+- **macOS:** an unlocked Aqua desktop and Screen Recording/Accessibility permission for the actual controller executable.
+
+Run one computer-controller process per desktop input resource. Its scheduler and input locks coordinate only that process. Check `GET /health/ready`, then provider capabilities and the selected resource before acting.
+
+## Request and response contract
+
+### Full API schema
+
+See the [Computer controller API reference](/reference/controllers/computer) for every endpoint's inputs, nested schemas, responses, and errors.
+
+Fetch the full OpenAPI document with `GET https://<target>:8000/openapi.json`, using the controller's trusted CA and bearer token. It describes each endpoint's request body, required fields, declared types and constraints, query/path parameters, and response schemas. `/docs` provides the interactive Swagger UI.
+
+Schema access requires authentication by default. The document describes the running controller's contract; native action availability still depends on the selected root and node's advertised capabilities.
+
+### Terms and identifiers
+
+| Term | Meaning |
+| --- | --- |
+| Root | A discovered desktop, display, application, or window, identified by `root_id`; available kinds depend on the platform |
+| Observation / retained state | A saved screenshot or accessibility snapshot identified by `state_id`, with ownership, geometry/tree data, and expiry metadata |
+| Visual lane | Observations and actions grounded in screenshot coordinates or the observed root's keyboard focus |
+| Semantic lane | Observations and actions grounded in native accessibility nodes and their advertised operations |
+| Semantic reference / `ref` | A node identifier from one retained accessibility snapshot; use it with that snapshot's state ID |
+| Dispatch | Submission of an operation to a native API; does not prove the intended application outcome |
+| Principal | Identity derived from the authenticated token; owns discovered roots and retained states |
+| Generation | Version of a root or native worker binding; replacement invalidates observations bound to an earlier generation |
+| Resource epoch | Counter for changes known to this controller; human or unrelated-process activity need not advance it |
+| Mutation / transaction | An operation that changes target state / one ordered request containing 1–20 actions against a compatible base observation |
+| Preflight | Live checks immediately before dispatch, such as target existence, geometry, focus, and supported action |
+| Successor | A new observation captured after possible mutation, in the same visual or semantic lane |
+| Idempotency key | Client-supplied identity used to join or replay the same retained request without dispatching it again |
+
+The API rejects unknown fields and invalid types. A successful response contains `ok`, `request_id`, `data`, and `warnings`; errors use `ok: false` and a structured `error`. `X-Request-Id` correlates the response.
+
+Tokens authorize visual observation, semantic observation, visual actions, semantic actions, and diagnostics through `computer.observe.visual`, `computer.observe.semantic`, `computer.act.visual`, `computer.act.semantic`, and `computer.debug`. Credential-file syntax is covered in [Deployment and authentication](/docs/how-it-works/controllers/deployment).
+
+### Root discovery and saved observations
+
+Use `GET /accessibility/roots` for provider discovery or `GET /accessibility/windows` for window roots. Filters include application, PID, and text. Inspect each root's `kind`, `capabilities`, focus, and ownership information before selecting it.
+
+- A title, PID, or native window handle cannot substitute for `root_id`.
+- Discovery does not activate a window. Select roots for their advertised lane; similar titles do not make two provider identities interchangeable.
+- Retained state headers contain `state_id`, `lane`, `root_id`, `root_generation`, `resource_key`, `resource_epoch`, `created_at`, `expires_at`, and `service_instance_id`.
+- States belong to the authenticated principal and service instance. They cannot be transferred to another token or reused after restart.
+
+Visual and semantic states default to a 30-second time to live (TTL). Count/byte limits and native accessibility-object retention can make a state unusable sooner. The controller protects an accepted transaction's base record during execution, without extending its freshness for later requests. Effective bounds are listed in [Controller configuration](/docs/how-it-works/controllers/configuration).
+
+### Visual capture and artifacts
+
+`GET /screenshot/` accepts either `root_id` or `display_id`, never both. PNG is
+the default; JPEG is also supported. Its default deadline is 10,000 ms, bounded
+to 100–30,000 ms. `/screenshot/screen` reports virtual-screen and per-display
+geometry in desktop pixels. Multi-display bounds may have negative origins.
+
+The returned `data.state` contains the state header and capture metadata:
+
+- **Image:** small payloads are inline base64; larger payloads use an artifact reference. Inspect `media_type`, byte count, and digest.
+- **Artifact retrieval:** authenticated `GET /artifacts/{artifact_id}` requires the owning principal and visual-observation scope. The artifact expires with its retained state.
+- **Capture context:** geometry, backend, and cursor metadata describe how to interpret the image.
+
+Geometry supplies capture dimensions, desktop origin/bounds, display scale,
+`capture_to_desktop_transform`, and a rounding rule. Optional `model_width`
+adds model-dimension and model-to-capture metadata; it does not replace the
+native capture bytes with a resized image. A client that resizes an image must
+map its chosen point through the corresponding transform. Cursor metadata
+states whether inclusion/composition was confirmed; do not assume a screenshot
+always contains the system cursor.
+
+### Semantic snapshots and progressive reads
+
+For `POST /accessibility/snapshot`, the JSON body selects a scope and collection bounds:
+
+| Field | Contract |
+| --- | --- |
+| `scope.type` | `root`, `active_window`, or `desktop` |
+| `scope.root_id` | Required when scope type is `root`; use the discovered semantic root |
+| `view` | Select the requested tree view, such as `actionable` |
+| `retain` | Set true when the response must provide state/ref authority for later actions |
+| `max_nodes`, `max_depth` | Bound collection; for example, 1000 nodes and depth 25 for a selected window |
+| `deadline_ms` | Collection deadline, default 10000 ms |
+
+Inspect counts and truncation information; collection bounds include name, description, and value lengths, so the result may omit parts of the native tree.
+
+- `retain: true` returns `data.state` and references that can authorize actions while the state and native bindings remain valid.
+- `retain: false` returns `data.export`; its observation ID and node indices identify exported data and cannot authorize mutations.
+
+Semantic fields distinguish `present`, `redacted`, `not_collected`, and
+`not_supported`. Only a present field carries its value. A missing or redacted
+value is not an empty string. Protected-field behavior depends on native
+protection metadata; the providers do not infer it from a nearby label.
+
+Progressive read routes operate on the retained snapshot:
+
+| Route | Request and behavior |
+| --- | --- |
+| `/accessibility/search` | `state_id`, `query`, optional role/state filters; default limit 20, maximum 200; returns ranked matches and ancestor references. |
+| `/accessibility/expand` | `state_id`, `ref`, depth (default 1), and `max_nodes` (default 100, maximum 200); pages through collected descendants. |
+| `/accessibility/inspect` | `state_id`, `ref`, and requested `fields`; returns the node and field availability. |
+| `/accessibility/read-text` | `state_id`, `ref`, `offset`, and `length` (default 4096, maximum 65536); reads the snapshot text. |
+
+Expansion pages through already-collected descendants. Take a fresh snapshot with appropriate bounds when you need new native data. Continuation
+cursors are authenticated and bound to the principal, state, and request
+semantics; keep the filters and page parameters unchanged when continuing.
+
+### Mutation request shapes
+
+`POST /actions` accepts these transaction fields:
+
+| Field | Contract |
+| --- | --- |
+| `state_id` | Required retained base observation for all actions |
+| `actions` | Required ordered array of 1–20 items, each with an `action` discriminator and operation-specific fields; all use one compatible lane |
+| `idempotency_key` | Optional key for duplicate-request handling |
+| `run_id` | Optional correlation identifier; does not create a task or grant authority |
+| `deadline_ms` | Total transaction deadline, default 30000 ms; range 100–120000 ms |
+
+Every `mouse_down` must have a matching `mouse_up` within the batch. Keyboard holds use a bounded duration. Input cannot remain deliberately held across separate requests.
+
+Convenience routes use the same state, idempotency, deadline, admission, and result contract. Their body describes one operation without an `actions` array:
+
+| POST route | Fields in addition to `state_id` and optional transaction metadata | Canonical operation |
+| --- | --- | --- |
+| `/mouse/click` | `target`; optional `button` (default `left`), `count` (1–3, default 1), `interval_ms` (default 100) | `click` |
+| `/mouse/moveTo` | Visual `target`; optional `duration_ms` (default 0) | `move_pointer` |
+| `/mouse/drag` | Visual `from` and `to`; optional `button`, `duration_ms` (default 800), `steps` (default 20) | `drag` |
+| `/mouse/scroll` | `target`, `direction` (`up`, `down`, `left`, `right`), `amount` (1–10000) | `scroll` |
+| `/keyboard/type` | `target.focused: true`, `text`; optional `interval_ms` (default 0) | `type_text` |
+| `/keyboard/keyPress` | `target.focused: true`, `key`; optional `presses` (1–1000, default 1), `interval_ms` | `key_press` |
+| `/keyboard/hotkey` | `target.focused: true`, `keys` (1–32 key names) | `hotkey` |
+| `/keyboard/keyDownUp` | `target.focused: true`, `key`, `duration_ms` (1–120000) | `hold_key` |
+| `/accessibility/action` | One nested `action` object with an advertised semantic operation and `target.ref` | The supplied semantic action |
+
+`POST /accessibility/action` wraps one action object: its top-level `state_id` selects the semantic snapshot, while nested `action.action` selects the operation, `action.target.ref` identifies the node, and operation-specific fields such as `action.text` carry the value. In contrast, keyboard convenience routes place `target` and their operation fields directly at the top level.
+
+For keyboard shortcuts, use the platform's intended combination and key names advertised by `GET /debug/validKeys`. Focus must belong to the observed root. Semantic `set_text` replaces a value through the native accessibility provider; visual `type_text` emits input into the already-focused control.
+
+The JSON shape alone does not establish that a provider can perform an operation. Semantic nodes advertise actions such as `press`, `focus`, `set_text`, `set_value`, `select`, `expand`, or `collapse`; submit only an action advertised for the selected node. The service refuses unavailable capabilities before native dispatch.
+
+Semantic action fields depend on the advertised operation:
+
+| Operation | Fields besides `action` and `target.ref` |
+| --- | --- |
+| `press`, `invoke`, `focus`, `select`, `expand`, `collapse` | None |
+| `set_text` | `text` |
+| `set_value` | `value` |
+| `increment`, `decrement` | Optional `amount`, default 1 |
+
+A semantic `click` requires `count=1`: left click maps to advertised `press` or `invoke`, and right click to `show_menu`. Semantic scroll requires the advertised action for its direction. These mappings call accessibility APIs; they do not synthesize a fallback physical click.
+
+### Targets and coordinates
+
+| Target | Source and meaning |
+| --- | --- |
+| `target.point` with `space: capture_px`, `x`, and `y` | Pixels in the retained screenshot, transformed using its capture geometry |
+| `target.point` with `space: desktop_px`, `x`, and `y` | Absolute desktop coordinates within the observed root |
+| `target.region` with coordinate `space`, `x`, `y`, `width`, `height`, and `anchor` | A rectangle in capture or desktop coordinates, grounded at its selected anchor (default `center`) |
+| `target.focused: true` | Keyboard target checked against the observed root's focus ownership |
+| `target.ref` | A node reference from the retained semantic snapshot |
+
+Capture pixels can differ from desktop coordinates because of scaling, root bounds, and display geometry. Client-side image crops do not create a new desktop observation. Map a crop coordinate back to the original capture before acting. Parser labels are visual annotations and cannot be substituted for semantic references.
+
+Visual preflight validates relevant root existence, bounds, visibility, focus, hit-testing, and occlusion before dispatch. It does not automatically raise, move, resize, or focus a window to satisfy the request.
+
+## Operation flow
+
+### Observe, act, and assess
+
+1. **Discover:** select the intended root and inspect its visual/semantic capabilities.
+2. **Observe:** capture a screenshot or retain a semantic snapshot. Keep its state ID with its coordinates or references.
+3. **Select:** choose an observed visual target or a semantic node that advertises the intended operation.
+4. **Submit:** send a transaction with the base state and, when duplicate recovery is needed, a stable idempotency key.
+5. **Assess:** inspect execution and cleanup separately, then use the successor or a fresh observation to check the application outcome.
+
+The controller validates the entire transaction before dispatch. It then waits for compatible resource access, rechecks freshness, and performs live preflight before each action. Queue waiting, native calls, and final successor capture share the original deadline.
+
+Actions execute in order. Completed effects are not rolled back if a later action fails. The controller never repairs focus automatically or replays an uncertain native action through a different backend. [Computer architecture and implementation](/docs/how-it-works/controllers/computer-architecture) explains the scheduler, worker, and input-ownership machinery.
+
+### Complete semantic workflow
+
+1. **Choose the root.** Request `GET /accessibility/windows` with an application filter when useful. Inspect returned descriptors and choose exactly the intended window with `semantic_observe` and `semantic_action` capabilities.
+2. **Retain an observation.** Submit `POST /accessibility/snapshot` with root scope and `retain: true`. Read `data.state.header.state_id`; keep this state with its references and collection metadata.
+3. **Find the control.** Send `POST /accessibility/search` with that `state_id`, a query, and suitable filters. Inspect `matches[].node`, each node's `actions`, and its `protected` flag. A unique label alone does not establish editability.
+4. **Complete pagination.** If `page.complete` is false, continue with `page.next_cursor` and the same query/filter semantics or narrow the query before selecting a control. The maximum search page is 200 results.
+5. **Inspect before mutation.** Use `POST /accessibility/inspect` with the same `state_id`, the selected `ref`, and fields such as `name`, `role`, `actions`, `value`, and `text`. Respect field availability and protection metadata.
+6. **Submit the supported operation.** To replace an editable value, send `POST /actions` with that semantic state and one action whose discriminator is `set_text`, whose `target.ref` is the selected reference, and whose `text` is the replacement. Use a stable `idempotency_key` for this intended transaction. The node must advertise the operation.
+7. **Read execution and cleanup separately.** Inspect the action's `execution.status`, native-call facts, and `cleanup.status`. For a refused or uncertain outcome, inspect target state before another mutation.
+8. **Assess the resulting state.** If `final_successor_state_id` is present, search/inspect that successor. Otherwise take a fresh snapshot. Choose new references from the new state; do not transplant a predecessor reference into the successor.
+
+A node that advertises `set_value` or `press` instead needs the matching action and payload. If its label or searchable value changes after mutation, adjust the successor query. Native dispatch and successor availability are evidence about execution and observation; the caller still checks that the intended application condition holds.
+
+## Outcomes and recovery
+
+HTTP 200 and `ok: true` mean the service returned a report, not that every action or application condition succeeded. Read the following facts independently.
+
+On Linux with X11, the controller uses XDamage to watch for screen updates around the last action in a visual batch. It takes the final screenshot once updates settle or the wait limit is reached. The default 350 ms limit includes up to 50 ms for setup before input. The controller reserves 100 ms for capture and spends at most half the remaining time on monitoring.
+
+If monitoring fails or a previous X11 monitor is still busy, the controller skips the wait. Set `LINUX_VISUAL_SUCCESSOR_DELAY_MS` to `0` to disable monitoring. A slow application may still be updating, so check a fresh screenshot before repeating an uncertain action.
+
+| Result field | Interpretation |
+| --- | --- |
+| `admitted`, `grounded`, `dispatched` | Whether the request was accepted, its target resolved, and the operation submitted to the backend. |
+| `execution.status` | `dispatched`, `not_dispatched`, `unknown`, `refused`, `failed`, or `not_run`; inspect native-call facts as well. |
+| `native_call_started`, `native_call_returned`, `provider_accepted` | Nullable execution facts; unknown is not equivalent to false. |
+| `cleanup.status` | `not_needed`, `completed`, `partial`, `failed`, or `unknown`; independent of whether the action had an effect. |
+| `verification` | Current admitted actions report no requested expectation verification; dispatch is not verification. |
+| `resource_epochs` | Before/after values and whether possible mutation required advancement. |
+
+Execution stops at a failed/refused/uncertain boundary or cancellation/deadline.
+Remaining entries form a `not_run` suffix. `stopped_after` identifies the last
+reached action, and `stop_reason` explains why a suffix was skipped. 
+
+After possible mutation, the controller attempts one final successor using the remaining deadline:
+
+- It captures in the base observation's lane and returns transaction-level final-successor fields.
+- It also attaches the successor to the last action if execution reached the final planned action and that action recorded possible mutation.
+- It does not capture after every action or compute visual/semantic differences; diff status is `not_requested`.
+- Capture failure adds warnings without reversing effects. Take a fresh observation when no usable successor is returned.
+
+Cleanup is independent of action success. Held input is released through its original owner; unresolved release can block readiness and later input acquisition.
+
+### Reading a partially executed batch
+
+Admission validates the entire transaction before execution. A malformed second
+action therefore prevents the batch from starting. A valid second action can
+still fail later because its target disappears, focus changes, a native call
+fails, or the request deadline expires. Those execution failures do not undo
+an earlier action.
+
+Consider a valid three-action batch where the first action dispatches, the second is refused at live preflight, and the third is skipped:
+
+| Result entry | `execution.status` | Interpretation |
+| --- | --- | --- |
+| Index 0 | `dispatched` | The first action reached native dispatch; its effects remain |
+| Index 1 | `refused` | The second action failed live preflight |
+| Index 2 | `not_run` | The third action was not attempted |
+
+`stopped_after` is 1 in this example and `stop_reason` is `refused`; the outer response still reports successful delivery of the execution report.
+
+The full response also contains the other execution, cleanup, verification, and
+resource fields. Read `results` in order, inspect `error` on the failing result,
+and consider effects from every earlier dispatched or uncertain action. Even
+`dispatched: false` needs interpretation: `execution.status: "unknown"` can mean
+native submission occurred without confirmation. Check native-call facts and
+resource-epoch transitions before deciding what can be retried.
+
+Do not replay the whole batch with a fresh key just to execute its remaining
+suffix. Observe the application's current state and plan the remaining work from
+that state. A final successor can be returned after partial execution; its
+absence is reported separately and does not erase earlier effects.
+
+### Retrying a lost response
+
+Generate an idempotency key once per intended transaction and retain the exact request body with it. The key is a JSON body field, not an HTTP header. A duplicate must use the same authenticated principal, HTTP route, normalized body, and service instance while the stored record remains available. Body comparison includes defaults and omission semantics. Reusing a retained key with different principal, route, or body bindings is a conflict.
+
+After a transport failure, a retry with that identity can join the running owner or replay its retained response. Do not change the state, actions, deadline, or key merely to repeat an uncertain effect. A service restart or expired record removes the replay guarantee; inspect the target before submitting new work.
+
+| Duplicate situation | Service behavior and client interpretation |
+| --- | --- |
+| Same key, route, principal, and normalized body; owner still running | Waits for that owner's result within the duplicate request's deadline. |
+| Same identity; completed result retained | Returns the stored result and marks `data.replayed_result` for a completed transaction. The successor is the original observation, not a fresh capture. |
+| Same identity with changed body | Rejects with `idempotency_conflict`; changing the state, deadline, or actions is a different request. |
+| Duplicate stops waiting | Join timeout/cancellation does not establish that the original execution stopped. |
+| Execution owner cannot publish a reliable result | Returns an owner-loss error describing uncertainty; do not assume a fresh dispatch is safe. |
+| Record expired or service restarted | The previous result is no longer guaranteed; inspect the target before submitting another mutation. |
+
+A stored rejection is also replayed. For example, reusing a refused request's key
+after fixing focus does not ask the service to execute it again. First inspect
+that refusal, take a new observation, and create a new transaction when the
+intended operation remains necessary.
+
+### Error handling
+
+Errors use `ok: false`, `request_id`, and a structured `error` with `code`,
+`message`, `retryable`, and typed details. `X-Request-Id` correlates the response.
+Validation responses identify field locations without echoing typed text.
+
+| Condition | Client response |
+| --- | --- |
+| Invalid JSON, unknown fields, invalid target, or unavailable capability | Correct the request against the running schema and capabilities. |
+| Expired/stale state, replaced root, or wrong service instance | Rediscover and observe again before planning another action. |
+| Focus, geometry, or occlusion refusal | Inspect the desktop and take a fresh observation; the service does not repair focus automatically. |
+| Queue capacity, busy worker, or unavailable desktop | Allow recovery and inspect health/capabilities before new work. |
+| Timeout, lost response, or uncertain dispatch | Inspect effects; use the same idempotency identity for a duplicate while its record remains available. |
+| Unresolved input cleanup | Inspect readiness and cleanup evidence before attempting more input. |
+
+A `retryable` error does not authorize replay of a possibly completed mutation under a new key. Inspect target effects before planning new work.
+
+## Endpoint reference
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | `/actions` | Execute an ordered transaction against one retained observation. |
+| POST | `/accessibility/action` | Execute one advertised semantic action against a retained node. |
+| POST | `/mouse/click` | Click an observed visual target or invoke an advertised semantic click mapping. |
+| POST | `/mouse/moveTo` | Move the pointer to a visual target. |
+| POST | `/mouse/drag` | Drag between two visual targets. |
+| POST | `/mouse/scroll` | Scroll at the specified target. |
+| POST | `/keyboard/type` | Type text into the focused control. |
+| POST | `/keyboard/keyPress` | Press and release a key, optionally repeating it. |
+| POST | `/keyboard/hotkey` | Press an ordered key combination and release it. |
+| POST | `/keyboard/keyDownUp` | Hold a key for a bounded duration, then release it. |
+| GET | `/accessibility/diagnostics` | Inspect semantic-provider diagnostics. |
+| GET | `/debug/inputConfig` | Inspect the active input backend and configuration. |
+| GET | `/debug/validKeys` | List key names recognized by the active input backend. |
+| GET | `/health/live` | Check web-process liveness. |
+| GET | `/health/ready` | Check desktop and controller subsystem readiness. |
+| GET | `/accessibility/windows` | Discover accessible window roots. |
+| GET | `/accessibility/roots` | Discover provider roots and their capabilities. |
+| GET | `/screenshot/` | Capture a visual observation and its coordinate metadata. |
+| GET | `/screenshot/screen` | Read virtual-screen and display geometry. |
+| POST | `/accessibility/snapshot` | Collect a bounded semantic tree, optionally retaining action authority. |
+| POST | `/accessibility/search` | Search nodes in a retained semantic snapshot. |
+| POST | `/accessibility/expand` | Read a bounded subtree from a retained snapshot. |
+| POST | `/accessibility/inspect` | Read selected fields and availability metadata for a retained node. |
+| POST | `/accessibility/read-text` | Read a bounded text range from a retained node. |
+| GET | `/artifacts/{artifact_id}` | Retrieve a retained screenshot artifact with its owning principal. |
+| GET | `/accessibility/capabilities` | Inspect semantic observation and action capabilities. |
+| GET | `/screenshot/capabilities` | Inspect visual capture capabilities. |

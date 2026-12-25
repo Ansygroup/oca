@@ -1,0 +1,82 @@
+---
+title: Installation
+description: Install the CLI and local-agent skill using the published release installers.
+---
+
+Run these commands on the operator host after checking [platform requirements](/docs/quickstart/requirements).
+
+## Install the CLI
+
+<a id="select-a-cli-release" />
+
+### Install a specific release
+
+Choose a [release](https://example.invalid/oca-private/releases) with `install.sh`, `checksums.txt` and a `noca_<version>_<os>_<arch>.tar.gz` archive for your host. The latest release may contain only controllers or an agent. Set the full tag, including the leading `v`. Development releases use the form `vX.Y.Z-dev-vN`.
+
+```bash
+NOCA_TAG=v0.0.1
+```
+
+For private assets, use the [authenticated download](#private-releases). For public assets, run the following commands in the same terminal. `NOCA_INSTALL_VERSION` tells the installer to download the CLI archive from the selected release.
+
+```bash
+curl -fsSL "https://example.invalid/oca-private/releases/download/$NOCA_TAG/install.sh" | NOCA_INSTALL_VERSION="$NOCA_TAG" sh
+export PATH="$HOME/.local/bin:$PATH"
+noca version
+```
+
+The installer detects Linux or macOS and amd64 or arm64, downloads the matching CLI archive, verifies its SHA-256 against the release's `checksums.txt`, and installs `noca` to `~/.local/bin`. It requires `curl`, `tar`, and either `sha256sum` or `shasum`, alongside standard shell utilities. No sudo is needed for the default directory.
+
+Add the PATH setting to your shell configuration for future terminals. Export `NOCA_INSTALL_DIR` before running the installer to choose another directory. Installation replaces the binary at that location; it does not create a gateway, sandbox, or target.
+
+The published Intel macOS CLI has no matching managed OpenShell runtime. For gateway and sandbox workflows, use Linux amd64/arm64 or macOS arm64; see [Operator host](/docs/quickstart/requirements#operator-host).
+
+## Private releases
+
+If you have access to a private release, sign in with [GitHub CLI](https://cli.github.com/) using `gh auth login`. With `NOCA_TAG` set [above](#select-a-cli-release) or in the quickstart, download the archive and checksum file in an empty directory. This example uses Apple silicon. For Linux or WSL2, replace `darwin_arm64` with `linux_amd64` or `linux_arm64` to match your host.
+
+```bash
+archive="noca_${NOCA_TAG#v}_darwin_arm64.tar.gz"
+gh release download "$NOCA_TAG" --repo NVIDIA/NOCA --pattern "$archive" --pattern checksums.txt
+```
+
+Verify the checksum before installing. On Linux, you can use `sha256sum -c -` in place of `shasum -a 256 -c -`.
+
+```bash
+awk -v name="$archive" '$2 == name {print}' checksums.txt | shasum -a 256 -c - &&
+  mkdir -p "$HOME/.local/bin" &&
+  tar -xzf "$archive" -C "$HOME/.local/bin" noca
+```
+
+Return to the [quickstart](/docs/quickstart#install-the-cli-and-start-the-gateway) and check the installed version.
+
+## Install the local-agent skill
+
+With the CLI installed:
+
+```bash
+noca agent-skill install
+```
+
+This installs the `noca-cli` skill bundled with your CLI into the Codex, Claude, and shared agents skill directories. Use `--agent codex`, `--agent claude`, or `--agent agents` to select one, or add `--dry-run` to preview changes. No release download is needed for this command.
+
+To install only the skill, use this shortcut when the latest public release contains `install-agent-skill.sh`, `noca-cli.tar.gz` and `checksums.txt`.
+
+```bash
+curl -fsSL https://example.invalid/oca-private/releases/latest/download/install-agent-skill.sh | sh
+```
+
+The skill installer downloads `noca-cli.tar.gz`, verifies its release checksum, and installs to the same three directories. It does not install the CLI. See [skill installation](/docs/docs/artifacts-and-skills#release-installer) for selecting an agent or pinning the skill release.
+
+## Build from source
+
+Alternatively, build from the [NVIDIA/NOCA repository](https://example.invalid/oca-private) root using the Go toolchain required by that revision's [`go.mod`](https://example.invalid/oca-private/blob/main/go.mod) (currently Go 1.26.12):
+
+```bash
+go build -o noca .
+./noca version
+```
+
+This builds the CLI only. Direct `go build` does not inject release version metadata. Use `./noca`, or copy it to a directory on your PATH.
+
+Continue with the [Quickstart](/docs/quickstart) or [Lite sessions](/docs/docs/managed#lite).

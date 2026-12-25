@@ -1,0 +1,2344 @@
+{
+  "components": {
+    "schemas": {
+      "ActiveOperationsResponse": {
+        "description": "Response model for listing active operations.",
+        "properties": {
+          "count": {
+            "description": "Number of active operations",
+            "title": "Count",
+            "type": "integer"
+          },
+          "operations": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "type": "string"
+                },
+                "completed_at": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "elapsed_time": {
+                  "type": "number"
+                },
+                "operation_id": {
+                  "type": "string"
+                },
+                "started_at": {
+                  "type": "number"
+                },
+                "status": {
+                  "enum": [
+                    "pending",
+                    "running",
+                    "completed",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                "timeout": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "working_directory": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "operation_id",
+                "command",
+                "status",
+                "started_at",
+                "completed_at",
+                "timeout",
+                "working_directory",
+                "elapsed_time"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "operations",
+          "count"
+        ],
+        "title": "ActiveOperationsResponse",
+        "type": "object"
+      },
+      "AsyncOperationResponse": {
+        "description": "Response model for asynchronous operations.",
+        "properties": {
+          "message": {
+            "description": "Status message",
+            "title": "Message",
+            "type": "string"
+          },
+          "next_steps": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Instructions for next steps",
+            "title": "Next Steps"
+          },
+          "operation_id": {
+            "description": "Unique operation identifier",
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "operation_type": {
+            "description": "Type of operation",
+            "title": "Operation Type",
+            "type": "string"
+          },
+          "status": {
+            "description": "Operation status",
+            "title": "Status",
+            "type": "string"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation timeout",
+            "title": "Timeout"
+          }
+        },
+        "required": [
+          "operation_id",
+          "operation_type",
+          "status",
+          "message"
+        ],
+        "title": "AsyncOperationResponse",
+        "type": "object"
+      },
+      "CommandRequest": {
+        "description": "Request model for running terminal commands.",
+        "properties": {
+          "command": {
+            "description": "Command to execute",
+            "title": "Command",
+            "type": "string"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 300,
+            "description": "Timeout in seconds (default: 5 minutes)",
+            "title": "Timeout"
+          },
+          "working_directory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Working directory for command execution",
+            "title": "Working Directory"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "title": "CommandRequest",
+        "type": "object"
+      },
+      "FileReadRequest": {
+        "description": "Request model for reading files.",
+        "properties": {
+          "encoding": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "utf-8",
+            "description": "File encoding",
+            "title": "Encoding"
+          },
+          "path": {
+            "description": "Path to the file to read",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "FileReadRequest",
+        "type": "object"
+      },
+      "FileWriteRequest": {
+        "description": "Request model for writing files.",
+        "properties": {
+          "content": {
+            "description": "Content to write to the file",
+            "title": "Content",
+            "type": "string"
+          },
+          "encoding": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "utf-8",
+            "description": "File encoding",
+            "title": "Encoding"
+          },
+          "path": {
+            "description": "Path to the file to write",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "title": "FileWriteRequest",
+        "type": "object"
+      },
+      "HTTPError": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "description": "Human-readable error; inspect HTTP status.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "OperationStatusResponse": {
+        "description": "Response model for operation status queries.",
+        "properties": {
+          "command": {
+            "description": "Command being executed",
+            "title": "Command",
+            "type": "string"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Timestamp when operation completed",
+            "title": "Completed At"
+          },
+          "elapsed_time": {
+            "description": "Elapsed time in seconds",
+            "title": "Elapsed Time",
+            "type": "number"
+          },
+          "operation_id": {
+            "description": "Unique operation identifier",
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TerminalResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation result when completed"
+          },
+          "started_at": {
+            "description": "Timestamp when operation started",
+            "title": "Started At",
+            "type": "number"
+          },
+          "status": {
+            "description": "Current status",
+            "title": "Status",
+            "type": "string"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation timeout in seconds",
+            "title": "Timeout"
+          },
+          "working_directory": {
+            "description": "Working directory for the operation",
+            "title": "Working Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id",
+          "command",
+          "status",
+          "started_at",
+          "working_directory",
+          "elapsed_time"
+        ],
+        "title": "OperationStatusResponse",
+        "type": "object"
+      },
+      "PathCheckRequest": {
+        "description": "Request model for checking path properties.",
+        "properties": {
+          "path": {
+            "description": "Path to check",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "PathCheckRequest",
+        "type": "object"
+      },
+      "StatusResponse": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "api_design": {
+                "type": "string"
+              },
+              "endpoints": {
+                "additionalProperties": false,
+                "properties": {
+                  "command_execution": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "async": {
+                        "type": "string"
+                      },
+                      "sync": {
+                        "type": "string"
+                      },
+                      "working_directory": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "sync",
+                      "async",
+                      "working_directory"
+                    ],
+                    "type": "object"
+                  },
+                  "file_operations": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "exists": {
+                        "type": "string"
+                      },
+                      "is_directory": {
+                        "type": "string"
+                      },
+                      "read": {
+                        "type": "string"
+                      },
+                      "write": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "read",
+                      "write",
+                      "is_directory",
+                      "exists"
+                    ],
+                    "type": "object"
+                  },
+                  "operation_management": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "cancel": {
+                        "type": "string"
+                      },
+                      "cleanup": {
+                        "type": "string"
+                      },
+                      "list_all": {
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "list_all",
+                      "cancel",
+                      "output",
+                      "state",
+                      "cleanup"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "command_execution",
+                  "file_operations",
+                  "operation_management"
+                ],
+                "type": "object"
+              },
+              "server_status": {
+                "enum": [
+                  "running"
+                ],
+                "type": "string"
+              },
+              "state_info": {
+                "anyOf": [
+                  {
+                    "description": "Text representation of shared state, not a nested JSON object.",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "terminal_operator_status": {
+                "enum": [
+                  "active"
+                ],
+                "type": "string"
+              },
+              "usage_pattern": {
+                "additionalProperties": false,
+                "properties": {
+                  "async_operations": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "step_1": {
+                        "type": "string"
+                      },
+                      "step_2": {
+                        "type": "string"
+                      },
+                      "step_3": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "step_1",
+                      "step_2",
+                      "step_3"
+                    ],
+                    "type": "object"
+                  },
+                  "sync_operations": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "sync_operations",
+                  "async_operations"
+                ],
+                "type": "object"
+              },
+              "working_directory": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "server_status",
+              "terminal_operator_status",
+              "working_directory",
+              "state_info",
+              "api_design",
+              "endpoints",
+              "usage_pattern"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "type": "string"
+              },
+              "server_status": {
+                "enum": [
+                  "running"
+                ],
+                "type": "string"
+              },
+              "terminal_operator_status": {
+                "enum": [
+                  "error"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "server_status",
+              "terminal_operator_status",
+              "error"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "TerminalResponse": {
+        "description": "Base response model for terminal operations.",
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Error message if operation failed",
+            "title": "Error"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operation output",
+            "title": "Output"
+          },
+          "return_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Return code for command operations",
+            "title": "Return Code"
+          },
+          "success": {
+            "default": true,
+            "description": "Whether the operation was successful",
+            "title": "Success",
+            "type": "boolean"
+          },
+          "working_directory": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current working directory",
+            "title": "Working Directory"
+          }
+        },
+        "title": "TerminalResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkingDirectoryResponse": {
+        "description": "Response model for working directory queries.",
+        "properties": {
+          "working_directory": {
+            "description": "Current working directory",
+            "title": "Working Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "working_directory"
+        ],
+        "title": "WorkingDirectoryResponse",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "description": "Controller service token.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Endpoint input and response schemas for the current repository implementation. Requests require HTTPS and a controller bearer token. Configure the target address and trusted CA in your own client. Response schemas filled from handlers describe returned data; they do not add runtime validation.",
+    "title": "Terminal controller API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Root endpoint with API information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "endpoints": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "command_execution": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "file_operations": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "operation_management": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "utility": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "command_execution",
+                        "file_operations",
+                        "operation_management",
+                        "utility"
+                      ],
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "version",
+                    "description",
+                    "endpoints"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Root",
+        "tags": [
+          "service"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/"
+          }
+        ],
+        "x-fern-slug": "get-root"
+      }
+    },
+    "/command/execute": {
+      "post": {
+        "description": "Runs shell text in the shared persistent shell. HTTP 200 can contain success=false. Timeout defaults to 300 seconds; null/zero selects 30. Its timer excludes lock waiting and setup. No duplicate-execution suppression is provided.",
+        "operationId": "execute_command_command_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Execute Command",
+        "tags": [
+          "command"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"command\": \"pwd\"\n}' \\\n  https://controller.example.com/command/execute"
+          }
+        ],
+        "x-fern-slug": "post-command-execute"
+      }
+    },
+    "/command/execute-async": {
+      "post": {
+        "description": "Start a background command and return an operation ID with status `started`. Poll that ID for execution status and results. `working_directory` changes the shared directory before the command is queued. An invalid directory returns HTTP 500.",
+        "operationId": "execute_command_async_command_execute_async_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsyncOperationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Execute Command Async",
+        "tags": [
+          "command"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"command\": \"pwd\"\n}' \\\n  https://controller.example.com/command/execute-async"
+          }
+        ],
+        "x-fern-slug": "post-command-execute-async"
+      }
+    },
+    "/command/working-directory": {
+      "get": {
+        "description": "Get current working directory.",
+        "operationId": "get_working_directory_command_working_directory_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkingDirectoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Working Directory",
+        "tags": [
+          "command"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/command/working-directory"
+          }
+        ],
+        "x-fern-slug": "get-command-working-directory"
+      },
+      "post": {
+        "description": "path is a required query parameter, not a JSON body. Relative values resolve against the service process directory. The recorded directory applies before a later shell command.",
+        "operationId": "set_working_directory_command_working_directory_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkingDirectoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "File write or directory selection failed."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Set Working Directory",
+        "tags": [
+          "command"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  'https://controller.example.com/command/working-directory?path=.'"
+          }
+        ],
+        "x-fern-slug": "post-command-working-directory"
+      }
+    },
+    "/file/exists": {
+      "post": {
+        "description": "Returns the string True or False under output. Relative paths use the tracked directory. A helper failure may be represented by success=false at HTTP 200.",
+        "operationId": "exists_file_exists_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Exists",
+        "tags": [
+          "file"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/exists"
+          }
+        ],
+        "x-fern-slug": "post-file-exists"
+      }
+    },
+    "/file/is-directory": {
+      "post": {
+        "description": "Returns the string True or False under output. This is a filesystem predicate, not a shell command.",
+        "operationId": "is_directory_file_is_directory_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Is Directory",
+        "tags": [
+          "file"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/is-directory"
+          }
+        ],
+        "x-fern-slug": "post-file-is-directory"
+      }
+    },
+    "/file/read": {
+      "post": {
+        "description": "Reads text directly through filesystem APIs, preserving newline sequences. A failed read becomes HTTP 404, including decoding/permission failures. Relative paths use the tracked directory; null encoding selects the service default.",
+        "operationId": "read_file_file_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileReadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "The file read failed, including path, permission, or decoding failures."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Read File",
+        "tags": [
+          "file"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\"\n}' \\\n  https://controller.example.com/file/read"
+          }
+        ],
+        "x-fern-slug": "post-file-read"
+      }
+    },
+    "/file/write": {
+      "post": {
+        "description": "Encodes before opening, then replaces file content. No parent creation or atomic rename. A failed write becomes HTTP 400. File operations execute outside the shell command lock.",
+        "operationId": "write_file_file_write_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "File write or directory selection failed."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Write File",
+        "tags": [
+          "file"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"path\": \"example.txt\",\n  \"content\": \"Example text\"\n}' \\\n  https://controller.example.com/file/write"
+          }
+        ],
+        "x-fern-slug": "post-file-write"
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Health check endpoint.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "python_version": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "healthy"
+                      ],
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message",
+                    "version",
+                    "python_version"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Health",
+        "tags": [
+          "health"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health"
+          }
+        ],
+        "x-fern-slug": "get-health"
+      }
+    },
+    "/operation/": {
+      "get": {
+        "description": "Includes completed records awaiting cleanup. Values contain metadata, not the nested final result; request the individual operation to retrieve its result.",
+        "operationId": "get_active_operations_operation__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveOperationsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Active Operations",
+        "tags": [
+          "operation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/"
+          }
+        ],
+        "x-fern-slug": "get-operation"
+      }
+    },
+    "/operation/cleanup": {
+      "post": {
+        "description": "Removes records with completion timestamps. Does not reset the shell, clear environment variables, or cancel running work.",
+        "operationId": "cleanup_operation_cleanup_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Cleanup",
+        "tags": [
+          "operation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/cleanup"
+          }
+        ],
+        "x-fern-slug": "post-operation-cleanup"
+      }
+    },
+    "/operation/output": {
+      "post": {
+        "description": "Returns the last assembled output from the shared shell, not a per-operation live stream.",
+        "operationId": "get_output_operation_output_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Output",
+        "tags": [
+          "operation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/output"
+          }
+        ],
+        "x-fern-slug": "post-operation-output"
+      }
+    },
+    "/operation/state": {
+      "post": {
+        "description": "output is a text representation containing working_directory, active_operations, and process_alive. It is not a nested JSON object.",
+        "operationId": "get_state_operation_state_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerminalResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get State",
+        "tags": [
+          "operation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/state"
+          }
+        ],
+        "x-fern-slug": "post-operation-state"
+      }
+    },
+    "/operation/{operation_id}": {
+      "delete": {
+        "description": "Cancel the Python background task and record cancellation. This does not explicitly stop the shell command; check whether it is still running before submitting commands that depend on its completion.",
+        "operationId": "cancel_operation_operation__operation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operation_id",
+            "required": true,
+            "schema": {
+              "title": "Operation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Operation is absent, or cancellation was requested after completion."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Cancel Operation",
+        "tags": [
+          "operation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X DELETE --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/operation_example"
+          }
+        ],
+        "x-fern-slug": "delete-operation-operation_id"
+      },
+      "get": {
+        "description": "running can mean waiting for the shared shell lock. elapsed_time continues increasing after completion; use completed_at minus started_at for finished duration.",
+        "operationId": "get_operation_status_operation__operation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operation_id",
+            "required": true,
+            "schema": {
+              "title": "Operation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Operation is absent, or cancellation was requested after completion."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Unhandled route error. Some utility handlers also wrap service-unavailable errors as 500."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Operation Status",
+        "tags": [
+          "operation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/operation/operation_example"
+          }
+        ],
+        "x-fern-slug": "get-operation-operation_id"
+      }
+    },
+    "/status": {
+      "get": {
+        "description": "Get overall server and terminal operator status.",
+        "operationId": "get_server_status_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Server Status",
+        "tags": [
+          "status"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/status"
+          }
+        ],
+        "x-fern-slug": "get-status"
+      }
+    },
+    "/test": {
+      "get": {
+        "description": "Simple test endpoint to verify server is working.",
+        "operationId": "test_test_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "ok"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Test",
+        "tags": [
+          "test"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/test"
+          }
+        ],
+        "x-fern-slug": "get-test"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Placeholder: replace with your controller HTTPS base URL.",
+      "url": "https://controller.example.com"
+    }
+  ]
+}

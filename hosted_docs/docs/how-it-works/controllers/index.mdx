@@ -1,0 +1,83 @@
+---
+title: Controllers overview
+description: Processes, state ownership, and request paths on the target.
+---
+
+<Markdown src="../../../snippets/table-spacing.mdx" />
+
+The controllers are three independent HTTPS services on the target machine. They expose desktop input and observation, browser automation, and shell/file operations to an authenticated client. Each can run without the other controllers, an agent, model inference, the NOCA CLI, or OpenShell.
+
+```mermaid
+flowchart LR
+    Client[HTTP client or agent] -->|HTTPS and bearer token| Computer[Computer :8000]
+    Client -->|HTTPS and bearer token| Browser[Browser :8001]
+    Client -->|HTTPS and bearer token| Terminal[Terminal :8002]
+    Computer --> Native[Desktop input and accessibility APIs]
+    Browser --> CDP[Chromium through CDP]
+    Terminal --> Shell[Persistent shell and filesystem]
+```
+
+## Services and prerequisites
+
+| Service | Resource and operations | Required target environment |
+| --- | --- | --- |
+| [Computer](/docs/how-it-works/controllers/computer) | Screenshots, accessibility trees, pointer/keyboard input, and native accessibility actions | Intended interactive desktop, platform APIs, and capture/input/accessibility permissions |
+| [Browser](/docs/how-it-works/controllers/browser) | Navigation, indexed page interaction, tabs, clipboard, and download tracking | Chrome/Chromium or a configured browser connection; a desktop session for visible launch |
+| [Terminal](/docs/how-it-works/controllers/terminal) | Commands in a persistent shell and direct text-file operations | Bash on Linux/macOS or PowerShell on Windows, plus the service account's filesystem permissions |
+
+Each service has its own process, configuration, listener, and lifecycle. It acts with its target account's OS permissions. A controller performs requested operations; the client chooses those operations and determines whether they achieved the intended task.
+
+## Transport and authentication
+
+All three services require TLS certificates and bearer-token configuration:
+
+- **Server identity:** the client verifies the server certificate against a trusted certificate authority (CA), including the requested hostname or IP address.
+- **Request admission:** the client sends `Authorization: Bearer <token>`. JSON request bodies use `Content-Type: application/json`.
+- **Schema discovery:** `GET /openapi.json` returns the full OpenAPI document for that service, including endpoint-level request bodies and query/path parameters; `/docs` renders Swagger UI. Public schema access defaults to disabled for computer and enabled for browser/terminal. Response-schema coverage varies by service, so use the controller guide for result fields that are not explicitly modeled.
+- **Network access:** the client must reach the target's HTTPS address. A sandbox's `localhost` refers to the sandbox itself.
+
+Computer tokens can restrict operation scopes and establish a **principal**, the authenticated identity that owns discovered roots and saved observations. Browser and terminal tokens authorize access to the whole service; they do not partition sessions, shell state, or operation records by client.
+
+See [Deployment and authentication](/docs/how-it-works/controllers/deployment) for platform requirements, credential formats, listener behavior, and process management. [Controller configuration](/docs/how-it-works/controllers/configuration) lists effective settings and limits.
+
+## State ownership and concurrency
+
+The browser's **DOM** is the document object model representing the page. **CDP**, the Chrome DevTools Protocol, is the browser-control connection used by the browser service.
+
+The services use different identifiers and consistency rules:
+
+| Service | What the identifier means | Execution and lifetime |
+| --- | --- | --- |
+| Computer | A `root_id` identifies a discovered desktop resource. A `state_id` identifies a retained visual or semantic observation of it. | Actions must match the observation's owner, resource, and freshness checks. Read/write scheduling and desktop input ownership coordinate this process's work. Observations expire. |
+| Browser | A `session_id` selects an in-memory browser connection object. A `target_id` identifies a tab; an `index` selects an element from the current DOM listing. | Most foreground calls serialize within a session. Navigation, tab changes, and page updates can invalidate indices. Sessions share service admission and can share a browser profile. |
+| Terminal | An `operation_id` identifies a tracked asynchronous command. It does not allocate a shell. | All commands share one persistent shell and command lock per service process. Filesystem calls execute outside that lock. Records remain until cleanup or restart. |
+
+These identifiers are not interchangeable. A browser session does not retain a computer observation or allocate a terminal shell. Locks are process-local: they do not exclude a human, another controller instance, or another service changing the same application. There is no transaction spanning all three controllers.
+
+## Request flow and result interpretation
+
+Each request passes through transport/authentication, request validation, resource lookup, native execution, and response handling. The response contract differs by service:
+
+| Service | Response | How the client assesses it |
+| --- | --- | --- |
+| Computer | `ok`, `request_id`, `data`, and `warnings`; errors contain `error` | Inspect each action's execution and cleanup, then the returned or newly captured observation. `ok: true` can contain a failed or uncertain action. |
+| Browser | Operation-specific `result`; current state also includes `screenshot` | Check HTTP status, interpret the route's result type, then inspect page state or download records. |
+| Terminal | `success`, `output`, `error`, `return_code`, and `working_directory`; async submission returns an operation ID | Check command/file outcome. For async work, poll for its final result; admission is not completion. |
+
+**Dispatch** means an operation reached a native API or execution backend. It does not establish that the application reached the client's intended state. Likewise, an HTTP timeout does not prove that no action occurred. Retry and cancellation behavior must be interpreted using the particular controller's contract.
+
+Health endpoints are narrower than operation readiness: computer distinguishes liveness and desktop readiness; browser health does not connect a session; terminal health does not execute a command.
+
+## Restart and cleanup boundaries
+
+- **Computer:** restart invalidates roots, observations, and stored results used to replay duplicate requests. Rediscover and observe before submitting new work.
+- **Browser:** cleanup releases session resources according to the connection mode. An externally managed Chromium process, profile, downloaded files, or extra tabs can remain.
+- **Terminal:** restart loses operation records and shell-local state. Files and detached native processes can remain; operation cancellation alone does not establish native command termination.
+
+Cleanup cannot undo already completed application effects. After an uncertain result or restart, inspect the target before repeating an operation that changes its state.
+
+## Integration with NOCA
+
+The CLI can provision controllers, credentials, and target registration. Linking a sandbox supplies endpoint/trust configuration and network policy. Runtime controller requests then travel directly from sandbox to target over HTTPS.
+
+Inference uses the model router separately. Registered MCP calls and sandbox/target artifact transfers use their own host-mediated paths. A target filesystem path and a sandbox workspace path refer to different machines; the controller APIs do not provide a general binary file-transfer service.

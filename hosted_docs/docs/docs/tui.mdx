@@ -1,0 +1,122 @@
+---
+title: TUI
+description: Use the operator interface for setup, target selection, tasks, inference, and diagnostics.
+---
+
+```bash
+noca tui
+```
+
+The TUI operates on local NOCA state and dispatches CLI operations. It provides guided setup and live inspection of sandboxes, targets, tasks, and inference. Runtime support and restrictions are the same as the corresponding CLI operations.
+
+## Simple mode
+
+The initial overview shows gateway, router, authentication, and target readiness, linked sandbox-target pairs, task actions, and recent activity.
+
+![TUI overview with readiness, target selection, task actions, and logs](../../assets/img/tui/overview.svg)
+
+1. Use the setup wizard to prepare the gateway, configure inference when needed, and create or select a sandbox and target.
+2. Confirm that the intended sandbox-target pair is linked. When several pairs are listed, focus Targets with `Tab` and select a row with the arrow keys.
+3. In a terminal, run `noca router probe <sandbox>` for the selected sandbox and confirm success before its first autonomous task.
+4. Return to overview actions with `Esc`, choose `Run task`, enter the goal, and submit.
+5. Inspect the task and its logs. Respond to pending questions or approvals through the [task commands](/docs/cua-task-management#questions-and-approvals) when needed.
+
+Readiness indicators summarize component state. A healthy router does not prove that a provider key or model works, and an SSH connection does not prove that target controllers work.
+
+### Setup and target creation
+
+![Animated TUI walkthrough of gateway, inference, and target setup](../../assets/videos/tui/setup-from-scratch.svg)
+
+The target form selects both a sandbox and a compute target. BYOVM registration requires the target's SSH address, user, and credentials. Multipass provisioning and local-target registration have different prerequisites; see [Target machines](/docs/docs/vm-byovm).
+
+![Target creation form with sandbox and compute connection settings](../../assets/img/tui/target-create.svg)
+
+For scripted setup, use:
+
+```bash
+noca gateway start
+noca router start
+noca vm add
+noca sandbox create
+noca sandbox link <sandbox> <target>
+noca router probe <sandbox>
+noca tui
+```
+
+Before model-backed tasks, configure provider credentials and `noca/planning` plus `noca/general` for native execution, or a Responses-compatible `noca/general` for Codex. Use the CLI when a setup option is not exposed by the form.
+
+### Run a task
+
+After the selected sandbox passes `noca router probe <sandbox>`, choose its linked sandbox-target pair, select `Run task`, enter the goal, and submit. The probe checks the host router path using a built-in response; it does not validate the upstream model or target controllers. Repeat it after gateway/router recovery or changes to managed router access. The walkthrough shows target selection and task progress.
+
+![Animated TUI walkthrough of selecting a target and running a task](../../assets/videos/tui/target-task-run.svg)
+
+## Advanced mode
+
+![Animated TUI tour of Tasks, Sandboxes, VMs, Inference, Logs, and Settings](../../assets/videos/tui/advanced-mode-tour.svg)
+
+Press `m` to switch between simple and advanced modes. Advanced mode exposes six surfaces:
+
+| Key | Surface | Purpose |
+| --- | --- | --- |
+| `1` | Tasks | Inspect runs, filter tasks, and request operator controls |
+| `2` | Sandboxes | Inspect, create, link, and unlink sandboxes |
+| `3` | VMs | Register or provision targets, inspect credentials, and manage desktop access |
+| `4` | Inference | Inspect and edit providers/routes and view router activity |
+| `5` | Logs | Filter and inspect collected operator/runtime messages |
+| `6` | Settings | Gateway operations, effective configuration, and preferences |
+
+Use arrow keys to navigate. Depending on context, `Tab` changes the main surface or the focused local pane. Keyboard behavior depends on the focused pane or form. The footer lists the available actions for that context.
+
+## Tasks and control semantics
+
+![Tasks surface with run status and operator controls](../../assets/img/tui/advanced-tasks.svg)
+
+The task surface shows operator-run phases such as initialization, preflight, execution, and completion. These phases are distinct from the persisted agent task state.
+
+| Control | Behavior |
+| --- | --- |
+| `a`, abort | Requests task stop and marks the operator run canceled |
+| `t`, timeout | Requests task stop and marks the operator run timed out |
+| `/` | Filters the task view |
+| `n` | Opens the new-task workflow |
+
+Abort and timeout request a cooperative runtime stop. The request may finish after the displayed operator state changes. Verify `noca task status <sandbox> --task-id <id>` before starting another task; a terminal TUI label alone does not establish that runtime execution ended. Persisted task history remains available for inspection.
+
+## Logs
+
+![Logs surface with follow mode, source filters, and structured display](../../assets/img/tui/logs.svg)
+
+Open Logs with `5` in advanced mode. Use `/` to search, `s` to cycle sources, `l` to cycle level filters, `f` to toggle follow mode, `j` for structured display, and `c` to clear the local view. Clearing the view does not delete persisted task events.
+
+The feed includes collected CLI, bridge, sandbox-manager, SSH, and inference messages. It is not a complete token stream or a replacement for the task store. Use `task events`, `task logs`, and `task result` for persisted task evidence. An empty process stdout log can coexist with recorded task activity.
+
+## Inference
+
+![Inference surface with provider and route information and request metrics](../../assets/img/tui/inference.svg)
+
+Open Inference with `4`. Select a route to inspect its provider, model, capability, and available latency/traffic metrics. Use `Tab` to switch panes and the footer actions to edit providers or routes.
+
+Native tasks use `noca/planning` and `noca/general` with Chat Completions by default. Codex uses `noca/general` through `/v1/responses`. Optional native/Lite parsing uses `noca/parser` with `--capability parser`. A router probe validates sandbox-to-router access; a real task or parser request is required to validate the upstream deployment. See [Inference](/docs/docs/inference).
+
+## Settings
+
+![Settings surface for gateway, configuration, and operator preferences](../../assets/img/tui/settings.svg)
+
+Open Settings with `6`. Guide explains the surfaces, Gateway exposes managed lifecycle operations, Config displays effective state, and Preferences controls operator behavior such as task-status polling. Use `h/l` to fold or expand the configuration tree.
+
+Gateway destruction requires confirmation. Choosing yes dispatches `gateway destroy --yes`, deleting every sandbox hosted by that managed gateway across workspaces. It is not scoped to the selected target.
+
+## CLI coverage
+
+Use the CLI for repeatable automation and options absent from TUI forms, including saved-credential operations, MCP authentication and audit, artifact inspection, and direct Lite requests. Local coding agents use Lite `task session`, `task view`, and `task send` to inspect and control linked targets. The local coding agent supplies reasoning and action selection; Lite executes the requests. See [CLI Reference](/docs/docs/cli-reference) for the complete command surface.
+
+## Diagnose a stalled workflow
+
+| Observation | Next check |
+| --- | --- |
+| Setup is ready but task inference fails | Verify provider credentials, model ID, and required API support; router readiness only establishes the local component |
+| Target is reachable but desktop actions fail | Check controller status and the target user's interactive session and permissions |
+| A run is canceled or failed in the TUI but the target still changes | Inspect persisted task status and events; operator state can change before runtime stop completes |
+| No process output appears | Inspect task events/results; task history is persisted separately from process stdout |
+| A required action is absent from the focused surface | Use the corresponding CLI command, then refresh the resource view |

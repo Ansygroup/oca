@@ -1,0 +1,75 @@
+---
+title: CLI guide
+description: Understand the resources, setup order, and execution workflows managed by the NOCA CLI.
+---
+
+`noca` manages agent sandboxes, target machines, inference, and task execution from the operator host. The CLI stores resource identities and configuration locally; the sandbox runtime stores task history; controllers execute operations on the linked target.
+
+## Resources and ownership
+
+| Resource | Where it runs | What it owns |
+| --- | --- | --- |
+| Gateway | Operator host, as a user service | OpenShell sandbox lifecycle, execution transport, and gateway trust material |
+| Agent sandbox | Docker-backed OpenShell runtime | Native, Codex, or Lite runtime; configuration, uploaded inputs, and persisted task/session data |
+| Target machine | Local desktop, Multipass VM, external VM, or physical machine | Desktop session, browser, shell, controller processes, and application files |
+| Inference router | Operator host | Provider credentials, model aliases, protocol forwarding, and request metrics |
+| Native host relay | Operator host, connected to the sandbox | Host MCP calls and SSH/SFTP artifact transfers with host-owned credentials |
+
+A sandbox and a target are registered separately. Linking configures the sandbox to call the target's controllers. The registry permits one linked sandbox per registered target. Autonomous tasks use one active-task slot per sandbox, including tasks paused or waiting for feedback.
+
+## Setup order
+
+1. Install the CLI and satisfy the operator-host and target-session prerequisites.
+2. Start the gateway against the Docker engine you intend to use.
+3. Register an existing target or create a managed Multipass target; verify its controllers and desktop session.
+4. Configure inference for autonomous execution, then create the required sandbox runtime and link the target.
+5. Before autonomous execution, run `noca router probe <sandbox>` and confirm success. This checks sandbox-to-router access; upstream model access and target-controller health require separate verification. Direct Lite requests need no inference probe unless using the router for parsing.
+6. Run an autonomous task or start a Lite session, inspect its outcome, and clean up the resources you no longer need.
+
+The target can be prepared before the gateway or router. The dependency that matters for execution is a ready sandbox with a valid target link and any model/parser routes required by its runtime. The [Quickstart](/docs/quickstart) provides a complete native-task example.
+
+## Choose an execution mode
+
+| Mode | Action selection | Required model setup | Start with |
+| --- | --- | --- | --- |
+| Native | NOCA planner and executors | `noca/planning` for the planner; `noca/general` for executor and vision roles; packaged model API is Chat Completions | `noca sandbox create`, then `noca task start` |
+| Codex | Codex task runner | `noca/general` with an upstream supporting `/v1/responses` | `noca sandbox create --codex`, then `noca task start` |
+| Lite | Operator, script, or local coding agent | No reasoning-model route; `noca/parser` only when screenshot parsing is enabled | `noca sandbox create --lite`, then `noca task session start`, `noca task view`, and `noca task send` |
+
+These aliases are the names requested by the packaged sandbox configuration. Each router alias maps to a provider registration and its upstream model ID; `noca/general` is not a provider model name. The runtime is selected at sandbox creation. Native and Codex run autonomous tasks; Lite records explicit requests selected by its caller.
+
+## Using NOCA
+
+| Section | What it covers |
+| --- | --- |
+| [Gateway](/docs/docs/gateway) | Runtime prerequisites, startup, status, recovery, stop, and destruction |
+| [Agent sandboxes](/docs/docs/managed) | Runtime selection, images, verification, target links, Lite sessions, Codex, and parser settings |
+| [Target machines](/docs/docs/vm-byovm) | Registration, native controller deployment, desktop/browser setup, SSH/TLS, and lifecycle |
+| [Tasks](/docs/cua-task-management) | Autonomous launch/resume, status, results, approvals, feedback, logs, and recovery |
+| [Inference](/docs/docs/inference) | Providers, routes, credentials, API compatibility, parsing, probes, and input checks |
+| [MCP](/docs/docs/mcp) | Tool-server registration, placement, authentication, discovery, synchronization, and host relay |
+| [Artifacts and Skills](/docs/docs/artifacts-and-skills) | Host uploads, native target transfers, sandbox skills, and local coding-agent skill installation |
+| [TUI](/docs/docs/tui) | Interactive setup, resource selection, task controls, inference, and diagnostics |
+
+## Command conventions
+
+Run commands as the same operator user that owns the gateway and local state. Examples use `cua-1` for a sandbox and `desktop-1` for a registered target; substitute your own names. A positional `<target>` in task or sandbox help usually denotes a **sandbox**, while `vm` commands address a **target-machine registration**.
+
+Use an unused ID with `task start --task-id ... --query ...` to create a task. Use the same ID without `--query` to resume a resumable task. Command completion can mean startup or control acknowledgement; inspect persisted task status/results to determine the execution outcome.
+
+`--output json` selects structured output where the command supports it. Response shapes are command-specific. Lite controller responses include their own HTTP `status_code` and body; an HTTP failure can be returned as data even when the CLI exits successfully.
+
+`--config` selects the CLI configuration file, not a new isolated workspace for every registry. Host metadata defaults to `~/.noca`: `sandboxes.yaml` records sandboxes, `vms.yaml` records targets, `router.yaml` stores providers/routes, and `mcp/servers.yaml` stores MCP registrations. Use the [CLI Reference](/docs/docs/cli-reference) for exact flags and [Configuration](/docs/docs/configuration) for configuration scope.
+
+## Check the layer that failed
+
+| Check | What it establishes |
+| --- | --- |
+| `gateway status` | Managed gateway connection and lifecycle observations |
+| `sandbox status` / `sandbox info` | Runtime state, identity, configuration, and target link |
+| `vm test` | Remote SSH connectivity, or controller health for a local registration |
+| `vm services status` | Managed controller status on the target |
+| `router probe` | Sandbox-to-router access through a built-in response |
+| Task result and tool evidence | What the runtime actually observed or changed |
+
+A successful check applies to that layer. For example, the router probe does not call the selected provider model, and SSH success does not establish desktop capture permissions. Use component diagnostics before repeating an action whose target effect is uncertain.

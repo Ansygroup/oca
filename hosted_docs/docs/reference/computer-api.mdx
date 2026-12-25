@@ -1,0 +1,24 @@
+---
+title: Computer controller API
+description: Every endpoint's request parameters, body, response variants, and errors.
+---
+
+See the [API reference overview](/reference/controllers) for field conventions, authentication, and live schema access.
+
+## Computer contract
+
+- Each action request uses a saved `state_id` owned by the authenticated identity. Node references and screen coordinates refer to that observation.
+- The `lane` field identifies the execution mode: `semantic` uses accessibility nodes; `visual` uses screen coordinates or focused input. All actions in a batch must support the same mode. The accessibility, mouse, and keyboard endpoints each submit a single action.
+- Check the controller's reported capabilities before choosing an operation.
+- Results report whether the controller accepted the request, resolved the target, called the operating-system API, released held keys or buttons, and captured a new observation. Inspect each action's execution and cleanup results: HTTP 200 with `ok: true` can contain a refused, failed, or uncertain action.
+- An **idempotency key** lets the controller return a saved result when a request is repeated. A retry must use the same route, authenticated identity, key, and body after server normalization. Changing routes creates a different request.
+- Errors use a structured `error` inside the `ok: false` envelope and include `X-Request-Id`. Readiness can return HTTP 503 with a successful envelope whose `data.ready` is false.
+- Artifact retrieval returns PNG or JPEG bytes, rather than a JSON success envelope.
+
+See the [Computer controller guide](/docs/how-it-works/controllers/computer) for observation/action flow, coordinate handling, retries, and recovery.
+
+## Copy schema
+
+<Download src="../../apis/computer.openapi.json" filename="computer.openapi.json">Download complete OpenAPI JSON</Download>
+
+<Markdown src="../../snippets/controller-schemas/computer.mdx" />

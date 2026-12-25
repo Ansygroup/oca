@@ -1,0 +1,4099 @@
+{
+  "components": {
+    "schemas": {
+      "ActiveBrowserDownload": {
+        "additionalProperties": false,
+        "properties": {
+          "automatic": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress"
+            ],
+            "type": "string"
+          },
+          "suggested_filename": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "url",
+          "suggested_filename",
+          "automatic"
+        ],
+        "type": "object"
+      },
+      "BrowserTab": {
+        "additionalProperties": true,
+        "description": "Tab model serialized by browser-use. Fields beyond the common tab identifiers depend on the installed browser-use version.",
+        "properties": {
+          "target_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "CloseTabRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "target_id"
+        ],
+        "title": "CloseTabRequest",
+        "type": "object"
+      },
+      "CloseTabResult": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "closed_tab": {
+                "$ref": "#/components/schemas/Tab"
+              },
+              "message": {
+                "type": "string"
+              },
+              "remaining_tab_count": {
+                "type": "integer"
+              },
+              "remaining_tabs": {
+                "items": {
+                  "$ref": "#/components/schemas/Tab"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "message",
+              "closed_tab",
+              "remaining_tabs",
+              "remaining_tab_count"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "CompletedBrowserDownload": {
+        "additionalProperties": false,
+        "properties": {
+          "automatic": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "path",
+          "status",
+          "automatic",
+          "file_name"
+        ],
+        "type": "object"
+      },
+      "CreateTabResult": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "all_tabs": {
+                "items": {
+                  "$ref": "#/components/schemas/Tab"
+                },
+                "type": "array"
+              },
+              "current_tab_count": {
+                "type": "integer"
+              },
+              "initial_tab_count": {
+                "type": "integer"
+              },
+              "message": {
+                "type": "string"
+              },
+              "new_tab_url": {
+                "type": "string"
+              },
+              "success": {
+                "enum": [
+                  true
+                ],
+                "type": "boolean"
+              },
+              "target_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "message",
+              "initial_tab_count",
+              "current_tab_count",
+              "new_tab_url",
+              "target_id",
+              "all_tabs",
+              "success"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "CurrentState": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "current_target_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "help": {
+                "type": "string"
+              },
+              "interactive_elements": {
+                "description": "Indexed DOM representation, not an array.",
+                "type": "string"
+              },
+              "scroll_info": {
+                "additionalProperties": false,
+                "properties": {
+                  "pixels_above": {
+                    "type": "number"
+                  },
+                  "pixels_below": {
+                    "type": "number"
+                  },
+                  "total_height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "pixels_above",
+                  "pixels_below",
+                  "total_height"
+                ],
+                "type": "object"
+              },
+              "tab_count": {
+                "type": "integer"
+              },
+              "tabs": {
+                "items": {
+                  "$ref": "#/components/schemas/BrowserTab"
+                },
+                "type": "array"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "viewport_height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "url",
+              "title",
+              "tabs",
+              "current_target_id",
+              "help",
+              "interactive_elements",
+              "scroll_info",
+              "viewport_height",
+              "tab_count"
+            ],
+            "type": "object"
+          },
+          "screenshot": {
+            "anyOf": [
+              {
+                "description": "Base64 image data when browser-use supplies a screenshot.",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result",
+          "screenshot"
+        ],
+        "type": "object"
+      },
+      "DownloadList": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ActiveBrowserDownload"
+                },
+                {
+                  "$ref": "#/components/schemas/CompletedBrowserDownload"
+                },
+                {
+                  "$ref": "#/components/schemas/ListedTrackedDownload"
+                }
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "DownloadProgress": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "automatic": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "progress_percent": {
+                    "enum": [
+                      "unknown"
+                    ],
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "in_progress"
+                    ],
+                    "type": "string"
+                  },
+                  "suggested_filename": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "status",
+                  "url",
+                  "suggested_filename",
+                  "automatic",
+                  "progress_percent"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "automatic": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  },
+                  "file_exists": {
+                    "type": "boolean"
+                  },
+                  "file_name": {
+                    "type": "string"
+                  },
+                  "file_size": {
+                    "type": "integer"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "progress_percent": {
+                    "enum": [
+                      100
+                    ],
+                    "type": "integer"
+                  },
+                  "status": {
+                    "enum": [
+                      "completed"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "path",
+                  "status",
+                  "automatic",
+                  "file_name",
+                  "progress_percent",
+                  "file_size",
+                  "file_exists"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "download_id": {
+                    "type": "string"
+                  },
+                  "elapsed_time_seconds": {
+                    "type": "number"
+                  },
+                  "element_info": {
+                    "$ref": "#/components/schemas/ElementInfo"
+                  },
+                  "started_at": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "enum": [
+                      "started",
+                      "in_progress"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "download_id",
+                  "status",
+                  "elapsed_time_seconds",
+                  "started_at",
+                  "element_info"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "completed_at": {
+                    "type": "number"
+                  },
+                  "download_id": {
+                    "type": "string"
+                  },
+                  "file_path": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "completed"
+                    ],
+                    "type": "string"
+                  },
+                  "total_time_seconds": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "download_id",
+                  "status",
+                  "total_time_seconds",
+                  "file_path",
+                  "completed_at"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "download_id": {
+                    "type": "string"
+                  },
+                  "error": {
+                    "type": "string"
+                  },
+                  "failed_at": {
+                    "type": "number"
+                  },
+                  "status": {
+                    "enum": [
+                      "failed"
+                    ],
+                    "type": "string"
+                  },
+                  "total_time_seconds": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "download_id",
+                  "status",
+                  "total_time_seconds",
+                  "error",
+                  "failed_at"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "DownloadStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActiveBrowserDownload"
+              },
+              {
+                "$ref": "#/components/schemas/CompletedBrowserDownload"
+              },
+              {
+                "$ref": "#/components/schemas/TrackedDownload"
+              }
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "DownloadStatusRequest": {
+        "properties": {
+          "download_id": {
+            "title": "Download Id",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "download_id"
+        ],
+        "title": "DownloadStatusRequest",
+        "type": "object"
+      },
+      "ElementInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "hasDownloadAttr": {
+            "type": "boolean"
+          },
+          "href": {
+            "type": "string"
+          },
+          "isLink": {
+            "type": "boolean"
+          },
+          "tagName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tagName",
+          "href",
+          "hasDownloadAttr",
+          "isLink",
+          "attributes"
+        ],
+        "type": "object"
+      },
+      "ElementRequest": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "index"
+        ],
+        "title": "ElementRequest",
+        "type": "object"
+      },
+      "HTTPError": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "description": "Human-readable error; inspect HTTP status.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InputTextRequest": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "index",
+          "text"
+        ],
+        "title": "InputTextRequest",
+        "type": "object"
+      },
+      "ListedTrackedDownload": {
+        "additionalProperties": false,
+        "description": "Path/completed_at appear on completion; error/failed_at appear on failure. Internal task objects are omitted.",
+        "properties": {
+          "completed_at": {
+            "type": "number"
+          },
+          "element_info": {
+            "$ref": "#/components/schemas/ElementInfo"
+          },
+          "error": {
+            "type": "string"
+          },
+          "failed_at": {
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "started_at": {
+            "description": "Monotonic event-loop timestamp, not Unix time.",
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "started",
+              "in_progress",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "started_at",
+          "element_info",
+          "id"
+        ],
+        "type": "object"
+      },
+      "NewTabRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "NewTabRequest",
+        "type": "object"
+      },
+      "ProviderResult": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "JSON-serializable browser-use event result, returned without a controller response model. Its structure depends on the installed provider; no narrower type is enforced."
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "ScrollRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 0,
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 500,
+            "title": "Y"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "ScrollRequest",
+        "type": "object"
+      },
+      "ScrollToTextRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "text"
+        ],
+        "title": "ScrollToTextRequest",
+        "type": "object"
+      },
+      "SelectDropdownOptionRequest": {
+        "properties": {
+          "index": {
+            "title": "Index",
+            "type": "integer"
+          },
+          "option_index": {
+            "title": "Option Index",
+            "type": "string"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "index",
+          "option_index"
+        ],
+        "title": "SelectDropdownOptionRequest",
+        "type": "object"
+      },
+      "SessionCount": {
+        "additionalProperties": false,
+        "properties": {
+          "active_sessions": {
+            "type": "integer"
+          },
+          "max_sessions": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active_sessions",
+          "max_sessions"
+        ],
+        "type": "object"
+      },
+      "SessionInitiateRequest": {
+        "properties": {
+          "browser_args": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Browser Args"
+          }
+        },
+        "title": "SessionInitiateRequest",
+        "type": "object"
+      },
+      "SessionList": {
+        "additionalProperties": false,
+        "properties": {
+          "max_sessions": {
+            "type": "integer"
+          },
+          "sessions": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "active_downloads": {
+                      "type": "integer"
+                    },
+                    "has_browser": {
+                      "type": "boolean"
+                    },
+                    "has_context": {
+                      "type": "boolean"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "session_id",
+                    "active_downloads",
+                    "has_browser",
+                    "has_context"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "session_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "session_id",
+                    "error"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "total_sessions": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total_sessions",
+          "max_sessions",
+          "sessions"
+        ],
+        "type": "object"
+      },
+      "SessionResponse": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "SessionResponse",
+        "type": "object"
+      },
+      "StateRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "title": "StateRequest",
+        "type": "object"
+      },
+      "StringResult": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "description": "Operation-specific text; may contain page or interaction content.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "SwitchTabRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "target_id"
+        ],
+        "title": "SwitchTabRequest",
+        "type": "object"
+      },
+      "SwitchTabResult": {
+        "additionalProperties": false,
+        "properties": {
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "available_tabs": {
+                "items": {
+                  "$ref": "#/components/schemas/Tab"
+                },
+                "type": "array"
+              },
+              "current_tab": {
+                "$ref": "#/components/schemas/Tab"
+              },
+              "message": {
+                "type": "string"
+              },
+              "switched_to_target_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "message",
+              "switched_to_target_id",
+              "current_tab",
+              "available_tabs"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "Tab": {
+        "additionalProperties": false,
+        "properties": {
+          "target_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_id",
+          "url",
+          "title"
+        ],
+        "type": "object"
+      },
+      "TrackedDownload": {
+        "additionalProperties": false,
+        "description": "Path/completed_at appear on completion; error/failed_at appear on failure. Internal task objects are omitted.",
+        "properties": {
+          "completed_at": {
+            "type": "number"
+          },
+          "element_info": {
+            "$ref": "#/components/schemas/ElementInfo"
+          },
+          "error": {
+            "type": "string"
+          },
+          "failed_at": {
+            "type": "number"
+          },
+          "path": {
+            "type": "string"
+          },
+          "started_at": {
+            "description": "Monotonic event-loop timestamp, not Unix time.",
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "started",
+              "in_progress",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "started_at",
+          "element_info"
+        ],
+        "type": "object"
+      },
+      "URLRequest": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "session_id"
+        ],
+        "title": "URLRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "description": "Controller service token.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Endpoint input and response schemas for the current repository implementation. Requests require HTTPS and a controller bearer token. Configure the target address and trusted CA in your own client. Response schemas filled from handlers describe returned data; they do not add runtime validation.",
+    "title": "Browser controller API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "description": "Root endpoint with API information.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "endpoints": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "docs": {
+                          "type": "string"
+                        },
+                        "download": {
+                          "type": "string"
+                        },
+                        "health": {
+                          "type": "string"
+                        },
+                        "interaction": {
+                          "type": "string"
+                        },
+                        "navigation": {
+                          "type": "string"
+                        },
+                        "session": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "session",
+                        "navigation",
+                        "interaction",
+                        "state",
+                        "download",
+                        "docs",
+                        "health"
+                      ],
+                      "type": "object"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "version",
+                    "description",
+                    "endpoints"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Root",
+        "tags": [
+          "service"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/"
+          }
+        ],
+        "x-fern-slug": "get-root"
+      }
+    },
+    "/download/get_all": {
+      "post": {
+        "description": "List downloads from the browser monitor, completed files, and controller tracking. These records belong to the session and are removed on cleanup or restart; downloaded files may remain.",
+        "operationId": "get_all_downloads_download_get_all_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadList"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get All Downloads",
+        "tags": [
+          "download"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/download/get_all"
+          }
+        ],
+        "x-fern-slug": "post-download-get_all"
+      }
+    },
+    "/download/get_progress": {
+      "post": {
+        "description": "Browser-monitor progress can be the string `unknown`. Completed files report 100; controller records report timing and state instead of a percentage. Completed-file IDs are supported here; filename lookup is specific to the status endpoint.",
+        "operationId": "get_download_progress_download_get_progress_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadProgress"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Download Progress",
+        "tags": [
+          "download"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"download_id\": \"session_download_0\"\n}' \\\n  https://controller.example.com/download/get_progress"
+          }
+        ],
+        "x-fern-slug": "post-download-get_progress"
+      }
+    },
+    "/download/get_status": {
+      "post": {
+        "description": "Find a download by its browser-monitor ID, completed-file ID, filename, or controller tracking ID. The response fields depend on how the download is tracked. A timeout or lost response does not cancel the transfer.",
+        "operationId": "get_download_status_download_get_status_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadStatus"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Download Status",
+        "tags": [
+          "download"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"download_id\": \"session_download_0\"\n}' \\\n  https://controller.example.com/download/get_status"
+          }
+        ],
+        "x-fern-slug": "post-download-get_status"
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Health check endpoint.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "healthy"
+                      ],
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message",
+                    "version"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Health",
+        "tags": [
+          "health"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/health"
+          }
+        ],
+        "x-fern-slug": "get-health"
+      }
+    },
+    "/interaction/click_element": {
+      "post": {
+        "description": "The result is descriptive text. A recognized download click embeds its tracking ID in that text; no top-level download_id is returned. A lost response does not prove no click occurred.",
+        "operationId": "click_element_interaction_click_element_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Click Element",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"index\": 1\n}' \\\n  https://controller.example.com/interaction/click_element"
+          }
+        ],
+        "x-fern-slug": "post-interaction-click_element"
+      }
+    },
+    "/interaction/clipboard/{session_id}": {
+      "delete": {
+        "description": "Clear the clipboard content.",
+        "operationId": "clear_clipboard_interaction_clipboard__session_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Clear Clipboard",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X DELETE --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/interaction/clipboard/session_example"
+          }
+        ],
+        "x-fern-slug": "delete-interaction-clipboard-session_id"
+      },
+      "get": {
+        "description": "Get current clipboard content.",
+        "operationId": "get_clipboard_interaction_clipboard__session_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Clipboard",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/interaction/clipboard/session_example"
+          }
+        ],
+        "x-fern-slug": "get-interaction-clipboard-session_id"
+      }
+    },
+    "/interaction/copy_element_text": {
+      "post": {
+        "description": "Copy text content from an element to clipboard.",
+        "operationId": "copy_element_text_interaction_copy_element_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Invalid input, empty element text, or invalid dropdown selection. Request-model validation can also return field errors."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Copy Element Text",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"index\": 1\n}' \\\n  https://controller.example.com/interaction/copy_element_text"
+          }
+        ],
+        "x-fern-slug": "post-interaction-copy_element_text"
+      }
+    },
+    "/interaction/get_dropdown_options": {
+      "post": {
+        "description": "Passes through the browser-use options event result. Selection expects option entries with index and text, possibly encoded as JSON text; inspect the returned value rather than assuming a fixed controller model.",
+        "operationId": "get_dropdown_options_interaction_get_dropdown_options_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Dropdown Options",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"index\": 1\n}' \\\n  https://controller.example.com/interaction/get_dropdown_options"
+          }
+        ],
+        "x-fern-slug": "post-interaction-get_dropdown_options"
+      }
+    },
+    "/interaction/input_text": {
+      "post": {
+        "description": "Enter text into the element identified by an integer `index` from the current page state. The controller does not check a saved observation or suppress duplicate requests.",
+        "operationId": "input_text_interaction_input_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InputTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Input Text",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"index\": 1,\n  \"text\": \"Example text\"\n}' \\\n  https://controller.example.com/interaction/input_text"
+          }
+        ],
+        "x-fern-slug": "post-interaction-input_text"
+      }
+    },
+    "/interaction/paste_text": {
+      "post": {
+        "description": "Requires an INPUT or TEXTAREA. Replaces the whole value with clipboard text, emits input/change events, and checks readback; does not send an OS paste shortcut.",
+        "operationId": "paste_text_interaction_paste_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Paste Text",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"index\": 1\n}' \\\n  https://controller.example.com/interaction/paste_text"
+          }
+        ],
+        "x-fern-slug": "post-interaction-paste_text"
+      }
+    },
+    "/interaction/scroll": {
+      "post": {
+        "description": "Signed x/y deltas select direction. Defaults are x=0 and y=500. Explicit y=0 also uses the 500 fallback; null can fail direction comparison.",
+        "operationId": "scroll_interaction_scroll_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScrollRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Scroll",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/interaction/scroll"
+          }
+        ],
+        "x-fern-slug": "post-interaction-scroll"
+      }
+    },
+    "/interaction/select_dropdown_option": {
+      "post": {
+        "description": "option_index is a string. The controller reads options and maps that index to option text before dispatching selection. The selection event result is passed through unchanged.",
+        "operationId": "select_dropdown_option_interaction_select_dropdown_option_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectDropdownOptionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Invalid input, empty element text, or invalid dropdown selection. Request-model validation can also return field errors."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Select Dropdown Option",
+        "tags": [
+          "interaction"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"index\": 1,\n  \"option_index\": \"0\"\n}' \\\n  https://controller.example.com/interaction/select_dropdown_option"
+          }
+        ],
+        "x-fern-slug": "post-interaction-select_dropdown_option"
+      }
+    },
+    "/navigation/close_tab": {
+      "post": {
+        "description": "Uses first matching full/substring target ID. closed_tab.target_id echoes the supplied identifier; remaining tabs contain full IDs.",
+        "operationId": "close_tab_navigation_close_tab_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseTabRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloseTabResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Close Tab",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"target_id\": \"target_example\"\n}' \\\n  https://controller.example.com/navigation/close_tab"
+          }
+        ],
+        "x-fern-slug": "post-navigation-close_tab"
+      }
+    },
+    "/navigation/create_new_tab": {
+      "post": {
+        "description": "Create a new tab within the current browser session.",
+        "operationId": "create_new_tab_navigation_create_new_tab_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTabRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTabResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create New Tab",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/navigation/create_new_tab"
+          }
+        ],
+        "x-fern-slug": "post-navigation-create_new_tab"
+      }
+    },
+    "/navigation/go_back": {
+      "post": {
+        "description": "Navigate back in browser history.",
+        "operationId": "go_back_navigation_go_back_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Go Back",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/navigation/go_back"
+          }
+        ],
+        "x-fern-slug": "post-navigation-go_back"
+      }
+    },
+    "/navigation/go_to_url": {
+      "post": {
+        "description": "Navigate to a specific URL.",
+        "operationId": "go_to_url_navigation_go_to_url_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/URLRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HTTPValidationError"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HTTPError"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Invalid input, empty element text, or invalid dropdown selection. Request-model validation can also return field errors."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Go To Url",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"url\": \"https://example.com\",\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/navigation/go_to_url"
+          }
+        ],
+        "x-fern-slug": "post-navigation-go_to_url"
+      }
+    },
+    "/navigation/refresh": {
+      "post": {
+        "description": "Refresh the current page.",
+        "operationId": "refresh_navigation_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Refresh",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/navigation/refresh"
+          }
+        ],
+        "x-fern-slug": "post-navigation-refresh"
+      }
+    },
+    "/navigation/scroll_to_text": {
+      "post": {
+        "description": "Scroll to specific text on the page.",
+        "operationId": "scroll_to_text_navigation_scroll_to_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScrollToTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Scroll To Text",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"text\": \"Example text\"\n}' \\\n  https://controller.example.com/navigation/scroll_to_text"
+          }
+        ],
+        "x-fern-slug": "post-navigation-scroll_to_text"
+      }
+    },
+    "/navigation/switch_tab": {
+      "post": {
+        "description": "Use a full target_id. Substring matching selects the first matching tab and is not a tab-authorization boundary.",
+        "operationId": "switch_tab_navigation_switch_tab_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchTabRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwitchTabResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Switch Tab",
+        "tags": [
+          "navigation"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\",\n  \"target_id\": \"target_example\"\n}' \\\n  https://controller.example.com/navigation/switch_tab"
+          }
+        ],
+        "x-fern-slug": "post-navigation-switch_tab"
+      }
+    },
+    "/session/cleanup": {
+      "post": {
+        "description": "Removes the API session after cleanup. In Linux shared-CDP mode, only the selected tab is closed; external Chromium and profile/download files remain. Background transfers are not guaranteed cancelled.",
+        "operationId": "cleanup_session_session_cleanup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Cleanup Session",
+        "tags": [
+          "session"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/session/cleanup"
+          }
+        ],
+        "x-fern-slug": "post-session-cleanup"
+      }
+    },
+    "/session/count": {
+      "get": {
+        "description": "Get the number of active sessions.",
+        "operationId": "get_session_count_session_count_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionCount"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Session Count",
+        "tags": [
+          "session"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/session/count"
+          }
+        ],
+        "x-fern-slug": "get-session-count"
+      }
+    },
+    "/session/initiate": {
+      "post": {
+        "description": "Create an API session. Chromium connects when the first browser operation needs it. An omitted body or empty object uses default browser arguments. When the session limit is reached, the controller cleans up and removes the oldest session.",
+        "operationId": "initiate_session_session_initiate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionInitiateRequest",
+                "default": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Initiate Session",
+        "tags": [
+          "session"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{}' \\\n  https://controller.example.com/session/initiate"
+          }
+        ],
+        "x-fern-slug": "post-session-initiate"
+      }
+    },
+    "/session/list": {
+      "get": {
+        "description": "List tracked sessions. `has_browser` indicates that a browser object exists, not that its connection is ready. `has_context` does not establish that the session has a separate browser context.",
+        "operationId": "list_sessions_session_list_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionList"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List Sessions",
+        "tags": [
+          "session"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/session/list"
+          }
+        ],
+        "x-fern-slug": "get-session-list"
+      }
+    },
+    "/state/get_current_state": {
+      "post": {
+        "description": "Returns the current page, tabs, indexed DOM text, and optional screenshot. Obtain fresh indices after navigation, tab switching, or DOM changes.",
+        "operationId": "get_current_state_state_get_current_state_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentState"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Current State",
+        "tags": [
+          "state"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/state/get_current_state"
+          }
+        ],
+        "x-fern-slug": "post-state-get_current_state"
+      }
+    },
+    "/state/get_page_content": {
+      "post": {
+        "description": "Get the content of the current page.",
+        "operationId": "get_page_content_state_get_page_content_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Session, indexed element, or download is unavailable."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Browser/provider or handler failure; an effect may already have occurred."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get Page Content",
+        "tags": [
+          "state"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n  \"session_id\": \"session_example\"\n}' \\\n  https://controller.example.com/state/get_page_content"
+          }
+        ],
+        "x-fern-slug": "post-state-get_page_content"
+      }
+    },
+    "/test": {
+      "get": {
+        "description": "Simple test endpoint to verify server is working.",
+        "operationId": "test_test_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "ok"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Test",
+        "tags": [
+          "test"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X GET --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/test"
+          }
+        ],
+        "x-fern-slug": "get-test"
+      }
+    },
+    "/test-browser": {
+      "post": {
+        "description": "Simple test endpoint for browser operations.",
+        "operationId": "test_browser_test_browser_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "ok"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "message"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Missing or empty bearer authorization."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Bearer token is not accepted."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPError"
+                }
+              }
+            },
+            "description": "Service authentication is not configured."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Test Browser",
+        "tags": [
+          "test-browser"
+        ],
+        "x-codeSamples": [
+          {
+            "label": "cURL",
+            "lang": "curl",
+            "source": "curl -X POST --fail --show-error \\\n  --cacert /path/to/ca.pem \\\n  -H \"Authorization: Bearer $NOCA_SERVICE_TOKEN\" \\\n  https://controller.example.com/test-browser"
+          }
+        ],
+        "x-fern-slug": "post-test-browser"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Placeholder: replace with your controller HTTPS base URL.",
+      "url": "https://controller.example.com"
+    }
+  ]
+}

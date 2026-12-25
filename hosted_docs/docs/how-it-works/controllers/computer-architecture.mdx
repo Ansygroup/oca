@@ -1,0 +1,375 @@
+---
+title: Computer architecture and implementation
+description: Runtime components, observation ownership, semantic IPC, reconciliation, scheduling, native dispatch, cleanup, and retry semantics.
+---
+
+<Markdown src="../../../snippets/table-spacing.mdx" />
+
+The computer controller separates observation, action validation, native execution, and cleanup. Its web process owns state and scheduling; a supervised child process owns native accessibility objects. This page explains how those boundaries enforce the public action contract.
+
+## Execution terms
+
+| Term | Meaning in this implementation |
+| --- | --- |
+| Principal | Authenticated identity derived from a bearer token; owns discovered roots and observations |
+| Root / resource | A root is a discovered desktop surface; a resource is the desktop, display, process, or window whose access the scheduler coordinates |
+| State / lane | A retained observation and its visual or semantic interpretation; a transaction uses a compatible base lane |
+| Generation / epoch | A generation identifies a particular root/worker lifetime; an epoch counts possible mutations known to this controller |
+| Native provider / look | A platform accessibility implementation / the provider's retained native objects associated with one semantic observation |
+| Lease / claim | A lease grants coordinated access to all requested resources; each claim requests read or write access to one resource |
+| Retention hold | Keeps an accepted transaction's base observation available during execution while normal expiry/eviction rules still govern other requests |
+| Reconciliation / grounding | Validation of a request against saved state / resolution of its reference or coordinates into a checked native target |
+| Preflight / dispatch | Live checks immediately before execution / submission to the native backend |
+| Successor | The final observation captured after possible mutation |
+| Idempotency | Joining or replaying a retained keyed request instead of executing a duplicate |
+
+## Runtime components
+
+| Component | Input and responsibility | Owned state or output |
+| --- | --- | --- |
+| HTTPS admission | Validates bearer principal/scope, media type, body size, and strict request schema | Request ID, admitted body, absolute deadline, and cancellation context |
+| Root registry | Reconciles desktop/display/window discovery with native identities | Principal-bound root IDs, generations, lifecycle, and scheduler bindings |
+| Visual/semantic stores | Validate and retain observations within time-to-live (TTL), count, and byte bounds | State headers, geometry or semantic trees, native-look bindings, and retention holds |
+| Observation services | Capture screenshots or collect native accessibility trees | Inline image/artifact payloads or retained/exported semantic data |
+| Reconciler | Resolves the base state, checks capability and freshness, normalizes targets/actions | Integrity-checked execution plan; no native input |
+| Resource scheduler | Grants compatible read/write claims after lifecycle/epoch checks | Aggregate leases and resource epochs |
+| Physical-input authority | Binds pointer/keyboard use to an original desktop session | Held-input ledger and release/cleanup ownership |
+| Action coordinator | Executes admitted actions in order under the original deadline | Per-action facts, cleanup, epoch transitions, and final successor |
+| Semantic worker | Owns native accessibility objects in a supervised subprocess | Generation-bound native looks and provider action results |
+| Idempotency service | Reserves a keyed request, joins duplicates, and retains outcomes | Bounded replay/conflict/uncertainty records |
+
+
+
+## Process topology and startup
+
+- **HTTP process:** synchronous FastAPI handlers use a thread pool for blocking controller work. Both entrypoints require certificate/key files and default to `0.0.0.0:8000`.
+- **Semantic child:** the packaged executable initializes multiprocessing support so it can start the accessibility worker. The launcher uses HTTP/1.1 and disables WebSockets.
+- **Platform initialization:** Windows establishes dots-per-inch (DPI) awareness before geometry/capture initialization. Linux uses X11 and AT-SPI accessibility services; Windows uses Win32/UI Automation; macOS uses Quartz, ScreenCaptureKit, and Accessibility.
+
+Startup and readiness are separate: a listening web process can still lack access to the intended desktop or native permissions.
+
+The web process constructs and owns the stores, scheduler, adapters, and application services during its lifespan. Startup ordering ensures that later services receive the same registry, clock, and ownership authorities.
+
+Construction proceeds through these groups:
+
+1. Load validated configuration and a clock. Construct/start the scheduler and
+   register the current desktop and clipboard resource keys when resolvable.
+   Registration does not itself expose a clipboard API.
+2. Select the operating system's visual adapter and semantic-handler factory.
+3. Construct the root registry with a scheduler lifecycle sink.
+4. Create a temporary artifact directory/store, visual state store with artifact
+   eviction callbacks, and semantic store with native-look-release callbacks.
+5. Create `Slot0SemanticWorkerSupervisor`, its private-pipe client, semantic
+   reader/cursor codec, and semantic observation service.
+6. Assemble visual capture/preflight and planning snapshots, the reconciler,
+   successor service, coordinator, idempotency store/service, and HTTP/diagnostic
+   application services.
+7. Start the physical-input authority and background cleanup-retry task.
+
+```mermaid
+flowchart TD
+    HTTP[Authenticated HTTP] --> Reads[Observation services]
+    HTTP --> Mutation[IdempotentMutationService]
+    Reads --> Registry[Root registry]
+    Reads --> Stores[Semantic and visual state stores]
+    Reads --> Scheduler[Resource scheduler]
+    Mutation --> Plan[StrictReconciler]
+    Plan --> Registry
+    Plan --> Stores
+    Mutation --> Execute[ActionCoordinator]
+    Execute --> Stores
+    Execute --> Scheduler
+    Execute --> Visual[Visual preflight and platform adapter]
+    Execute --> Semantic[SemanticObservationService]
+    Visual --> Input[Input controller and physical authority]
+    Semantic --> Worker[Supervised semantic subprocess]
+    Reads --> Visual
+    Reads --> Semantic
+    Stores --> Artifacts[Temporary screenshot artifacts]
+```
+
+The runtime creates one serialized semantic worker slot.
+All stores, input locks, leases, and idempotency records belong to this service
+process. Multiple web processes on one desktop do not share these authorities.
+
+## HTTP admission and contract serialization
+
+Admission proceeds in this order:
+
+1. Create the service request ID and read the configured token file. A tab-separated scope list can restrict computer operations.
+2. Compare tokens in constant time, derive a SHA-256 token fingerprint, and derive a service-keyed principal hash. Root/state ownership uses that identity.
+3. For POST/PUT/PATCH, check JSON media type and declared content length, then read the actual body within the configured byte bound.
+4. Validate the admitted bytes against the route's strict model. Unknown fields and invalid types are rejected.
+5. Supply scope checks, cancellation checkpoints, and the original monotonic deadline to the application service. A monotonic deadline measures elapsed budget independently of wall-clock adjustments.
+
+Request hashing uses normalized model values serialized to RFC 8785 canonical JSON bytes. Defaults, ordered arrays, set-like fields, and the difference between omission and an explicitly allowed null affect duplicate identity.
+
+Errors include typed details and `X-Request-Id`; validation reports field locations without echoing typed text. Public action routes invoke the mutation service synchronously and do not install an HTTP-disconnect watcher. A client timeout alone cannot establish that native input stopped.
+
+## Identities, roots, and resource lifetime
+
+The identity authority mints typed IDs authenticated with a keyed hash (HMAC), a process secret, and the service instance. Copying a native handle or another principal's identifier does not create authority. Restart creates new identity bindings, invalidating client IDs from the previous instance.
+
+`RootDiscoveryService` converts provider discovery into registry reconciliation.
+The registry tracks provider/native surface identity, process and root generation,
+principal, parent relationships, and lifecycle. Public descriptors expose useful
+metadata while native locators remain internal bindings. Discovery filters and ranks descriptors using application, process, and text query criteria before returning bounded results.
+
+Root lifecycle distinguishes two disappearance cases:
+
+- **Transient roots:** retire immediately when absent from discovery.
+- **Durable roots:** can enter `retiring` for a bounded reconciliation grace before retirement.
+
+Provider generation or native identity replacement also invalidates bindings. A similarly titled window cannot substitute for a non-active root.
+
+Registry lifecycle changes register, suspend, or retire the corresponding scheduler resources. Resource keys canonically identify desktop, display, process, or window resources. They identify what a lease protects; root IDs identify what the principal discovered. Neither is an observation ID.
+
+## State stores, actionability, and artifact ownership
+
+`SemanticStateStore` and `VisualStateStore` specialize `BoundedStateStore`.
+Insertion validates identity/lane, state structure, timestamps, ownership,
+lineage, and byte/count capacities before publishing a record. Semantic records
+also validate tree topology and native-look bindings. Store time limits use
+monotonic expiry while public headers contain wall-clock timestamps.
+
+State lookup separates two properties:
+
+- **Readable:** collected data remains in the store and can be inspected.
+- **Actionable:** the native look, root/worker generation, capabilities, and resource epoch still authorize mutation.
+
+A semantic snapshot can remain readable after its native objects become unavailable. Successful lookup alone is insufficient for action admission.
+
+Retention holds protect the base record used by an admitted execution. Expiry or
+eviction can be deferred for that holder while ordinary requests no longer get
+the same access. Release finishes pending eviction and related callbacks. Stores
+keep bounded missing-state/tombstone and predecessor/successor information; they
+are not durable databases.
+
+Visual state eviction invokes `BaseArtifactStore.delete_state_artifacts()`.
+Semantic eviction releases the provider look through the semantic service. The
+artifact store uses a service-specific temporary directory with count/byte and
+staging limits. `GET /artifacts/{artifact_id}` checks artifact ownership and visual-observation scope before returning image bytes.
+Artifacts are base screenshot payloads, not general target file access.
+
+## Observation pipelines
+
+### Visual observation
+
+`GET /screenshot/` translates capture query fields into a visual-observation request. Its capture path refreshes
+roots, resolves the chosen visual root/display, and obtains a read lease with
+`IGNORE_FOR_READ`. It records the lease's current resource epoch for the capture.
+
+The capture service then:
+
+1. Validates admission and advertised capture capability.
+2. Calls the native adapter with the original deadline and checks cancellation around native work.
+3. Validates backend, geometry, media, size, and coordinate-rounding metadata.
+4. Computes the image digest, selects inline base64 or artifact storage, and publishes the visual state with root/focus geometry and epoch.
+
+Publication failure removes any allocated artifact. The HTTP layer releases the read lease on both success and failure.
+
+`model_width` adds model-size/transform metadata; it does not resize the returned
+capture bytes. Shared coordinate-transform rules centralize mapping and rounding. Mutation grounding must preserve
+those transforms instead of assuming capture pixels equal desktop pixels.
+
+### Semantic observation and cached reads
+
+`SemanticObservationService.observe()` validates the root/request, bounds the
+effective deadline, acquires a read lease, and sends an observation request to
+the native worker. The semantic collector normalizes bounded native nodes into retained records or non-retained export
+summaries, including protected-field status, topology, counts, and truncation.
+
+A retained observation transfers native-look ownership to the store. A
+non-retained observation exports data without granting state/ref mutation
+authority. Exception paths release native ownership that was not transferred,
+and release the resource lease.
+
+Cached reads reuse the collected snapshot:
+
+| Read | Processing |
+| --- | --- |
+| Search | Rank matches and return ancestor references |
+| Expand | Page through retained descendants |
+| Inspect | Return requested fields and their availability |
+| Read text | Slice the stored text range |
+
+Continuation cursors are authenticated and bound to service, principal, state, and query/reference semantics. Pagination never collects additional native descendants; new data requires another snapshot.
+
+## Semantic subprocess protocol
+
+`Slot0SemanticWorkerSupervisor` serializes one in-flight request with a bounded
+pending count and condition variable. It checks deadlines and worker generation
+before and after queue wait. There is no additional multi-worker scheduler in the
+lifespan. `PipeSemanticWorkerClient` creates a daemon child and a private duplex
+multiprocessing pipe; the handler factory constructs native provider objects in
+that child.
+
+The worker exchange uses a private pipe for interprocess communication (IPC):
+
+1. The parent sends validated wire data and waits within the remaining request deadline plus configured transport grace.
+2. The child dispatches the provider command and returns a response envelope.
+3. The supervisor checks request ID, command, and generation.
+4. A transport/protocol failure triggers replacement. Closing terminates the child and escalates to kill when required.
+
+Replacement invalidates native looks from the previous worker generation.
+
+Failure during semantic dispatch reports that the native call may have started.
+Worker replacement does not justify repeating a mutation. A provider action is
+bound to exact worker-local objects/patterns and native-look ownership, not fuzzy
+re-resolution by title, position, or role. Platform providers retain at most eight
+looks, independently of public snapshot count/TTL limits.
+
+## Mutation normalization and reconciliation
+
+`POST /actions` submits a canonical transaction directly to the idempotent mutation service. Mouse, keyboard, and accessibility convenience routes first convert their operation-specific fields into that same transaction shape. They share execution but retain the originating
+route in idempotency identity.
+
+`StrictReconciler.reconcile()` checks the context and hydrates the owned base
+state, then validates active root identity/generation, lane, scope, state
+resource binding, actionability, provider availability, and worker generation.
+It rejects unavailable capabilities before dispatch, checks requested timing
+against remaining budget, normalizes keys/coordinates, and grounds semantic refs
+or visual targets.
+
+Each action plan records:
+
+- Normalized operation and target, plus the selected provider/execution path.
+- Preconditions and read/write resource claims.
+- Whether physical-input ownership is required.
+- Successor policy; only the final planned action requests capture, with difference computation disabled.
+
+All actions share a compatible base lane. Mouse-down/up pairing is checked across the whole batch.
+
+The resulting `TransactionExecutionPlan` includes an admission-integrity
+projection. `_validate_accepted_plan()` in the coordinator checks its consistency
+before execution. Passing a structurally similar dictionary is not permission to
+bypass admission, substitute a different target, or change resource claims.
+
+## Resource scheduling and execution
+
+`BoundedResourceScheduler.acquire()` normalizes/sorts claims and grants the whole
+lease together. It validates registered lifecycle bindings, queue limits, and
+read/write compatibility. Read leases can coexist; writes exclude conflicting
+readers/writers. Pending-owner order and earlier conflicting claims influence
+grant eligibility. Expected epochs are checked at grant, so time spent waiting
+cannot make a stale plan silently valid.
+
+`ActionCoordinator.execute()` then follows this ownership sequence:
+
+1. Validate plan and cancellation identity.
+2. Hold base-state retention.
+3. Acquire and validate the aggregate resource lease and its epochs.
+4. Acquire a desktop physical token for visual input and resolve the current
+   execution binding.
+5. Execute each action under the original deadline, perform live preflight, and
+   retain native execution/cleanup facts.
+6. Advance epochs for possible mutation and stop at a failed, refused, uncertain,
+   cancelled, or expired boundary.
+7. Attempt the final same-lane successor when mutation may have happened.
+8. Finalize adapter/input cleanup, release scheduler ownership, and release
+   retention, preserving failure evidence.
+
+Visual preflight checks the admitted root, geometry, focus, and occlusion conditions through the native adapter. The visual-command layer translates normalized actions into typed pointer/keyboard commands. Preflight does
+not automatically focus or move a window to satisfy a request.
+
+Semantic actions go through `SemanticObservationService.dispatch()` with a live
+write-lease proof and exact native-look binding. Provider calls use native
+accessibility interfaces and report start/return/acceptance/readback facts. There
+is no physical-input fallback when a semantic pattern is missing.
+
+Epoch advancement validates the active lease, resource, request/transaction, and
+action index. An already-recorded advancement for that resource/action returns
+its existing transition and rejects a conflicting dispatch state. Possible or
+uncertain mutation advances the epoch; a known pre-dispatch refusal does not.
+Epochs account for this process's mutations, not external human/other-process
+activity, so live preflight remains necessary.
+
+## Physical input authority and native platforms
+
+The scheduler retains the original `PhysicalInputSession` behind its physical
+token. Adapters resolve the session against lease and execution owner. A copied
+public token cannot reconstruct the authority. The input controller is the native pointer/keyboard submission boundary.
+
+The held-input ledger records keys/buttons that may need release:
+
+1. Reserve an entry before submitting a down event.
+2. Record native submission as confirmed, definitely not submitted, or uncertain.
+3. Wait for in-flight dispatch before cleanup, using the original backend and input session.
+4. Release buttons, then non-modifier keys, then modifiers in reverse acquisition order.
+
+Unresolved release work blocks new input ownership and is retried by the lifecycle task. Cancellation neither discards that evidence nor replays the action.
+
+| Platform | Visual capture and physical input | Semantic execution |
+| --- | --- | --- |
+| Linux | X11 geometry/capture and XTest input in the selected display session | AT-SPI objects and actions through the desktop session bus |
+| Windows | Win32 geometry/capture and SendInput with per-monitor DPI handling | UI Automation interfaces in the worker's COM environment |
+| macOS | ScreenCaptureKit/Quartz capture and native input, gated by session and permissions | Accessibility objects/actions for the authorized controller process |
+
+The selected backend remains the owner throughout an action and its release. Unicode/text handling and key names are platform-dependent; capability and valid-key diagnostics describe the active backend. If native submission is partial or uncertain, execution is not retried through another backend. Cleanup uses recorded event facts rather than assuming all down events succeeded.
+
+## Outcomes, successors, and retry ownership
+
+The action-result contract separates admission, grounding, dispatch, native-call facts, verification, cleanup, epoch transitions, and successor evidence. HTTP success can contain an unsuccessful
+action. Skipped actions form a `not_run` suffix; completed application effects
+are not rolled back when a later action stops the batch.
+
+`BasicSuccessorService.capture()` uses remaining transaction budget and the
+existing lease to capture one final same-lane state. It publishes a relation to
+the held predecessor. Diff status is `not_requested`; no semantic or visual diff
+is computed. Failed successor capture adds warnings without erasing mutation.
+A captured successor is returned at transaction level; attachment to the final
+action requires reaching that planned action and recording possible mutation
+there. Relation publication can also fail independently of retaining the successor.
+
+For a keyed request, the mutation service reserves the key before execution. The store indexes by key within this instance, then compares principal, originating route, and canonical body hash.
+
+| Store decision | Execution consequence |
+| --- | --- |
+| Own | New owner reconciles, marks the reservation running, and stores the coordinator's terminal result |
+| Join | Identical request waits for the current owner's result within its own waiting deadline |
+| Replay | Identical request receives the retained result, including its original successor observation |
+| Conflict | A retained key has different principal, route, or body bindings; no new execution is authorized |
+
+A duplicate stopping its wait does not establish that the owner stopped. Normalized request identity and execution ownership are distinct from desktop resource leases.
+
+Owner loss, shutdown, or inability to preserve a full terminal result becomes a
+bounded uncertain result rather than authorizing a second native dispatch.
+Records expire and are memory-resident; a restart does not provide durable
+exactly-once execution. Request deadlines, record TTL, state TTL, and native-look
+lifetime are distinct limits.
+
+## Failure boundaries and shutdown
+
+| Boundary | Retained evidence and consequence |
+| --- | --- |
+| Auth/schema/capability admission | Typed HTTP refusal before native dispatch. |
+| Stale state or epoch while queued | Refusal; client must observe/reconcile again. |
+| Native call fails after possible dispatch | Uncertain execution and epoch accounting; no alternate-backend replay. |
+| Semantic worker transport failure | Worker generation changes; native looks are invalid, mutation can remain uncertain. |
+| Successor capture fails | Execution remains recorded, with unavailable-successor warning. |
+| Native release is incomplete | Cleanup evidence persists; readiness/input acquisition can remain blocked. |
+| Process restart | In-memory roots, states, leases, and idempotency records are lost; external effects may remain. |
+
+Lifespan shutdown stops the cleanup-retry loop, shuts down mutation/idempotency
+ownership, establishes a shutdown deadline, closes the visual adapter, semantic
+store/worker, visual store/artifacts, and temporary directory, then shuts down the
+scheduler and physical authority. Scheduler/input shutdown use that common
+absolute deadline. Earlier provider close calls are not each independently
+wrapped in a deadline timeout; the total lifespan is not a hard wall-clock bound.
+Unresolved final input cleanup is logged. During transaction finalization, input release precedes resource-lease release and then base-retention release. Failure in one cleanup stage is recorded while later stages are still attempted; final cleanup evidence is combined with the last reached action's result.
+
+## Health and diagnostics
+
+| Endpoint | What it reports |
+| --- | --- |
+| `GET /health/live` | Web-process liveness |
+| `GET /health/ready` | Desktop identity, required visual methods, physical-input authority, root registry, and semantic-worker readiness on supported platforms |
+| `GET /accessibility/diagnostics` | Semantic provider/worker and retained-state diagnostics |
+| `GET /accessibility/capabilities` | Available semantic observation/action capabilities |
+| `GET /screenshot/capabilities` | Available visual capture capabilities |
+| `GET /debug/inputConfig` | Effective input configuration and backend information |
+| `GET /debug/validKeys` | Key names supported by the current input implementation |
+
+These probes describe current service dependencies and capabilities. They do not prove that an application accepted a future input sequence. Evaluate the operation result and obtain an observation after the action when checking an application condition.
+
+Execution diagnostics use bounded categories and redacted facts rather than typed text, tokens, native handles, screenshots, or arbitrary native exception messages. Authenticated observation responses still contain UI data. Correlate HTTP responses with `X-Request-Id`, then inspect admission, native-call, cleanup, and successor facts separately.

@@ -1,0 +1,226 @@
+---
+title: Agent sandboxes
+description: Create and link native, Lite, or Codex runtimes; manage images, direct sessions, and sandbox lifecycle.
+---
+
+An agent sandbox contains a runtime, configuration, uploaded inputs, and persisted execution data. OpenShell provisions it on the operator's Docker engine. The desktop, browser, and terminal controllers run on a separately registered target. Creating a sandbox and linking a target are separate operations.
+
+## Choose a runtime
+
+| Behavior | Native | Lite | Codex |
+| --- | --- | --- | --- |
+| Create | `sandbox create` | `sandbox create --lite` | `sandbox create --codex` |
+| Action selection | NOCA planner/executors | Operator, script, or local coding agent | Codex task runner |
+| Model routes | `noca/planning` and `noca/general`, using Chat Completions by default | None for direct requests; `noca/parser` when parsing is enabled | `noca/general` through `/v1/responses` |
+| Autonomous task commands | Supported | Use Lite sessions instead | Supported |
+| Direct `task view` / `task send` | Not exposed for this mode | Supported | Not exposed for this mode |
+| `sandbox tools` | No public catalog command | Controller route allowlist | Codex tool catalog |
+| Screenshot parser | Optional | Optional for screenshot parsing | Not supported |
+| Sandbox skill upload | Supported | Not supported | Supported |
+| Managed MCP / target artifact transfers | Supported | Not supported | Not supported |
+
+Runtime selection is fixed at creation. Use a replacement sandbox to change modes. `--lite` and `--codex` are mutually exclusive. A native or Codex sandbox permits one active autonomous task, including paused or awaiting-feedback tasks; each registered target can be linked to one sandbox.
+
+## Create and link
+
+Start the gateway and register a target whose controllers are working. Configure inference before launching autonomous tasks. The following creates a native sandbox and links registered target `desktop-1`:
+
+```bash
+noca sandbox create --name cua-1
+noca sandbox link cua-1 desktop-1
+noca sandbox info cua-1
+noca sandbox status cua-1
+```
+
+Use an unused name containing lowercase letters, digits, and hyphens, up to 19 characters. Omit `--name` to generate one. If interactive creation offers to link a target, either complete that prompt or decline it and run the explicit link command.
+
+Creation prepares the image and sandbox package, waits for OpenShell `Ready`, and verifies the returned identity before marking the local record ready. Linking sets HTTPS controller endpoints, the bearer credential, CA trust, and network policy. It also reconciles the managed relay for an autonomous native sandbox. Parser settings survive link changes.
+
+A ready sandbox is an execution environment, not an active task. Use the [Tasks](/docs/cua-task-management) guide for autonomous execution, or the Lite workflow below for direct requests.
+
+## Images
+
+| Selection | Result |
+| --- | --- |
+| Native or Lite default | `ghcr.io/ansygroup/oca:latest` |
+| Codex default | Locally built `noca-codex:local`; default pull policy `never` |
+| `--base-tag <tag>` | Select a tag for the native/Lite repository |
+| `--agent-image <reference>` | Select a compatible image repository, tag, or digest |
+| Untagged custom repository plus `--base-tag` | Combine the repository and tag |
+| Already tagged or digest-qualified `--agent-image` | Use it directly; omit `--base-tag` |
+
+For example:
+
+```bash
+noca sandbox create --name cua-versioned --base-tag '<agent-tag>'
+```
+
+Image selection, pull policy, and signature verification are independent. Set `--pull-policy` explicitly when the default is not appropriate:
+
+| Pull policy | Behavior |
+| --- | --- |
+| `always` | Pull the selected reference even when image layers are cached; default for an untagged image or `latest` |
+| `missing` | Reuse a local hit; pull on a miss; default for versioned tags and digests |
+| `never` | Require a local image; skip login and pull; default for `noca-codex:local` |
+
+Native and Lite creation verify the image's immutable repository digest with Cosign and the embedded public key, then build from that verified digest. A local hit still requires signature verification; `never` does not make verification offline. The Codex image path does not run the native-image signing-key check.
+
+To use a compatible unsigned development image, explicitly bypass verification for this creation:
+
+```bash
+noca sandbox create --name cua-dev \
+  --agent-image '<your-agent-image:tag>' --skip-image-verification
+```
+
+The flag defaults to false. It changes image-signature verification only; registry access, runtime compatibility, and target-controller package verification still apply. Changing the image selection does not update an existing sandbox.
+
+### Image registry access
+
+Public image pulls can use anonymous access. Private images and signature repositories require Docker credentials with read permission. For GHCR, this includes package access and `read:packages`. Pass the token from your credential source to `docker login ghcr.io --username '<user>' --password-stdin`.
+
+For GHCR pulls, the CLI also accepts `NOCA_REGISTRY_USERNAME` and `NOCA_REGISTRY_TOKEN`. When used for a pull, it creates a temporary Docker configuration, shares it with verification and creation, and removes it afterward. Custom registries use existing Docker credentials. A local hit under `missing` or `never` skips temporary login; verification then uses existing Docker credentials.
+
+Signatures default to `<image-repository>/signatures`; `NOCA_AGENT_SIGNATURE_REPOSITORY` overrides that location. A different repository does not change the embedded verification key. Install Cosign on the operator host using the [executable lookup rules](/docs/quickstart/requirements#cosign-lookup).
+
+## Native tasks
+
+The packaged native configuration sets `models.planner.model = "noca/planning"` and `models.default.model = "noca/general"`. The `computer_use`, `browser_use`, `terminal_use`, and `vision` roles fall back to `models.default` unless a role-specific model entry is supplied in the agent configuration. Both packaged model entries use `http://host.openshell.internal:8090/v1` and default to Chat Completions.
+
+Configure both aliases in the host router. They may map to the same upstream model or to different provider/model combinations. The model behind `noca/general` must support the tool calls and observations required by the task, including image input for screenshots.
+
+```bash
+noca router probe cua-1
+noca task start cua-1 --task-id inspect-1 \
+  --query 'Inspect the current desktop and describe the visible applications.'
+noca task status cua-1 --task-id inspect-1
+```
+
+Run `task start` after the probe succeeds. The probe verifies sandbox-to-router connectivity using a built-in response; model access and controller operations are exercised by the task.
+
+Tool approval is required by default. `task start --approve-tools` pre-approves ordinary tools for a new task; transfer overwrites still need explicit approval. Resume uses the saved task policy. Task status, results, questions, and cooperative controls are covered in Tasks.
+
+## Lite
+
+Lite uses the native image without an autonomous planning loop. Each CLI command invokes a runtime entrypoint inside the sandbox; the caller interprets observations, chooses actions, and manages context. Requests and observations are recorded in `lite.sqlite3`, separately from autonomous tasks.
+
+### Create and discover
+
+Use a registered target that is not linked to another sandbox:
+
+```bash
+noca sandbox create --name lite-1 --lite
+noca sandbox link lite-1 desktop-1
+noca sandbox tools lite-1
+```
+
+Inspect the deployed catalog before sending requests. Native/Lite image verification applies even when no reasoning model is configured. If reusing a target from another sandbox, finish or stop its work and unlink that sandbox first.
+
+### Start and observe
+
+```bash
+noca task session start lite-1 --session-id inspect-1
+noca task view lite-1
+noca task session status lite-1 --session-id inspect-1 --limit 20
+```
+
+Omit `--session-id` to generate one. Only one Lite session can run at a time. Reuse it for subsequent requests; `--force` marks a running session interrupted before replacing it. Status selects the running or most recent session by default, or a specified ID, and accepts `--limit` from 1 to 1000.
+
+A successful `view` provides a computer screenshot observation. Retain its `state_id` and geometry for actions grounded in that observation. Take a fresh observation after relevant UI changes; browser DOM indices, accessibility references, and parser labels are not interchangeable.
+
+### Send a request
+
+This example reads the target terminal's working directory:
+
+```bash
+noca task send lite-1 --service terminal --method GET \
+  --path /command/working-directory
+```
+
+For a computer action, use a current observation and coordinates derived from it:
+
+```bash
+noca task send lite-1 --service computer --method POST --path /mouse/click \
+  --json '{"state_id":"<state_id>","target":{"point":{"space":"capture_px","x":120,"y":48}}}'
+```
+
+The coordinates are an example, not a target to click without inspecting the screenshot.
+
+| Request field | Contract |
+| --- | --- |
+| `--service` | `computer`, `browser`, or `terminal` |
+| `--method` | `GET`, `POST`, or `DELETE` |
+| `--path` | A route in the deployed `sandbox tools` allowlist |
+| `--json` | Valid JSON request body; required fields depend on the route |
+| `--param key=value` | Repeatable query parameters; do not embed queries in the path |
+| `--timeout` | 1–600 seconds, default 60, for the service response |
+
+Paths containing query strings, fragments, percent escapes, backslashes, repeated slashes, or dot segments are rejected. Dynamic route identifiers contain 1–128 characters, start with an ASCII letter or digit, and otherwise accept ASCII letters, digits, `_`, `.`, `:`, and `-`; use the browser session or terminal operation identifier returned by the controller rather than encoding a pathname into an identifier.
+
+Responses include session/request metadata, `status_code`, `headers`, and `body`. Inspect the HTTP status and body as well as the CLI exit status: an HTTP failure can be returned as recorded response data. A timeout or lost response after a mutation does not establish that the target was unchanged.
+
+Browser operations use a separate controller-issued `session_id`; terminal async commands return an `operation_id`. These identifiers are independent of the Lite session ID. The [controller reference](/docs/how-it-works/controllers) describes request fields, results, and cleanup for each service.
+
+### End the session
+
+Clean up any browser sessions or terminal work created by your requests, then record the outcome:
+
+```bash
+noca task session terminate lite-1 --status succeeded
+noca task session status lite-1 --session-id inspect-1
+```
+
+Use `failed` or `interrupted` when appropriate. Termination records session state and preserves history; it does not undo actions, cancel all controller work, or delete the sandbox. Only session status can be inspected without a target link; start, view, send, and terminate require a link.
+
+## Codex
+
+Codex runs inside a dedicated sandbox image through the same persisted task interface as native tasks. It uses the `noca/general` alias with the Responses API. Configure a compatible upstream endpoint/model; the router does not convert Chat Completions into Responses.
+
+From the NOCA repository root, build and verify the local image before creating the sandbox:
+
+```bash
+docker build -t noca-codex:local 3p_agents/codex
+bash 3p_agents/codex/scripts/verify-image.sh
+noca sandbox create --name codex-1 --codex
+noca sandbox link codex-1 desktop-1
+noca router probe codex-1
+noca sandbox tools codex-1
+noca task start codex-1 --task-id inspect-1 \
+  --query 'Inspect the current desktop and describe the visible applications.'
+```
+
+Inspect and control it with `task status`, `result`, `events`, `logs`, `pause`, `stop`, `inject`, and `respond`. The probe checks the sandbox-to-router path; the task exercises upstream inference. Screenshot tasks require image support.
+
+`--codex` rejects `--base-tag`, `--lite`, and parser flags. `task start` rejects an explicitly supplied `--approve-tools`, including `--approve-tools=false`. The packaged Codex configuration uses approval policy `never` and sandbox mode `danger-full-access` inside the OpenShell environment: there is no additional Codex filesystem sandbox, while OpenShell and controller restrictions still apply. Codex tools run without operator approval prompts by default.
+
+Codex accepts only the locally built `noca-codex:local` image, including when `--agent-image` is explicit. Codex supports sandbox file and skill uploads, but does not use the native managed MCP relay or target `transfer_artifact` integration.
+
+## Screen parser
+
+Native and Lite can attach parser output to screenshot observations. Register `noca/parser` with `--capability parser` and a provider whose base URL is the complete parser POST endpoint. The packaged parser sends requests to `http://host.openshell.internal:8090/v1/completions`. After configuring that route, enable parsing:
+
+```bash
+noca sandbox edit cua-1 --parser
+```
+
+Disable it with `--no-parser`; do not supply both flags. `sandbox create --parser` enables it at creation. These flags modify only `[parser].enabled`, preserving its model, URL, credentials, and timeout. They do not deploy a parser, and link/unlink preserves the setting. See Inference for the parser request contract.
+
+## Inputs and skills
+
+Upload files with `sandbox upload` and task-specific instructions with `sandbox skill upload`. File destinations, directory behavior, skill metadata, and target transfers are documented once in [Artifacts and Skills](/docs/docs/artifacts-and-skills).
+
+## Inspect and remove
+
+| Command | Result |
+| --- | --- |
+| `sandbox list` | Reconcile local records with runtime inventory and list sandboxes |
+| `sandbox info <name>` | Inspect identity, runtime configuration, image, and target link |
+| `sandbox status <name>` | Inspect the live sandbox state |
+| `sandbox log <name>` | Open the persisted task-event viewer |
+| `sandbox log <name> --tail 50` | Print recent formatted task-event rows |
+
+```bash
+noca sandbox unlink cua-1
+noca sandbox destroy cua-1
+```
+
+Unlink removes controller access from policy/configuration, clears the target link and associated relay state, and restores the default controller host. It preserves the sandbox. Destroy removes the sandbox filesystem, task/session databases, and uploaded inputs. Neither operation deletes the target machine or rolls back target effects. Save required artifacts before destruction.

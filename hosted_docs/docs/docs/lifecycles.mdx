@@ -1,0 +1,193 @@
+---
+title: Task lifecycle
+description: Task creation, planning and tool dispatch, persisted state, approvals, recovery, Lite sessions, and cleanup boundaries.
+---
+
+<Markdown src="../../snippets/table-spacing.mdx" />
+
+An autonomous task is a persisted execution record in a native or Codex sandbox. Its runner process can start, pause, exit, and resume while the task record remains. The operator host tracks which task occupies the sandbox; the target controllers independently own desktop observations, browser sessions, and shell operations.
+
+## State ownership
+
+| State | Owner | Persistence |
+| --- | --- | --- |
+| Sandbox/target registration and active-task pointer | Operator host | Host registry files |
+| Task query, status, plan, steps, controls, feedback, events, and results | Sandbox runtime | Task database, normally `/app/.noca_runs/tasks.sqlite3` |
+| Screenshots and other large task artifacts | Sandbox runtime | Files referenced by observations and events |
+| Runner lock and process ownership | Sandbox runtime | Used to distinguish active execution from an abandoned run |
+| Computer roots, observations, native references, leases, and keyed results | Computer controller | Bounded memory and temporary artifacts in that controller instance |
+| Browser sessions and download tracking | Browser controller | In-memory registry; browser profiles/downloaded files have independent persistence |
+| Terminal shell state and operation records | Terminal controller | In-memory state and live shell; target files persist separately |
+
+A task ID names a record within a sandbox. It is not a controller session ID, an operating-system process ID, or a file-transfer ID. One active autonomous task is permitted per sandbox; paused, awaiting-feedback, and interrupted tasks continue to occupy that slot.
+
+## Creation and startup
+
+The CLI uses OpenShell execution to invoke the selected sandbox runtime. Task control is a CLI/runtime protocol; the target controllers do not expose a task-submission HTTP API.
+
+```bash
+noca router probe cua-1
+noca task start cua-1 --task-id report-1 \
+  --query 'Inspect the report and summarize its findings.'
+noca task status cua-1 --task-id report-1
+```
+
+The probe must succeed before continuing. It checks sandbox-to-router access with a built-in response; provider credentials, the selected model, and target-controller operations are exercised when the runtime calls them.
+
+For a new task, `task start` receives a query and an unused ID. The host validates the target link, synchronizes controller configuration, inspects persisted active tasks, and prepares the runtime. Native launch also reconciles host relay access and the model-profile information associated with managed router aliases. The packaged native runtime requests `noca/planning` and `noca/general`; Codex requests `noca/general` through the Responses API.
+
+The runtime records the task and establishes execution ownership. The host records `active_task_id`, the task state-directory reference, and start metadata. The command returns after startup acknowledgement; the autonomous run continues asynchronously. Inspect persisted status and events to distinguish a started process from a completed task.
+
+## Native planning, execution, and assessment
+
+The following flow describes the native runtime. Codex uses its own execution loop behind the common task inspection/control commands; native planner/executor details should not be inferred for Codex.
+
+1. **Plan validation.** The planner proposes typed steps with profiles and dependencies. The orchestrator checks references and rejects dependency cycles before activating the plan.
+2. **Step execution.** An executor receives the step's objective, relevant prior evidence, and tools for `computer_use`, `browser_use`, or `terminal_use`. It obtains observations and proposes tool calls. Native execution budgets bound step attempts, executor predictions, and optionally total model requests.
+3. **Tool admission.** The runtime validates arguments and task approval policy. A pending question or approval is persisted, allowing the runner to pause without losing the request.
+4. **Dispatch and observation.** The runtime calls the appropriate controller or host relay, records the result, and associates observations with the step. A dispatch result is interpreted according to that service's response contract.
+5. **Replanning.** Changed instructions, failed steps, or incomplete assessment can produce a replacement plan. The replacement must validate before activation; committed evidence remains available.
+6. **Completion assessment.** The assessor evaluates requirements against eligible observations. The orchestrator validates coverage and evidence references before accepting a successful task result.
+
+Native success requires all required steps to be complete, no unresolved action outcomes, and a final result accounting for the user's requirements and constraints. A model finishing its response, an exhausted budget, or a successful controller call does not independently satisfy those conditions.
+
+## Action dispatch and evidence
+
+```mermaid
+sequenceDiagram
+    participant Run as Task runtime
+    participant Store as Task store
+    participant Model
+    participant Control as Controller or host relay
+    participant Native as Native resource
+    Run->>Model: Step objective and current observations
+    Model-->>Run: Tool name and arguments
+    Run->>Run: Validate arguments and approval
+    Run->>Store: Record tool-start evidence
+    Run->>Control: Dispatch admitted call
+    Control->>Native: Execute operation
+    Native-->>Control: Result or uncertain outcome
+    Control-->>Run: Typed response
+    Run->>Store: Record outcome and observations
+    Run->>Model: Continue with recorded evidence
+```
+
+For computer actions, the runtime sends a retained `state_id` and a visual target or semantic `ref`. For browser actions, it sends a browser `session_id` and operation fields such as `index` or `target_id`. Terminal requests contain command/file arguments and may return an async `operation_id`. These identifiers are scoped to their controller and cannot substitute for one another.
+
+| Response boundary | Evidence the task must inspect |
+| --- | --- |
+| Computer transaction | Per-action execution status, native-call facts, cleanup, possible mutation, and successor availability |
+| Browser request | HTTP status and operation-specific `result`; fresh browser state after navigation or interaction |
+| Terminal command | `success`, `return_code`, `output`, and `error`; async record status plus nested result when applicable |
+| Host artifact transfer | Broker publication state, destination, and integrity result |
+| Model request | Validated model output and recorded usage; a provider response alone is not target evidence |
+
+A tool call rejected before dispatch has different recovery implications from a call whose native effect is unknown. Native recovery preserves that distinction. It does not automatically replay uncertain mutations as though the request never reached the target.
+
+## Runtime status and CLI state
+
+The CLI preserves runtime `status` and supplies a normalized `state` for common inspection:
+
+| Runtime status | CLI state | Meaning |
+| --- | --- | --- |
+| `planning` | `starting` | Initial planning or replanning |
+| `running` | `running` | Runtime execution is active |
+| `pausing` | `running` | Pause/control request is being settled |
+| `awaiting_input` | `awaiting_feedback` | Persisted question or approval requires a response |
+| `paused` | `paused` | Execution is paused and resumable |
+| `interrupted` | `interrupted` | Abandoned execution has been detected; recovery is required |
+| `succeeded` | `completed` | Runtime recorded successful completion |
+| `failed` | `failed` | Terminal failure |
+| `stopped` | `stopped` | Terminal operator stop |
+
+```mermaid
+stateDiagram-v2
+    [*] --> planning: create
+    planning --> running: activate plan
+    running --> planning: replan
+    planning --> pausing: pause or input needed
+    running --> pausing: pause or input needed
+    pausing --> paused
+    pausing --> awaiting_input
+    paused --> running: resume
+    awaiting_input --> running: respond and resume
+    running --> interrupted: detect abandoned runner
+    planning --> interrupted: detect abandoned runner
+    interrupted --> planning: recover and replan
+    interrupted --> running: recover and continue
+    interrupted --> awaiting_input: unresolved effect
+    running --> succeeded: validated assessment
+    running --> failed
+    planning --> failed
+    running --> stopped: stop
+    paused --> stopped: stop
+    succeeded --> [*]
+    failed --> [*]
+    stopped --> [*]
+```
+
+The diagram shows principal native transitions. Stop can apply from any nonterminal state. A crashed process can leave the persisted task in its last recorded status until a subsequent runner/recovery operation detects abandoned ownership. Status is persisted execution state, not a continuous process-liveness guarantee.
+
+## Approval, feedback, pause, and stop
+
+| Control | Persisted effect and continuation |
+| --- | --- |
+| `task pause` | Requests a cooperative pause; wait for `paused` before treating execution as paused |
+| `task inject --message ...` | Adds guidance to task context; it does not answer a specific pending request |
+| `task feedback list/show` | Reads input requests; pending tool approvals are exposed through task status |
+| `task respond --message ...` | Answers an input request selected by `--request-id` |
+| `task respond --decision approve\|deny` | Decides the selected tool approval |
+| `task start --task-id <same-id>` without a query | Resumes a resumable task using persisted state |
+| `task stop` | Requests termination and waits for persisted stopped state before clearing the matching host active pointer |
+
+Native tools that can mutate the target normally require approval. The native task's `--approve-tools` policy can be selected at creation; ordinary pause/resume retains it. Recovery after interruption or a changed target requires renewed approval for uncertain work. Artifact overwrite approval remains separate. Codex uses its packaged approval policy and rejects an explicit `--approve-tools` flag.
+
+A response records the answer or decision; resume advances a waiting task. A pause or stop request is cooperative and cannot undo a controller action already dispatched. Inspect the recorded transition and relevant target evidence before starting dependent work.
+
+## Persistence and recovery
+
+Native task-store writes use short database transactions. Model and tool calls execute outside those transactions. Consequently, the store can retain the intent/start of a call without having its final response if the runner dies during execution or response recording.
+
+On resume, native execution revalidates configuration and target context, checks committed progress, and reconciles interrupted steps. Configuration changes affecting models, controllers, parser, skills, MCP, or transfers can make a continuation incompatible. API key values are excluded from that configuration comparison. Limits are handled separately: consumed counts remain, and the stricter saved/current request, step, and substep bounds apply.
+
+Read-only work can be observed again. Possibly mutating calls with unknown outcomes require target reconciliation and, in the CLI-driven native flow, operator feedback when necessary. A new task ID starts new work; it does not inherit the previous task's recovery ownership.
+
+Computer idempotency is narrower than task recovery. Its records are bounded, in memory, and tied to the controller instance, principal, route, key, and normalized request. Replaying a stored controller result is not a fresh observation. Browser actions and terminal commands have no equivalent mutation-idempotency contract; inspect the current page, operation records, or target effects before repeating them.
+
+## Inspection and artifacts
+
+```bash
+noca task events cua-1 --task-id report-1 --limit 100
+noca task logs cua-1 --task-id report-1 --limit 100
+noca task result cua-1 --task-id report-1
+```
+
+Events record model/tool activity and control transitions independently of the final result. Native audit records identify the phase, request, step when applicable, and turn; screenshot observations refer to saved image artifacts. Logs are persisted event snapshots. Process stdout/stderr in `agent.log` is separate and can be empty even when the task has recorded activity.
+
+The task store can contain user text, application content, and screenshots. Redaction of configured credentials does not make every observation nonsensitive. Host registry metadata is not a backup of the task database or artifact files.
+
+## Lite session lifecycle
+
+Lite persists explicit requests in `lite.sqlite3` and does not create an autonomous task plan. Its caller selects controller operations and interprets responses.
+
+1. `task session start` creates a running Lite session. Only one may run at once; `--force` marks the existing session interrupted before replacement.
+2. `task view` captures a computer observation. `task send` validates the selected service, HTTP method, and path against the deployed route allowlist, executes the request, and records response metadata.
+3. `task session status` reads the running/latest or explicitly selected session and its recent request history.
+4. `task session terminate --status succeeded|failed|interrupted` records the final outcome while preserving history.
+
+Lite responses include the controller's HTTP `status_code`, headers, and body. An HTTP failure can be returned as recorded data even if the CLI exits successfully. Ending Lite does not close a browser session, cancel a terminal command, or undo target changes. Clean up those resources through their controller-specific lifecycle before terminating the Lite session when appropriate.
+
+## Cleanup scope
+
+| Operation | Effect | Retained data/resources |
+| --- | --- | --- |
+| `task stop` | Stops autonomous execution and clears the matching active reservation after confirmation | Task history, artifacts, and prior target effects |
+| `task session terminate` | Records the running Lite session's final status | Request history, sandbox, and target |
+| `sandbox unlink` | Removes target access configuration/policy and the associated native relay binding | Sandbox and target files |
+| `sandbox destroy` | Removes the sandbox and its filesystem | Registered target and target files |
+| `vm remove` | Unlinks associated sandboxes and removes target registration and local trust state | Target machine and files |
+| `vm destroy` | Additionally deletes a managed Multipass target instance | External BYOVM/local machines remain |
+| `gateway stop` | Stops the owned OpenShell user service | Gateway state for later startup |
+| `gateway destroy` | Removes every hosted sandbox across workspaces, local sandbox registry, and gateway state | Versioned OpenShell cache and independently registered targets |
+
+Save required task artifacts before sandbox destruction. Browser profiles, downloads, files, and detached programs on the target have independent lifetimes. A failed later cleanup step does not roll back earlier successful removals; inspect the completed steps and remaining state before retrying.

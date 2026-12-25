@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1020" viewBox="0 0 1480 1020" role="img" aria-labelledby="title desc">
+<title id="title">NOCA three-layer architecture</title><desc id="desc">The operator layer contains human operators and local coding agents. The CLI layer manages host state, the OpenShell gateway, the inference router, and the native host relay. The execution layer spans sandbox runtimes, linked target controllers, and upstream models, parsers, and MCP servers. Arrows show management separately from runtime traffic. Native and Codex tasks use the router; only native tasks use the managed relay. Lite executes controller requests selected by local coding agents. MCP placement cases are shown separately.</desc>
+<defs>
+<marker id="arrow-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+<marker id="arrow-service" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f5b"/></marker>
+<marker id="arrow-inference" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2463b9"/></marker>
+<marker id="arrow-relay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8552ad"/></marker>
+</defs>
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #172b42; }
+.heading { font-size: 30px; font-weight: 700; }
+.title { font-size: 24px; font-weight: 700; }
+.body { font-size: 21px; }
+.small { font-size: 19px; }
+.label { font-size: 19px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+</style>
+<rect width="1480" height="1020" fill="#fff"/>
+<text x="28" y="45" class="heading">Three-layer architecture</text>
+<rect x="24" y="80" width="1432" height="145" rx="14" fill="#f6f9fc" stroke="#ccd8e4" stroke-width="2"/>
+<text x="48" y="118" class="title">1  Operators and local agents</text>
+<rect x="445" y="135" width="600" height="70" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
+<text x="467" y="171" class="title">Human operator / local coding agent</text>
+<rect x="24" y="285" width="1432" height="300" rx="14" fill="#f6f9fc" stroke="#ccd8e4" stroke-width="2"/>
+<text x="48" y="324" class="title">2  CLI layer · host control and coordination</text>
+<rect x="60" y="385" width="390" height="150" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
+<text x="82" y="421" class="title">Managed OpenShell gateway</text>
+<text x="82" y="457" class="body">Sandbox lifecycle / exec transport</text>
+<text x="82" y="486" class="body">Network-policy management</text>
+<text x="82" y="515" class="body">Managed service and trust state</text>
+<rect x="545" y="385" width="390" height="150" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
+<text x="567" y="421" class="title">NOCA CLI</text>
+<text x="567" y="457" class="body">Commands / TUI</text>
+<text x="567" y="486" class="body">Host registries and credentials</text>
+<text x="567" y="515" class="body">Target and task coordination</text>
+<rect x="1030" y="385" width="390" height="150" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
+<text x="1052" y="421" class="title">Host data-path services</text>
+<text x="1052" y="457" class="body">Inference router + input checks</text>
+<text x="1052" y="486" class="body">Native MCP / transfer relay</text>
+<text x="1052" y="515" class="body">Independent service lifecycles</text>
+<path d="M 745 205 V 385" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="770" y="264" class="label">commands and results</text>
+<path d="M 545 440 H 450" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="461" y="421" class="label">manage</text>
+<path d="M 935 440 H 1030" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="946" y="421" class="label">manage</text>
+<rect x="24" y="650" width="1432" height="267" rx="14" fill="#f6f9fc" stroke="#ccd8e4" stroke-width="2"/>
+<text x="48" y="690" class="title">3  OS execution layer · sandbox, target, and provider endpoints</text>
+<rect x="60" y="745" width="390" height="140" rx="14" fill="#eef5ff" stroke="#85a9d5" stroke-width="2"/>
+<text x="82" y="781" class="title">Sandbox runtime</text>
+<text x="82" y="817" class="body">Native agent / Lite / Codex</text>
+<text x="82" y="846" class="body">Tools and persisted execution state</text>
+<text x="82" y="875" class="body">Lite: local agent selects actions</text>
+<rect x="545" y="745" width="390" height="140" rx="14" fill="#eefaf5" stroke="#8cbda9" stroke-width="2"/>
+<text x="567" y="781" class="title">Linked target controllers</text>
+<text x="567" y="817" class="body">Computer / browser / terminal</text>
+<text x="567" y="846" class="body">Desktop, CDP, target commands</text>
+<text x="567" y="875" class="body">VM, physical machine, or local host</text>
+<rect x="1030" y="745" width="390" height="140" rx="14" fill="#f7f1fc" stroke="#b197c8" stroke-width="2"/>
+<text x="1052" y="781" class="title">Model / parser / MCP APIs</text>
+<text x="1052" y="817" class="body">Provider model inference</text>
+<text x="1052" y="846" class="body">Optional screenshot parsing</text>
+<text x="1052" y="875" class="body">Local or remote MCP servers</text>
+<path d="M 255 535 V 610 H 40 V 815 H 60" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="65" y="632" class="label">create / exec</text>
+<path d="M 450 804 H 545" fill="none" stroke="#087f5b" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-service)"/>
+<text x="462" y="785" class="label">HTTPS</text>
+<path d="M 1225 535 V 745" fill="none" stroke="#2463b9" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-inference)"/>
+<text x="1244" y="622" class="label">API calls</text>
+<path d="M 400 745 V 715 H 985 V 510 H 1030" fill="none" stroke="#8552ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-relay)"/>
+<text x="500" y="738" class="label">Native / Codex: inference · Native: relay</text>
+<text x="60" y="958" class="small">Default managed paths. All runtimes use target-controller HTTPS. Lite uses local coding agents for reasoning, with optional parsing.</text>
+<text x="60" y="989" class="small">Task state stays in the sandbox; registries, router credentials, and host-relay credentials stay on the host.</text>
+</svg>

@@ -1,0 +1,226 @@
+---
+title: Configuration
+description: Configuration files, precedence, effective defaults, and process boundaries.
+---
+
+Configuration is owned by the process that consumes it. Host CLI settings, router settings, sandbox runtime settings, and target-controller settings have separate schemas and lifetimes.
+
+## Files and scope
+
+Host paths below use the default state root, `~/.noca`.
+
+| Configuration | Location | Consumer |
+| --- | --- | --- |
+| CLI defaults | `~/.noca/config.yaml`, or global `--config` | Each CLI invocation |
+| Inference routing | `~/.noca/router.yaml` | Host router: providers, aliases, and input-check policy |
+| Input-check service | `~/.noca/guardrails/config.yaml` | Guardrails service: safety model, direct upstream, credentials, and listener |
+| Host MCP registry | `~/.noca/mcp/servers.yaml` | MCP commands and host relay workers |
+| Sandbox runtime | `/app/config/config.toml` | Native runtime; Codex harness also reads its model/controller settings |
+| Codex engine | `/app/.codex/config.toml` in the packaged image | Codex-specific provider and execution settings |
+| Sandbox MCP registry | `/sandbox/.noca/mcp/servers.yaml` | Native runtime discovery and execution metadata |
+| Target controllers | Per-controller configuration and process environment | Independent target-side services; see [Controller configuration](/docs/how-it-works/controllers/configuration) |
+
+Global `--config` selects only the host CLI YAML. `NOCA_CREDENTIAL_ROOT` changes the state root used by host resource managers, including router and registry paths; it does not change the CLI YAML search path. `credentials --root` overrides the metadata root for that command group only. Use an absolute root consistently across commands and their managed processes.
+
+## Host defaults
+
+### Controller package version
+
+Selects the controller package version. An explicit `--service-tag` takes precedence.
+
+- **YAML key:** `noca_services_version`
+- **Environment override:** `NOCA_SERVICES_VERSION`
+
+### Release metadata endpoint
+
+Selects the release metadata endpoint for controller packages.
+
+- **YAML key:** `service_release_api_url`
+- **Environment override:** `SERVICE_RELEASE_API_URL`
+
+### AWS package location
+
+Selects the package location for the AWS package source.
+
+- **YAML key:** `service_package_s3_base_uri`
+- **First environment override:** `NOCA_SERVICE_PACKAGE_S3_BASE_URI`
+- **Fallback environment override:** `SERVICE_PACKAGE_S3_BASE_URI`
+
+For these keys, environment values override YAML; unset settings use built-in defaults. Selecting an alternate package source does not disable package signature verification. A host YAML edit affects subsequent CLI reads, not an already-running router or agent.
+
+## Router schema
+
+Use `router provider`, `router route`, and `guardrail` commands to validate and apply managed changes. Editing the YAML alone does not notify the running router.
+
+| Field | Contract |
+| --- | --- |
+| `listen` | Default `:8090`; the inference contract uses fixed port 8090 |
+| `public_url` | Managed sandbox base URL: `http://host.openshell.internal:8090/v1` |
+| `providers.<name>.type` | `nvidia`, `nvcf`, `openai`, `anthropic`, or `local` |
+| `providers.<name>.base_url` | Optional provider API base override for hosted providers; required for local providers and parser routes (the complete upstream POST URL) |
+| `providers.<name>.api_key_env` | Name of the host environment variable containing the provider key |
+| `providers.<name>.api_key_ref` | Saved host credential reference; mutually exclusive with `api_key_env` |
+| `routes.<alias>.provider`, `.model` | Registered provider name and upstream model identifier |
+| `routes.<alias>.capability` | `chat` (default) or `parser`; Responses requests use compatible chat routes |
+| `routes.<alias>.timeout` | Upstream timeout in seconds; an omitted/zero value defaults to 60 |
+| `guardrails.enabled` | Whether chat/Responses input checks are enforced |
+| `guardrails.url`, `.config_id`, `.model` | Independent input-check service and its selected configuration/model |
+| `guardrails.timeout_seconds` | Positive check timeout; defaults to 5 when enabled and omitted/zero |
+
+Managed native configuration selects `noca/planning` for the planner, `noca/general` for other model roles, and `noca/parser` for optional image parsing. These aliases select router entries; they do not provision upstream models. The router's built-in `noca/_probe` response only tests connectivity.
+
+Environment credentials must be available to the host process that resolves them. A provider update can restart an owned router using the updating CLI process's environment. Stdin credentials are process-local and do not persist for a later independent start. See [Credentials](/docs/docs/credentials) for saved references.
+
+## Guardrails service schema
+
+The service configuration is separate from the router's `guardrails` block. The service's `endpoint` is its direct model API base, including `/v1` where required; it must not route back through NOCA.
+
+| Field | Default or constraint |
+| --- | --- |
+| `model` | `meta/llama-3.3-70b-instruct` |
+| `endpoint` | `https://integrate.api.nvidia.com/v1` |
+| `api_key_env` | `NVIDIA_API_KEY` |
+| `credential_source` | `env`, `file`, or `store`, as selected by managed credential handling |
+| `credential_ref` | Saved reference required for `store` |
+| `port` | 8000; valid range 1–65535 |
+| `timeout_seconds` | 30; positive seconds |
+
+Configure the service while stopped. Its model-call timeout and the router's input-check timeout are separate limits. Stopping the service leaves router enforcement enabled; checked requests fail closed until the service returns or enforcement is explicitly disabled.
+
+## Native agent configuration
+
+The following applies to the native runtime. Codex has its own engine settings; Lite does not run the native autonomous planner.
+
+### Precedence and paths
+
+From lowest to highest priority: schema defaults, selected TOML, `NOCA_AGENT_` environment overrides, explicit runtime path arguments. An explicit configuration path wins over `NOCA_AGENT_CONFIG`. Nested overrides use double underscores, such as `NOCA_AGENT_LIMITS__MAX_STEPS=200`.
+
+TOML-relative paths resolve from the configuration directory. Environment/runtime paths resolve from the agent's working directory. Unknown fields fail validation. Configured CA paths must be existing regular files; a selected MCP registry must exist and validate. Host-shell exports do not automatically propagate into the sandbox.
+
+### Model entries
+
+Supported roles are `default`, `planner`, `computer_use`, `browser_use`, `terminal_use`, and `vision`. An absent role falls back to `default`. An explicit role is a complete model entry; it does not inherit missing fields from `default`.
+
+| Model field | Contract |
+| --- | --- |
+| `model`, `base_url` | Required model/alias and HTTP(S) API base |
+| `api` | `chat` (default) or `responses` |
+| `stream` | Defaults to `false`. Set to `true` to receive chat responses in chunks and assemble them before processing. Ignored for `responses`. |
+| `profile_model` | Optional model profile used for capability/schema handling |
+| `schema_compatibility` | `native` (default) or `tagged_unions` |
+| `coordinate_scale` | Optional screenshot grid maximum from 1 to 1000000, or `"pixels"` for native pixels |
+| `flat_actions`, `omit_tool_patterns` | Optional booleans for a simpler action schema or omission of tool schema regexes. Local validation still applies. |
+| `constrained_planner_schema`, `repair_json_arguments` | Optional booleans to constrain proposed steps and decode JSON strings in fields that require arrays or objects |
+| `parallel_tool_calls`, `force_tool_calls` | Optional booleans controlling parallel calls and required tool choice |
+| `api_key`, `ca_file` | Optional authentication and CA trust for this connection |
+| `max_output_tokens`, `context_window` | Optional positive limits; context must exceed output tokens when both are set |
+| `temperature` | Optional value from 0 to 2 |
+| `reasoning_effort` | Optional nonblank provider-compatible value |
+
+Select a model as usual. The native agent uses the upstream `profile_model` or direct
+`model` ID to adjust tool schemas and screenshot units for recognized open-weight
+models. The agent matches the complete name after the last slash, ignoring case.
+For example, `GLM-5.3-Flash` and `team/models/glm-5.3-flash` match the same release.
+Each role resolves independently without a setup command or test request.
+GPT, Opus, Sonnet, Gemini, Qwen3.8 and unknown IDs keep their existing defaults.
+
+See the [recommended model configurations](https://example.invalid/oca-private/tree/main/agent/examples/models)
+for example TOML files. Managed deployments select the defaults automatically.
+If you manually edit a standalone model entry, remove its overrides when switching models.
+
+Other releases in the Qwen3 and Qwen4 (except Qwen3.8), DeepSeek, Kimi, GLM,
+Gemma and Nemotron families keep their original first request. The agent
+can decode a JSON string when a tool field requires an array or object.
+Qwen, DeepSeek, Kimi and GLM can retry if a provider explicitly rejects
+regular expressions in tool schemas. Qwen can also recover from unsupported
+or malformed action formats. Recovery respects existing request limits,
+validation and approvals. Explicit settings override automatic choices.
+
+Finish active desktop tasks before upgrading a model that switches from
+pixels to a 0–1000 grid. This includes Qwen3.5 35B A3B. NOCA rejects
+incompatible checkpoints to prevent an approved click from moving.
+
+The agent stops a chat stream if the decoded response exceeds 50 MiB, including event framing. Keep the same streaming setting when resuming a chat task. Before downgrading to an agent that predates streaming, finish active streaming tasks or retain a compatible agent and the original configuration for recovery. Older agents reject the `stream` key, and removing it cannot restore a streaming chat checkpoint.
+
+Packaged model entries use the host router at `http://host.openshell.internal:8090/v1` and the placeholder key `dummy`. Upstream credentials remain with the host router.
+
+### Sandbox model settings
+
+Use `noca sandbox config view` to check which model and settings a new task
+will use. It shows the alias, upstream profile, explicit overrides and effective
+behavior for each configured role. It leaves the sandbox unchanged and omits
+credentials and endpoints.
+
+```bash
+noca sandbox config view desktop
+```
+
+To override automatic behavior, create a local TOML file such as `desktop.toml`.
+For example, if your Qwen deployment expects native screenshot pixels, set a
+model guard and the coordinate scale.
+
+```toml
+[models.default]
+model = "qwen/qwen3.6-35b-a3b"
+coordinate_scale = "pixels"
+```
+
+Save the file while starting a new task. The sandbox keeps the overrides for
+later tasks, so you can omit the flag on subsequent starts.
+
+```bash
+noca task start desktop --task-id first --query "Open Settings" --model-config desktop.toml
+```
+
+You can also configure an idle sandbox independently of task start.
+
+```bash
+noca sandbox config set desktop --file desktop.toml
+noca sandbox config view desktop
+noca sandbox config reset desktop
+```
+
+- Each file replaces the previous set of saved overrides. Reset removes only these overrides. Existing model settings, routing, service connections and credentials stay in place.
+- The optional `model` must match the route alias or upstream model ID. To select a different model, change the router route. An override applies only to the role and upstream profile it was saved for. If the route changes, the view reports `inactive_overrides_for`. Returning to that profile reactivates the override.
+- Use existing managed model entries, normally `[models.default]` and `[models.planner]`. Accepted fields are `coordinate_scale`, `flat_actions`, `omit_tool_patterns`, `constrained_planner_schema`, `repair_json_arguments`, `parallel_tool_calls` and `force_tool_calls`. Agent environment overrides take precedence.
+- Files are limited to 64 KiB. The bundled examples' endpoint and VM placeholders are ignored. Other endpoint, service, credential and unrelated fields are rejected.
+- Use a regular native sandbox with an agent supporting `config --model-settings`. Finish or stop any active task before saving or resetting. Resume without `--model-config` to keep the task's settings. Global `--config` still selects host CLI YAML.
+
+### Execution limits
+
+These are `[limits]` TOML settings, not `task start` flags.
+
+| Key | Effective default | Constraint or meaning |
+| --- | --- | --- |
+| `max_steps`, `max_substeps` | 400 each | Positive execution budgets |
+| `max_model_requests` | Unset | Optional positive prediction budget |
+| `concurrency` | 4 | Positive executor concurrency; does not permit multiple active tasks in one sandbox |
+| `request_timeout_seconds` | 180 in the packaged image; 60 in schema defaults | Positive per-request timeout |
+| `tool_retries` | 3 | 0–20 consecutive correction attempts per executor tool |
+| `model_retries` | 4 | 0–20 retries shared by provider errors and filtered responses within one prediction |
+| `model_retry_seconds` | 120 | Positive model retry time budget |
+| `context_compaction_tokens` | Unset | Optional positive token threshold |
+| `context_compaction_fraction` | Unset | Optional fraction strictly between 0 and 1 |
+
+Fraction-based compaction uses context capacity after reserving output tokens (`max_output_tokens`, or 4096 when absent). If both thresholds can be computed, the smaller applies. Without usable context capacity, an explicit token threshold is required. Retries remain subject to time and request budgets.
+
+<a id="services-skills-mcp-and-transfers" />
+
+### Controllers, parser, and extensions
+
+| Section | Fields and effective behavior |
+| --- | --- |
+| `[services]` | `base_host`, `computer_use_port`, `browser_port`, `terminal_use_port`, or explicit `computer_use_url`, `browser_url`, `terminal_use_url`. Explicit URLs win; derived URLs use HTTPS. Ports default to 8000/8001/8002. `ca_file`, `auth_header` (default `Authorization`), and `auth_token` configure controller trust/admission. |
+| `[parser]` | `enabled` defaults false. Packaged `model` is `noca/parser`, `base_url` is the router's `/v1/completions`, `api_key` is `dummy`, and `timeout_seconds` is 30. Optional `ca_file` supplies trust. Enabling requires a parser URL. |
+| `[skills]` | `enabled` defaults true. `NOCA_SKILLS_DIR` selects the native skill directory. |
+| `[mcp]` | `registry_file`, inline `servers`, `max_results` (default 1, range 1–10), `description_limit` (default 600, range 80–600), and positive `timeout_seconds` (default 30). Inline definitions override same-name registry entries. |
+| `[transfer]` | `relay_socket` defaults to `/sandbox/.noca/mcp/relay/socket`. The socket setting does not create a host worker or target transport. |
+| `state_dir` | `/app/.noca_runs` in the packaged image; standalone schema default is `~/.noca-agent` |
+
+Linking supplies target endpoints, bearer authentication, CA trust, and network policy. Parser edits only change enablement. MCP registration and synchronization are described in [MCP](/docs/docs/mcp); controller server settings remain independent of these agent-client settings.
+
+## Codex configuration boundary
+
+The packaged Codex engine uses provider `noca_proxy` with Responses transport. Its model and endpoint are supplied by the harness from the main runtime configuration. Packaged engine defaults include `approval_policy = "never"`, `sandbox_mode = "danger-full-access"`, reasoning effort `high`, and context window 200000. These govern Codex inside the OpenShell sandbox; they do not remove OpenShell network/filesystem policy or target-controller authorization.
+
+Native `[limits]`, planner roles, and parser controls do not define Codex's execution loop. Use the supported [Codex interface](/docs/docs/managed#codex) for runtime-specific operations.

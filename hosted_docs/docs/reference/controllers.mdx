@@ -1,0 +1,113 @@
+---
+title: Controller API reference
+description: Request conventions, CA certificate setup, authentication, and schemas for the three controller APIs.
+---
+
+<Markdown src="../../snippets/table-spacing.mdx" />
+
+Each controller is a separate HTTPS service. Its reference includes endpoint fields, response schemas, and a **Copy schema** panel with a complete OpenAPI JSON download.
+
+| API | Default port | Operations |
+| --- | --- | --- |
+| [Computer](/reference/controllers/computer) | 8000 | Accessibility observations, screenshots, and desktop input |
+| [Browser](/reference/controllers/browser) | 8001 | Sessions, tabs, indexed elements, clipboard, and downloads |
+| [Terminal](/reference/controllers/terminal) | 8002 | Shell commands, background operations, and files |
+
+## Read the reference
+
+- Path/query parameters and JSON bodies are listed separately. Send no body when none is shown.
+- Required fields must be supplied; optional fields can be omitted. Nullable fields accept JSON `null`.
+- Expand objects and variants to see their fields, defaults, and constraints. Code panels contain example requests and responses; OpenAPI downloads contain the schemas.
+- HTTP 200 does not guarantee that an action succeeded. Inspect the controller's result fields. The computer controller also checks operation permissions and operating-system support at execution time.
+
+## Connect securely
+
+Requests need a reachable **HTTPS URL**, a trusted **CA certificate**, and a **bearer token**. Every endpoint's cURL example includes `--cacert /path/to/ca.pem`: replace that path with the CA file on the machine running curl. Use the public CA certificate, not the server's private key or a client certificate.
+
+Replace `https://controller.example.com` with the registered target address and controller port. The URL's hostname or IP must match the server certificate. CLI provisioning includes the registered address, `localhost`, and `127.0.0.1`; use the registered address for remote requests. You can omit `--cacert` if the CA is already trusted by the client's TLS trust store.
+
+### Provision and locate the PEM file
+
+For a new SSH-accessible target, the CLI installs controllers and creates their TLS certificates and bearer token:
+
+```bash
+noca vm add --kind byovm --name desktop-1 --host '<target-address>' \
+  --user '<ssh-user>' --password-stdin < /path/to/ssh-password-file
+```
+
+`vm create` does this for a new Multipass VM; `vm add local` does it on the operator machine. `vm add --kind multipass` registers desktop access only. For an existing controller deployment, use its existing CA. Check [managed deployment availability](/docs/quickstart/requirements#managed-deployment-availability) before provisioning.
+
+The CLI stores CA copies at these paths:
+
+```text
+Operator host:  ~/.noca/service-tls/<sha256-of-vm-id>/ca.pem
+Linux target:  /opt/noca/services/<version>/service-tls/ca.pem
+macOS target:  ~/.noca/services/<version>/service-tls/ca.pem
+Windows target: <TEMP>\noca-services\<version>\service-tls\ca.pem
+Linked sandbox: /app/config/noca-service-ca.pem
+```
+
+Target paths use the provisioning account's home or TEMP directory. `<version>` is the installed package version; `noca vm services status <vm-id> --output json` reports the package directory in `active_stage`.
+
+On the operator host, select `vms[].id` from `vm list` and calculate its CA path below. This uses Python 3 and respects `NOCA_CREDENTIAL_ROOT`, which overrides `~/.noca`. The hash uses the VM ID, not its address or display name.
+
+```bash
+noca vm list --output json
+NOCA_VM_ID='desktop-1'  # Replace with the selected vms[].id.
+
+NOCA_CA_PEM="$(python3 - "$NOCA_VM_ID" <<'PY'
+import hashlib
+import os
+import sys
+from pathlib import Path
+
+root = Path(os.environ.get("NOCA_CREDENTIAL_ROOT") or Path.home() / ".noca")
+vm_hash = hashlib.sha256(sys.argv[1].encode("utf-8")).hexdigest()
+print(root / "service-tls" / vm_hash / "ca.pem")
+PY
+)"
+test -r "$NOCA_CA_PEM" && printf 'CA certificate: %s\n' "$NOCA_CA_PEM"
+```
+
+`noca sandbox link <sandbox-name> <vm-id>` copies this CA into the sandbox and configures its controller client. For curl inside that sandbox, use `--cacert /app/config/noca-service-ca.pem`.
+
+### Request and artifact examples
+
+Run these on the operator host using the PEM path calculated above. `vm credentials` displays `SERVICE_AUTH_TOKEN`; the address comes from `vms[].address` in `vm list`.
+
+```bash
+noca vm credentials "$NOCA_VM_ID"
+NOCA_TARGET_ADDRESS='<registered-target-address>'
+NOCA_SERVICE_TOKEN='<SERVICE_AUTH_TOKEN>'
+
+# Check computer-controller readiness.
+curl --fail --show-error \
+  --cacert "$NOCA_CA_PEM" \
+  -H "Authorization: Bearer $NOCA_SERVICE_TOKEN" \
+  "https://${NOCA_TARGET_ADDRESS}:8000/health/ready"
+
+# Download a PNG artifact returned by a computer observation.
+NOCA_ARTIFACT_ID='<artifact_id-from-observation>'
+curl --fail --show-error \
+  --cacert "$NOCA_CA_PEM" \
+  -H "Authorization: Bearer $NOCA_SERVICE_TOKEN" \
+  "https://${NOCA_TARGET_ADDRESS}:8000/artifacts/${NOCA_ARTIFACT_ID}" \
+  --output screenshot.png
+```
+
+Replace example IDs with values returned by your controller. Artifact downloads require the identity that created the observation; use a `.jpg` filename for JPEG artifacts. For standalone certificate configuration, see [Deployment and authentication](/docs/how-it-works/controllers/deployment#tls-identity-and-client-trust).
+
+## Live schemas and documentation
+
+These routes take no controller-defined body or parameters:
+
+| Method and path | HTTP 200 response |
+| --- | --- |
+| `GET /openapi.json` | `application/json`: the running controller's OpenAPI 3.1 document |
+| `GET /docs` | `text/html`: Swagger UI |
+| `GET /redoc` | `text/html`: ReDoc API viewer |
+| `GET /docs/oauth2-redirect` | `text/html`: Swagger UI's authorization redirect page |
+
+`NOCA_SERVICE_AUTH_PUBLIC_DOCS` defaults to disabled for computer and enabled for browser and terminal. When enabled, these routes require no bearer token, but **TLS verification still applies**. Operational endpoints always require a token.
+
+Hosted schemas describe the repository implementation. Browser and terminal references fill response-schema gaps from the handlers; they do not add runtime validation. Use a running controller's `/openapi.json` to inspect its deployed version.

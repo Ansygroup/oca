@@ -1,0 +1,526 @@
+## Run your first NOCA task
+
+Set up NOCA, connect an agent to an Ubuntu desktop, and ask it to describe what it sees. You will then inspect the answer and the recorded actions behind it.
+
+Choose your operating system for setup, then follow the shared instructions to run your first task. Keep the same Bash terminal open throughout. Your model provider may charge for API requests.
+
+## Setup
+
+### 1. Prepare your platform
+
+Choose your operator platform: [macOS](index.mdx?language=macos#macos-setup) · [Linux](index.mdx?language=linux#linux-setup) · [Windows (WSL2)](index.mdx?language=wsl2#windows-wsl2-setup).
+
+<Tabs>
+
+<Tab title="macOS" language="macos">
+
+<a name="macos-setup"></a>
+
+#### macOS setup
+
+Use an Apple silicon Mac. Complete these steps in the same terminal.
+
+1. **Open Terminal and start Bash.**
+
+   ```bash
+   bash
+   ```
+
+2. **Install any missing tools.** If you use Homebrew:
+
+   ```bash
+   brew install docker colima cosign
+   brew install --cask multipass
+   ```
+
+   An “already installed” message is fine; continue to the checks below.
+
+3. **Start the Linux Docker engine.**
+
+   ```bash
+   colima start
+   ```
+
+   Wait for startup to finish. If Colima is already running, continue.
+
+4. **Point this terminal at Colima's Docker socket.**
+
+   ```bash
+   export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+   ```
+
+   No output is expected.
+
+5. **Run each check below and compare its output.**
+
+   | Command | What you should see |
+   | --- | --- |
+   | `docker info` | A **Server** section with `Name: colima` and `OSType: linux`. Version numbers may differ. |
+   | `multipass list` | A VM list, or `No instances found.` if you have not created any VMs. Either means the Multipass service is reachable. |
+   | `cosign version` | Version information including a `GitVersion:` line. |
+
+   Continue when all three checks pass.
+
+Next, [install the CLI and start the gateway](#install-the-cli-and-start-the-gateway).
+
+</Tab>
+
+<Tab title="Linux" language="linux">
+
+<a name="linux-setup"></a>
+
+#### Linux setup
+
+Use an amd64 or arm64 Linux host.
+
+1. **Install the required tools.**
+
+   Install Docker Engine, Cosign, `lsof`, `curl`, `tar` and `sha256sum`. Creating the desktop below also requires Multipass and host virtualization support.
+
+2. **Start Bash and select the Docker socket.**
+
+   Run as your normal user, with permission to access Docker:
+
+   ```bash
+   bash
+   export DOCKER_HOST="unix:///var/run/docker.sock"
+   ```
+
+   Use your actual socket path if it differs. The `export` command produces no output.
+
+3. **Set the Cosign path if needed.**
+
+   If Cosign is installed outside `/usr/bin`, `/usr/local/bin`, or `/opt/homebrew/bin`, set its executable path:
+
+   ```bash
+   export NOCA_COSIGN_BIN="$(command -v cosign)"
+   "$NOCA_COSIGN_BIN" version
+   ```
+
+   The version command should print a `GitVersion:` line.
+
+4. **Run each check and compare its output.**
+
+   | Command | What you should see |
+   | --- | --- |
+   | `docker info` | A **Server** section with `OSType: linux`. |
+   | `systemctl --user status` | Your systemd user manager's status, rather than a connection-to-bus error. Press `q` if the output opens in a pager. |
+   | `cosign version` | Version information including a `GitVersion:` line. |
+   | `multipass list` | A VM list or `No instances found.` |
+
+   Continue when all checks pass.
+
+Next, [install the CLI and start the gateway](#install-the-cli-and-start-the-gateway).
+
+</Tab>
+
+<Tab title="Windows (WSL2)" language="wsl2">
+
+<a name="windows-wsl2-setup"></a>
+
+#### Windows (WSL2) setup
+
+Run the Linux CLI inside Ubuntu on WSL2 and use a separate, existing Ubuntu desktop as the target. This path registers that desktop over SSH; it does not create a Multipass VM inside WSL2.
+
+1. **Install WSL2 if needed.**
+
+   Open PowerShell as administrator:
+
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+
+   Restart if prompted, open Ubuntu, and finish creating your Linux user. Skip installation if Ubuntu is already set up in WSL2.
+
+2. **Check the WSL version in PowerShell.**
+
+   ```powershell
+   wsl --list --verbose
+   ```
+
+   Ubuntu must show `2` in the **VERSION** column.
+
+3. **Open Ubuntu and start Bash.**
+
+   ```bash
+   bash
+   ```
+
+   Run the remaining commands in this Ubuntu terminal.
+
+4. **Install the tools and select the Docker socket.**
+
+   Install Docker, Cosign, `lsof`, `curl`, `tar` and `sha256sum` in Ubuntu. Use a Linux Docker engine exposed through an absolute Unix socket:
+
+   ```bash
+   export DOCKER_HOST="unix:///var/run/docker.sock"
+   ```
+
+   Use your actual socket path if it differs. No output is expected. If Cosign is installed outside `/usr/bin`, `/usr/local/bin`, or `/opt/homebrew/bin`, set `NOCA_COSIGN_BIN` to its absolute executable path as shown in the Linux setup.
+
+5. **Prepare an existing desktop target.**
+
+   Use an SSH-accessible Ubuntu desktop with an active X11 session, password authentication and sudo access for controller installation. Both the WSL2 host and the agent sandbox must be able to reach the target's controller ports: 8000, 8001 and 8002.
+
+   Registration installs the controllers, but does not install a desktop environment or a VNC viewer. Keep the desktop accessible through its physical display or an existing remote-desktop connection. See the [existing-target requirements](https://example.invalid/oca-private/blob/main/hosted_docs/docs/docs/vm-byovm.mdx#desktop-requirements).
+
+6. **Run each check and compare its output.**
+
+   | Command | What you should see |
+   | --- | --- |
+   | `ps -p 1 -o comm=` | `systemd` |
+   | `systemctl --user status` | Your systemd user manager's status, rather than a connection-to-bus error. Press `q` if the output opens in a pager. |
+   | `docker info` | A **Server** section with `OSType: linux`. |
+   | `cosign version` | Version information including a `GitVersion:` line. |
+
+   Continue when all checks pass. WSL2 uses the Linux credential backend; it does not use Windows Credential Manager.
+
+At **Create the desktop target** below, follow the WSL2 registration instructions instead of running `noca vm create`.
+
+Next, [install the CLI and start the gateway](#install-the-cli-and-start-the-gateway).
+
+</Tab>
+
+</Tabs>
+
+<a name="install-the-cli-and-start-the-gateway"></a>
+
+### 2. Install the CLI and start the gateway
+
+Use `noca` to manage agents from your terminal. The OpenShell gateway starts and manages the sandboxes they run in.
+
+1. **Install the CLI for a complete release.**
+
+   This example uses [v0.0.1](https://example.invalid/oca-private/releases/tag/v0.0.1). If you choose another [release](https://example.invalid/oca-private/releases), check that it includes the CLI, signed controllers and `agent-image.json`. Keep the same terminal open so all three use the same tag.
+
+   ```bash
+   NOCA_TAG=v0.0.1
+   ```
+
+   For a private release, follow the [authenticated download instructions](/docs/quickstart/installation#private-releases). For a public release, run the installer below. If you already have this version, skip to the version check.
+
+   ```bash
+   curl -fsSL "https://example.invalid/oca-private/releases/download/$NOCA_TAG/install.sh" | NOCA_INSTALL_VERSION="$NOCA_TAG" sh
+   ```
+
+2. **Check the installed version.**
+
+   ```bash
+   export PATH="$HOME/.local/bin:$PATH"
+   noca version
+   ```
+
+   The version should match the tag without its leading `v`. For example, `v0.0.1` should print `noca 0.0.1` followed by the commit and build date.
+
+3. **Configure credentials on Linux and WSL2 only.** On macOS, skip to the next step.
+
+   Configure an unlocked Secret Service collection and check it before registering a target:
+
+   ```bash
+   noca credentials configure --backend secret-service
+   noca credentials doctor
+   ```
+
+   A headless Linux host can instead use the systemd backend when `systemd-creds --user` encryption and decryption are available. See [credential backend setup](https://example.invalid/oca-private/blob/main/docs/credential-storage.md) before selecting that alternative. Resolve any credential check failures before continuing.
+
+   For headless Linux systems, follow the [package upgrade and systemd backend setup](/docs/docs/credentials#headless-linux-systems).
+
+4. **Start the gateway and check its status.**
+
+   ```bash
+   noca gateway start
+   noca gateway status
+   ```
+
+   NOCA downloads OpenShell automatically on first use. Continue when the gateway status shows `connected`.
+
+### 3. Configure the model endpoint
+
+1. **Choose your models and get an API key.**
+
+   Have an API key and two model IDs from the [NVIDIA API catalog](https://build.nvidia.com) available to your account. Both models must support Chat Completions and forced tool calls; the general model must also accept screenshots. You can use the same model for both routes if it supports these requirements.
+
+2. **Enter the key and model IDs.**
+
+   These commands use NVIDIA's public endpoint, `https://integrate.api.nvidia.com`. Run each code block separately and finish entering its value before copying the next block.
+
+   Run this command, paste your API key at the prompt, and press Enter. The key is hidden while you type:
+
+   ```bash
+   read -r -s -p 'NVIDIA API key: ' NVIDIA_API_KEY
+   ```
+
+   Make the key available to the router. This produces no output:
+
+   ```bash
+   export NVIDIA_API_KEY
+   ```
+
+   Run this command, enter your planning model ID, and press Enter:
+
+   ```bash
+   read -r -p 'Planning model ID: ' PLANNING_MODEL
+   ```
+
+   Run this command, enter your vision-capable general model ID, and press Enter:
+
+   ```bash
+   read -r -p 'Vision-capable general model ID: ' GENERAL_MODEL
+   ```
+
+3. **Create the provider and model routes.**
+
+   These commands create provider `docs-nvidia` and routes `noca/planning` and `noca/general`. If you already use those names, inspect the existing configuration before making changes. Use `provider update` or `route update` rather than recreating them.
+
+   ```bash
+   noca router provider create --name docs-nvidia --type nvidia \
+     --base-url https://integrate.api.nvidia.com --from-existing
+   noca router route add --alias noca/planning --provider docs-nvidia \
+     --model "$PLANNING_MODEL" --timeout 600
+   noca router route add --alias noca/general --provider docs-nvidia \
+     --model "$GENERAL_MODEL" --timeout 600
+   ```
+
+4. **Start the router and check the routes.**
+
+   The router reads the key from the terminal where you start it:
+
+   ```bash
+   noca router start
+   ```
+
+   | Command | What you should see |
+   | --- | --- |
+   | `noca router status` | `Status: running (PID …)`. The PID and uptime will vary. |
+   | `noca router route list` | Both routes, with the model IDs you entered. |
+
+   The first task below will check upstream model access.
+
+### 4. Create the desktop target
+
+1. **Create or register the Ubuntu desktop.**
+
+   **macOS/Linux:** Check `multipass list` before creating the desktop. If `noca-vm-base` already exists, the CLI clones its installed controllers. To test a different release, use a fresh base or a clean host. The tag selects the package when provisioning a new base.
+
+   ```bash
+   noca vm create --service-tag "$NOCA_TAG"
+   noca vm list
+   ```
+
+   Creation provisions an Ubuntu 24.04 desktop and installs the target controllers. The VM list should include the new target.
+
+   **Windows (WSL2):** Register the existing desktop prepared during WSL2 setup. Run this command by itself:
+
+   ```bash
+   noca vm add --service-tag "$NOCA_TAG"
+   ```
+
+   At the prompts, choose `byovm`, enter an unused target name, and supply the desktop's SSH address, port, username and password. Use the account that owns its graphical session. Wait for registration to finish, then check the target list:
+
+   ```bash
+   noca vm list
+   ```
+
+   Registration deploys the controllers into that desktop. It does not require Multipass.
+
+2. **Open the desktop.**
+
+   **macOS/Linux:** Open the printed **View desktop** URL to see the desktop the agent will observe. Keep that desktop session available.
+
+   **Windows (WSL2):** View the registered machine through its physical display or existing remote-desktop connection. Registration does not print a **View desktop** URL or create a noVNC tunnel. Keep its X11 session available.
+
+3. **Enter the target name and check its services.**
+
+   Copy the exact name from `vm list`, then enter it at the prompt:
+
+   ```bash
+   read -r -p 'Target name from vm list: ' TARGET_VM
+   ```
+
+   | Command | What you should see |
+   | --- | --- |
+   | `noca vm test "$TARGET_VM"` | A successful SSH connectivity check. |
+   | `noca vm services status "$TARGET_VM"` | The computer, browser, and terminal services are ready. |
+
+   Continue when both checks pass.
+
+### 5. Create and link the agent sandbox
+
+1. **Sign in to the registry only if the images are private.**
+
+   Sandbox creation pulls and verifies the agent image. Public images need no registry login. If the image or its signatures are private, create a [personal access token (classic)](https://github.com/settings/tokens) with `read:packages`. Authorize it for NVIDIA using **Configure SSO** before signing in.
+
+   Run each block separately. At each prompt, enter the requested value and press Enter before copying the next block.
+
+   Enter your GitHub username:
+
+   ```bash
+   read -r -p 'GitHub username: ' GHCR_USER
+   ```
+
+   Enter your GitHub token. It is hidden while you type:
+
+   ```bash
+   read -r -s -p 'GitHub token with package access: ' GHCR_TOKEN
+   ```
+
+   Sign in using the values you entered:
+
+   ```bash
+   printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
+   unset GHCR_TOKEN
+   ```
+
+2. **Create the sandbox.**
+
+   Use an unused sandbox name; this guide uses `docs-native`. Pull and verify the image for the CLI version you installed in step 2. Development releases do not update `latest`.
+
+   ```bash
+   noca sandbox create --name docs-native --base-tag "$NOCA_TAG" --pull-policy always
+   ```
+
+   If creation offers to link a target interactively, decline and use the explicit link command in the next step.
+
+3. **Link the sandbox to your desktop.**
+
+   ```bash
+   noca sandbox link docs-native "$TARGET_VM"
+   ```
+
+4. **Check the link and router connection.**
+
+   | Command | What you should see |
+   | --- | --- |
+   | `noca sandbox info docs-native` | Your target is listed as the linked VM. |
+   | `noca router probe docs-native` | A successful sandbox-to-router connectivity check. |
+
+   The probe does not call your model provider.
+
+**Setup complete.** Your agent is linked to the desktop. Next, [run your first task](#run-a-simple-experiment) and inspect its answer.
+
+## Run a simple experiment
+
+1. **Start the task.**
+
+   Ask the agent to capture and describe the desktop without changing files or applications. Use an unused task ID; this guide uses `docs-screenshot-1`:
+
+   ```bash
+   noca task start docs-native --task-id docs-screenshot-1 \
+     --query 'Take a screenshot of the current desktop and describe what is visible. Do not interact with applications or change files on the target.'
+   ```
+
+   The command acknowledges that the task started; it does not mean the task has finished.
+
+2. **Check progress.**
+
+   ```bash
+   noca task status docs-native --task-id docs-screenshot-1
+   ```
+
+   Repeat this check until the task finishes or asks for input.
+
+3. **Inspect the recorded activity.**
+
+   ```bash
+   noca task events docs-native --task-id docs-screenshot-1 --limit 100
+   ```
+
+   Use these events to inspect model and tool activity. If the task is waiting for you, follow the steps below; otherwise continue to **Check the result**.
+
+### If the agent asks for input or approval
+
+1. **Inspect the pending request.**
+
+   Approvals remain enabled. If the task is waiting, inspect the request in `task status` or list it:
+
+   ```bash
+   noca task feedback list docs-native --task-id docs-screenshot-1
+   ```
+
+2. **Respond to the request.**
+
+   For an approval you want to grant, run this command, enter its request ID, and press Enter:
+
+   ```bash
+   read -r -p 'Approval request ID: ' REQUEST_ID
+   ```
+
+   Then send the approval:
+
+   ```bash
+   noca task respond docs-native --task-id docs-screenshot-1 \
+     --request-id "$REQUEST_ID" --decision approve
+   ```
+
+   For a question, use `--message 'your answer'` instead of `--decision approve`.
+
+3. **Resume the same task.**
+
+   ```bash
+   noca task start docs-native --task-id docs-screenshot-1
+   ```
+
+   Do not add `--query` when resuming an existing task.
+
+## Check the result
+
+1. **Confirm the task finished.**
+
+   ```bash
+   noca task status docs-native --task-id docs-screenshot-1
+   ```
+
+   Look for CLI state `completed` (the native agent reports `succeeded`). A successful start command or router probe alone does not mean the task completed. If the task is waiting for you, answer and resume it.
+
+2. **Read the answer.**
+
+   ```bash
+   noca task result docs-native --task-id docs-screenshot-1
+   ```
+
+   Compare the description with the desktop you can see in the **View desktop** window. For WSL2, compare it with the registered target's physical display or remote-desktop window.
+
+3. **Inspect the evidence.**
+
+   ```bash
+   noca task events docs-native --task-id docs-screenshot-1 --limit 100
+   ```
+
+   Look for a screenshot observation or saved artifact reference, and compare that observation with the answer. Use a new task ID for a new experiment after a completed, failed, or stopped task.
+
+## What you just did
+
+You have:
+
+- Configured model routing.
+- Created a sandboxed agent and a separate desktop target.
+- Run a task through the target's controllers.
+- Inspected the answer and recorded actions.
+
+Use this setup to study agent behavior and compare outcomes with the requested tasks. Planning and final assessment currently share a model configuration; execution models can be configured separately. Recorded task completion alone is not a security evaluation.
+
+## Choose another example
+
+Explore the [repeatable examples](https://example.invalid/oca-private/blob/main/examples/demos/README.md) to choose your next task. Each example includes its prompt, input files, setup, and output checks.
+
+## Optional cleanup
+
+Keep the resources if you want to try another task. When finished:
+
+1. **Save the results and artifacts you want to keep.**
+
+   Do this before removing the sandbox or target.
+
+2. **Remove the sandbox created here.**
+
+   ```bash
+   noca sandbox destroy docs-native
+   ```
+
+3. **Remove the desktop target created here.**
+
+   ```bash
+   noca vm destroy "$TARGET_VM"
+   ```
+
+   For a WSL2 target registered with `vm add`, this removes its NOCA registration; it does not delete the external machine. These commands leave the shared gateway and router running.

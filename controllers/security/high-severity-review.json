@@ -1,0 +1,76 @@
+{
+  "report_file": "[Demo-PROD] Binary Archive Vulnerability Details.csv",
+  "report_sha256": "4948065e7312b348926473964078c95187b2e1a2aa2c51b024e4d272118d6253",
+  "previous_high_severity_rows": 371,
+  "current_high_severity_rows": 379,
+  "new_high_severity_rows": 8,
+  "existing_finding_keys_changed_or_removed": false,
+  "supported_linux_targets": [
+    "x86_64 (ELF64)",
+    "arm64 (ELF64)"
+  ],
+  "architecture_checks": "scripts/verify_linux_artifacts.sh",
+  "decisions": {
+    "CVE-2026-53615": {
+      "component": "libblkid",
+      "decision": "fix",
+      "reason": "The reported libblkid contains the DOS extended-partition parser affected before util-linux 2.41.4. The previous native build and archive checks did not cover libblkid.",
+      "action": "Build only libblkid from pinned util-linux 2.41.6; verify its version and bundled hash; test valid and overflowing partition offsets using regular files.",
+      "status": "Fix added; archive rebuild and rescan required",
+      "references": [
+        "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5"
+      ],
+      "report_rows": 2
+    },
+    "CVE-2026-89157": {
+      "component": "PCRE2",
+      "decision": "not_applicable",
+      "reason": "The vendor identifies a 32-bit process size calculation. Both supported Linux targets use a 64-bit size_t; CI checks their ELF64 architecture.",
+      "action": "Skip a dependency change for this advisory on the supported 64-bit targets.",
+      "status": "Not applicable: 32-bit process required; supported Linux targets are 64-bit",
+      "references": [
+        "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-q8g2-wprr-34m9"
+      ],
+      "report_rows": 2
+    },
+    "CVE-2026-89158": {
+      "component": "PCRE2",
+      "decision": "not_applicable",
+      "reason": "The vendor identifies pcre2_compile_32 on 32-bit processes. The report identifies libpcre2-8 in the supported 64-bit Linux services.",
+      "action": "Skip a dependency change for this advisory on the supported 64-bit targets.",
+      "status": "Not applicable: requires pcre2_compile_32 in a 32-bit process",
+      "references": [
+        "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-fmgr-6ggq-9859"
+      ],
+      "report_rows": 2
+    },
+    "CVE-2026-78410": {
+      "component": "util-linux",
+      "decision": "not_applicable",
+      "reason": "The report identifies libblkid. The advisory concerns restricted bind mounts through mount/libmount with X-mount.owner/group/mode hooks. Those options and the owner hook are absent in upstream util-linux 2.37.4.",
+      "action": "Skip this package-wide finding for the reported libblkid component; host mount installations require a separate assessment.",
+      "status": "Not applicable: mount/libmount advisory; reported component is libblkid 2.37.4",
+      "references": [
+        "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+        "https://raw.githubusercontent.com/util-linux/util-linux/v2.37.4/libmount/src/optmap.c",
+        "https://raw.githubusercontent.com/util-linux/util-linux/v2.37.4/libmount/src/context_mount.c"
+      ],
+      "report_rows": 2
+    }
+  },
+  "closure_note": "The report still lists the older Python and Node versions. Source changes and applicability review do not replace validation of rebuilt archives.",
+  "validation": {
+    "security_tests": "12 passed; 3 Linux-native tests skipped on macOS and run separately on Linux",
+    "linux_arm64_native_build": "util-linux 2.41.6 libblkid built with the CI configure options",
+    "linux_arm64_native_tests": {
+      "library_version": "passed",
+      "valid_extended_partition": "passed",
+      "partition_offset_wraparound": "passed"
+    },
+    "legacy_baseline_check": "passed",
+    "remaining": [
+      "Full service archive builds on both Linux targets",
+      "Vulnerability rescan of rebuilt archives"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Terminal Use API Configuration
+
+[app]
+host = "0.0.0.0"
+port = 8002
+log_level = "INFO"
+
+[terminal]
+# Default timeout for terminal operations in seconds
+default_timeout = 300.0
+
+# Maximum number of concurrent operations
+max_operations = 100
+
+# Interval to clean up completed operations in seconds
+operation_cleanup_interval = 3600.0
+
+# Default encoding for file operations
+encoding = "utf-8"
+
+# Optional: Default working directory (defaults to current directory)
+# working_directory = "/path/to/default/directory"
+
+# Optional: Shell to use for command execution
+# shell = "/bin/bash"  # Linux/Mac
+# shell = "cmd.exe"    # Windows

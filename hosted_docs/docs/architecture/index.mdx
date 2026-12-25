@@ -1,0 +1,687 @@
+---
+title: Architecture
+description: Component ownership, request paths, task execution, controller semantics, inference, and persisted state.
+max-toc-depth: 3
+---
+
+## System overview
+
+NOCA separates orchestration on the operator host, agent execution inside a sandbox, and application control on a linked target. The Go CLI configures and starts these components; the agent runtime owns task execution and history.
+
+The CLI exposes two groups of operations:
+
+- **Infrastructure and configuration:** manage the gateway, sandboxes, targets, credentials, inference routes, MCP registrations, and optional input guardrails.
+- **Execution and inspection:** launch autonomous tasks, supply approvals or feedback, execute Lite requests chosen by local coding agents, and inspect task events, artifacts, and transfers.
+
+The operator host runs the CLI, OpenShell gateway, Docker-backed sandbox runtime, inference router, and native host relay. The target runs the computer, browser, and terminal controllers alongside the applications they control. A target can be a separate VM or physical machine, or the operator host itself. Sandbox isolation does not isolate effects performed by controllers on that target.
+
+![Operator tools manage OpenShell sandboxes; sandboxes reach target controllers directly, inference through the host router, and host MCP servers and target files through the host relay.](../../assets/img/workflow.svg)
+
+*The diagram shows managed request paths: native/Codex inference through the host router, direct HTTPS requests to target controllers, and native host-relay calls. Lite executes controller requests selected by a local coding agent or operator.*
+
+## Components
+
+<a id="three-layer-architecture" />
+
+**Three-layer architecture**
+
+![Three layers: operators and local coding agents; the CLI and host control services; and sandbox runtimes, target controllers, and upstream providers. The OpenShell gateway manages sandboxes rather than proxying model requests.](../../assets/img/arch_simple.svg)
+
+<a id="runtime-and-target-services" />
+
+Three controls apply at different boundaries: OpenShell network policy admits a connection, service authentication admits the caller, and runtime/tool authorization admits the requested operation. A permitted network destination alone does not grant controller or tool authority.
+
+<a id="external-harness" />
+
+### Operators and local coding agents
+
+Human operators and local coding agents invoke the same CLI. Commands return an exit status and command-specific output; inspection commands expose persisted execution data. With Lite, the caller also owns reasoning, observation interpretation, and action selection.
+
+Task creation and control use command arguments. `task events` and `task logs` retrieve snapshots of recorded events, so callers poll for updates. Inference can stream internally through the router, but task commands do not expose a model-token stdout stream. The TUI provides interactive inspection of the same managed resources.
+
+### CLI and host services
+
+The CLI owns configuration, lifecycle operations, and host-side coordination:
+
+- **Gateway and sandbox management:** provision the managed gateway, build/select sandbox images, apply network policy, and reconcile local sandbox records with OpenShell inventory.
+- **Target management:** create or register machines, install signed controller packages, manage controller lifecycle, and establish SSH and HTTPS trust.
+- **Task management:** check links and active tasks, start or resume the in-sandbox runtime, and record the active task pointer in `sandboxes.yaml`.
+- **Inference and credentials:** manage route aliases, provider records, credential references, router lifecycle, and optional input checks.
+- **Host relay:** authorize protected MCP calls and file transfers without placing host MCP or VM SSH credentials in the agent sandbox.
+- **Inspection:** expose task status/results, recorded plan state, input requests, approval requests, audit events, and transfer status.
+
+The CLI does not execute the agent's planning loop. Task records and execution history belong to the runtime inside the sandbox; the host registry stores sandbox identity, target links, and active-task metadata.
+
+#### OpenShell managed gateway
+
+NOCA uses OpenShell `v0.1.4` and creates sandboxes in its default workspace. It provisions one managed user service with TLS, mTLS user RPC authorization, OpenShell-managed sandbox bearer tokens, gateway signing keys, a persisted Docker Unix endpoint, and a digest-pinned supervisor.
+
+The service identity derives from the canonical gateway-state directory. Commands use the gateway name and endpoint in its manifest, independently of an externally selected OpenShell registration. Sandbox records without gateway fields can use that manifest; incomplete or conflicting bindings fail before OpenShell operations run.
+
+Lifecycle commands reconcile the service definition, process identity, listening socket, and gateway SQLite database holders under a mutation lock. The manifest records `stopped` only after the service, process, listener, and database handles are inactive. Conflicting or unrecognized ownership prevents lifecycle mutation; a matching port alone is insufficient proof of ownership.
+
+`gateway select <gateway>` restores or selects the manifest's managed gateway; it does not switch NOCA to an arbitrary gateway. `gateway destroy` requires confirmation, or `--yes`, and removes every sandbox hosted by that gateway across all workspaces, the local sandbox registry, service registration, and gateway state. The pinned binary cache remains.
+
+Sandbox creation saves a local creation intent, waits for OpenShell to report `Ready`, and reads the object back to verify identity, workspace, and ownership labels before marking the local record ready. The inference router has its own lifecycle and can run without the gateway. Router startup does not register an OpenShell inference provider.
+
+#### Host components
+
+| Component | Responsibility |
+|---|---|
+| **Config and registry stores** | Persist CLI configuration, sandbox/target records, active-task pointers, and cached assets on the host. Autonomous task state remains inside the sandbox. |
+| **Credential store** | Resolve versioned secret references through the Linux `secret-service` or `systemd` credential backend. Configuration and recovery journals store references and metadata. Environment-based provider credentials remain a separate option. |
+| **Gateway manager** | Own the OpenShell user service, manifest, registration, trust material, lifecycle locks, and destructive cleanup. |
+| **Sandbox manager** | Verify/select images, build derived runtime images, provision through OpenShell, apply policy, and reconcile sandbox identity. |
+| **Sandbox linker** | Bind a registered target, deliver controller credentials and CA trust, update controller endpoints/policy, and reconcile relay lifecycle. |
+| **Target manager** | Provision Multipass, BYOVM, or local targets; manage controllers, SSH host trust, and desktop access. |
+| **Managed task launcher** | Check active tasks, reconcile controller configuration with the target link, synchronize managed model profiles, launch the runtime, and maintain the host's active-task pointer. |
+| **Host MCP relay and transfer broker** | Authenticate runtime-scoped requests, enforce authorization, invoke host MCP servers, and manage verified file publication to the linked target. |
+| **Inference router** | Resolve aliases and credentials, translate protocols, run optional input checks, forward requests, and collect metrics. |
+| **Action catalog** | Describe controller routes and request shapes. `actions` prints the CLI's static catalog; `sandbox tools` queries the deployed Lite allowlist or Codex tool catalog. |
+| **TUI and log viewer** | Inspect registry state and persisted execution events. Runtime diagnostics and model/tool transcripts are distinct sources. |
+
+### Agent sandboxes
+
+```mermaid
+flowchart LR
+  cli["NOCA CLI"] --> gateway["Managed OpenShell gateway"]
+  gateway --> native["Native agent sandbox"]
+  gateway --> lite["Lite sandbox<br>native agent image"]
+  gateway --> codex["Codex sandbox"]
+```
+
+Each sandbox contains a runtime, tool configuration, task inputs, and execution state. `sandbox create` provisions this environment. A native or Codex task starts separately through `task start`; a Lite session starts through `task session start`. Interactive creation can offer to link a registered target. The target controllers have their own processes and lifecycle.
+
+| Runtime | Execution interface | Approval and parser behavior |
+|---|---|---|
+| Native agent | Model-driven planning, execution, assessment, and recovery through persisted `task` operations. | Tool approvals are required by default. `--approve-tools` pre-approves ordinary tools for a new task; transfer overwrites still require explicit approval. Screenshot parsing is optional. |
+| Lite | Native agent's `lite-*` entrypoints behind `task session`, `view`, and `send`. | No autonomous model loop; the local coding agent selects each controller request. The session has its own request history. |
+| Codex | Codex task runner behind the common task interface. | Tools run without approval prompts by default. `--approve-tools` and sandbox parser flags are rejected. |
+
+Select the runtime when creating the sandbox; `--lite` and `--codex` are mutually exclusive. Changing runtime requires a replacement sandbox. Target registration/linking and model-route configuration remain independent operations.
+
+#### Runtime components
+
+| Component | Responsibility |
+|---|---|
+| **Native orchestrator** | Plan, execute, assess, request feedback/approval, and recover using persisted checkpoints and tool-effect tracking. |
+| **Lite request runner** | Invoke one native-agent process per command; persist session/request history and send allowlisted target-controller requests. |
+| **Codex task runner** | Launch Codex through the common task interface and persist task state for inspection and control. |
+
+### Target machines
+
+```mermaid
+flowchart LR
+  agent["Sandbox runtime"] --> policy["OpenShell network policy"]
+  subgraph target["Linked target: VM, physical machine, or operator machine"]
+    computer["Computer controller<br>HTTPS :8000"]
+    browser["Browser controller<br>HTTPS :8001"]
+    terminal["Terminal controller<br>HTTPS :8002"]
+    desktop["Desktop session"]
+    chromium["Chrome / Chromium"]
+    shell["Target commands and files"]
+    computer --> desktop
+    browser -->|CDP| chromium
+    terminal --> shell
+  end
+  policy --> computer
+  policy --> browser
+  policy --> terminal
+```
+
+The sandbox calls target controllers directly over HTTPS, using the delivered controller credential and trusted CA. Controller API traffic is not tunneled through SSH. Host-side SSH is used for remote provisioning, validation, noVNC forwarding, and relayed file transfers.
+
+#### Controller state and execution
+
+Each controller is a standalone FastAPI service and can be used without the CLI or agent. The CLI deploys and configures the services; it does not add a shared transaction or session across them.
+
+| Controller | State and execution contract |
+| --- | --- |
+| Computer | Saved visual/semantic observations carry opaque state and root identities. Mutations are reconciled against an owned observation, admitted through resource leases, and executed by native adapters or a supervised accessibility worker. Outcomes distinguish dispatch, uncertainty, cleanup, and successor capture. |
+| Browser | A controller-issued session ID selects a browser-use object, selected-tab metadata, and download tracking. Most foreground operations use a session lock. Page indices refer to the collected DOM; they do not provide the computer controller's state/epoch checks. |
+| Terminal | One persistent shell and command lock serve the controller process. Async operations have separate records but share the shell and working directory. Cancelling an operation's Python task does not establish that its shell command or descendants stopped. |
+
+Controller state is process-local. Browser and terminal bearer admission is service-wide; their sessions/operations are not partitioned by token. Computer state is principal-bound. A service restart loses in-memory state while application changes, files, and browser profiles can remain.
+
+Use the [computer](/docs/how-it-works/controllers/computer-architecture), [browser](/docs/how-it-works/controllers/browser-architecture), and [terminal](/docs/how-it-works/controllers/terminal-architecture) guides for source files, request flows, concurrency, and cleanup details.
+
+#### Browser runtime
+
+The browser controller uses browser-use and CDP to launch Chrome/Chromium or connect to a configured browser. Linux provisioning reuses or installs a host browser; the startup runner then starts/reuses its persistent CDP endpoint. Windows package startup can provision its dedicated Chromium copy. macOS startup detects an installed browser or uses an explicit executable/CDP endpoint and does not install one.
+
+Browser installation belongs to the target. Desktop capture and native input additionally require the platform session and permissions listed in [Platform requirements](/docs/quickstart/requirements#target-session).
+
+<Accordion title="Target lifecycle" id="target-lifecycle">
+
+| Target operation | Behavior |
+|---|---|
+| `vm create` | Creates and provisions a local Multipass VM, including target controllers and desktop access. |
+| `vm add --kind byovm` | Registers an existing remote VM or physical machine and deploys its controller bundle over SSH. |
+| `vm add --kind multipass` | Registers an existing Multipass instance through the desktop-access provisioning path; it does not perform the BYOVM controller deployment. |
+| `vm add local` | Registers the operator machine and provisions controllers locally without SSH. The advertised controller address is detected automatically or supplied with `--host`. |
+| `vm test` | Checks SSH connectivity for remote targets; local-target checks use controller health. It is not a model or task test. |
+| `vm remove` | Unlinks associated sandboxes, removes the stored controller CA and target registry record, and leaves the machine and its installed controllers in place. |
+| `vm destroy` | Performs the same cleanup and deletes the instance for a Multipass target. For BYOVM and local targets, it removes the registration without deleting the machine. |
+
+`sandbox link` enforces one linked sandbox per registered target within the CLI registry. It updates controller configuration and network policy, delivers controller authentication and CA material, and reconciles the native host relay. Unlink removes the linked endpoints and authentication configuration, restores the placeholder controller host, and removes the managed relay for a native sandbox. SSH host-key trust (`vm trust`) and HTTPS controller-CA trust are separate.
+
+```mermaid
+flowchart LR
+  command["vm remove / vm destroy"] --> unlink["Unlink associated sandboxes<br>Remove controller access and managed relay"]
+  unlink --> kind{"destroy a Multipass target?"}
+  kind -->|yes| delete["Delete Multipass instance"]
+  kind -->|no| cleanup["Delete stored controller CA<br>and target registry record"]
+  delete --> cleanup
+```
+
+Unlink failure aborts removal. If instance deletion or later cleanup fails, completed unlink operations are not undone.
+
+</Accordion>
+
+### Technology stack
+
+| Technology | Responsibility |
+|---|---|
+| **Go, Cobra, Viper** | CLI commands, configuration, lifecycle management, host routing, and relay/broker services. |
+| **OpenShell** | Managed gateway, sandbox provisioning, execution transport, and network-policy enforcement. |
+| **Python, Pydantic AI** | Native task planning and execution, validated tool arguments, model API calls, checkpoint recovery, and Lite requests. |
+| **Codex binary and Python runner** | Optional Codex execution through the common task interface. |
+| **SQLite and artifact files** | Persisted task/session state, audit history, checkpoints, and observations inside the sandbox. |
+| **Bubble Tea / Lip Gloss** | Operator TUI and execution-log views. |
+| **Go HTTP clients/server** | OpenAI-format forwarding, Anthropic Messages translation, parser requests, optional input checks, and router metrics. |
+| **Python HTTP clients / FastAPI controllers** | Sandbox-to-target controller requests and target API implementations. |
+| **SSH / SFTP** | Remote provisioning, host-key-verified access, noVNC forwarding, and host-managed file transfer. |
+| **CDP / Chrome or Chromium** | Browser-controller automation on the target. |
+| **NeMo Guardrails** | Optional host-side user-input validation before model dispatch. |
+
+<Accordion title="Installation and releases" id="installation-and-releases">
+
+CLI releases build Linux and macOS archives for amd64 and arm64. Managed gateway support is narrower: the pinned OpenShell runtime supports Linux amd64/arm64 and macOS arm64. Publishing a stable or development CLI release through the CLI release workflow produces `noca_<version>_<os>_<arch>.tar.gz`, checksums, installer scripts, and the `noca-cli.tar.gz` guidance-skill archive. Binary metadata includes version, source commit, and build date; distributions include license and notice material.
+
+CLI and signed controller packages use [NVIDIA/NOCA GitHub Releases](https://example.invalid/oca-private/releases). Controller archive/manifest pairs can accompany CLI `v<version>` releases or controller-only `services-v<version>` releases; archives use the `noca-controllers-<platform>-v<version>` prefix. The controller source and native build scripts live under `controllers/` in this repository.
+
+CLI releases also qualify and publish signed native/Lite agent images for Linux AMD64 and ARM64, with image digests recorded in `agent-image.json`. Native/Lite agent images use `ghcr.io/ansygroup/oca`; image signature verification is enabled by default. `--skip-image-verification` explicitly permits unsigned development images. The optional Codex image is built locally as `noca-codex:local` and defaults to pull policy `never`. It is not published to a container registry. Image selection, pull policy, and verification are separate controls.
+
+The CLI binary, deployed agent image, target controller package, and model configuration have independent versions and lifecycles. Installing another CLI release does not replace the runtime in an existing sandbox or redeploy target controllers. Pin installer versions with `NOCA_INSTALL_VERSION` or `NOCA_AGENT_SKILL_VERSION` when the latest repository release is not a CLI release.
+
+Image-registry, model-provider, controller, and MCP credentials are configured independently. See [Installation](/docs/quickstart/installation) for CLI archives and [Agent images](/docs/docs/managed#images) for image verification and pull policies.
+
+</Accordion>
+
+## Execution flow
+
+<a id="execution-interfaces" />
+
+<a id="data-flows" />
+
+### Sandbox and target setup
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant CLI
+  participant OpenShell
+  participant Target
+  User->>CLI: vm create or vm add
+  alt Remote target controller deployment
+    CLI->>Target: Provision over SSH
+  else Local target
+    CLI->>Target: Provision without SSH
+  end
+  CLI-->>User: Registered target and setup result
+  User->>CLI: sandbox create
+  CLI->>OpenShell: Create runtime sandbox
+  OpenShell-->>CLI: Ready identity
+  User->>CLI: sandbox link sandbox target
+  CLI->>OpenShell: Configure endpoints, credentials, CA, and policy
+  CLI->>CLI: Persist link, reconcile native host relay
+  CLI-->>User: Link result
+```
+
+The deployment branch applies to `vm create`, BYOVM registration, and local registration. Registering an existing Multipass instance through `vm add --kind multipass` provisions desktop access without deploying controllers. Linux secure deployment also requires a compatible controller package; see [deployment prerequisites](/docs/quickstart/requirements#registration-and-deployment-permissions).
+
+### Autonomous tasks
+
+`task start` requires a linked target and a native or Codex sandbox. Before launch, the CLI validates the target link and synchronizes the sandbox controller configuration. For a native sandbox, it also ensures that the host relay is running. Controller execution and upstream inference are checked when those requests occur; startup acknowledgement is not an end-to-end task test.
+
+The CLI checks persisted tasks before launching. `starting`, `running`, `awaiting_feedback`, `paused`, and `interrupted` tasks can block a different task ID. Use the existing task's control/resume flow rather than launching competing work. The task runtime owns runner locks and checkpoints; the host registry records `active_task_id`, `active_task_runs_dir`, and `last_task_start_at`.
+
+Task output retains the runtime's `status` and adds a common CLI `state`: `planning` becomes `starting`, `pausing` becomes `running`, `awaiting_input` becomes `awaiting_feedback`, and `succeeded` becomes `completed`. Read both fields to distinguish a requested transition, such as `pausing`, from a completed transition, such as `paused`.
+
+A native task's tool approvals can be pre-approved at creation with `--approve-tools`; explicit transfer-overwrite approval remains required. `task respond` supplies a message or an approval decision to a specific feedback request. Resume restores persisted policy rather than broadening it through a launch flag.
+
+#### Native execution
+
+The native orchestrator plans work across computer, browser, and terminal profiles, executes steps, records observations/tool results, and assesses completion against the task requirements. Checkpoints and feedback records support pause, resume, approval, and recovery. Execution records distinguish refusal before dispatch from a possibly applied action; recovery inspects uncertain effects before retrying them.
+
+`task_command` executes Bash/Python inside the agent sandbox, with task-workspace write restrictions. The target terminal tool executes on the linked machine. Linux command supervision reaps detached descendants after command completion, timeout, cancellation, or agent exit. It is process cleanup within the sandbox, not a separate sandbox per command.
+
+#### Task execution
+
+```mermaid
+sequenceDiagram
+  participant User as User / harness
+  participant CLI
+  participant Agent as Sandbox runtime
+  participant Router as Host inference router
+  participant Target as Target controllers
+  participant Relay as Host relay
+  User->>CLI: task start sandbox --task-id id --query ...
+  CLI->>CLI: Reconcile link and relay
+  CLI->>Agent: Check tasks, sync managed model profiles
+  CLI->>Agent: Launch task and authorize protected runtime
+  Agent-->>CLI: Startup acknowledgement
+  CLI->>CLI: Record active-task pointer
+  CLI-->>User: Started, completion is asynchronous
+  Agent->>Router: Planning request through configured alias
+  Router-->>Agent: Provider model response
+  loop Observe and act
+    Agent->>Router: Model request with observations and tool context
+    Router-->>Agent: Provider model response
+    Agent->>Target: HTTPS controller calls
+    Target-->>Agent: Observations and action results
+    opt Native host MCP or transfer operation
+      Agent->>Relay: Authenticated, authorized request
+      Relay-->>Agent: MCP result or transfer status
+    end
+    Agent->>Agent: Persist checkpoints, events, and artifacts
+  end
+```
+
+Protected-runtime authorization applies to native host-relay execution. Codex uses its task runner through the common CLI interface. Target controller operations, model inference, and host-relayed calls have distinct transports and failure states.
+
+#### Task concurrency
+
+The CLI allows one active autonomous task per sandbox and one sandbox link per registered target. Use separate sandbox/target pairs for concurrent tasks. These are registry/runtime checks, not a target-wide lock: direct controller clients, another operator registry, and manual desktop use can still affect the same applications.
+
+### Lite sessions
+
+Lite allows local coding agents to control a target machine through explicit computer, browser, and terminal requests. Create a Lite sandbox with `sandbox create --lite`, link it, and start a session with `task session start`. Each `view` or `send` invokes the sandbox runtime to execute a request. Reasoning remains with the local coding agent; Lite has no resident HTTP proxy or autonomous planning loop.
+
+The session and request history live in `lite.sqlite3`, separate from autonomous tasks. `session start --force` explicitly replaces a running session. `session status` inspects it; `session terminate` records its final status. Browser sessions have their own controller-issued `session_id`; a Lite session does not substitute for it.
+
+#### Session context
+
+The local coding agent manages reasoning, action sequencing, and visual context. The Lite runtime persists requests and screenshot artifacts; the local coding agent uses those observations to choose the next action. Use a fresh computer observation and its `state_id` when required by the action contract. See [Lite mode](/docs/docs/managed#lite).
+
+### Task control
+
+![NOCA native task flow showing start, status, feedback, resume and result commands](../../assets/img/noca-message-schema.png)
+
+When a task needs input, use `noca task feedback list` to find the request ID. Answer with `noca task respond`, then resume with `noca task start` using the same task ID and omitting `--query`.
+
+#### Concurrent launch prevention
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant CLI
+  participant Agent as Sandbox task store
+  User->>CLI: task start sandbox --task-id other --query ...
+  CLI->>Agent: List persisted task states
+  Agent-->>CLI: Conflicting active task
+  CLI-->>User: Reject conflicting launch
+```
+
+Paused, interrupted, and awaiting-feedback tasks retain the active-task slot. Resume the existing task when eligible, or stop it before creating another. Resume uses the same task ID with `--query` omitted and still validates runtime ownership and task state.
+
+#### Task stop
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant CLI
+  participant Agent as Sandbox runtime
+  User->>CLI: task stop sandbox --task-id id
+  CLI->>Agent: Request cooperative stop
+  Agent->>Agent: Settle execution and persist state
+  Agent-->>CLI: Stop acknowledged
+  CLI->>CLI: Clear matching active-task pointer
+  CLI-->>User: Stopped
+```
+
+The CLI waits for persisted `stopped` state before clearing the matching active-task pointer. Stopping retains history and completed target effects. A controller action with an uncertain outcome still requires inspection. Destroying the sandbox removes its runtime filesystem and task database.
+
+### Commands
+
+The command groups below expose the component boundaries described above. The [CLI Reference](/docs/docs/cli-reference) defines syntax and flags. Global `--output text|json` selects formatting where supported; each command defines its own response schema.
+
+<Accordion title="Command inventory and conventions" id="command-inventory-and-conventions">
+
+| Command group | Commands | Purpose |
+|---|---|---|
+| Root | `version`, `tui` | Version/build information and the operator TUI. |
+| `gateway` | `status`, `start`, `stop`, `destroy`, `info`, `select` | Lifecycle and registration of the single managed gateway. |
+| `sandbox` | `create`, `destroy`, `edit`, `list`, `status`, `info`, `link`, `unlink`, `log`, `tools`, `upload` | Sandbox lifecycle, target links, parser state, inspection, and file upload. |
+| Sandbox extensions | `mcp sync`, `skill upload` | Synchronize MCP configuration/policy or upload an agent skill directory. |
+| `task` | `list`, `start`, `status`, `result`, `events`, `logs`, `pause`, `stop`, `inject`, `respond` | Persisted task execution, inspection, and cooperative control. |
+| Task inspection | `feedback list/show` | Inspect input requests. Use `task status` for approval requests and recorded plan state. |
+| Lite entrypoints | `task session start/status/terminate`, `task view`, `task send` | Execute requests selected by a local coding agent within a Lite session. |
+| `router` | `start`, `stop`, `status`, `probe`; `route add/update/list/remove`; `provider create/update/list/delete` | Inference lifecycle, routes, credentials, and connectivity probes. |
+| `vm` | `create`, `add`, `add local`, `list`, `test`, `trust`, `credentials`, `remove`, `destroy`, `dashboard`, `tunnel`; `services status/start/stop/restart` | Target registration, provisioning, trust, controller lifecycle, and desktop access. |
+| `mcp` | `add`, `remove`, `list`, `check`, `login`, `logout`, `audit`, `relay` | MCP registration, connection/authentication checks, audit, and host relay. |
+| `transfer` | `list`, `status` | Inspect host-managed transfers by sandbox, task, or transfer ID. |
+| `credentials` | `configure`, `doctor`, `put`, `read`, `delete`, `inspect`, `generations`, `migrate`, `prepare-gateway` | Saved credential references, backend diagnostics, migration, and rotation. |
+| `guardrail` | `setup`, `configure`, `start`, `enable`, `disable`, `status`, `stop` | Optional host-side NeMo Guardrails input checks. |
+| `agent-skill` | `install`, `uninstall` | Install or remove the CLI guidance skill for Codex, Claude, or the shared `agents` skill directory. |
+| `actions` | `actions` | Print the static Lite action catalog and request examples. |
+
+Authentication is configured at the owning component: MCP uses `mcp login/logout`; model providers, registries, controller APIs, and the managed gateway each use their own credentials. The [CLI Reference](/docs/docs/cli-reference) documents runtime-specific restrictions.
+
+#### Command conventions
+
+| Surface | Contract |
+|---|---|
+| `task start <sandbox> --task-id <id> --query "..."` | Create a task with a previously unused ID. Returns after startup is acknowledged, not after task completion. |
+| `task start <sandbox> --task-id <id>` | Resume a resumable persisted task. Omit `--query`; completed, failed, or stopped tasks cannot be resumed as fresh tasks. |
+| `task status/result/events/logs` | Read persisted snapshots. `events/logs --limit N` selects the latest N events. Adding `--after SEQ` to `task events` selects the first N events with `seq > SEQ`, in sequence order. |
+| `task pause/stop/inject/respond` | Queue cooperative controls, corrections, or responses. Use `--task-id`; responses also identify the request. |
+| `task feedback list/show` | Return input requests; approval requests are available in `task status`. Respond with `--message` for input or `--decision approve\|deny` for approval. |
+| `sandbox list/status/info` | Reconcile live inventory, read a single live state, or show configuration and identity details. |
+| `sandbox upload` | Upload through OpenShell. For a directory, the destination is its parent; the source basename is appended. Existing destinations are rejected. |
+| `sandbox skill upload` | Upload a directory containing `SKILL.md` and resources. Start another task to load the uploaded skill. |
+| `sandbox mcp sync` | Synchronize MCP discovery and network policy; restart the managed relay for a linked native sandbox. |
+| `sandbox tools` | Read the deployed Lite allowlist or Codex tool catalog. Autonomous native sandboxes return an unsupported-operation error. |
+| `mcp relay` | Ensure the managed relay for a linked native sandbox; run a foreground MCP relay for an unlinked native sandbox. |
+| `task session/view/send` | Require a Lite sandbox. `send` selects a service, HTTP method, allowlisted route, and structured body/query arguments. |
+| `gateway select` | Restore/select only the manifest's managed gateway. |
+
+</Accordion>
+
+## Inference and tool access
+
+### Inference routing
+
+```mermaid
+flowchart LR
+  agent["Native / Codex model client<br>Optional native parser"] --> policy["OpenShell network policy"]
+  policy --> router["Host router<br>HTTP :8090"]
+  router -->|"optional user-text input check"| guardrail["Guardrails Docker container<br>Host loopback port"]
+  guardrail -->|"direct inference request"| safety["Separately configured safety-model endpoint"]
+  router -->|"permitted request, provider credentials"| upstream["Model / parser provider"]
+```
+
+The host listener is restricted to `127.0.0.1:8090`; wildcard and LAN listeners are rejected. Managed clients use `http://host.openshell.internal:8090/v1`, which requires the container runtime to forward its host alias to the host loopback. OpenShell enforces binary, destination, and HTTP-path rules. The host router resolves model aliases, obtains provider credentials, checks user text when Guardrails is enabled, and forwards requests using the OpenAI-format or Anthropic adapter. The gateway manages sandbox lifecycle; it is not the model-request proxy.
+
+The router accepts the following HTTP POST requests:
+
+| Route and provider type | Client request | Upstream behavior |
+|---|---|---|
+| `chat` routes with `openai`, `nvidia`, `nvcf`, or `local` | `/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`, or `/v1/completions` | Replace `model` with the route's upstream model ID and append the request path to the provider's `base_url`. Add bearer authentication when a key is configured. Return JSON bodies or server-sent event (SSE) streams without translating their content. |
+| `chat` routes with `anthropic` | `/v1/chat/completions` only | Convert OpenAI Chat Completions requests to Anthropic Messages at `/v1/messages`. Convert successful responses and SSE events back to OpenAI Chat Completions format. Authenticate with `x-api-key`. |
+| `parser` routes | `/v1/completions` with a nonempty `image` string | POST only the `image` field to the provider's complete `base_url`, using bearer authentication when configured. Return the upstream status and body without model API translation or streaming. |
+
+Provider type selects the adapter; the upstream endpoint must implement the requested API. OpenAI-format forwarding preserves Responses, Chat Completions, embeddings, or completions as requested, without converting between them. Anthropic supports the Chat Completions translation path only; configure the agent with `api=chat` for that provider.
+
+Parser requests are sent by the native agent. Desktop controllers do not call the parser on the agent's behalf. Model and parser inference run at the configured provider endpoints; the router does not load or execute model weights.
+
+Guardrails runs in a host-managed Docker container and calls its configured model endpoint directly. Its model endpoint and credentials are independent of the task's router alias; the check must not recurse through the router. The default host binding is `127.0.0.1:8000`, which can conflict with local computer controllers. While Guardrails is stopped, select an available port with `guardrail configure --port <port>`, then run `guardrail start` to start the service and enable router checks.
+
+#### Request processing
+
+1. `router start` loads configuration and binds fixed TCP port `8090`; its lifecycle is independent of the gateway.
+2. Sandbox creation supplies access policy and the fixed base URL `http://host.openshell.internal:8090/v1`.
+3. The runtime sends a request; OpenShell enforces the configured binary, destination, and HTTP rules.
+4. The router reads `X-Model-Id`, falling back to the JSON `model` field, and resolves the route and provider.
+5. If enabled, Guardrails checks user-message text from Chat Completions or Responses requests before upstream dispatch. The router joins text from all user messages, including history. User content must be a string or an array of text blocks; image or other non-text user blocks return HTTP 400. Requests without user text bypass the check. Tool results and model outputs are not checked.
+6. For model requests, the adapter resolves credentials and replaces the alias with the upstream model ID. OpenAI-format providers retain the request API; the Anthropic adapter converts Chat Completions to Messages. Parser routes use the separate image-only POST described above.
+7. The router returns the response and records alias, model, provider, HTTP status, and elapsed time. A successful upstream response verifies provider access for that request; local health and built-in probes test the router path only.
+
+#### Inference requests
+
+```mermaid
+sequenceDiagram
+  participant Agent as Sandbox runtime
+  participant Policy as OpenShell network policy
+  participant Router as Host router
+  participant Guardrails as Optional input checks
+  participant Safety as Safety-model endpoint
+  participant Upstream
+  Agent->>Policy: HTTP request with alias
+  Policy->>Router: Permit configured destination and path
+  Router->>Router: Resolve alias, route, and provider
+  opt Input checks enabled and request contains user text
+    Router->>Guardrails: Check user-message text
+    Guardrails->>Safety: Direct request with Guardrails configuration
+    Safety-->>Guardrails: Safety-model response
+    Guardrails-->>Router: Pass, block, or failure
+  end
+  alt Request permitted
+    Router->>Router: Apply credentials and select API adapter
+    Router->>Upstream: OpenAI-format request or Anthropic Messages
+    Upstream-->>Router: Response
+    Router-->>Agent: Response in the requested OpenAI API format
+  else Blocked or check unavailable
+    Router-->>Agent: Error without upstream dispatch
+  end
+```
+
+#### Design properties
+
+- **Separated control and data paths:** gateway management does not proxy inference or target-controller traffic.
+- **Alias-based routing:** multiple aliases can map to different providers and models.
+- **API adapters:** forward OpenAI-format requests for `openai`, `nvidia`, `nvcf`, and `local`; translate Chat Completions requests, responses, and SSE streams for `anthropic`; send parser images to their configured endpoint. Providers execute model inference.
+- **Config reload:** route/config-file changes can reload without recreating sandboxes. Credential changes may require process restart or backend access; failed credential reloads are surfaced separately.
+- **Optional input checks:** a blocked Guardrails result returns HTTP 403. An unavailable service, failed check, or modified input returns HTTP 503 without forwarding to the task model. `guardrail stop` leaves checks enabled; `guardrail disable` disables them.
+- **No task ownership:** task history belongs to the sandbox. The router keeps configuration, credential snapshots, connection pools, and telemetry, not autonomous task checkpoints.
+- **Owned lifecycle:** startup rejects conflicting listeners; shutdown signals only a verified owned router process.
+
+### Host relay
+
+#### MCP placement
+
+Native MCP registration selects `auto`, `host`, or `agent` placement. Host placement runs MCP clients or server processes on the operator machine; agent placement runs them inside the sandbox. HTTP clients contact the configured MCP endpoint from the selected machine. Sandbox network policy must permit direct HTTP connections.
+
+Saved credential references and stored authorization force host placement. Otherwise, `agent` selects sandbox execution with independently provisioned authentication; `auto` selects the host for OAuth, configured environment bindings, and loopback endpoints. Host-managed credentials are not copied into the sandbox.
+
+```mermaid
+flowchart LR
+  native["Native runtime"] -->|"host placement: authenticated relay"| host["Host MCP client"]
+  native -->|"agent placement"| agent["Sandbox MCP client"]
+  host -->|stdio| hostProcess["Host server process"]
+  agent -->|stdio| agentProcess["Sandbox server process"]
+  host -->|HTTP| remote["MCP endpoint"]
+  agent -->|"HTTP allowed by sandbox policy"| remote
+```
+
+The managed relay serves autonomous native sandboxes. The host opens an SSH channel into the sandbox through OpenShell; the runtime reaches it through a protected Unix socket. This channel is separate from host-to-target SSH. The relay binds requests to a protected runtime identity and authorization scope. Synchronizing MCP discovery does not authorize every tool call.
+
+#### Artifact transfers
+
+`transfer_artifact` uploads files from the task workspace or registered sandbox uploads to the linked target's task-specific transfer directory, and downloads from that directory into the task workspace. Both directions stream through the host transfer broker, which works without registered MCP servers. Target access requires SSH/SFTP with host-owned credentials and host-key verification. `vm add local` provisions controllers without SSH, but the transfer broker has no direct host-filesystem transport; local registration alone does not enable artifact transfers.
+
+Transfers validate paths, reject symbolic links and special files, reject hard-linked sandbox upload sources, enforce limits of 1 GiB and 10,000 manifest entries, stream chunks up to 256 KiB, and verify SHA-256. Target checks use SFTP metadata and assume a trusted target account; they do not provide the sandbox's no-follow file-open guarantees. Destinations are not merged; replacing one requires explicit approval. `transfer_status` and host `transfer list/status` inspect state before an explicit resume. Missing upload sources are correctable input errors before transfer begins. A lost response after dispatch does not prove that publication failed.
+
+### Screen observations and parsing
+
+A computer visual observation returns a saved state with capture geometry and image data, either inline or through an artifact reference. Its `state_id` identifies the observation used to ground later actions. Semantic observations retain accessibility references in their own lane. Browser DOM indices and parser labels belong to separate systems and cannot substitute for computer state/reference identities.
+
+When screenshot parsing is enabled, the native agent sends a computer screenshot to the configured parser and attaches its JSON output alongside the image in the model's tool context. The model interprets element descriptions and bounding boxes; the parser does not dispatch clicks or create accessibility references. `sandbox create --parser` and `sandbox edit --parser/--no-parser` change only `[parser].enabled`. Link/unlink preserves that setting. See [Screen parser](/docs/docs/inference#screen-parser).
+
+### Inference reference
+
+<AccordionGroup>
+
+<Accordion title="Router setup" id="router-setup">
+
+Managed clients address a fixed host-router endpoint. Route aliases select the provider, upstream model, request handler, and timeout. Sandbox network policy permits the router connection; it does not configure the provider or establish model access.
+
+The host router exposes a fixed API base and resolves model aliases per request. The packaged agent expects `noca/planning` and `noca/general`; an unconfigured router has no provider records or routes. Create those mappings explicitly using model IDs available to the provider account.
+
+```bash
+# Run in a shell where NVIDIA_API_KEY is already exported.
+noca router provider create --name nvidia-prod --type nvidia --from-existing
+noca router route add --alias noca/planning --provider nvidia-prod --model '<available-model-id>' --timeout 60
+noca router route add --alias noca/general --provider nvidia-prod --model '<available-vision-model-id>' --timeout 60
+noca router start
+noca router probe <sandbox-id>
+```
+
+Screenshot-consuming models must support images. The probe checks sandbox-to-router connectivity using a built-in response; test a configured model separately to establish upstream access. See [Inference](/docs/docs/inference) for setup.
+
+#### Inference setup
+
+Configure the provider and its credential source, add the required aliases, then start the router in the environment that can resolve those credentials. Sandbox creation installs the managed router URL and access policy. After creation, `router probe` reconciles that configuration and checks a built-in response from the sandbox. A task/model request is still needed to exercise the selected upstream provider.
+
+</Accordion>
+
+<Accordion title="Routes, providers, and model aliases" id="routes-providers-and-model-aliases">
+
+#### Route table
+
+`router.yaml` contains provider configuration and alias mappings. Each route names an existing provider, upstream model, capability (`chat` or `parser`), and timeout. `route update` can change a mapping or rename its alias. Provider deletion is blocked while routes reference it.
+
+The agent's default model aliases do not create router routes automatically. The `capability` field selects the router handler: `chat` is the default for model APIs, including embeddings; `parser` selects the image handler at `/v1/completions`. This field does not describe whether an upstream model supports images, tools, or a particular API.
+
+#### Provider types
+
+| Type | Default base URL | Default key environment variable |
+|---|---|---|
+| `nvidia` | `https://integrate.api.nvidia.com` | `NVIDIA_API_KEY` |
+| `nvcf` | `https://api.nvcf.nvidia.com` | `NVCF_API_KEY` |
+| `openai` | `https://api.openai.com` | `OPENAI_API_KEY` |
+| `anthropic` | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
+| `local` | Explicit `--base-url` required | None required |
+
+NVIDIA providers default to `https://integrate.api.nvidia.com`. Set `--base-url` only to override the default for your deployment. For model APIs, the router appends `/v1/...` to `base_url`; do not include that suffix twice. Parser providers require the complete function POST URL rather than only the NVCF origin.
+
+The Anthropic adapter converts system messages, base64 image data URIs, tool definitions, tool calls/results, and tool-selection controls. It maps text, tool calls, stop reasons, and token usage back to Chat Completions responses; streaming converts text and tool-argument deltas to Chat Completions SSE chunks. Remote image URLs are not converted to Anthropic image blocks.
+
+Anthropic translation rejects `n > 1` and removes `frequency_penalty`, `presence_penalty`, `logprobs`, `top_logprobs`, and `response_format`. A `response_format` of `json_object` adds a system instruction to return JSON; it does not enforce a JSON schema. Other model parameters still depend on the upstream API and model.
+
+##### Credential lifetime
+
+Provider records identify an environment variable or saved credential reference (`--api-key-ref`); `router.yaml` stores the reference rather than the API key. `--from-existing` checks the invoking command's environment. `provider create --api-key-stdin` sets only that command's process environment: it does not export a key into the parent shell or persist it for a later `router start`.
+
+The router inherits environment variables when launched. Changing an exported variable elsewhere does not update an already running daemon. `provider update` restarts an owned running router using the updating CLI process's environment; supply all required environment-based credentials to that process. Saved references are resolved through their credential backend. Provider-list credential status reflects the inspecting process/backend, not proof of a successful upstream request.
+
+#### Model aliases
+
+Models configured with the managed router URL use route aliases. Before native task launch, the CLI updates each model's `profile_model` with the upstream provider/model identity used to select the agent SDK's model capability profile; the request still uses the alias. Models configured with a direct provider URL retain their configuration and require network-policy access and provider credentials.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://host.openshell.internal:8090/v1",
+    api_key="unused",
+)
+response = client.chat.completions.create(
+    model="noca/general",
+    messages=[{"role": "user", "content": "Reply OK"}],
+)
+```
+
+An optional `X-Model-Id` header takes precedence over the body model. Model parameters and the agent-to-router API selection remain part of agent configuration.
+
+#### Configuration example
+
+The CLI persists these provider/route fields in `~/.noca/router.yaml`. Replace model placeholders with IDs available to the configured account:
+
+```yaml
+listen: "127.0.0.1:8090"
+public_url: http://host.openshell.internal:8090/v1
+routes:
+  noca/planning:
+    provider: nvidia-prod
+    model: <available-model-id>
+    capability: chat
+    timeout: 60
+  noca/general:
+    provider: nvidia-prod
+    model: <available-vision-model-id>
+    capability: chat
+    timeout: 60
+providers:
+  nvidia-prod:
+    type: nvidia
+    api_key_env: NVIDIA_API_KEY
+```
+
+An omitted `public_url` uses the same fixed endpoint; it is not computed from an arbitrary listener port. Incompatible endpoint settings fail validation. Parser enablement and a parser-capability route are separate configuration steps.
+
+</Accordion>
+
+<Accordion title="Router commands" id="router-commands">
+
+| Command | Behavior |
+|---|---|
+| `router start [--foreground]` | Run on fixed port 8090; daemonize by default. Write ownership state and watch `router.yaml`. |
+| `router stop` | Verify the PID file, listener, and router health before stopping. Do not stop an unverified process based only on its port. |
+| `router status` | Report health, ownership/runtime information, routes, providers, and available metrics; support JSON output. |
+| `router route add` | Require `--alias`, `--provider`, and `--model`; accept `--capability chat\|parser` and `--timeout`. |
+| `router route update <alias>` | Change the alias or route fields while preserving unspecified values. |
+| `router route list/remove` | Inspect mappings or remove one alias. |
+| `router provider create` | Configure provider type/URL and an environment variable or saved credential reference. Support `--from-existing` and process-local `--api-key-stdin`; reject raw `--api-key` arguments. |
+| `router provider update <name>` | Update supplied fields; restart an owned running router with the current process environment. |
+| `router provider list/delete` | Inspect records and credential availability, or remove an unreferenced provider. |
+| `router probe <sandbox-id>` | Repair owned router policy and managed inference URLs, ensure the router is running, and verify its built-in probe response from the sandbox. Does not validate an upstream model. |
+
+</Accordion>
+
+</AccordionGroup>
+
+## State and observability
+
+### Local state
+
+The default host state root is `~/.noca/`. `--config` selects the CLI configuration file; it does not relocate every registry. `NOCA_CREDENTIAL_ROOT` overrides paths resolved through the shared config/credential root; some runtime-managed paths remain under their explicit home directories.
+
+#### Host state
+
+| Host path | Purpose |
+|---|---|
+| `config.yaml` | CLI defaults and integration settings. |
+| `sandboxes.yaml` | Sandbox identity, gateway binding, target link, and active-task metadata. |
+| `vms.yaml` | Registered target identity, connection/controller metadata, and credential references where configured. |
+| `router.yaml`, `router.pid`, `router.log` | Inference configuration, process ownership, and runtime diagnostics. |
+| `guardrails/` | Optional input-check service configuration, policy, and credential source. |
+| `known_hosts`, `service-tls/` | SSH host-key pins and public target-controller CA material. |
+| `credentials.json` | VM credential records or protected-store references, depending on host configuration. |
+| `credential-store.json`, `credential-generations/`, `credential-migrations/` | Saved-credential backend selection, generation records, and migration journals. Secret storage is backend-specific. |
+| `mcp/` | MCP registry, authentication/authorization state, audit, and transfer-broker records. |
+| `relay/` | Managed host-relay state and macOS worker logs; Linux workers use the systemd user journal. |
+| `openshell/` | Versioned binaries, managed gateway manifest, database, and runtime trust/key material. |
+| `operations/` | Durable lifecycle-operation records used for recovery. |
+| `cache/`, `services/` | Downloaded setup packages and locally installed controller bundles where applicable. |
+
+#### Sandbox state
+
+| Sandbox path | Purpose |
+|---|---|
+| `/app/config/config.toml` | Runtime models, controllers, parser, and limits; linking updates controller settings and trust. |
+| `/sandbox/.noca/mcp/` | Synchronized MCP registry and protected relay socket. |
+| `/app/.noca_runs/tasks.sqlite3` | Autonomous tasks, plans, checkpoints, feedback, and audit events. |
+| `/app/.noca_runs/lite.sqlite3` | Lite sessions and request history. |
+| `/app/.noca_runs/` | Runtime-managed artifacts and per-task diagnostics, including `<task-id>/agent.log`. |
+| `/tmp/noca-agent-<uid>/` | Task-specific local command workspaces. These are temporary and do not replace durable task history. |
+
+State has three independent lifetimes: host registries persist between CLI invocations, sandbox databases/artifacts remain until sandbox removal, and installed controllers/target files remain on the target. A host registry record contains metadata, not a backup of the other two stores. See [Diagnostics](/docs/docs/diagnostics#evidence-locations) for evidence locations.
+
+### Log inspection
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant CLI as Log viewer
+  participant OpenShell
+  participant Agent as Sandbox inspection command
+  participant Store as Persisted task events
+  User->>CLI: sandbox log sandbox
+  CLI->>OpenShell: Execute task list/events queries
+  OpenShell->>Agent: Read persisted state
+  Agent->>Store: Query tasks and audit records
+  Store-->>Agent: Structured events
+  Agent-->>CLI: JSON through OpenShell
+  CLI-->>User: Event summaries and per-run details
+```
+
+The managed log viewer queries persisted task events inside the sandbox. It follows the active task when one is recorded and displays task history otherwise. `sandbox log --tail N` prints recent formatted event rows; `task logs/events` returns structured records. These commands do not read container stdout as a model/tool transcript.
+
+Native audit records include model requests/responses, tool arguments/results, errors, and execution outcomes. The compact viewer does not summarize every native payload field; inspect execution details or structured CLI output for the full recorded content. Model events are recorded at request/response boundaries, not token by token. Configured secrets and opaque image payloads are filtered; artifacts are referenced separately.
+
+`agent.log` captures runtime stdout/stderr and can be empty during a successful task because audit events are written to SQLite. It is not the model/tool transcript. Host router and relay diagnostics have their own log files.
+
+## Related guides
+
+Use [Tasks](/docs/cua-task-management) for task control, [Agent sandboxes](/docs/docs/managed) for runtime selection, [Target machines](/docs/docs/vm-byovm) for deployment, and [Inference](/docs/docs/inference) for provider setup. Implementation guides cover the [agent](/docs/how-it-works/agent) and [controllers](/docs/how-it-works/controllers), including source files and failure handling.

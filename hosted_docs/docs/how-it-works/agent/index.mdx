@@ -1,0 +1,68 @@
+---
+title: Agent overview
+description: Components of the native NOCA agent and how a request becomes finished work.
+---
+
+The native agent is a Python program, `noca-agent`, that runs inside an OpenShell sandbox. It does not host the target machine. It controls a **target** through the three HTTPS [controllers](/docs/how-it-works#controllers) and asks one or more models what to do next. The [NOCA CLI](/docs/docs/cli-reference) provisions the sandbox, links the target, and routes inference for you; this section explains what happens inside.
+
+```mermaid
+flowchart TB
+  user["You / the NOCA CLI"] -->|"run, status, respond, ..."| cli["noca-agent CLI"]
+  cli --> orch["Orchestrator"]
+  orch <--> store[("Local SQLite store<br>+ artifacts")]
+  orch --> planner["Planner"]
+  orch --> exec["Executors"]
+  orch --> assess["Assessor"]
+  planner & exec & assess <--> models[["Model endpoints"]]
+  exec --> tools["Profile tools"]
+  tools --> computer["Computer controller :8000"]
+  tools --> browser["Browser controller :8001"]
+  tools --> terminal["Terminal controller :8002"]
+  exec -.-> mcp[["MCP servers"]]
+```
+
+| Component | Responsibility |
+| --- | --- |
+| **CLI** | Parses commands, validates configuration, and prints one JSON result per command. |
+| **Orchestrator** | Owns the task lifecycle: planning, scheduling steps, controls (pause, stop, resume, replan), approvals, budgets, and the final result. |
+| **Planner** | Turns the request into a typed plan. It proposes; the orchestrator validates and activates. |
+| **Executors** | Run one plan step each with a model and a set of tools, and return a result or an interruption. |
+| **Assessor** | Judges whether every requirement in the request is supported by evidence. |
+| **Store** | SQLite database of tasks, plans, step results, events, requests, and usage, plus files for large artifacts. |
+| **Controller clients** | HTTPS clients for the target's computer, browser, and terminal controllers. |
+
+The orchestrator is the only part that decides what a task's state is. Models propose and report; they never mark a task complete on their own.
+
+## Models
+
+The agent can use a different model for each role. The `planner` model does both planning and the final assessment. Each executor uses the model for its profile (`computer_use`, `browser_use`, or `terminal_use`). The `vision` model answers image-inspection requests, so a text-only executor can still look at a screenshot again. `default` is a shared fallback for any role you do not configure. The agent uses OpenAI-compatible endpoints; choose models that support the tools, structured outputs, and image inputs their roles require. No model weights are bundled. In a managed sandbox these roles are served through the [inference router](/docs/docs/inference); the settings are in [Configuration](/docs/docs/configuration#models). An optional [screen parser](/docs/docs/inference#screen-parser) adds element bounding boxes to screenshot observations in native autonomous tasks, without a model call from the agent. If parsing fails, the screenshot is kept and a `parser_error` is added. Lite does not run the parser.
+
+## Profiles
+
+Each step runs under one of three profiles. A profile decides which tools the executor gets and what instructions it follows.
+
+| Profile | Tools |
+| --- | --- |
+| `computer_use` | Screenshots and zoom, mouse and keyboard actions, clipboard, file transfers, and accessibility information through the computer controller. Actions are tied to the screen state the model last saw, so a stale action is rejected instead of landing in the wrong place. |
+| `browser_use` | Browser sessions: navigation, page content, forms and dropdowns, tabs, clipboard, and download checks. Browser steps do not run commands or move files. |
+| `terminal_use` | Commands on the target with operation tracking and cancellation, file operations, host-relayed file transfers, and explicit local files and commands on the agent side. |
+
+Every profile can also use `recall_context` (see [Context compaction](/docs/how-it-works/agent/context-compaction)), `step_details` (see [Planning and completion](/docs/how-it-works/agent/planning-and-completion#how-steps-share-information)), the tools of registered [MCP servers](/docs/docs/mcp), and the skill catalog. Planner and assessor are not profiles. The assessor has no tools: verification is done by ordinary plan steps under these profiles, and the assessor only judges the evidence they recorded. Request contracts are described in [Controllers](/docs/how-it-works/controllers).
+
+## Approvals
+
+Anything that could change the target needs your approval before it runs: all computer actions that are not reads, commands that are not known to be read-only (this includes every command the agent runs on its own side), every MCP tool call, and any browser call. Screenshots, accessibility reads, zooms, waits, and other read-only calls run without asking.
+
+The native agent's `run --approve-tools` (exposed by the host CLI as `noca task start --approve-tools`) pre-approves tool execution for the whole task. The choice is saved with the task, so a normal `resume` after a pause or an answer keeps it. If a task is recovered after a crash or a target change, the pre-approval is dropped and each action needs approval again. A file transfer that requests overwrite always needs an explicit approval, even with `--approve-tools`. Otherwise an approval covers only the exact action and arguments that were proposed. A denied or out-of-date approval cannot authorize anything else. See [Tasks](/docs/cua-task-management#questions-and-approvals) for how to respond.
+
+## Skills
+
+A skill is a folder with a `SKILL.md`: a short description plus Markdown instructions, with an optional Verification section that says how to check the result. **Planning** skills change how a task is split into steps; **execution** skills explain how to do something within a step. The planner sees the catalog and can assign skills to steps. Executors get their step's skills in their instructions and can load others from their profile's catalog on demand. The assessor receives the Verification sections of the skills the planner assigned to each step. Set `NOCA_SKILLS_DIR` to use a skills directory outside the package in place of the bundled skills.
+
+## Where to go next
+
+- [Planning and completion](/docs/how-it-works/agent/planning-and-completion): plans, replanning, and how a task is judged done.
+- [State and recovery](/docs/how-it-works/agent/state-and-recovery): task states, the store, crash recovery, and safety boundaries.
+- [Context compaction](/docs/how-it-works/agent/context-compaction): keeping long tasks inside the model's context window.
+- [Limits, retries, and audit](/docs/how-it-works/agent/limits-retries-and-audit): what the limits count, retry behavior, and the audit trace.
+- [Lite mode internals](/docs/how-it-works/agent/lite-mode): driving a target without a model, what is recorded, and error codes.

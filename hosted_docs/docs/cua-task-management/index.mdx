@@ -1,0 +1,181 @@
+---
+title: Tasks
+description: Launch, inspect, pause, resume, and stop autonomous tasks; handle questions, approvals, and recovery.
+---
+
+A task is a persisted autonomous run inside a native or Codex sandbox. The runtime owns execution, checkpoints, results, feedback, and audit events. The CLI launches and controls that runtime through OpenShell and records the active-task pointer on the host. Lite requests use the separate session workflow in Agent sandboxes.
+
+## Before launch
+
+Use a ready sandbox linked to the intended target. Its configured controllers must be reachable, the desktop session must be usable, and the runtime's model aliases must resolve to compatible providers: native uses `noca/planning` and `noca/general` with Chat Completions by default, and Codex uses `noca/general` with the Responses API. Native tasks additionally use the managed host relay for host tools and transfers.
+
+`task start` validates the target link, synchronizes controller configuration, and checks persisted active tasks before launch. Acknowledging startup does not verify every model or controller operation the task may later request.
+
+Examples below use sandbox `cua-1` and task ID `report-1`. In task commands, the positional argument is the **sandbox name**, not the target-machine registration.
+
+## Create a task
+
+Probe the linked sandbox before starting its first task, and repeat the probe after gateway/router recovery or changes to managed router access:
+
+```bash
+noca router probe cua-1
+```
+
+Continue after the probe succeeds. It reconciles the sandbox's managed router policy and inference URLs, starts the host router if needed, and requests a built-in response from inside the sandbox. It does not call `noca/planning` or `noca/general`, validate upstream credentials/model access, or check target-controller health. This is an explicit preflight command; `task start` does not run this probe automatically.
+
+Then launch the task:
+
+```bash
+noca task start cua-1 --task-id report-1 \
+  --query 'Read the report in the shared folder and summarize its findings.'
+noca task status cua-1 --task-id report-1
+```
+
+`--query` creates a task with a previously unused ID. Task IDs contain 1–128 characters, start with an ASCII letter or digit, and otherwise accept ASCII letters, digits, `.`, `_`, and `-`. Start returns after the runtime acknowledges process ownership. Retain that ID for inspection and control; task execution continues asynchronously.
+
+One active autonomous task is permitted per sandbox. `starting`, `running`, `awaiting_feedback`, `paused`, and `interrupted` tasks can reserve the slot. The restriction also applies when no model request is currently running. Use independent sandbox/target pairs for parallel work.
+
+## Inspect state and results
+
+```bash
+noca task list cua-1
+noca task status cua-1 --task-id report-1
+noca task events cua-1 --task-id report-1 --limit 100
+noca task result cua-1 --task-id report-1
+```
+
+| Output | Interpretation |
+| --- | --- |
+| Task list | Persisted runs in the sandbox, not only currently running processes |
+| Status | Current state, errors, pending approvals, and available execution/plan metadata |
+| Events | Structured audit records for model requests, tool activity, observations, and control transitions |
+| Result | Saved task outcome; inspect alongside status and tool evidence |
+
+The CLI preserves runtime `status` and adds normalized `state` where applicable:
+
+| Runtime status | CLI state | Meaning |
+| --- | --- | --- |
+| `planning` | `starting` | Initial planning is in progress |
+| `running` | `running` | Runtime is executing |
+| `pausing` | `running` | Pause has been requested but is not yet complete |
+| `awaiting_input` | `awaiting_feedback` | Operator input or approval is needed |
+| `paused` | `paused` | Persisted resumable pause |
+| `interrupted` | `interrupted` | Execution stopped unexpectedly; resume performs recovery checks |
+| `succeeded` | `completed` | Runtime recorded successful completion |
+| `failed` / `stopped` | Same value | Terminal failure or explicit stop |
+
+Poll status until the transition you requested is recorded. A `completed` state records the runtime's assessment; the result, observations, and tool outcomes establish what it actually did.
+
+## Pause and resume
+
+```bash
+noca task pause cua-1 --task-id report-1
+noca task status cua-1 --task-id report-1
+```
+
+Pause is cooperative. Wait for `paused` before treating the pause as complete. The task retains its active slot and persisted context.
+
+Resume with the same ID and **without `--query`**:
+
+```bash
+noca task start cua-1 --task-id report-1
+```
+
+Resume applies to a resumable persisted task, including recovery from interruption or continuation after feedback. Completed, failed, and stopped tasks cannot be restarted as new work under the same ID. Use a new ID for a new task.
+
+## Add guidance
+
+```bash
+noca task inject cua-1 --task-id report-1 \
+  --message 'Use the report in the shared folder, not the local draft.'
+```
+
+Injection supplies a correction to task context. It does not answer a specific pending question or approval, replace the original task ID, or undo completed actions. Use `respond` for an outstanding request, and resume explicitly when the task is paused or waiting.
+
+## Questions and approvals
+
+### Answer an input question
+
+```bash
+noca task feedback list cua-1 --task-id report-1
+noca task feedback show cua-1 --task-id report-1 --request-id '<request-id>'
+noca task respond cua-1 --task-id report-1 --request-id '<request-id>' \
+  --message 'Use the signed-in account and the shared report folder.'
+noca task start cua-1 --task-id report-1
+```
+
+Use the ID returned by the actual request. `feedback list/show` exposes input requests; it is not the approval queue.
+
+### Decide a tool approval
+
+Pending tool approvals appear in task status. Inspect the tool, target, and arguments before submitting a decision:
+
+```bash
+noca task respond cua-1 --task-id report-1 --request-id '<request-id>' \
+  --decision approve
+noca task start cua-1 --task-id report-1
+```
+
+Use `deny` to reject the request. `--message` and `--decision` are alternative forms and cannot be combined. A response supplies the requested input/decision; resuming advances a waiting task.
+
+### Task approval policy
+
+Native tools require approval by default. To pre-approve ordinary tools for a **new native task**, set the policy at creation:
+
+```bash
+noca task start cua-1 --task-id report-auto-1 --approve-tools \
+  --query 'Read the report and summarize its findings.'
+```
+
+Resume uses the saved policy; `--approve-tools` cannot enable a broader policy on resume. Target artifact overwrites still require explicit approval. Codex rejects any explicit `--approve-tools` flag, including `--approve-tools=false`, and uses its packaged approval policy and sandbox restrictions.
+
+## Stop
+
+```bash
+noca task stop cua-1 --task-id report-1
+noca task status cua-1 --task-id report-1
+```
+
+Stop requests cooperative termination and waits for persisted stopped state before clearing the matching host active-task pointer. A failed stop command requires inspection; it does not establish that execution ended.
+
+Stopping keeps task history and completed target effects. A controller operation may already have been dispatched; stop is not a rollback or a guarantee that an uncertain native effect did not occur. Sandbox destruction removes the entire task store and filesystem.
+
+## Logs and artifacts
+
+```bash
+noca task logs cua-1 --task-id report-1 --limit 100
+noca sandbox log cua-1
+noca sandbox log cua-1 --tail 50
+```
+
+`task events` and `task logs` read persisted records; a positive `--limit` bounds the returned event list. The sandbox viewer follows the active task or shows persisted history when idle. `--tail` prints formatted event rows, not container stdout. These commands retrieve snapshots rather than a model-token stream.
+
+The task database is normally `/app/.noca_runs/tasks.sqlite3`. Per-task `agent.log` captures process stdout/stderr separately and can be empty during successful execution. Screenshots and other artifacts are referenced from persisted observations/results. Host registry metadata is not a copy of that database or those files.
+
+Uploaded inputs, task workspaces, target files, and transferred artifacts have different locations and lifetimes; use [Artifacts and Skills](/docs/docs/artifacts-and-skills) for the supported file workflows.
+
+## Poll for new events
+
+For native and Codex tasks, `--after SEQ` returns events with `seq > SEQ` in ascending order:
+
+```bash
+# Start at the beginning.
+noca task events cua-1 --task-id report-1 --after 0 --limit 100
+
+# Resume if the last returned seq was 1000.
+noca task events cua-1 --task-id report-1 --after 1000 --limit 100
+```
+
+Use the last returned `seq` as the next cursor; sequence numbers can have gaps. Keep the cursor unchanged when `events` is empty.
+
+`--after` must be non-negative. With it, a positive `--limit N` selects the first N matches; without it, the latest N. Omit `--limit` for all matches. `task logs --limit N` always selects the latest N events.
+
+## Recover an interrupted run
+
+1. Identify the sandbox instance and task ID. Inspect status, recent events, saved result, and any pending request.
+2. Restore the failed dependency: gateway access, provider credentials, controller availability, desktop session, or host relay.
+3. Inspect evidence of dispatched tools. An input rejected before dispatch and an action with an uncertain effect require different handling.
+4. Resume the same ID without a query when the runtime reports a resumable state. Let recovery reconcile unfinished work instead of submitting it as a duplicate task.
+5. If the task is terminal, use a new task ID with any necessary context from the previous outcome.
+
+Task recovery preserves runtime checkpoints and tool-effect records. It cannot reverse arbitrary application changes or infer success from a missing response. A paused, waiting, or interrupted task continues to reserve the sandbox until resumed or stopped.

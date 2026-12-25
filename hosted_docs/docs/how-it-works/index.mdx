@@ -1,0 +1,177 @@
+---
+title: How It Works
+description: Execution boundaries, inference routing, controller requests, state ownership, and task evidence.
+---
+
+<Markdown src="../../snippets/table-spacing.mdx" />
+
+NOCA separates **task execution in an agent sandbox** from **operations on a target machine**. The operator host manages both resources and provides inference routing. Target controllers expose HTTPS APIs for desktop, browser, shell, and file operations. A controller request can come from an autonomous agent, a Lite caller, or an independent HTTPS client.
+
+## Processes and responsibilities
+
+| Component | Execution location | Responsibility and owned state |
+| --- | --- | --- |
+| CLI and TUI | Operator host | Resource registration, lifecycle commands, target links, local configuration, and active-task tracking |
+| OpenShell gateway | Operator host, backed by Docker | Sandbox creation, execution transport, sandbox identity, and network policy |
+| Native or Codex runtime | Agent sandbox | Autonomous model/tool execution, task state, results, and artifacts |
+| Lite runtime | Agent sandbox | Explicit controller requests, screenshots, and persisted session history; the caller chooses each action |
+| Inference router | Operator host, port 8090 | Provider credentials, alias resolution, protocol forwarding, request timeouts, and metrics |
+| Computer controller | Target, HTTPS port 8000 | Desktop roots, visual/semantic observations, state-bound actions, input ownership, and execution outcomes |
+| Browser controller | Target, HTTPS port 8001 | Browser sessions, DOM-indexed actions, tab selection, CDP connections, and download tracking |
+| Terminal controller | Target, HTTPS port 8002 | One persistent shell, serialized commands, asynchronous operation records, and text-file access |
+| Native host relay | Operator host, connected to a native sandbox | Host MCP calls and target SSH/SFTP artifact transfers using host-owned credentials |
+
+The operator and target roles can share a physical machine. Their processes and files still have different owners and lifetimes. A path inside the agent sandbox does not identify the same file on the target.
+
+```mermaid
+flowchart LR
+    Operator[CLI or TUI] --> Gateway[OpenShell gateway]
+    Gateway --> Sandbox[Agent sandbox]
+    Sandbox -->|Model API| Router[Host inference router :8090]
+    Router --> Provider[Upstream model provider]
+    Sandbox -->|HTTPS :8000| Computer[Computer controller]
+    Sandbox -->|HTTPS :8001| Browser[Browser controller]
+    Sandbox -->|HTTPS :8002| Terminal[Terminal controller]
+    Computer --> Desktop[Native desktop and accessibility APIs]
+    Browser --> Chromium[Chrome or Chromium through CDP]
+    Terminal --> OS[Target shell and filesystem]
+    Sandbox -->|Protected relay socket| Relay[Native host relay]
+    Relay --> MCP[Host MCP servers]
+    Relay -->|SSH and SFTP| Files[Scoped target artifact files]
+```
+
+## Provisioning establishes execution paths
+
+Creating a sandbox selects its runtime and image, provisions it through OpenShell, and records its identity. Registering a target establishes its address, controller endpoints, CA trust, bearer credential, and, for remote registration, SSH access. Linking binds one registered target to one sandbox and updates the sandbox's controller configuration and network policy.
+
+Controller requests travel directly from sandbox to target over HTTPS. The inference router handles model traffic; it does not proxy controller actions. Target SSH supports deployment, lifecycle management, desktop tunneling, and native artifact transfers. Controller API calls do not travel through the SSH desktop tunnel.
+
+Before autonomous execution, `noca router probe <sandbox>` reconciles managed router access and sends a request from inside that sandbox to `noca/_probe`. The router returns a built-in response. This checks the sandbox-to-router path; the first actual model and controller requests exercise the remaining dependencies.
+
+## Inference and action selection
+
+Sandboxes address the router at `http://host.openshell.internal:8090/v1`. The packaged model configuration uses these aliases:
+
+| Alias | Consumer | Request contract |
+| --- | --- | --- |
+| `noca/planning` | Native planner | Chat Completions by default |
+| `noca/general` | Native executor and vision roles through the default model entry | Chat Completions by default; image support is required for screenshot input |
+| `noca/general` | Codex task runner | Responses API |
+| `noca/parser` | Optional native/Lite screenshot parser | `/v1/completions` with an `image` field and a parser-capability route |
+
+A router alias resolves to a provider registration and upstream model ID. The router inserts the upstream credential and forwards the request using the selected protocol. The same alias is shared by all consumers of that router. If native and Codex use `noca/general`, its upstream must accept the APIs those runtimes send.
+
+Native execution separates planning, profile-specific execution, and completion assessment. The runtime validates proposed tool arguments and obtains approval when required before dispatch. Codex runs its own task loop through the common persisted task interface. Lite runs no autonomous model loop: its caller interprets an observation and submits the next explicit request.
+
+## Three controller request contracts
+
+Each controller accepts `Authorization: Bearer <token>` over a TLS connection trusted by the client. JSON POST requests use `Content-Type: application/json`. Their request identifiers, response bodies, and concurrency rules differ.
+
+### Computer: observe, ground, execute, inspect
+
+1. Discover a native root with `GET /accessibility/roots` or `GET /accessibility/windows`.
+2. Capture it with `GET /screenshot/?root_id=...`, or retain a semantic snapshot with `POST /accessibility/snapshot`.
+3. Use the returned `state_id` and an appropriate target in `POST /actions`.
+4. Inspect per-action dispatch, cleanup, epoch, and successor evidence; then observe the resulting application state.
+
+A visual transaction has this shape:
+
+```json
+{
+  "state_id": "<visual-state-id>",
+  "idempotency_key": "<stable-request-key>",
+  "deadline_ms": 30000,
+  "actions": [
+    {
+      "action": "click",
+      "target": {"point": {"space": "capture_px", "x": 120, "y": 48}},
+      "button": "left",
+      "count": 1
+    }
+  ]
+}
+```
+
+Coordinates must come from the retained capture's geometry. Semantic actions instead use a semantic state and a node reference, for example `{"action":"press","target":{"ref":"<snapshot-ref>"}}`, when that node advertises `press`.
+
+The controller authenticates state ownership, validates root generation and resource epoch, obtains resource/input ownership, checks live conditions, and dispatches native work. It returns an envelope with `ok`, `request_id`, `data`, and `warnings`. An accepted transaction can contain a refused or uncertain action: inspect `data.results`, not only HTTP status or `ok`. Batches are ordered; earlier effects remain if a later action fails.
+
+### Browser: create a session, inspect DOM indices, act
+
+`POST /session/initiate` with `{}` returns a browser `session_id`. The first browser operation lazily connects to or launches Chromium. Navigate with `POST /navigation/go_to_url`, inspect `POST /state/get_current_state`, and select an index from its `result.interactive_elements` text.
+
+For `POST /interaction/input_text`:
+
+```json
+{
+  "session_id": "<browser-session-id>",
+  "index": 7,
+  "text": "search terms"
+}
+```
+
+The index belongs to the browser's current DOM view. Refresh state after navigation, tab switching, or relevant DOM changes. Responses commonly use `{"result": ...}`; current state additionally includes `screenshot`. Browser operations do not use computer `state_id` values, resource epochs, or mutation-idempotency keys. End the browser session explicitly with `POST /session/cleanup`.
+
+### Terminal: serialize commands or track an async operation
+
+`POST /command/execute` submits a command to the service's persistent shell and waits for its completion marker:
+
+```json
+{
+  "command": "pwd",
+  "timeout": 30,
+  "working_directory": "/tmp"
+}
+```
+
+This example targets Linux/macOS. The response contains `success`, `output`, `error`, `return_code`, and `working_directory`. HTTP 200 can contain a nonzero command exit status.
+
+`POST /command/execute-async` accepts the same request shape and returns an `operation_id`. Poll `GET /operation/{operation_id}` for status and the nested command result. Both forms share one shell and command lock; async admission does not allocate a separate shell. File routes such as `POST /file/read` and `POST /file/write` access the target filesystem directly and use the controller account's OS permissions.
+
+## From a task goal to a target effect
+
+```mermaid
+sequenceDiagram
+    participant Operator
+    participant CLI
+    participant Runtime as Sandbox runtime
+    participant Model as Host router and provider
+    participant Controller
+    participant Target as Target application
+    Operator->>CLI: task start with query and task ID
+    CLI->>Runtime: Validate link and start persisted task
+    Runtime-->>CLI: Startup acknowledgement
+    Runtime->>Model: Goal, observations, and tool schemas
+    Model-->>Runtime: Proposed next tool call
+    Runtime->>Runtime: Validate arguments and task approval
+    opt Operator input required
+        Runtime-->>Operator: Persist question or approval and pause
+        Operator->>CLI: Respond and resume
+        CLI->>Runtime: Continue saved task
+    end
+    Runtime->>Controller: Authenticated operation request
+    Controller->>Target: Native input, CDP action, or shell/file operation
+    Target-->>Controller: Native result or uncertainty
+    Controller-->>Runtime: Service-specific response
+    Runtime->>Runtime: Persist tool outcome and observations
+    Runtime->>Model: Evidence for next action or assessment
+```
+
+The controller executes the supplied operation; it does not decide whether the user's overall task is complete. The task runtime interprets results and records evidence. For native tasks, completion assessment checks the task requirements and cited observations before recording success. Startup acknowledgement, HTTP success, native dispatch, and task completion are separate milestones.
+
+## Identity, concurrency, and recovery
+
+| Identifier | Scope and lifetime |
+| --- | --- |
+| Sandbox name/instance | Host registration and OpenShell runtime; a replacement is a different execution environment |
+| Autonomous task ID | Persisted sandbox task store; retained across pause and resume |
+| Lite session ID | Persisted Lite request history; separate from autonomous task state |
+| Computer root/state/ref | Controller instance and authenticated principal; observations and native bindings expire |
+| Browser session/target ID | Browser registry and Chromium tab; service or browser recovery can invalidate bindings |
+| Terminal operation ID | Controller's in-memory async record; survives polling, not controller restart |
+
+The host permits one active autonomous task per sandbox, including paused, interrupted, and awaiting-feedback tasks. Within the target, computer resource leases, browser session locks, and the terminal command lock govern different resources. They do not form one lock across all three services or exclude human input.
+
+A lost response can follow a successful target mutation. Computer clients can join or replay the same keyed request while its idempotency record remains available in the same service instance. Browser and terminal clients inspect current state or known operation records before repeating mutations. Restarting a controller removes its in-memory state; it does not roll back application changes, delete target files, or necessarily stop external browser/child processes.
+
+Task history and controller state also have different lifetimes. Native recovery reconciles persisted task evidence with the current target; it cannot reuse an expired computer observation merely because that observation appears in the task log. The Task lifecycle page explains creation, controls, recovery, and cleanup at the task boundary.

@@ -1,0 +1,147 @@
+---
+title: Inference
+description: Configure model providers, route aliases, screen parsing, and input checks.
+---
+
+The model router runs on the operator machine and forwards sandbox requests to configured providers. Sandboxes use `http://host.openshell.internal:8090/v1`; port 8090 and this managed URL are fixed. The router owns upstream credentials. It starts independently of the OpenShell gateway and initially has no providers or routes.
+
+## Runtime aliases and request APIs
+
+The packaged sandbox configuration requests these exact aliases:
+
+| Alias | Consumer and configuration | Request sent to the host router |
+| --- | --- | --- |
+| `noca/planning` | Native `models.planner.model`; task planning | `/v1/chat/completions` by default |
+| `noca/general` | Native `models.default.model`; fallback for `computer_use`, `browser_use`, `terminal_use`, and `vision` | `/v1/chat/completions` by default |
+| `noca/general` | Codex model, taken from the sandbox's default model configuration | `/v1/responses` |
+| `noca/parser` | Native/Lite `parser.model`, when `parser.enabled = true` | `/v1/completions` with an `image` field and a parser-capability route |
+
+Native model entries default to `api = "chat"`; an explicitly configured native `api = "responses"` uses the Responses API. Codex's packaged provider uses `wire_api = "responses"`. When native and Codex sandboxes share the default `noca/general` alias, its upstream must accept the request APIs used by both. A Chat Completions-only provider is insufficient for Codex.
+
+These are router lookup names, not downloadable models or provider model IDs. Both reasoning aliases can resolve to the same upstream model. The router configuration is shared by sandboxes using this host router; updating an alias changes routing for subsequent requests from every consumer of that alias.
+
+Lite's direct computer, browser, and terminal requests use no reasoning-model route. Its caller supplies reasoning and action selection. Configure `noca/parser` only if enabling screenshot parsing.
+
+## Configure a provider and aliases
+
+For the following NVIDIA example, make `NVIDIA_API_KEY` available to the CLI process and use model IDs authorized for that account. Replace `<planning-model-id>` and `<vision-model-id>` with the provider's exact IDs. The model selected for `noca/general` must accept screenshot image input and the task's tool calls:
+
+```bash
+noca router provider create --name nvidia-prod --type nvidia --from-existing
+noca router route add --alias noca/planning --provider nvidia-prod \
+  --model '<planning-model-id>' --timeout 60
+noca router route add --alias noca/general --provider nvidia-prod \
+  --model '<vision-model-id>' --timeout 60
+noca router start
+```
+
+`nvidia-prod` is the local provider-registration name. Each `--provider nvidia-prod` references that registration, while `--model` selects the upstream model. `--timeout 60` bounds each forwarded request in seconds; it does not set a whole-task execution deadline.
+
+| Provider type | Default base URL | Default key variable |
+| --- | --- | --- |
+| `nvidia` | `https://integrate.api.nvidia.com` | `NVIDIA_API_KEY` |
+| `nvcf` | `https://api.nvcf.nvidia.com` | `NVCF_API_KEY` |
+| `openai` | `https://api.openai.com` | `OPENAI_API_KEY` |
+| `anthropic` | `https://api.anthropic.com` | `ANTHROPIC_API_KEY` |
+| `local` | Explicit `--base-url` required | None unless configured |
+
+NVIDIA providers default to the public API endpoint, `https://integrate.api.nvidia.com`; `--base-url` overrides it for a custom deployment. Existing providers with an explicit URL retain it; use `router provider update` below to change them. For an OpenAI-compatible provider, use `local` and the endpoint origin. Chat forwarding appends `/v1/chat/completions`; do not put that path in the provider base URL. Parser URLs have a different contract described below.
+
+## Credentials
+
+Choose one credential source when creating or updating a provider:
+
+| Option | Meaning |
+| --- | --- |
+| `--api-key-env NAME` | Resolve the key from a named environment variable |
+| `--from-existing` | Validate the configured or default environment variable |
+| `--api-key-stdin` | Read one nonempty key line, at most 8192 bytes, into this CLI process |
+| `--api-key-ref REFERENCE` | Resolve a Linux saved credential on the host |
+
+Raw `--api-key` values are rejected. Environment-variable names and saved references can be persisted; raw provider keys are not saved in `~/.noca/router.yaml`.
+
+```bash
+noca router provider update nvidia-prod --api-key-stdin < /path/to/private-key-file
+```
+
+If a running owned router is restarted by the update, it inherits that process's key environment. A later independent `router start` still needs the configured variables. Stdin input does not persist a key for future shells. Use [Credentials](/docs/docs/credentials) for stored references and rotation.
+
+## Routes and API support
+
+```bash
+noca router provider list
+noca router provider update nvidia-prod --base-url https://integrate.api.nvidia.com
+noca router route list
+noca router route update noca/general --model '<vision-model-id>' --timeout 90
+```
+
+A route maps an alias to a provider registration, upstream model ID, request-handler capability, and timeout. `router route add` defaults to `--capability chat` and `--timeout 60`. Use `chat` for both Chat Completions and Responses forwarding; use `parser` for `noca/parser`. Requests select the alias through `X-Model-Id` when present, otherwise through the request body's `model` field. The router replaces the alias with the configured upstream model.
+
+| Request API | Forwarding behavior |
+| --- | --- |
+| `/v1/chat/completions` | OpenAI-format forwarding; Anthropic providers translate requests to Messages and translate responses, including streamed events |
+| `/v1/responses` | OpenAI-format forwarding; requires an upstream Responses implementation, including for Codex |
+| `/v1/embeddings` | Forwarded to a compatible upstream |
+| `/v1/completions` | OpenAI-format completions for chat-capability routes; the parser handler for parser-capability routes |
+
+The router does not translate between Responses and Chat Completions. Anthropic providers reject the other API paths. A route's capability selects the router handler; it does not add vision, tool calling, or another ability to the upstream model. API availability is a provider/model property, and a successful router health check does not establish compatibility.
+
+Remove aliases with `router route remove <alias>`. `router provider delete <name>` is rejected while routes reference that provider. Provider and route changes do not require sandbox recreation. Configuration reloads are handled by the managed router; credential environment changes may require an owned-process restart.
+
+## Screen parser
+
+Use a screen parser to add element bounding boxes and labels to screenshot observations. Omniparser is the standard parser deployment. Parsing is optional: screenshot-capable models can act without it. The agent receives the screenshot and structured parser output in its observation context; bounding boxes are visual grounding hints, not accessibility references or an authorization mechanism.
+
+Deploy Omniparser to an accessible inference endpoint and configure its route. For NVCF, set `NVCF_API_KEY` and use the full function POST URL:
+
+```bash
+noca router provider create --name screen-parser --type nvcf \
+  --base-url 'https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/<function-id>' \
+  --from-existing
+noca router route add --alias noca/parser --provider screen-parser \
+  --model omni-parser --capability parser --timeout 30
+noca sandbox edit cua-1 --parser
+```
+
+Parser requests use the router's `/v1/completions` endpoint and require a nonempty `image` string. The handler posts only the image field to the complete provider URL and returns the upstream response body and status. It does not translate model protocols or stream parser output. Do not split the function URL between provider and model fields. Provider credentials and a reachable deployment are required separately from installing NOCA.
+
+Enable parsing with `sandbox create --parser` or `sandbox edit <sandbox> --parser`; disable it with `--no-parser`. These flags change only `[parser].enabled`, preserving the configured model, URL, key, and timeout. Target link changes preserve parser settings. Native and Lite support parsing; Codex rejects parser flags.
+
+## Verify and diagnose
+
+```bash
+noca router status
+noca router probe cua-1
+```
+
+Run the probe before the sandbox's first autonomous task and after gateway/router recovery or changes to managed router access. It starts the router if needed, repairs its managed sandbox-policy block and router URLs, and checks sandbox HTTP access through OpenShell. The request uses `X-Model-Id: noca/_probe` at `/v1/chat/completions`; the router returns a built-in response without calling a provider. No user-created `noca/_probe` route is needed.
+
+A successful probe does not validate an upstream key, model, quota, parser deployment, Codex Responses compatibility, or target-controller health. After it succeeds, use a real model-backed task or parser request to exercise those dependencies.
+
+Router status and the TUI expose routes, recent requests, and available traffic/latency metrics. Process diagnostics are in `~/.noca/router.log`. A port conflict fails rather than selecting another port or terminating an unverified process. Use `router stop` and `router start` for lifecycle control.
+
+The router's `GET /health` endpoint reports HTTP 503 with `credential_unavailable` when it cannot obtain required credentials. A `credential_reload_pending` indication means a credential reload failed while the router retained its preceding working configuration. Correct the credential source and inspect status again; a running process alone does not establish that a new configuration took effect.
+
+## Guardrails input checks
+
+NeMo Guardrails runs as a separate Docker service on the host. It checks user text in Chat Completions and Responses requests before forwarding to the selected provider. It combines user text from the request, including supplied conversation history, into an input check. Requests with no nonempty user text bypass this check. It does not apply output rails, tool-action authorization, or checks to every controller request.
+
+**Current input checks accept text only.** User content containing images or other nontext blocks is rejected with HTTP 400 (`guardrail_input_unsupported`) while checks are enabled. This affects screenshot-bearing model requests; enabling guardrails is not transparent to a vision workflow.
+
+| Check result | Router behavior |
+| --- | --- |
+| Passed, unchanged input | Forward the original request |
+| Blocked | HTTP 403, `guardrail_blocked` |
+| Service unavailable, error, modified input, or unknown result | HTTP 503, `guardrail_unavailable` |
+
+```bash
+noca guardrail setup
+noca guardrail configure --endpoint https://integrate.api.nvidia.com/v1 \
+  --model '<safety-model-id>' --api-key-env NVIDIA_API_KEY
+noca guardrail start
+noca guardrail status
+```
+
+The safety model uses its own direct endpoint and credential configuration, independently of router aliases. `configure` requires the service to be stopped. `--api-key-stdin` saves a protected credential on Linux or a private file where file-backed storage applies; `--api-key-env` keeps an environment-variable reference. The default service binds host port 8000, which can conflict with local target controllers; use `--port` when needed. `--timeout-seconds` controls the router's check timeout.
+
+`start` enables checks. `enable` and `disable` change router enforcement. `stop` stops the service but leaves enforcement enabled, so protected requests fail closed while it is unavailable. Disable checks explicitly when that is the intended operating mode.

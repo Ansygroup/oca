@@ -1,0 +1,19 @@
+{
+  "name": "noca-docs",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "fern docs dev --port 3000",
+    "check": "fern check --local",
+    "check:mdx": "fern docs md check",
+    "check:links": "fern docs broken-links --strict",
+    "build": "npm run check && npm run check:mdx && npm run check:links",
+    "audit:ci": "node scripts/check-npm-audit.mjs"
+  },
+  "devDependencies": {
+    "fern-api": "5.168.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

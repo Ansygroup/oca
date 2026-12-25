@@ -1,0 +1,177 @@
+---
+title: Deployment and authentication
+description: Process placement, platform requirements, TLS and bearer admission, package lifecycle, and readiness.
+---
+
+<Markdown src="../../../snippets/table-spacing.mdx" />
+
+Deploy each controller on the machine that owns its resource. It can run independently as a Python process or native executable:
+
+- **Computer:** the intended interactive desktop and its native accessibility/input APIs.
+- **Browser:** Chrome/Chromium, controlled through a launched browser or a Chrome DevTools Protocol (CDP) connection.
+- **Terminal:** the shell and filesystem accessible to the service account.
+
+A client in a container or sandbox must use a reachable target address. Its own `localhost` does not refer to the target. The three controller listeners serve HTTPS; model-router access and target SSH access are separate connections.
+
+## Platform requirements
+
+| Target | Computer controller | Browser controller | Terminal controller |
+| --- | --- | --- | --- |
+| Linux | X11 session, correct `DISPLAY` and `XAUTHORITY`, native capture/input dependencies; session D-Bus and AT-SPI for semantic access | Installed Chrome/Chromium or configured CDP connection; desktop access for visible launch | Bash and intended account/filesystem access |
+| Windows | Logged-in interactive desktop, appropriate integrity/UI Automation access, per-monitor-v2 DPI handling | Installed or provisioned Chrome/Chromium; interactive session for visible launch | PowerShell and intended account/filesystem access |
+| macOS | Unlocked Aqua session; Screen Recording and Accessibility permission for the actual executable | Installed Chrome/Chromium or configured connection; appropriate login session for visible launch | Bash and intended account/filesystem access |
+
+Platform access has separate boundaries:
+
+- **Linux:** X11 provides visual capture/input. AT-SPI, the Assistive Technology Service Provider Interface, provides semantic access through the desktop session bus and depends on application accessibility support.
+- **Windows:** secure desktops and higher-integrity applications can restrict capture, input, or UI Automation access. Per-monitor DPI handling accounts for display scaling.
+- **macOS:** a Python interpreter and a packaged executable have distinct permission identities. Moving or rebuilding the executable can require granting permissions again.
+
+A process that can bind a TCP port does not necessarily have desktop access. Use the intended desktop user's session and confirm computer readiness before input.
+
+## TLS identity and client trust
+
+Transport Layer Security (TLS) encrypts the connection and authenticates the server. The client trusts a certificate authority (CA) or an explicitly trusted server certificate. The certificate's Subject Alternative Names (SANs) must cover the hostname or IP used by the client.
+
+| Configuration | Consumer | Requirement |
+| --- | --- | --- |
+| `NOCA_SERVICE_TLS_CERT_FILE` | Server | Readable PEM certificate whose SANs cover the DNS name/IP used by clients |
+| `NOCA_SERVICE_TLS_KEY_FILE` | Server | Readable private key matching that certificate |
+| `NOCA_SERVICE_TLS_CA_FILE` | Package health/provisioning clients | CA/trust bundle used to validate the server; independent clients configure equivalent trust |
+| `NOCA_SERVICE_AUTH_TOKEN_FILE` | Server bearer middleware | Private text file containing accepted tokens; computer can additionally restrict scopes |
+
+- **Server:** supply certificate/key files in PEM format. Uvicorn loads them at startup; missing files, invalid encoding, or a mismatched certificate/key prevent normal startup.
+- **Client:** configure trust and validate certificate dates and the actual server name. The client needs the trust anchor; the server's private key stays on the server.
+
+For localhost connections, a self-signed certificate can be an explicit client trust anchor when its SANs cover the localhost names/addresses in use. That certificate will not validate a different remote hostname automatically. Use a CA-issued certificate or an explicitly trusted private CA for the target's actual address.
+
+Bearer admission separately authorizes HTTP access. A valid TLS connection alone does not authorize controller operations.
+
+## Bearer-token admission
+
+A bearer token is a secret presented by the client to authorize access. Clients send `Authorization: Bearer <token>`; the token file stores the value without the `Bearer ` prefix.
+
+- Use absolute paths and restrict the file to the controller account.
+- Token contents are read on each request. Updating the file affects subsequent admission without reloading server TLS material.
+- Computer derives a **principal**, the authenticated owner of roots and observations, from the token. Its **scopes** restrict which operation categories that token can use.
+
+| Controller | Token interpretation | Authorization scope |
+| --- | --- | --- |
+| Computer | A token alone grants all computer scopes; a token followed by a tab and comma/space-separated scope names restricts access | Principal-bound roots/states plus visual, semantic, and debug scopes |
+| Browser | Each nonempty line is a complete accepted token value | Whole service, including the shared browser-session registry |
+| Terminal | Each nonempty line is a complete accepted token value | Whole service, including the shared shell and operation records |
+
+Computer scopes are `computer.observe.visual`, `computer.observe.semantic`, `computer.act.visual`, `computer.act.semantic`, and `computer.debug`. A computer-specific scoped line is not a portable token-file format for the other services: browser/terminal compare complete literal token lines. Use appropriate token files for each service.
+
+Browser and terminal return HTTP 503 when token configuration is unavailable, 401 when authorization is missing, and 403 for a mismatched token. Computer returns structured errors with `ok: false`, a request ID, and a typed error object. All clients must check HTTP status and the service-specific response body.
+
+Browser sessions and terminal operations are not partitioned by token. Computer observations are bound to the authenticated principal and controller instance, so rotating to another token does not transfer ownership of previously issued state IDs.
+
+## API-schema access
+
+`NOCA_SERVICE_AUTH_PUBLIC_DOCS` controls public access to `/docs`, `/redoc`, `/docs/oauth2-redirect`, and `/openapi.json`. Its default is false for computer and true for browser/terminal. Setting it explicitly to false makes those documentation routes require admission consistently. Operational endpoints, including health, remain protected regardless of the public-docs setting.
+
+The running OpenAPI document describes request/response schemas. Computer clients must additionally inspect advertised runtime/provider capabilities: a valid schema alone does not establish that a native operation is available for the selected root or node.
+
+## Process configuration and listeners
+
+| Launch mode | Listener and environment behavior |
+| --- | --- |
+| Computer source or executable | Defaults to `0.0.0.0:8000`; honors `COMPUTER_INTERACTION_HOST` and `COMPUTER_INTERACTION_PORT` |
+| Browser launcher | Fixed `0.0.0.0:8001`; browser/profile configuration is independent of the listener |
+| Terminal source runner | Defaults to `0.0.0.0:8002`; honors `TERMINAL_HOST` and `TERMINAL_PORT` |
+| Terminal executable launcher | Fixed `0.0.0.0:8002` |
+
+Source processes require their Python dependencies and platform libraries. Native executables carry their Python runtime/native dependencies but still require host resources, permissions, credentials, and a browser where applicable. Keep the extracted package intact so its helpers, configuration, and runtime libraries remain available.
+
+Run each application in its own process. Its launcher or process manager must supply:
+
+- Working directory and credential-file paths.
+- Listener settings supported by that entrypoint.
+- Desktop/session variables required for native access.
+
+Direct entrypoints do not automatically load `.env` or `config.env`. Disable terminal source reload for a stable service process.
+
+Browser connection selection uses `BROWSER_EXECUTABLE_PATH`, `BROWSER_CDP_URL`, or `BROWSER_WSS_URL`. `BROWSER_HEADLESS` affects a launched browser; connection to an already-running browser uses that browser's existing process/profile configuration. Controller startup and session registration can succeed before a browser connection is established.
+
+## Native package lifecycle
+
+Native package targets are Linux amd64/arm64, Windows amd64, and macOS arm64. Archives contain controller executables, transport/configuration metadata, launch helpers, and license notices. Chromium is provisioned on the host rather than embedded in the controller executables.
+
+### Linux bundle operation
+
+The Linux package separates installation from execution:
+
+1. The host-setup helper installs system prerequisites with the necessary privileges.
+2. The launch helper runs under the intended desktop account and prepares display/session variables.
+3. It launches persistent Chromium and starts the controllers.
+
+The runner defaults to background processes with `logs/<controller>.log` and `logs/<controller>.pid`. It checks stale service processes and refuses listener conflicts owned by unrelated programs. Verify the selected `DISPLAY` and X authority before computer input; an SSH connection alone does not establish an interactive desktop.
+
+The runner starts processes but is not a general start/status/stop service manager:
+
+- For directly launched processes, verify the recorded PID and executable before termination.
+- For supervised processes, use the owning process manager.
+- After abrupt termination, inspect native processes and target effects because controller cleanup may have been bypassed.
+
+### macOS bundle operation
+
+The bundle runner manages user launchd jobs in `gui/<uid>`. It requires the logged-in Aqua session and must run without sudo. It supports start, status, and stop operations, checks authenticated HTTPS endpoints, refuses conflicting listeners, and rolls back jobs newly started by a failed launch attempt.
+
+| Resource | Default package-relative location or behavior |
+| --- | --- |
+| Token file | `service-auth-token` |
+| Client trust anchor | `service-tls/ca.pem` |
+| Server certificate/key | `service-tls/server-cert.pem` and `service-tls/server-key.pem` |
+| Browser automation profile | `logs/macos-browser` |
+| launchd job definitions | `logs/<controller>.plist` |
+| Launcher output | `logs/<controller>.stdout.log` with corresponding stderr/service logs |
+| Health hostname | `NOCA_SERVICE_HEALTH_HOST`, default `localhost`; certificate must cover it |
+
+The macOS bundle runner supplies the launchd environment:
+
+- Explicit credential environment variables override the default paths.
+- It loads the first existing `.env`, `config.env`, or `config.env.macos` in the package directory.
+- It forwards selected browser, NOCA, and computer-listener settings; launchd does not inherit an interactive shell's full environment.
+- Terminal initialization settings use its configuration file. Configurable terminal listener settings apply to the source runner.
+
+Jobs persist for the current login session; the runner does not install boot/login persistence. Stop removes this package's jobs. An interrupted launcher can leave `logs/macos-launcher.lock`; establish whether a launch is active before removing a stale lock.
+
+Status prints authenticated service health and computer readiness separately. Grant Screen Recording and Accessibility to the actual computer executable, then restart it after permission changes. Successful launchd status does not establish permission to capture or control the desktop.
+
+### Windows bundle operation
+
+The Windows runner starts the three executables with the configured console behavior and provisions cached Chromium under `C:\noca-browsers\chromium` when needed. It selects the browser through `BROWSER_EXECUTABLE_PATH`. Computer input and visible browser operation require the intended interactive session.
+
+A controller can also run independently from its executable with the same TLS/token environment. Use the owning process manager or the process's console for termination, and verify process identity when multiple installations exist. Listener health, session access, and native permissions are separate checks.
+
+## Optional NOCA CLI deployment
+
+The CLI can register a local or SSH-accessible target, select a signed controller archive, verify it, provision TLS/token credentials, and start the bundle. Local registration bypasses SSH. Remote registration requires target SSH access independently of later controller HTTPS access. `--service-tag` pins the controller version used by provisioning.
+
+`vm services status`, `start`, `stop`, and `restart` manage the registered target's controller processes. Linking a sandbox supplies HTTPS endpoints, CA trust, bearer authentication, and network policy. Requests then travel directly from the sandbox to those endpoints. Successful SSH or controller process checks do not establish desktop readiness or application-level success.
+
+The package installer verifies an Ed25519-signed manifest bound to the archive name, SHA-256, byte size, version, platform, architecture, and build identity. The CLI has its trust anchor separately from the downloaded archive. A valid signature establishes package identity/integrity; it does not establish desktop permissions or compatibility with every credential-deployment mode.
+
+For CLI provisioning and sandbox linking, check [managed deployment availability](/docs/quickstart/requirements#managed-deployment-availability). Standalone controller authentication uses the literal-token and TLS-file configuration described above.
+
+## Readiness and failure diagnosis
+
+| Check | What it establishes | What remains to verify |
+| --- | --- | --- |
+| Listener/process ownership | The expected process owns the endpoint | TLS, authorization, and native resources |
+| TLS handshake and bearer admission | Client trusts the server and is authorized | Operation-specific readiness |
+| Computer `/health/live` | Web-process liveness | Desktop and native subsystem readiness |
+| Computer `/health/ready` | Desktop/provider/input-authority readiness | Selected root capability and live action preflight |
+| Browser `/health` and session creation | HTTP service and registry availability | Lazy browser connection and selected page |
+| Browser current-state request | Connection, selected-tab access, DOM/state retrieval | Subsequent action outcome and download completion |
+| Terminal `/health` | HTTP service availability | Actual shell command execution |
+| Terminal command result | Collected output and exit-status outcome | Intended filesystem/application condition |
+
+Use the operation's failure context to select the next check:
+
+- **Computer:** state expiry, root/worker generation, resource epoch, geometry/focus, and input cleanup.
+- **Browser:** connection/recovery logs and a fresh current-state request after navigation failure.
+- **Terminal:** `success`, `return_code`, `error`, and the shared working directory even when HTTP succeeded.
+
+Service and launcher logs normally reside under the package's `logs/` directory; Chromium recovery has a separate log. A process restart invalidates in-memory controller identities and records while target applications/files can survive. Reconcile the actual target state before repeating a mutation whose outcome is uncertain.

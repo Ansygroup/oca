@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1220" viewBox="0 0 1560 1220" role="img" aria-labelledby="title desc">
+<title id="title">NOCA deployment and request paths</title><desc id="desc">The operator machine hosts the CLI, OpenShell gateway and sandboxes, inference router, optional Guardrails, and native host relay. OpenShell manages sandboxes. All runtimes call target controllers over HTTPS. Native and Codex tasks use the host inference router; Lite executes controller requests selected by local coding agents. Guardrails runs in Docker and calls a separately configured safety-model endpoint. The native relay invokes host MCP servers and transfers target files over host-owned SSH and SFTP. A target may share the operator machine. Model providers and remote MCP servers are separate endpoints.</desc>
+<defs>
+<marker id="arrow-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+<marker id="arrow-service" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087f5b"/></marker>
+<marker id="arrow-inference" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2463b9"/></marker>
+<marker id="arrow-relay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8552ad"/></marker>
+</defs>
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #172b42; }
+.heading { font-size: 30px; font-weight: 700; }
+.title { font-size: 24px; font-weight: 700; }
+.body { font-size: 21px; }
+.small { font-size: 19px; }
+.label { font-size: 19px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+</style>
+<rect width="1560" height="1220" fill="#fff"/>
+<text x="28" y="45" class="heading">Deployment and request paths</text>
+<rect x="24" y="82" width="1065" height="885" rx="14" fill="#f6f9fc" stroke="#ccd8e4" stroke-width="2"/>
+<text x="48" y="122" class="title">Operator machine</text>
+<rect x="60" y="160" width="310" height="150" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
+<text x="82" y="196" class="title">NOCA CLI</text>
+<text x="82" y="232" class="body">Lifecycle, configuration,</text>
+<text x="82" y="261" class="body">task control, inspection</text>
+<rect x="490" y="160" width="550" height="150" rx="14" fill="#fff" stroke="#ccd8e4" stroke-width="2"/>
+<text x="512" y="196" class="title">Managed OpenShell gateway</text>
+<text x="512" y="232" class="body">Sandbox lifecycle and execution transport</text>
+<text x="512" y="261" class="body">TLS / mTLS control plane</text>
+<path d="M 370 220 H 490" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="389" y="205" class="label">manage</text>
+<rect x="490" y="400" width="550" height="160" rx="14" fill="#eef5ff" stroke="#85a9d5" stroke-width="2"/>
+<text x="512" y="436" class="title">Agent sandboxes</text>
+<text x="512" y="472" class="body">Native / Codex: model inference</text>
+<text x="512" y="501" class="body">Lite: local agent selects actions</text>
+<text x="512" y="530" class="body">OpenShell network policy on egress</text>
+<path d="M 765 310 V 400" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="785" y="363" class="label">create / exec / inspect</text>
+<rect x="1140" y="400" width="390" height="360" rx="14" fill="#eefaf5" stroke="#8cbda9" stroke-width="2"/>
+<text x="1162" y="436" class="title">Linked target</text>
+<text x="1162" y="472" class="body">Computer API  ·  HTTPS :8000</text>
+<text x="1162" y="501" class="body">Browser API  ·  HTTPS :8001</text>
+<text x="1162" y="530" class="body">Terminal API  ·  HTTPS :8002</text>
+<text x="1162" y="559" class="body"></text>
+<text x="1162" y="588" class="body">Desktop / browser CDP / shell</text>
+<text x="1162" y="617" class="body"></text>
+<text x="1162" y="646" class="body">Task transfer directory</text>
+<path d="M 1040 452 H 1140" fill="none" stroke="#087f5b" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-service)"/>
+<text x="1053" y="427" class="label">HTTPS</text>
+<text x="1140" y="803" class="small">VM, physical machine, or local host</text>
+<text x="1140" y="832" class="small">Controller credential + trusted CA</text>
+<rect x="60" y="650" width="390" height="150" rx="14" fill="#eef5ff" stroke="#85a9d5" stroke-width="2"/>
+<text x="82" y="686" class="title">Inference router  ·  :8090</text>
+<text x="82" y="722" class="body">Alias → provider / model</text>
+<text x="82" y="751" class="body">Protocol translation and metrics</text>
+<text x="82" y="780" class="body">Host-owned provider credentials</text>
+<path d="M 575 560 V 602 H 255 V 650" fill="none" stroke="#2463b9" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-inference)"/>
+<text x="285" y="590" class="label">Native / Codex: inference</text>
+<rect x="590" y="650" width="450" height="150" rx="14" fill="#f7f1fc" stroke="#b197c8" stroke-width="2"/>
+<text x="612" y="686" class="title">Native host relay</text>
+<text x="612" y="722" class="body">Runtime identity and authorization</text>
+<text x="612" y="751" class="body">Host MCP execution / transfer broker</text>
+<text x="612" y="780" class="body">Host-owned MCP and SSH credentials</text>
+<path d="M 815 560 V 650" fill="none" stroke="#8552ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-relay)"/>
+<text x="835" y="591" class="label">Native only</text>
+<text x="835" y="617" class="label">authenticated relay</text>
+<path d="M 1040 720 H 1105 V 702 H 1140" fill="none" stroke="#8552ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-relay)"/>
+<text x="1162" y="720" class="small">Transfers require SSH / SFTP</text>
+<rect x="60" y="850" width="390" height="92" rx="14" fill="#eef5ff" stroke="#85a9d5" stroke-width="2"/>
+<text x="82" y="886" class="title">Optional Guardrails</text>
+<text x="82" y="922" class="body">Docker · configurable loopback port</text>
+<path d="M 255 800 V 850" fill="none" stroke="#2463b9" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arrow-inference)"/>
+<rect x="590" y="850" width="450" height="92" rx="14" fill="#f7f1fc" stroke="#b197c8" stroke-width="2"/>
+<text x="612" y="886" class="title">Host-relayed MCP</text>
+<text x="612" y="922" class="body">Local processes or remote endpoints</text>
+<path d="M 815 800 V 850" fill="none" stroke="#8552ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-relay)"/>
+<rect x="60" y="1035" width="490" height="125" rx="14" fill="#eef5ff" stroke="#85a9d5" stroke-width="2"/>
+<text x="82" y="1071" class="title">Provider endpoints</text>
+<text x="82" y="1107" class="body">Router: task models and parser</text>
+<text x="82" y="1136" class="body">Guardrails: independent safety model</text>
+<path d="M 450 730 H 495 V 1010 H 305 V 1035" fill="none" stroke="#2463b9" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-inference)"/>
+<text x="509" y="993" class="label">router provider API</text>
+<path d="M 160 942 V 1035" fill="none" stroke="#2463b9" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arrow-inference)"/>
+<text x="180" y="982" class="label">safety-model API</text>
+<text x="590" y="1055" class="title">Separate paths, separate authorization</text>
+<path d="M 590 1093 H 626" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-control)"/>
+<text x="640" y="1100" class="small">Gateway management</text>
+<path d="M 1080 1093 H 1116" fill="none" stroke="#087f5b" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-service)"/>
+<text x="1130" y="1100" class="small">Target-controller HTTPS</text>
+<path d="M 590 1135 H 626" fill="none" stroke="#2463b9" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-inference)"/>
+<text x="640" y="1142" class="small">Inference / optional input checks</text>
+<path d="M 1080 1135 H 1116" fill="none" stroke="#8552ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow-relay)"/>
+<text x="1130" y="1142" class="small">Native host relay / file operations</text>
+<text x="28" y="1200" class="small">Default managed paths. Native and Lite support optional screenshot parsing. Host and sandbox MCP placement cases are shown in the page.</text>
+</svg>

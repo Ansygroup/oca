@@ -1,0 +1,120 @@
+{
+  "report_file": "[Demo-PROD] Binary Archive Vulnerability Details.csv",
+  "report_sha256": "35acd840b26dd91c415574d5a6959737ba253218b97defc968223563bb48f2e4",
+  "scan_time": [
+    "Oct 28, 2026 @ 17:15:41.000",
+    "Oct 28, 2026 @ 17:15:52.000",
+    "Oct 28, 2026 @ 17:16:01.000"
+  ],
+  "high_severity_rows": 79,
+  "previous_high_severity_rows": 379,
+  "rows_by_component": {
+    "v8": 66,
+    "zlib": 3,
+    "PCRE2": 4,
+    "libexpat": 3,
+    "OpenJPEG": 3
+  },
+  "review_rule": "Version matches do not establish patch status. No scanner exceptions or weaker admission checks were added.",
+  "decisions": {
+    "v8": {
+      "rows": 66,
+      "decision": "remove_unused_component",
+      "status": "Fix implemented; rebuild all three release archives and rescan",
+      "reason": "The CDP browser service has no Playwright imports. Both pinned browser-use releases (0.9.1 and 0.11.11) have no direct Playwright imports. The two PyInstaller specs explicitly added the unused driver.",
+      "code_validation": "Node 24.22.1 still has the pre-fix ARM64 ZeroExtendsWord32ToWord64NoPhis code for CVE-2025-10585. A Node version floor alone does not prove V8 CVE closure. Node 26 was reviewed but not adopted.",
+      "action": "Exclude Playwright from both browser specs and reject Playwright/Node files in every Windows and Linux service archive.",
+      "upstream_fix_commits": {
+        "CVE-2025-10585": "ec6c184783824fa8f974013aae28a45c36c0112f",
+        "CVE-2025-12432": "3bbb4dcb340460be8ff9afe51290cfe94d7188ff",
+        "CVE-2025-13223": "4cf9311810b0561ee8b532a694526c7904e18367",
+        "CVE-2025-13226": "48c3551179299151b044b2c161566465497c0407",
+        "CVE-2025-13227": "48c3551179299151b044b2c161566465497c0407",
+        "CVE-2025-6554": "22e9d9621de58ec6fe6581b56215059a48451b9f",
+        "CVE-2026-0902": "c30fe0dc4475926fd74ca20a9bfc510a658bc0e5",
+        "CVE-2026-10022": "5d91cd2961f8eb284edf3972b38501997fd60025",
+        "CVE-2026-3910": "7076ba135fab58910afe9bc8a828dfe1e40c4355",
+        "CVE-2026-3926": "134c3696cd53593d7a668bf3cc88a06a1750c67d",
+        "CVE-2026-5862": "a0570afad500d7882b2e4c5981ccb6cf00704df5",
+        "CVE-2026-5863": "b54c7841e2cdb2c3a8c7c315daa41ca99ecd7329",
+        "CVE-2026-5865": "433b2912c5cb94ed0979c8284e96e4d08416b620",
+        "CVE-2026-5871": "c1e78b455e3224e286914b5ac241fbea064cb51d",
+        "CVE-2026-5873": "522e74a35cf4e53c3708ea396c299bfbb29d8489",
+        "CVE-2026-6301": "036e5e8f69be9fddc80bdbac10406186be2fa5b5",
+        "CVE-2026-6307": "07398289d921facaa713a6f2d1c411ec1ae1f695",
+        "CVE-2026-8540": "e6c5b6cb3a656b95eb8849d2c274f92bfd29ef32",
+        "CVE-2026-9896": "00f6ecd8a7cca6911789a11b7a7b01aaf41f925b",
+        "CVE-2026-9938": "2e4d9a0eae234ba045faaf7bf58580aa1b8dd3a4",
+        "CVE-2026-9968": "89ba284081b3c2f96b612d2f78b79e370b0479f4",
+        "CVE-2026-9973": "55cc1df03832e742cba83a2491fc5a13031be0f3"
+      },
+      "reference_format": "https://github.com/v8/v8/commit/{commit}"
+    },
+    "zlib": {
+      "rows": 3,
+      "decision": "retain_existing_native_patch_and_remove_unused_node",
+      "status": "Native fix verified; Node removal needs rebuild",
+      "reference": "https://github.com/madler/zlib/commit/df84af25dc1942490e1d1c899a07619152a46148",
+      "reason": "CVE-2026-85091 affects stalled nonblocking gzwrite followed by gzprintf/gzvprintf. The native patch retains version 1.3.2. Both scanned Linux gz_write functions reset avail_in and next_in on the error path. Windows extension and shared-DLL hashes match the supplied patched CI evidence. The Node copy is removed with Playwright.",
+      "python311_dll_note": "The standalone runtime contains a built-in zlib version fingerprint. Its hash matches the pinned CI runtime, not a rebuilt python311.dll. The standard Python zlib API does not expose gzwrite/gzprintf; startup redirects zlib imports to the verified patched extension. Do not describe python311.dll as rebuilt with the native patch.",
+      "linux_binary_review": {
+        "arm64": "gz_write 0x21454-0x2145c restores next_in from state->in and zeroes avail_in on the error path",
+        "x86_64": "gz_write 0x15e05-0x15e13 zeroes avail_in and restores next_in from state->in on the error path"
+      }
+    },
+    "libexpat": {
+      "rows": 3,
+      "decision": "retain_existing_patch",
+      "status": "Patched-version detection; no dependency change needed",
+      "reference": "https://github.com/libexpat/libexpat/commit/c30145b28632b31f805d57f9838ba36b8db99367",
+      "reason": "The patch retains the 2.9.0 version. Actual libraries extracted from both Linux archives reject nested entity amplification before emitting any character data. Internal accounting probes also showed zero indirect bytes. The scanned Windows pyexpat hash matches the patched CI extension.",
+      "validation": "NativeExpatTests.test_entity_amplification_is_rejected_before_expansion passed against both scanned Linux libraries. Both Linux native build jobs now run this regression check."
+    },
+    "OpenJPEG": {
+      "rows": 3,
+      "decision": "retain_existing_patch",
+      "status": "Patched-version detection; no dependency change needed",
+      "reference": "https://github.com/uclouvain/openjpeg/commit/839936aa33eb8899bbbd80fda02796bb65068951",
+      "reason": "The patch retains version 2.5.4. Both scanned Linux opj_pi_initialise_encode functions check the upper product bits/overflow before allocation. The Windows Pillow extension hash matches the patched CI wheel.",
+      "linux_binary_review": {
+        "arm64": "0x3aa2c umull; 0x3aa30 compares upper 32 bits; allocation follows only when no overflow",
+        "x86_64": "0x39b1f mul; 0x39b22 jo rejects overflow before allocation"
+      }
+    },
+    "PCRE2": {
+      "rows": 4,
+      "decision": "not_applicable",
+      "status": "Skip: requires a 32-bit process",
+      "reason": "Both scanned libpcre2-8.so.0 files are ELF64 (AArch64 and x86-64). The first advisory requires 32-bit size_t; the second also requires the 32-bit-character pcre2_compile_32 API, while the scan identifies the 8-bit-character library.",
+      "references": {
+        "CVE-2026-89157": "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-q8g2-wprr-34m9",
+        "CVE-2026-89158": "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-fmgr-6ggq-9859"
+      }
+    }
+  },
+  "archive_sha256": {
+    "nemocua-services-linux-arm64-v0.1.0.tar.gz": "22fcf462b5275eb62c330a9773504f374d309bea15d222d5d5e9d50111ff1f74",
+    "nemocua-services-linux-x86_64-v0.1.0.tar.gz": "da9a28a75915227a885aab865bf47890f1c97e1bfdd2f9a906f89a20cfc8081c",
+    "nemocua-services-windows-v0.1.0.zip": "002c842241204af5936357e71609f1141b7fcceefd654c1acecabb7903b29f83"
+  },
+  "verified_linux_library_hashes": {
+    "linux-arm64": {
+      "libz.so.1": "1e3069d24e207c7f9e6ea622c9ede7d86aa596dc9778d5baebc3d1ee869f32a0",
+      "libexpat.so.1": "f187e084bd27c16cb974b4f3e0b042301fabd9e070c392a3376be1c3e3ffae07",
+      "libopenjp2.so.7": "bb4536c2d365957e5b90bca224009e66f71edd8c1473bd2c3fb6ba5c5f7c1ccc"
+    },
+    "linux-x86_64": {
+      "libz.so.1": "2121450b419cb33286175bec43788a13f0f252a4d624e2d87a313d96d3d3c0b1",
+      "libexpat.so.1": "7813bc17f865e957a13b614589c8cc8959ea69d81a26142597d2b5d2736f31e1",
+      "libopenjp2.so.7": "51cc796a6595ce73bf2087dc4610ad52cc4bc9dec65cc6a1f43cd6a7aec69d12"
+    }
+  },
+  "windows_hash_comparison": "All 15 extracted finding-location binaries across the three Windows services match the user-supplied CI hashes, including Node, Python DLL, pyexpat, zlib, lxml, Pillow, and zlib1.dll.",
+  "validation": {
+    "source_browser_smoke": "Host Chrome launch, CDP navigation, and JavaScript evaluation passed with Playwright imports blocked (browser-use 0.9.1, macOS).",
+    "frozen_browser_smoke": "Built actual browser_service_linux.spec on macOS ARM64. No Playwright data or Python modules and no Node in archive; authenticated HTTPS health check passed.",
+    "old_archives": "New rejection helper rejects all three scanned browser-service archives.",
+    "remaining": "Run full Windows, Linux x86_64, and Linux ARM64 CI builds, publish replacement archives, and rescan. Version-only native findings may need patch-evidence review by the scanner owner.",
+    "repository_checks": "52 passed; 6 native Linux checks skipped on macOS. The new Expat check also passed separately against both scanned Linux libraries."
+  }
+}

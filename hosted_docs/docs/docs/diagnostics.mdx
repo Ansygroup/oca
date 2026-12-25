@@ -1,0 +1,79 @@
+---
+title: Diagnostics and recovery
+description: Failure boundaries, evidence locations, and supported recovery operations.
+---
+
+Identify the affected sandbox, gateway, target, and task before changing configuration. A host registry entry is resource metadata; it is not proof that the corresponding process is running or a backup of sandbox task history.
+
+## Boundary checks
+
+Commands below use `noca` as their prefix. Replace placeholders with the affected resource identifiers.
+
+| Symptom or boundary | Inspect | Interpretation and next action |
+| --- | --- | --- |
+| Gateway unavailable or identity mismatch | `gateway status`, `sandbox status <sandbox>` | Restore the owned gateway with `gateway select` when appropriate. Resolve identity drift before retrying; do not point existing records at an unrelated gateway. |
+| Sandbox cannot reach inference | `router status`, then `router probe <sandbox>` | Probe reconciles owned router policy and inference URLs, starts the router if needed, and tests a built-in response from inside the sandbox. It changes managed state. |
+| Probe passes but model requests fail | `router provider list`, `router route list`, router log and upstream error | Verify the actual alias, provider key, model access, API compatibility, quota, and timeout. Probe does not call an upstream model or parser. |
+| Router cannot bind port 8090 | Router status and local listener ownership | Resolve the listener conflict. Managed inference does not choose a replacement port automatically. |
+| Input checks reject requests or are unavailable | `guardrail status` and service diagnostics | Distinguish a policy rejection from a service failure. Stopping Guardrails leaves router enforcement enabled and checked requests fail closed. |
+| Target SSH unavailable | `vm test <target> --ssh-details` | Check target address, SSH port, reachability, credentials, and host-key trust. Local registration uses a separate, non-SSH path. |
+| SSH succeeds but controller calls fail | `vm services status <target>`, then a sandbox controller request | Verify controller TLS name/CA, token admission, sandbox policy, and sandbox-to-target reachability. SSH success does not validate HTTPS. |
+| Computer capture/input unavailable | Computer `/health/ready`, native permissions and intended desktop session | Linux needs the configured X11/session environment; Windows needs the intended interactive session; macOS needs Screen Recording and Accessibility permission for the actual process. |
+| Browser session exists but operations fail | Browser current-state request and recovery log | Session registration is lazy and does not prove Chromium connectivity. Inspect executable/CDP configuration and obtain fresh tabs/DOM indices after recovery. |
+| Terminal HTTP succeeds but command fails | Response `success`, `return_code`, `error`, and async operation status | HTTP success is not command success. Inspect effects before repeating a command with an uncertain result. |
+| MCP tools unavailable | `mcp list`, `mcp check <name>`, `mcp check <name> --sandbox <sandbox>` | Host and sandbox checks exercise different paths. Correct placement/authentication, then synchronize the sandbox registry. |
+| Task start reports an active reservation | `task status <sandbox>`, `task list <sandbox>` | Paused, interrupted, or awaiting-input work can retain the slot. Resume or confirm stop of that task before starting another. |
+
+## Empty agent logs
+
+Use the persisted views for the same sandbox instance and task ID:
+
+| Command | Evidence |
+| --- | --- |
+| `task status <sandbox> --task-id <id>` | Current persisted lifecycle state and pending input/approval information |
+| `task events <sandbox> --task-id <id> --limit 100` | Recent event records, including state transitions and execution evidence |
+| `task logs <sandbox> --task-id <id> --limit 100` | Formatted persisted task-log events |
+| `task result <sandbox> --task-id <id>` | Saved result payload, when available |
+| `sandbox log <sandbox> --tail 100` | Recent formatted persisted sandbox task events |
+
+`agent.log` contains process stdout/stderr and can be empty during successful execution. CLI log views read persisted events; they do not stream model tokens or retrieve container stdout. If no task record was created, inspect launch/preflight failures and sandbox process diagnostics before looking for task output. A replacement sandbox does not inherit the previous instance's database.
+
+## Evidence locations
+
+Host paths are relative to the configured state root, default `~/.noca`.
+
+| Location | Evidence and limitation |
+| --- | --- |
+| `router.log`, `router.pid` | Router diagnostics and process tracking; a PID alone does not establish listener ownership |
+| `openshell/gateway/` | Owned gateway manifest, service state, and logs; preserve identity information during diagnosis |
+| `operations/` | Durable records for interrupted host operations |
+| `mcp/relay-control/` | Relay authorization and transfer records |
+| `relay/` on macOS; systemd user journal on Linux | Managed relay worker diagnostics |
+| `/app/.noca_runs` in a packaged native sandbox | Task database/events and artifacts; actual task-store location follows runtime configuration |
+| Target package `logs/` | Controller/launcher diagnostics; Chromium recovery has its own log |
+
+The host's active-task pointer does not replace the sandbox database. Preserve the original sandbox and required artifacts while diagnosing persistence or recovery failures. Credentials should be inspected through non-secret metadata commands, not by copying whole configuration directories into a report.
+
+## Task recovery
+
+For an existing resumable task, use `task start <sandbox> --task-id <id>` without `--query`. Supplying a query requests a new task and requires an unused ID. Completed, failed, and stopped tasks cannot resume through this command.
+
+Inspect pending request IDs before responding to input or approval requests. Native recovery checks configuration compatibility and consumed budgets; changing models, controllers, skills, MCP, or transfer bindings can prevent compatible recovery. Resuming does not reset completed effects or replenish consumed budgets. See [Task lifecycle](/docs/docs/lifecycles#persistence-and-recovery) for recovery semantics.
+
+After `task stop`, verify persisted status before launching different work. The TUI can record cancellation/failure/timeout before its best-effort backend stop finishes. A transport timeout or interrupted viewer does not establish that the runtime or target operation stopped.
+
+## Relay and transfer recovery
+
+`mcp relay <sandbox>` ensures the managed worker for a linked native sandbox. Confirm the worker belongs to the current sandbox instance and target binding. `sandbox mcp sync <sandbox>` restarts the selected relay and can interrupt in-flight work; correct the underlying registry or credential problem first.
+
+Use `transfer list <sandbox> --task-id <id>` and `transfer status <sandbox> --transfer-id <id>` to inspect the recorded phase and destination. Resume a receiving upload only with its original identifier and arguments. If final publication is uncertain, inspect the destination before repeating the transfer. A local target registration does not supply SSH/SFTP transport.
+
+## Credential and controller recovery
+
+Run `credentials doctor`, `credentials inspect`, and `credentials generations` against the same metadata root used by the failing host process. Unlock the configured Secret Service collection or restore the selected account's systemd credential support. Provider authentication still needs separate verification after backend access is restored; see [Credentials](/docs/docs/credentials).
+
+A controller restart invalidates its in-memory identities: computer observations and idempotency records, browser sessions, and terminal operation records. Target application effects and files may remain. Rediscover state before new work. Computer idempotency can recover a lost response only while the matching record remains in the same service instance; browser and terminal mutations have no equivalent replay contract.
+
+Terminal async cancellation cancels the tracking coroutine without explicitly killing its native shell command. Browser cleanup does not establish that every external download or shared Chromium process stopped. Use target-side process/state inspection when subsequent work depends on termination.
+
+Sandbox or gateway destruction removes task state and is not a diagnostic reset. Export required results before destructive cleanup; [Task lifecycle](/docs/docs/lifecycles#cleanup-scope) defines the removal boundaries.
