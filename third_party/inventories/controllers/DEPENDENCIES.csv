@@ -1,0 +1,11 @@
+ReportedComponent,ReportedVersion,ObservedComponentOrFiles,ObservedVersion,PrimaryLicenseForObservedComponent,ReviewStatus,OSRBBug,LicenseDirectory
+Bzip2,1.0.8,libbz2.so.1,1.0.8,bzip2-1.0.6,OSRB review required; ID not provided,,third_party/licenses/native/bzip2@1.0.8
+D-Bus,1.12.20,libdbus-1.so.3,1.12.20,AFL-2.1 OR GPL-2.0-or-later,OSRB review required; license choice not recorded,,third_party/licenses/native/dbus@1.12.20
+GNU Compiler Collection,11.5.0,libstdc++.so.6,11.5.0,GPL-3.0-or-later WITH GCC-exception-3.1,OSRB review required; exception and distribution conditions need review,,third_party/licenses/native/gcc-runtime@11.5.0
+googleapis/google-cloud-python,2.43.1,google-api-core,2.43.2 in inspected artifacts; 2.43.1 verified as reference,Apache-2.0,SBOM component/version/license correction required,,google-api-core@2.43.1;google-api-core@2.43.2
+libgcrypt,1.10.0,libgcrypt.so.20,1.10.0,LGPL-2.1-or-later; retain additional LICENSES notices,OSRB review required; exact distribution source pending,,third_party/licenses/native/libgcrypt@1.10.0
+libgpg-error,1.42,libgpg-error.so.0,1.42,LGPL-2.1-or-later,OSRB review required; exact distribution source pending,,third_party/licenses/native/libgpg-error@1.42
+lz4,1.9.3,liblz4.so.1,1.9.3,BSD-2-Clause,OSRB review required; library/program scope correction proposed,,third_party/licenses/native/lz4@1.9.3
+ncurses,6.2,libtinfo.so.6,6.2.20210508,X11-distribute-modifications-variant,OSRB review required; distribution patch/source review pending,,third_party/licenses/native/ncurses@6.2
+util-linux,2.41.6,libblkid.so.1;libmount.so.1,2.41.6 (libblkid); 2.37.4 (libmount),LGPL-2.1-or-later,OSRB review required; exact sources and per-file terms pending,,util-linux@2.41.6;util-linux@2.37.4
+XZ Utils,5.8.4,liblzma.so.5,5.8.4,0BSD,OSRB review required; library/build-system scope correction proposed,,third_party/licenses/native/xz@5.8.4

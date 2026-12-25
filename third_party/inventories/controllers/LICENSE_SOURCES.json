@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "scope": "Retained license and attribution material for the reported service dependencies.",
+  "files": [
+    {
+      "path": "third_party/licenses/native/bzip2@1.0.8/LICENSE",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "source_url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "source_sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "source_member": "bzip2-1.0.8/LICENSE"
+    },
+    {
+      "path": "third_party/licenses/native/bzip2@1.0.8/README",
+      "sha256": "152f0da2867a1160a8f956628296ff45e766e492ad0d7054ffb8d981f7518782",
+      "source_url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "source_sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "source_member": "bzip2-1.0.8/README"
+    },
+    {
+      "path": "third_party/licenses/native/dbus@1.12.20/COPYING",
+      "sha256": "0e46f54efb12d04ab5c33713bacd0e140c9a35b57ae29e03c853203266e8f3a1",
+      "source_url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.12.20.tar.gz",
+      "source_sha256": "f77620140ecb4cdc67f37fb444f8a6bea70b5b6461f12f1cbe2cec60fa7de5fe",
+      "source_member": "dbus-1.12.20/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/dbus@1.12.20/AUTHORS",
+      "sha256": "22ad2317b7040e0aca41b5c9a04141aaf20143e15072eb19394248eb5f5e5a19",
+      "source_url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.12.20.tar.gz",
+      "source_sha256": "f77620140ecb4cdc67f37fb444f8a6bea70b5b6461f12f1cbe2cec60fa7de5fe",
+      "source_member": "dbus-1.12.20/AUTHORS"
+    },
+    {
+      "path": "third_party/licenses/native/dbus@1.12.20/SOURCE-NOTICES.txt",
+      "sha256": "e7e2295c93996e3ce688523ca13eaa9769b8b8672eea6ef28fe3a06e9d4e8220",
+      "source_url": "https://dbus.freedesktop.org/releases/dbus/dbus-1.12.20.tar.gz",
+      "source_sha256": "f77620140ecb4cdc67f37fb444f8a6bea70b5b6461f12f1cbe2cec60fa7de5fe",
+      "source_member": "dbus/*.c and dbus/*.h",
+      "derivation": "Verbatim leading copyright/license comment blocks, joined with source-path labels."
+    },
+    {
+      "path": "third_party/licenses/native/libgcrypt@1.10.0/COPYING",
+      "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.0.tar.bz2",
+      "source_sha256": "6a00f5c05caa4c4acc120c46b63857da0d4ff61dc4b4b03933fa8d46013fae81",
+      "source_member": "libgcrypt-1.10.0/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/libgcrypt@1.10.0/COPYING.LIB",
+      "sha256": "ca0061fc1381a3ab242310e4b3f56389f28e3d460eb2fd822ed7a21c6f030532",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.0.tar.bz2",
+      "source_sha256": "6a00f5c05caa4c4acc120c46b63857da0d4ff61dc4b4b03933fa8d46013fae81",
+      "source_member": "libgcrypt-1.10.0/COPYING.LIB"
+    },
+    {
+      "path": "third_party/licenses/native/libgcrypt@1.10.0/LICENSES",
+      "sha256": "819030c60337759c3411dc480a303a4275657a5734e6ae65b24bfb68a7ecc4ef",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.0.tar.bz2",
+      "source_sha256": "6a00f5c05caa4c4acc120c46b63857da0d4ff61dc4b4b03933fa8d46013fae81",
+      "source_member": "libgcrypt-1.10.0/LICENSES"
+    },
+    {
+      "path": "third_party/licenses/native/libgcrypt@1.10.0/AUTHORS",
+      "sha256": "87a47339458f7e6299bbc94497a35c3c5b6bb2d50a20e444392ef0526a5b139e",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.0.tar.bz2",
+      "source_sha256": "6a00f5c05caa4c4acc120c46b63857da0d4ff61dc4b4b03933fa8d46013fae81",
+      "source_member": "libgcrypt-1.10.0/AUTHORS"
+    },
+    {
+      "path": "third_party/licenses/native/libgcrypt@1.10.0/README",
+      "sha256": "1b00478e3daaad4beda44ac2454a1dc1604a805abdadbfef5c535eb0d7630955",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.10.0.tar.bz2",
+      "source_sha256": "6a00f5c05caa4c4acc120c46b63857da0d4ff61dc4b4b03933fa8d46013fae81",
+      "source_member": "libgcrypt-1.10.0/README"
+    },
+    {
+      "path": "third_party/licenses/native/libgpg-error@1.42/COPYING",
+      "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.42.tar.bz2",
+      "source_sha256": "fc07e70f6c615f8c4f590a8e37a9b8dd2e2ca1e9408f8e60459c67452b925e23",
+      "source_member": "libgpg-error-1.42/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/libgpg-error@1.42/COPYING.LIB",
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.42.tar.bz2",
+      "source_sha256": "fc07e70f6c615f8c4f590a8e37a9b8dd2e2ca1e9408f8e60459c67452b925e23",
+      "source_member": "libgpg-error-1.42/COPYING.LIB"
+    },
+    {
+      "path": "third_party/licenses/native/libgpg-error@1.42/AUTHORS",
+      "sha256": "5f39872c44de11c81d624f2301df1662c088ffd75d2dbe4991d79d9f5a3f194d",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.42.tar.bz2",
+      "source_sha256": "fc07e70f6c615f8c4f590a8e37a9b8dd2e2ca1e9408f8e60459c67452b925e23",
+      "source_member": "libgpg-error-1.42/AUTHORS"
+    },
+    {
+      "path": "third_party/licenses/native/libgpg-error@1.42/README",
+      "sha256": "4a7ff9f98afff28f58c897fea89f6d7860dcf7b67c7929eb350ddf9d3c427bc2",
+      "source_url": "https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.42.tar.bz2",
+      "source_sha256": "fc07e70f6c615f8c4f590a8e37a9b8dd2e2ca1e9408f8e60459c67452b925e23",
+      "source_member": "libgpg-error-1.42/README"
+    },
+    {
+      "path": "third_party/licenses/native/lz4@1.9.3/LICENSE",
+      "sha256": "2ba56d6195e9bb84500784a49099edae53eb103785b25928c194809dba5a025c",
+      "source_url": "https://codeload.github.com/lz4/lz4/tar.gz/refs/tags/v1.9.3",
+      "source_sha256": "030644df4611007ff7dc962d981f390361e6c97a34e5cbc393ddfbe019ffe2c1",
+      "source_member": "lz4-1.9.3/LICENSE"
+    },
+    {
+      "path": "third_party/licenses/native/lz4@1.9.3/lib/LICENSE",
+      "sha256": "d15d99c8dc6b0ec22174c0e563a95bc40f9363ca7f9d9d793bb5c5a8e8d0af71",
+      "source_url": "https://codeload.github.com/lz4/lz4/tar.gz/refs/tags/v1.9.3",
+      "source_sha256": "030644df4611007ff7dc962d981f390361e6c97a34e5cbc393ddfbe019ffe2c1",
+      "source_member": "lz4-1.9.3/lib/LICENSE"
+    },
+    {
+      "path": "third_party/licenses/native/lz4@1.9.3/programs/COPYING",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source_url": "https://codeload.github.com/lz4/lz4/tar.gz/refs/tags/v1.9.3",
+      "source_sha256": "030644df4611007ff7dc962d981f390361e6c97a34e5cbc393ddfbe019ffe2c1",
+      "source_member": "lz4-1.9.3/programs/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/ncurses@6.2/COPYING",
+      "sha256": "8d8caaec335cbd1da15d5e9c12cd559f6d0d5566273077cc6f651684092606b5",
+      "source_url": "https://invisible-mirror.net/archives/ncurses/ncurses-6.2.tar.gz",
+      "source_sha256": "30306e0c76e0f9f1f0de987cf1c82a5c21e1ce6568b9227f7da5b71cbea86c9d",
+      "source_member": "ncurses-6.2/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/ncurses@6.2/README",
+      "sha256": "07794ece2a1bbeb5f3760c201700436d9d88f77e902dc809dc44474345d7bfcb",
+      "source_url": "https://invisible-mirror.net/archives/ncurses/ncurses-6.2.tar.gz",
+      "source_sha256": "30306e0c76e0f9f1f0de987cf1c82a5c21e1ce6568b9227f7da5b71cbea86c9d",
+      "source_member": "ncurses-6.2/README"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/COPYING",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/README.licensing",
+      "sha256": "4c2db318192bda62f3f8fcf71488bb5e602ae4385eba281d711b46cc13a40bb3",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/README.licensing"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/AUTHORS",
+      "sha256": "765161ea0375b1d57bf2fe3cdd237a9c102ce6d3bb9d53ad8394f5d8b7562b3a",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/AUTHORS"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/libblkid/COPYING",
+      "sha256": "f03b01c1251bc3bfee959aea99ed7906a0b08a2ff132d55a1ece18ee573a52a1",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/libblkid/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/libmount/COPYING",
+      "sha256": "5f12c2408a84be40fbff8ad7e281aa4e884fb92ee3f9a61aedf886a9503d3500",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/libmount/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.BSD-2-Clause",
+      "sha256": "527f738966ca396cd5a68c1509390de2a780c6b614d9ee57f7544a6161938ed1",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.BSD-2-Clause"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.BSD-3-Clause",
+      "sha256": "9b718a9460fed5952466421235bc79eb49d4e9eacc920d7a9dd6285ab8fd6c6d",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.BSD-3-Clause"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+      "sha256": "ba7640f00d93e72e92b94b9d71f25ec53bac2f1682f5c4adcccb0018359f60f8",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.BSD-4-Clause-UC"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.EUPL-1.2",
+      "sha256": "6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.EUPL-1.2"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.GPL-2.0-only",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.GPL-2.0-only"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.GPL-2.0-or-later",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.GPL-2.0-or-later"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.GPL-3.0-or-later",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.GPL-3.0-or-later"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.ISC",
+      "sha256": "e53348ce276358e9997014071c5294b36a18c4b34f32f00ee57b9acce0aafd63",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.ISC"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.LGPL-2.1-or-later"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.41.6/Documentation/licenses/COPYING.MIT",
+      "sha256": "8555341619542abb48c102afd954e42d4478e5be16ad3d5af7b0ff71009e7348",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.6.tar.xz",
+      "source_sha256": "e596083744e746be7d2823b62b43f4418dd7bf56303b4dc09e6fe8112fe3d7ed",
+      "source_member": "util-linux-2.41.6/Documentation/licenses/COPYING.MIT"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/COPYING",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/README.licensing",
+      "sha256": "869660b5269f4f40a8a679da7f403ea3a6e71d46087aab5e14871b09bcb55955",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/README.licensing"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/AUTHORS",
+      "sha256": "bfb4b78315c64539fc2e33b53e57a3fe91d4ab5e9903f64617b8d0454aeea5af",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/AUTHORS"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/libmount/COPYING",
+      "sha256": "5f12c2408a84be40fbff8ad7e281aa4e884fb92ee3f9a61aedf886a9503d3500",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/libmount/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/Documentation/licenses/COPYING.BSD-3-Clause",
+      "sha256": "9b718a9460fed5952466421235bc79eb49d4e9eacc920d7a9dd6285ab8fd6c6d",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/Documentation/licenses/COPYING.BSD-3-Clause"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/Documentation/licenses/COPYING.BSD-4-Clause-UC",
+      "sha256": "ba7640f00d93e72e92b94b9d71f25ec53bac2f1682f5c4adcccb0018359f60f8",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/Documentation/licenses/COPYING.BSD-4-Clause-UC"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/Documentation/licenses/COPYING.GPL-2.0-or-later",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/Documentation/licenses/COPYING.GPL-2.0-or-later"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/Documentation/licenses/COPYING.GPL-3.0-or-later",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/Documentation/licenses/COPYING.GPL-3.0-or-later"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/Documentation/licenses/COPYING.ISC",
+      "sha256": "e53348ce276358e9997014071c5294b36a18c4b34f32f00ee57b9acce0aafd63",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/Documentation/licenses/COPYING.ISC"
+    },
+    {
+      "path": "third_party/licenses/native/util-linux@2.37.4/Documentation/licenses/COPYING.LGPL-2.1-or-later",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "source_url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.37/util-linux-2.37.4.tar.xz",
+      "source_sha256": "634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83",
+      "source_member": "util-linux-2.37.4/Documentation/licenses/COPYING.LGPL-2.1-or-later"
+    },
+    {
+      "path": "third_party/licenses/native/xz@5.8.4/COPYING",
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "source_url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+      "source_sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "source_member": "xz-5.8.4/COPYING"
+    },
+    {
+      "path": "third_party/licenses/native/xz@5.8.4/COPYING.0BSD",
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+      "source_url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+      "source_sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "source_member": "xz-5.8.4/COPYING.0BSD"
+    },
+    {
+      "path": "third_party/licenses/native/xz@5.8.4/COPYING.GPLv2",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "source_url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+      "source_sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "source_member": "xz-5.8.4/COPYING.GPLv2"
+    },
+    {
+      "path": "third_party/licenses/native/xz@5.8.4/COPYING.GPLv3",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source_url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+      "source_sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "source_member": "xz-5.8.4/COPYING.GPLv3"
+    },
+    {
+      "path": "third_party/licenses/native/xz@5.8.4/COPYING.LGPLv2.1",
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "source_url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+      "source_sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "source_member": "xz-5.8.4/COPYING.LGPLv2.1"
+    },
+    {
+      "path": "third_party/licenses/native/xz@5.8.4/AUTHORS",
+      "sha256": "01e6df90d71d591f4307db3f397a5a4fac93b18533f5a3862156f1a0a7dc8610",
+      "source_url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+      "source_sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "source_member": "xz-5.8.4/AUTHORS"
+    },
+    {
+      "path": "third_party/licenses/native/gcc-runtime@11.5.0/COPYING3",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "source_url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-11.5.0/COPYING3",
+      "source_sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "source_member": "COPYING3"
+    },
+    {
+      "path": "third_party/licenses/native/gcc-runtime@11.5.0/COPYING.RUNTIME",
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "source_url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-11.5.0/COPYING.RUNTIME",
+      "source_sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+      "source_member": "COPYING.RUNTIME"
+    },
+    {
+      "path": "third_party/licenses/native/gcc-runtime@11.5.0/COPYING.LIB",
+      "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+      "source_url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-11.5.0/COPYING.LIB",
+      "source_sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+      "source_member": "COPYING.LIB"
+    },
+    {
+      "path": "third_party/licenses/native/gcc-runtime@11.5.0/libstdc++-v3/README",
+      "sha256": "28ccfda26b0f50642bb79c2e2ea2ec0d8a8a5fd9199ea573b28309a92f673607",
+      "source_url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-11.5.0/libstdc++-v3/README",
+      "source_sha256": "28ccfda26b0f50642bb79c2e2ea2ec0d8a8a5fd9199ea573b28309a92f673607",
+      "source_member": "libstdc++-v3/README"
+    },
+    {
+      "path": "third_party/licenses/native/gcc-runtime@11.5.0/libstdc++-v3/src/c++11/system_error.cc",
+      "sha256": "f72ca3637f385a2f428b9c50470f4f4088d9f7a71d8c7b2121d46d42483e82fa",
+      "source_url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-11.5.0/libstdc++-v3/src/c++11/system_error.cc",
+      "source_sha256": "f72ca3637f385a2f428b9c50470f4f4088d9f7a71d8c7b2121d46d42483e82fa",
+      "source_member": "libstdc++-v3/src/c++11/system_error.cc"
+    },
+    {
+      "path": "third_party/licenses/python/google-api-core@2.43.1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source_url": "https://files.pythonhosted.org/packages/74/3b/3e381ef839f6dbfc61e490c680b60861be775b675989e30183595fc57ed2/google_api_core-2.43.1-py3-none-any.whl",
+      "source_sha256": "c2b7138ceb84c756a960fd1d579c4c261534b7f7ecaafbf644c03bc4171bc830",
+      "source_member": "google_api_core-2.43.1.dist-info/licenses/LICENSE"
+    },
+    {
+      "path": "third_party/licenses/python/google-api-core@2.43.1/METADATA",
+      "sha256": "a8ab0acaed8c3027e5fef39f8caa02c571797eb00ea54e79271d07da6bcb2a28",
+      "source_url": "https://files.pythonhosted.org/packages/74/3b/3e381ef839f6dbfc61e490c680b60861be775b675989e30183595fc57ed2/google_api_core-2.43.1-py3-none-any.whl",
+      "source_sha256": "c2b7138ceb84c756a960fd1d579c4c261534b7f7ecaafbf644c03bc4171bc830",
+      "source_member": "google_api_core-2.43.1.dist-info/METADATA"
+    },
+    {
+      "path": "third_party/licenses/python/google-api-core@2.43.2/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source_url": "https://github.com/NVIDIA/NemoCUA/releases/download/services-v0.1.0/nemocua-services-linux-arm64-v0.1.0.tar.gz",
+      "source_sha256": "8788718663a46201f12990dc86616ea8b4764c18ccfed094788bfef9eeffd4c9",
+      "source_member": "./browser-use-service -> google_api_core-2.43.2.dist-info/licenses/LICENSE"
+    },
+    {
+      "path": "third_party/licenses/python/google-api-core@2.43.2/METADATA",
+      "sha256": "a8e08b22869425d126827db7d4545f4fda4b4504a14ebfdab7d8ab40fa96d9fd",
+      "source_url": "https://github.com/NVIDIA/NemoCUA/releases/download/services-v0.1.0/nemocua-services-linux-arm64-v0.1.0.tar.gz",
+      "source_sha256": "8788718663a46201f12990dc86616ea8b4764c18ccfed094788bfef9eeffd4c9",
+      "source_member": "./browser-use-service -> google_api_core-2.43.2.dist-info/METADATA"
+    }
+  ]
+}

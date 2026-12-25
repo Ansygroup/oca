@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "binaries": [
+    {
+      "archive": "nemocua-services-linux-arm64-v0.1.0.tar.gz",
+      "binary": "./browser-use-service",
+      "python_module_count": 5997,
+      "third_party_modules": 5674,
+      "cpython_modules": 303,
+      "service_or_build_modules": 19,
+      "namespace_modules": 1,
+      "native_members": 107,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-linux-arm64-v0.1.0.tar.gz",
+      "binary": "./terminal-use-service",
+      "python_module_count": 1463,
+      "third_party_modules": 1166,
+      "cpython_modules": 280,
+      "service_or_build_modules": 17,
+      "native_members": 79,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-linux-arm64-v0.1.0.tar.gz",
+      "binary": "./computer-interaction-service",
+      "python_module_count": 1631,
+      "third_party_modules": 1253,
+      "cpython_modules": 296,
+      "service_or_build_modules": 82,
+      "native_members": 111,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-linux-x86_64-v0.1.0.tar.gz",
+      "binary": "./browser-use-service",
+      "python_module_count": 5997,
+      "third_party_modules": 5674,
+      "cpython_modules": 303,
+      "service_or_build_modules": 19,
+      "namespace_modules": 1,
+      "native_members": 107,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-linux-x86_64-v0.1.0.tar.gz",
+      "binary": "./terminal-use-service",
+      "python_module_count": 1463,
+      "third_party_modules": 1166,
+      "cpython_modules": 280,
+      "service_or_build_modules": 17,
+      "native_members": 79,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-linux-x86_64-v0.1.0.tar.gz",
+      "binary": "./computer-interaction-service",
+      "python_module_count": 1631,
+      "third_party_modules": 1253,
+      "cpython_modules": 296,
+      "service_or_build_modules": 82,
+      "native_members": 111,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-windows-v0.1.0.zip",
+      "binary": "computer-interaction-service.exe",
+      "python_module_count": 1207,
+      "third_party_modules": 831,
+      "cpython_modules": 293,
+      "service_or_build_modules": 83,
+      "native_members": 38,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-windows-v0.1.0.zip",
+      "binary": "terminal-use-service.exe",
+      "python_module_count": 987,
+      "cpython_modules": 278,
+      "third_party_modules": 691,
+      "service_or_build_modules": 18,
+      "native_members": 30,
+      "unclassified_modules": []
+    },
+    {
+      "archive": "nemocua-services-windows-v0.1.0.zip",
+      "binary": "browser-use-service.exe",
+      "python_module_count": 4831,
+      "third_party_modules": 4524,
+      "cpython_modules": 301,
+      "namespace_modules": 1,
+      "service_or_build_modules": 5,
+      "native_members": 59,
+      "unclassified_modules": []
+    }
+  ],
+  "namespace_modules": [
+    "google"
+  ],
+  "unclassified_content": [],
+  "first_party_scope": "Service and build-provided modules are identified separately; the CLI Apache license does not establish their outbound terms."
+}
