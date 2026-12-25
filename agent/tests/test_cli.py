@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from noca_agent.cli import build_parser, main
+from oca_agent.cli import build_parser, main
 from test_config import VALID
 
 
@@ -29,8 +29,8 @@ def invoke(args):
 class CommandTests(unittest.TestCase):
     def test_control_and_mcp_commands_do_not_resolve_unrelated_credentials(self):
         """Dispatch metadata and MCP operations while model/service vault entries are offline."""
-        from noca_agent.config import ConfigurationError
-        from noca_agent.store import Store
+        from oca_agent.config import ConfigurationError
+        from oca_agent.store import Store
         from test_credentials import REF
 
         state = self.root / "state"
@@ -40,17 +40,17 @@ class CommandTests(unittest.TestCase):
         prefix = ["--config", str(self.config), "--state-dir", str(state)]
         cases = (
             (["respond", "--task-id", "saved", "--request-id", "q", "--answer", "yes"],
-             "noca_agent.store.Store.respond", False),
+             "oca_agent.store.Store.respond", False),
             (["replan", "--task-id", "saved", "--message", "Update"],
-             "noca_agent.store.Store.queue_control", False),
-            (["mcp-check", "--server", "documents"], "noca_agent.mcp.check_server", True),
-            (["mcp-login", "--server", "documents"], "noca_agent.mcp_oauth.login_server", True),
-            (["mcp-logout", "--server", "documents"], "noca_agent.mcp_oauth.logout_server", False),
+             "oca_agent.store.Store.queue_control", False),
+            (["mcp-check", "--server", "documents"], "oca_agent.mcp.check_server", True),
+            (["mcp-login", "--server", "documents"], "oca_agent.mcp_oauth.login_server", True),
+            (["mcp-logout", "--server", "documents"], "oca_agent.mcp_oauth.logout_server", False),
             (["mcp-relay", "--ssh-config", str(self.root / "ssh"), "--ssh-host", "host", "--socket",
               str(self.root / "socket"), "--server", "documents", "--sandbox", "vm", "--instance", "instance"],
-             "noca_agent.mcp_relay.host_relay", True),
+             "oca_agent.mcp_relay.host_relay", True),
         )
-        with patch("noca_agent.credentials.read", side_effect=ConfigurationError("credential_backend_unavailable")) as read:
+        with patch("oca_agent.credentials.read", side_effect=ConfigurationError("credential_backend_unavailable")) as read:
             for args, target, asynchronous in cases:
                 with self.subTest(command=args[0]), patch(target, **(
                         {"new_callable": AsyncMock} if asynchronous else {})) as dispatch:
@@ -66,8 +66,8 @@ class CommandTests(unittest.TestCase):
 
     def test_service_commands_resolve_service_credentials_without_model_credentials(self):
         """Keep service actions authenticated without requiring unrelated provider keys."""
-        from noca_agent.config import ConfigurationError
-        from noca_agent.store import Store
+        from oca_agent.config import ConfigurationError
+        from oca_agent.store import Store
         from test_credentials import REF
 
         service_ref = REF[:-32] + "d" * 32
@@ -82,12 +82,12 @@ class CommandTests(unittest.TestCase):
                 raise ConfigurationError("credential_backend_unavailable")
             return b"synthetic-service-token"
 
-        for args, target in ((["lite-view"], "noca_agent.lite.view"),
+        for args, target in ((["lite-view"], "oca_agent.lite.view"),
                              (["lite-request", "--service", "terminal", "--method", "GET", "--path", "/health/live"],
-                              "noca_agent.lite.request"),
-                             (["pause", "--task-id", "saved"], "noca_agent.orchestrator.control_task"),
-                             (["stop", "--task-id", "saved"], "noca_agent.orchestrator.control_task")):
-            with self.subTest(command=args[0]), patch("noca_agent.credentials.read", side_effect=read) as lookup, \
+                              "oca_agent.lite.request"),
+                             (["pause", "--task-id", "saved"], "oca_agent.orchestrator.control_task"),
+                             (["stop", "--task-id", "saved"], "oca_agent.orchestrator.control_task")):
+            with self.subTest(command=args[0]), patch("oca_agent.credentials.read", side_effect=read) as lookup, \
                     patch(target, new_callable=AsyncMock, return_value={}) as dispatch:
                 code, out, _ = invoke(["--config", str(self.config), "--state-dir", str(state), *args])
                 self.assertEqual(code, 0, out)
@@ -97,8 +97,8 @@ class CommandTests(unittest.TestCase):
 
     def test_saved_task_inspection_does_not_require_available_credentials(self):
         """Keep saved task inspection available while the host vault is offline."""
-        from noca_agent.config import ConfigurationError
-        from noca_agent.store import Store
+        from oca_agent.config import ConfigurationError
+        from oca_agent.store import Store
         from test_credentials import REF
 
         state = self.root / "state"
@@ -106,7 +106,7 @@ class CommandTests(unittest.TestCase):
         self.config.write_text('[models.default]\nmodel="test"\n'
                                f'base_url="https://example.invalid"\napi_key_ref="{REF}"\n')
         prefix = ["--config", str(self.config), "--state-dir", str(state)]
-        with patch("noca_agent.credentials.read", side_effect=ConfigurationError(
+        with patch("oca_agent.credentials.read", side_effect=ConfigurationError(
                 "credential_backend_unavailable")) as read:
             for command in ("status", "list", "result", "events", "config"):
                 args = [command] + (["--task-id", "saved"] if command not in ("list", "config") else [])
@@ -133,7 +133,7 @@ class CommandTests(unittest.TestCase):
         self.addCleanup(self.env.stop)
 
     def test_help_does_not_load_configuration(self):
-        with patch("noca_agent.config.load_settings", side_effect=AssertionError("config loaded")):
+        with patch("oca_agent.config.load_settings", side_effect=AssertionError("config loaded")):
             for args in (["--help"], ["run", "--help"], ["config", "--help"]):
                 with self.subTest(args=args), self.assertRaises(SystemExit) as caught:
                     invoke(args)
@@ -148,7 +148,7 @@ class CommandTests(unittest.TestCase):
         self.config.write_text(config)
         args = ["--config", str(self.config), "config", "--model-settings", "--model-profiles"]
         profiles = {"test-model": "local:qwen/qwen3.6-35b-a3b", "direct": "local:qwen4-35b-a3b"}
-        with patch("noca_agent.credentials.resolve_settings", side_effect=AssertionError("credentials")):
+        with patch("oca_agent.credentials.resolve_settings", side_effect=AssertionError("credentials")):
             code, out, err = invoke(args + [json.dumps(profiles)])
         self.assertEqual((code, err), (0, ""))
         data = json.loads(out)["data"]
@@ -238,9 +238,9 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(json.loads(out)["error"]["code"], "invalid_configuration")
 
     def test_mcp_check_needs_no_model_configuration_and_redacts_diagnostics(self):
-        from noca_agent.mcp import MCPConnectionError
+        from oca_agent.mcp import MCPConnectionError
         from unittest.mock import AsyncMock
-        with patch("noca_agent.mcp.check_server", new=AsyncMock(return_value={"server": "custom", "tool_count": 3})):
+        with patch("oca_agent.mcp.check_server", new=AsyncMock(return_value={"server": "custom", "tool_count": 3})):
             code, out, err = invoke(["mcp-check", "--server", "custom"])
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)["data"]["tool_count"], 3)
@@ -248,14 +248,14 @@ class CommandTests(unittest.TestCase):
         code, out, err = invoke(["mcp-check", "--server", "custom"])
         self.assertEqual(code, 5)
         self.assertEqual(json.loads(out)["error"]["code"], "mcp_server_not_registered")
-        with patch("noca_agent.mcp.check_server", new=AsyncMock(side_effect=MCPConnectionError("custom", "mcp_auth_required", 401))):
+        with patch("oca_agent.mcp.check_server", new=AsyncMock(side_effect=MCPConnectionError("custom", "mcp_auth_required", 401))):
             code, out, err = invoke(["mcp-check", "--server", "custom"])
         self.assertEqual(code, 5)
         self.assertEqual(json.loads(out)["error"]["code"], "mcp_auth_required")
 
     def test_missing_mcp_registry_fails_before_command_dispatch(self):
         registry = self.root / "PRIVATE_REGISTRY.yaml"
-        with patch("noca_agent.mcp.check_server", side_effect=AssertionError("MCP command dispatched")) as check:
+        with patch("oca_agent.mcp.check_server", side_effect=AssertionError("MCP command dispatched")) as check:
             for command in (["config"], ["mcp-check", "--server", "custom"]):
                 with self.subTest(command=command):
                     code, out, err = invoke(["--config", str(self.config), "--mcp-registry", str(registry)] + command)
@@ -268,14 +268,14 @@ class CommandTests(unittest.TestCase):
 
     def test_mcp_login_and_logout_need_no_model_configuration(self):
         from unittest.mock import AsyncMock
-        with patch("noca_agent.mcp_oauth.login_server", new=AsyncMock(return_value={"server": "documents", "authenticated": True})) as login:
+        with patch("oca_agent.mcp_oauth.login_server", new=AsyncMock(return_value={"server": "documents", "authenticated": True})) as login:
             code, out, err = invoke(["mcp-login", "--server", "documents", "--timeout", "15", "--force"])
         self.assertEqual(code, 0)
         self.assertTrue(json.loads(out)["data"]["authenticated"])
         self.assertEqual(err, "")
         self.assertEqual(login.call_args.kwargs["timeout"], 15)
         self.assertTrue(login.call_args.kwargs["force"])
-        with patch("noca_agent.mcp_oauth.logout_server", return_value={"credentials_cleared": True}):
+        with patch("oca_agent.mcp_oauth.logout_server", return_value={"credentials_cleared": True}):
             code, out, err = invoke(["mcp-logout", "--server", "documents"])
         self.assertEqual(code, 0)
         self.assertTrue(json.loads(out)["data"]["credentials_cleared"])
@@ -292,7 +292,7 @@ class CommandTests(unittest.TestCase):
         except OSError:
             self.skipTest("Directory symlinks are unavailable on this host")
         with patch("fastmcp.client.transports.StreamableHttpTransport", side_effect=AssertionError("transport constructed")) as transport, \
-                patch("noca_agent.mcp_oauth.open_browser", side_effect=AssertionError("browser opened")) as browser:
+                patch("oca_agent.mcp_oauth.open_browser", side_effect=AssertionError("browser opened")) as browser:
             for command in (["mcp-login"], ["mcp-login", "--force"], ["mcp-check"], ["mcp-logout"]):
                 with self.subTest(command=command):
                     code, out, err = invoke(["--mcp-registry", str(link / "servers.yaml")] + command + ["--server", "documents"])
@@ -316,7 +316,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(json.loads(out)["error"]["code"], "task_not_found")
 
     def test_list_is_offline_and_reports_store_failures(self):
-        from noca_agent.store import Store
+        from oca_agent.store import Store
         state = self.root / "tasks"
         args = ["--state-dir", str(state), "list"]
         code, out, _ = invoke(args)
@@ -341,7 +341,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(json.loads(out)["error"]["code"], "storage_error")
 
     def test_list_ignores_launcher_artifacts_before_first_task(self):
-        from noca_agent.store import Store
+        from oca_agent.store import Store
         state = self.root / "tasks"
         task_dir = state / "failed-start"
         task_dir.mkdir(parents=True)
@@ -374,7 +374,7 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(json.loads(out)["error"]["code"], "storage_unavailable")
 
     def test_list_does_not_hide_a_deleted_existing_database(self):
-        from noca_agent.store import Store
+        from oca_agent.store import Store
         state = self.root / "tasks"
         store = Store(state, create=True)
         store.create_task("task-a", "persisted query", "sequential")
@@ -386,26 +386,26 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(json.loads(out)["error"]["code"], "storage_unavailable")
 
     def test_list_does_not_hide_an_inaccessible_state_directory(self):
-        from noca_agent.store import Store
+        from oca_agent.store import Store
         state = self.root / "tasks"
         store = Store(state, create=True)
         with patch.object(store, "root") as root:
             # Some pathlib versions suppress OS errors in exists().
             root.exists.return_value = False
             root.stat.side_effect = PermissionError("state directory is inaccessible")
-            with patch("noca_agent.store.Store", return_value=store):
+            with patch("oca_agent.store.Store", return_value=store):
                 code, out, _ = invoke(["--state-dir", str(state), "list"])
         self.assertEqual(code, 4)
         self.assertEqual(json.loads(out)["error"]["code"], "storage_unavailable")
 
     def test_list_does_not_hide_an_inaccessible_database(self):
-        from noca_agent.store import Store
+        from oca_agent.store import Store
         state = self.root / "tasks"
         store = Store(state, create=True)
         with patch.object(store, "path") as path:
             path.exists.return_value = False
             path.stat.side_effect = PermissionError("database is inaccessible")
-            with patch("noca_agent.store.Store", return_value=store):
+            with patch("oca_agent.store.Store", return_value=store):
                 code, out, _ = invoke(["--state-dir", str(state), "list"])
         self.assertEqual(code, 4)
         self.assertEqual(json.loads(out)["error"]["code"], "storage_unavailable")

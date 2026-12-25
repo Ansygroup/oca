@@ -15,11 +15,11 @@ from pydantic_ai import RunUsage
 from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import FunctionModel
 
-from noca_agent import orchestrator
-from noca_agent.clients import ServiceClients
-from noca_agent.executor import ExecutionResult, Observation
-from noca_agent.orchestrator import Orchestrator, control_task
-from noca_agent.store import Store, StoreError
+from oca_agent import orchestrator
+from oca_agent.clients import ServiceClients
+from oca_agent.executor import ExecutionResult, Observation
+from oca_agent.orchestrator import Orchestrator, control_task
+from oca_agent.store import Store, StoreError
 import test_controls
 
 

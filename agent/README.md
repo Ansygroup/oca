@@ -4,14 +4,14 @@
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Security Policy](https://img.shields.io/badge/Security-Report%20a%20Vulnerability-red)](../SECURITY.md)
 
-The NOCA agent is a computer-use agent that plans and carries out tasks on a real
+The OCA agent is a computer-use agent that plans and carries out tasks on a real
 desktop, browser and terminal. You give it a goal in plain language. It breaks the
 goal into steps, runs each step with the right tools on a target machine, checks its
 own work against what you asked for, and saves everything it does so a task can be
 paused, inspected and resumed.
 
-The agent lives in [`agent/`](.) of the [NOCA repository](https://example.invalid/oca-private).
-It is usually launched for you by the [NOCA CLI](../docs/cli/README.md), which provisions the
+The agent lives in [`agent/`](.) of the [OCA repository](https://example.invalid/oca-private).
+It is usually launched for you by the [OCA CLI](../docs/cli/README.md), which provisions the
 sandbox, target machine and model routing, but it also runs on its own.
 
 ## How It Works
@@ -39,17 +39,17 @@ VM file transfers through the host relay: [host VM transfers](docs/guides/host-v
 ## Quickstart
 
 You need Python 3.12 or newer, [uv](https://docs.astral.sh/uv/), a model endpoint you can
-reach, and a target machine running the NOCA computer, browser and terminal services
-(the [NOCA CLI](../docs/cli/README.md) can set one up).
+reach, and a target machine running the OCA computer, browser and terminal services
+(the [OCA CLI](../docs/cli/README.md) can set one up).
 
 ```sh
 cd agent
 uv sync --locked --no-dev
-source .venv/bin/activate   # puts noca-agent on your PATH
-noca-agent --help
+source .venv/bin/activate   # puts oca-agent on your PATH
+oca-agent --help
 ```
 
-(Without activating, prefix each `noca-agent` command below with `uv run --frozen --no-dev`.)
+(Without activating, prefix each `oca-agent` command below with `uv run --frozen --no-dev`.)
 
 Create a file named `agent.toml`. Replace the `ca_file` path with your service CA, or
 leave that line out if the services use a publicly trusted certificate:
@@ -69,11 +69,11 @@ ca_file = "/path/to/service-ca.pem"
 Provide secrets through the environment, then check the configuration and run a task:
 
 ```sh
-export NOCA_AGENT_MODELS__DEFAULT__API_KEY="<your-model-api-key>"
-export NOCA_AGENT_SERVICES__AUTH_TOKEN="<your-service-token>"
+export OCA_AGENT_MODELS__DEFAULT__API_KEY="<your-model-api-key>"
+export OCA_AGENT_SERVICES__AUTH_TOKEN="<your-service-token>"
 
-noca-agent --config agent.toml config --check
-noca-agent --config agent.toml run --task-id demo \
+oca-agent --config agent.toml config --check
+oca-agent --config agent.toml run --task-id demo \
   --query "Open the text editor and save a file named hello.txt containing 'hello'" \
   --mode sequential
 ```
@@ -85,10 +85,10 @@ your approval. Answer with `respond` and continue with `resume`, or add `--appro
 Follow a task with the same commands:
 
 ```sh
-noca-agent --config agent.toml status --task-id demo
-noca-agent --config agent.toml events --task-id demo --after 0
-noca-agent --config agent.toml respond --task-id demo --request-id <id> --decision approve
-noca-agent --config agent.toml resume --task-id demo
+oca-agent --config agent.toml status --task-id demo
+oca-agent --config agent.toml events --task-id demo --after 0
+oca-agent --config agent.toml respond --task-id demo --request-id <id> --decision approve
+oca-agent --config agent.toml resume --task-id demo
 ```
 
 See [Configuration](docs/configuration.md) for every setting and command.
@@ -124,7 +124,7 @@ The full list is in the [documentation index](docs/README.md).
 ## Running in a sandbox
 
 The agent image is built from [`Dockerfile`](Dockerfile) and published as
-`ghcr.io/ansygroup/oca`. The NOCA CLI creates a sandbox from that image, syncs your
+`ghcr.io/ansygroup/oca`. The OCA CLI creates a sandbox from that image, syncs your
 model and service configuration into it, and starts tasks inside it. See the
 [container guide](docs/container.md) to build and run the image yourself.
 
@@ -149,7 +149,7 @@ dependencies. To install without uv, run `python -m pip install .` in a separate
 environment; that resolves the ranges in `pyproject.toml`.
 
 The tests need no model account, target machine, Docker daemon or credentials. MCP tests
-start deterministic local servers. For the companion `noca` CLI, use
+start deterministic local servers. For the companion `oca` CLI, use
 [`live_tests/providers`](../live_tests/providers/README.md), which exercises the
 supported sandbox path.
 
@@ -170,7 +170,7 @@ checks, and the current limits of release signing and attestations.
 ```sh
 python scripts/check-licenses.py
 uv build --wheel
-python scripts/check-licenses.py --wheel dist/noca_agent-0.1.0-py3-none-any.whl
+python scripts/check-licenses.py --wheel dist/oca_agent-0.1.0-py3-none-any.whl
 ```
 
 ## External materials

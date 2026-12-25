@@ -1,19 +1,19 @@
 # Architecture
 
-This page explains how the NOCA agent turns a request into finished work: the
+This page explains how the OCA agent turns a request into finished work: the
 components involved, the life of a task, what the agent can do on a target, and how it
 keeps state so that work can be paused, inspected and recovered.
 
 ## Overview
 
-The agent is a Python program, `noca-agent`, built on [Pydantic AI](https://ai.pydantic.dev).
+The agent is a Python program, `oca-agent`, built on [Pydantic AI](https://ai.pydantic.dev).
 It does not host the target machine itself. It controls a **target** (a VM or a physical
 machine) through three HTTPS **services** that run there, and it asks one or more models
 what to do next.
 
 ```mermaid
 flowchart LR
-    User([You / the NOCA CLI]) -->|run, status, respond, ...| CLI[noca-agent CLI]
+    User([You / the OCA CLI]) -->|run, status, respond, ...| CLI[oca-agent CLI]
     CLI --> Orch[Orchestrator]
     Orch <--> Store[(Local SQLite store<br>+ artifacts)]
     Orch --> Planner[Planner]
@@ -150,7 +150,7 @@ and **execution** skills explain how to do something within a step. The planner 
 the catalog and can assign skills to steps; executors get their step's skills in their
 instructions and can load others from their profile's catalog on demand. The assessor
 receives the Verification sections of the skills the planner assigned to each step. Set
-`NOCA_SKILLS_DIR` to use a skills directory outside the package in place of the
+`OCA_SKILLS_DIR` to use a skills directory outside the package in place of the
 bundled skills.
 
 ## How the agent decides a task is done
@@ -193,7 +193,7 @@ characters. What that tool returns is history. A step cannot cite it as its own 
 ## State and recovery
 
 Everything a task needs to continue is stored under the state directory
-(`~/.noca-agent` by default, configurable with `state_dir`):
+(`~/.oca-agent` by default, configurable with `state_dir`):
 
 - A SQLite database with the task, plan, step results, human requests and responses,
   control requests, events, and consumed usage.
@@ -243,7 +243,7 @@ assessment separately from your request, and it must be the same when a task res
 
 | Path | Contents |
 |---|---|
-| `src/noca_agent/cli.py`, `config.py` | Commands, configuration loading and validation. |
+| `src/oca_agent/cli.py`, `config.py` | Commands, configuration loading and validation. |
 | `orchestrator.py`, `planner.py`, `executor.py` | Lifecycle, planning and assessment, and step execution. |
 | `store.py`, `ledger.py` | Persistence, and the compact step ledger. |
 | `profiles.py`, `interaction.py`, `clients.py`, `visual_tools.py`, `transfer.py` | Toolsets, service clients and host-relayed file transfers. |

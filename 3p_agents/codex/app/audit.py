@@ -62,9 +62,9 @@ def record(kind, payload, *, source='harness', run_id='', service='',
         "path": path, "status_code": status_code, **payload, "pid": os.getpid()}, configured_secrets())
     if _sink is not None:
         return _sink(event)
-    if os.environ.get("NOCA_TASK_SOCKET"):
+    if os.environ.get("OCA_TASK_SOCKET"):
         return call("audit", event)
-    if os.environ.get("NOCA_TASK_ID"):
+    if os.environ.get("OCA_TASK_ID"):
         raise RuntimeError("Task audit requires the active runner's IPC channel")
     # Unscoped discovery does not create task persistence.
     return None

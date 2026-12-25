@@ -11,19 +11,19 @@ import subprocess
 import unittest
 from uuid import uuid4
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
-from noca_agent.orchestrator import run_task
-from noca_agent.store import Store
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
+from oca_agent.orchestrator import run_task
+from oca_agent.store import Store
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("NOCA_NATIVE_VM"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("OCA_NATIVE_VM"),
                      "requires a real model and exclusively assigned Multipass POSIX VM")
 class NativeOrchestratorTests(unittest.IsolatedAsyncioTestCase):
     async def exercise(self, mode):
-        settings = load_settings(Path(os.environ["NOCA_NATIVE_ORCHESTRATOR_CONFIG"]))
-        settings.state_dir = Path(tempfile.mkdtemp(prefix="noca-native-orchestrator-"))
-        target = "/tmp/noca-task5-" + uuid4().hex
+        settings = load_settings(Path(os.environ["OCA_NATIVE_ORCHESTRATOR_CONFIG"]))
+        settings.state_dir = Path(tempfile.mkdtemp(prefix="oca-native-orchestrator-"))
+        target = "/tmp/oca-task5-" + uuid4().hex
         (settings.state_dir / "native-manifest.json").write_text(json.dumps({
             "mode": mode, "task_id": "native-" + mode, "target_file": target + "/heading.txt"
         }), encoding="utf-8")
@@ -58,7 +58,7 @@ class NativeOrchestratorTests(unittest.IsolatedAsyncioTestCase):
         # Verify actual bytes through an independent channel. Terminal-service
         # output currently contains prompts/markers and loses nonzero exit codes.
         actual = subprocess.run([
-            "multipass", "exec", os.environ["NOCA_NATIVE_VM"], "--", "python3", "-c",
+            "multipass", "exec", os.environ["OCA_NATIVE_VM"], "--", "python3", "-c",
             "from pathlib import Path; import sys; sys.stdout.buffer.write(Path(sys.argv[1]).read_bytes())",
             target + "/heading.txt",
         ], capture_output=True, timeout=30, check=True)
@@ -74,11 +74,11 @@ class NativeOrchestratorTests(unittest.IsolatedAsyncioTestCase):
         await self.exercise("parallel")
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_BROWSER_CONFIG"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_BROWSER_CONFIG"),
                      "requires an exclusively assigned native browser service")
 class NativeBrowserTitleTests(unittest.IsolatedAsyncioTestCase):
     async def test_example_document_title_is_preserved(self):
-        settings = load_settings(Path(os.environ["NOCA_NATIVE_BROWSER_CONFIG"]))
+        settings = load_settings(Path(os.environ["OCA_NATIVE_BROWSER_CONFIG"]))
         async with ServiceClients(settings) as clients:
             try:
                 await clients.browser("navigate", url="https://example.com")
@@ -90,12 +90,12 @@ class NativeBrowserTitleTests(unittest.IsolatedAsyncioTestCase):
                     await clients.browser("cleanup")
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_TERMINAL_CONFIG"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_TERMINAL_CONFIG"),
                      "requires an exclusively assigned native POSIX terminal service")
 class NativeTerminalFileTests(unittest.IsolatedAsyncioTestCase):
     async def test_read_file_does_not_include_shell_prompts_or_command_markers(self):
-        settings = load_settings(Path(os.environ["NOCA_NATIVE_TERMINAL_CONFIG"]))
-        path = "/tmp/noca-file-contract-" + uuid4().hex + ".txt"
+        settings = load_settings(Path(os.environ["OCA_NATIVE_TERMINAL_CONFIG"]))
+        path = "/tmp/oca-file-contract-" + uuid4().hex + ".txt"
         async with ServiceClients(settings) as clients:
             await clients.terminal("write_file", path=path, content="Example Domain")
             actual = await clients.terminal("read_file", path=path)

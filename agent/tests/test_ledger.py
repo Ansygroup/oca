@@ -10,11 +10,11 @@ import httpx2
 from pydantic_ai import ModelRetry, RunUsage
 from pydantic_ai.messages import ModelResponse, ToolCallPart, UserPromptPart
 
-from noca_agent.clients import ServiceClients
-from noca_agent.executor import ExecutionResult, Observation, StepOutput
-from noca_agent.ledger import BRIEF, EVIDENCE, dependencies, ledger, record, step_details
-from noca_agent.planner import Plan
-from noca_agent.store import decode_result, encode_result
+from oca_agent.clients import ServiceClients
+from oca_agent.executor import ExecutionResult, Observation, StepOutput
+from oca_agent.ledger import BRIEF, EVIDENCE, dependencies, ledger, record, step_details
+from oca_agent.planner import Plan
+from oca_agent.store import decode_result, encode_result
 import test_orchestrator
 from test_planner import step
 
@@ -168,7 +168,7 @@ class LedgerOrchestrationTests(unittest.IsolatedAsyncioTestCase):
         # It can still read the full observation on demand.
         self.assertIn(long_output[:5000], str(details[0]["result"]))
         # That read is history, so it is never eligible as c's own evidence.
-        from noca_agent.orchestrator import eligible_evidence
+        from oca_agent.orchestrator import eligible_evidence
         c = self.store.latest_result("t", "c")
         read = [o.id for o in c.observations if o.tool == "step_details"]
         self.assertTrue(read)

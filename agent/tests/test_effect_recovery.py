@@ -15,10 +15,10 @@ from pydantic_ai.messages import ModelResponse, RetryPromptPart, ToolCallPart, T
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.usage import RequestUsage
 
-from noca_agent.audit import ModelRetryPolicy
-from noca_agent.clients import ServiceClients
-from noca_agent.config import Limits, load_settings
-from noca_agent.executor import execute_step, needs_approval, pending_approvals, read_only_call
+from oca_agent.audit import ModelRetryPolicy
+from oca_agent.clients import ServiceClients
+from oca_agent.config import Limits, load_settings
+from oca_agent.executor import execute_step, needs_approval, pending_approvals, read_only_call
 from interaction_fixtures import action_result, screenshot, type_action
 from test_config import VALID
 
@@ -204,7 +204,7 @@ class EffectAwareExecutorTests(unittest.IsolatedAsyncioTestCase):
                 raise ModelHTTPError(503, "test", "private body")
             return self.finish(messages)
 
-        with patch("noca_agent.executor.asyncio.sleep", new=AsyncMock()) as sleep:
+        with patch("oca_agent.executor.asyncio.sleep", new=AsyncMock()) as sleep:
             result = await self.run_step(model, on_request=lambda: reservations.append(1),
                                          audit=events.append)
         self.assertEqual(result.status, "completed", result.error)
@@ -294,7 +294,7 @@ class EffectAwareExecutorTests(unittest.IsolatedAsyncioTestCase):
                 raise ModelHTTPError(503, "test", "private body")
             return ModelResponse(parts=[], finish_reason="content_filter")
 
-        with patch("noca_agent.executor.asyncio.sleep", new=AsyncMock()):
+        with patch("oca_agent.executor.asyncio.sleep", new=AsyncMock()):
             result = await self.run_step(model, audit=events.append)
         self.assertNotEqual(result.status, "completed")
         self.assertEqual(len(calls), 3)  # The first request and two retries, of either kind.
@@ -309,7 +309,7 @@ class EffectAwareExecutorTests(unittest.IsolatedAsyncioTestCase):
                 raise ModelHTTPError(401, "test", "private body")
             return self.finish(messages)
 
-        with patch("noca_agent.executor.asyncio.sleep", new=AsyncMock()) as sleep:
+        with patch("oca_agent.executor.asyncio.sleep", new=AsyncMock()) as sleep:
             result = await self.run_step(model)
         self.assertEqual(result.status, "completed", result.error)
         self.assertEqual(len(calls), 2)
@@ -330,7 +330,7 @@ class EffectAwareExecutorTests(unittest.IsolatedAsyncioTestCase):
         def unavailable(messages, info):
             raise ModelHTTPError(503, "test", "private body")
 
-        with patch("noca_agent.executor.asyncio.sleep", new=AsyncMock()):
+        with patch("oca_agent.executor.asyncio.sleep", new=AsyncMock()):
             result = await self.run_step(unavailable, request_budget=2)
         self.assertEqual(result.error, "model_request_budget_exhausted")
         self.assertEqual(result.model_requests, 2)

@@ -151,7 +151,7 @@ class PublishingChecks(unittest.TestCase):
         for stage in ("build", "runtime"):
             with self.subTest(stage=stage):
                 body = dockerfile.split(f"FROM base AS {stage}\n", 1)[1].split("\nFROM ", 1)[0]
-                install = next(line for line in body.splitlines() if line.startswith("RUN ") and "noca-apt-update" in line)
+                install = next(line for line in body.splitlines() if line.startswith("RUN ") and "oca-apt-update" in line)
                 for pin in pins:
                     self.assertIn(pin, install.split())
 

@@ -22,10 +22,10 @@ from pydantic_ai.messages import ModelMessagesTypeAdapter, ModelResponse, TextPa
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.tools import ToolDefinition
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import ConfigurationError, MCPServerSettings, Settings, load_settings
-from noca_agent.executor import execute_step, needs_approval
-from noca_agent.mcp import IsolatedMCPToolset, MCPConnectionError, LocalCatalog, check_server, mcp_tools, server_summary
+from oca_agent.clients import ServiceClients
+from oca_agent.config import ConfigurationError, MCPServerSettings, Settings, load_settings
+from oca_agent.executor import execute_step, needs_approval
+from oca_agent.mcp import IsolatedMCPToolset, MCPConnectionError, LocalCatalog, check_server, mcp_tools, server_summary
 
 FIXTURE = Path(__file__).parent / "fixtures/mcp_server.py"
 
@@ -64,7 +64,7 @@ class MCPConfigurationTests(unittest.TestCase):
                 config.write_text(f'[mcp]\nregistry_file="{path.relative_to(root)}"\n')
                 sources = {
                     "TOML": {"config_path": config, "environ": {}},
-                    "environment": {"environ": {"NOCA_AGENT_MCP__REGISTRY_FILE": str(path)}},
+                    "environment": {"environ": {"OCA_AGENT_MCP__REGISTRY_FILE": str(path)}},
                     "CLI": {"mcp_registry_file": path, "environ": {}},
                 }
                 for source, kwargs in sources.items():
@@ -269,7 +269,7 @@ class MCPExecutionTests(unittest.IsolatedAsyncioTestCase):
             url="https://documents.example/mcp", headers_env={"Authorization": "MCP_TEST_HEADER"})}
         audit = []
         for value in ("PRIVATE_HEADER\x00INVALID", "PRIVATE_HEADER\r\nINVALID"):
-            with self.subTest(value=value), patch("noca_agent.mcp.os.environ", {"MCP_TEST_HEADER": value}):
+            with self.subTest(value=value), patch("oca_agent.mcp.os.environ", {"MCP_TEST_HEADER": value}):
                 def model(messages, info):
                     self.assertIn("documents", info.instructions)
                     self.assertNotIn("PRIVATE_HEADER", info.instructions)
@@ -299,7 +299,7 @@ class MCPExecutionTests(unittest.IsolatedAsyncioTestCase):
                 return ModelResponse(parts=[ToolCallPart("local_check", {}, "local")])
             return ModelResponse(parts=[TextPart("Unrelated work completed")])
 
-        with patch("noca_agent.mcp.asyncio.sleep") as sleep:
+        with patch("oca_agent.mcp.asyncio.sleep") as sleep:
             result = await Agent(FunctionModel(model), toolsets=[toolset], tools=[local_check]).run("Check locally")
         self.assertEqual(result.output, "Unrelated work completed")
         # A gateway error is retried with backoff before the server is reported unavailable.
@@ -422,7 +422,7 @@ class MCPExecutionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(receipt.exists())
 
     async def test_mcp_discovery_coexists_with_assigned_and_deferred_skills(self):
-        import noca_agent.skill_library as skill_library
+        import oca_agent.skill_library as skill_library
 
         fixture_skills = Path(__file__).parent / "fixtures/skills"
         calls = 0
@@ -625,9 +625,9 @@ class MCPExecutionTests(unittest.IsolatedAsyncioTestCase):
     async def test_image_media_types_survive_mcp_storage_inspection_and_assessment(self):
         from PIL import Image
         from pydantic_ai import BinaryContent
-        from noca_agent.orchestrator import Orchestrator
-        from noca_agent.planner import Plan, assess_task
-        from noca_agent.store import Store
+        from oca_agent.orchestrator import Orchestrator
+        from oca_agent.planner import Plan, assess_task
+        from oca_agent.store import Store
 
         store = Store(self.root / "persisted", create=True)
         for image_format, media_type in (("jpeg", "image/jpeg"), ("gif", "image/gif")):

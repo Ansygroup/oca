@@ -5,18 +5,18 @@ import re
 import shutil
 
 import pytest
-from noca_agent.config import ModelSettings
-from noca_agent.store import Store
+from oca_agent.config import ModelSettings
+from oca_agent.store import Store
 
 from app.config import config
 from app.runtime import Runtime
 
 
 @pytest.mark.skipif(not shutil.which('codex'), reason='requires the installed Codex image')
-def test_installed_codex_executes_noca_wrapper_and_persists_result(tmp_path, monkeypatch):
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'local-fixture-key')
-    monkeypatch.setenv('NOCA_WORKSPACE_ROOT', str(tmp_path / 'workspace'))
-    monkeypatch.setenv('NOCA_CODEX_HOME', str(tmp_path / 'codex-home'))
+def test_installed_codex_executes_oca_wrapper_and_persists_result(tmp_path, monkeypatch):
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'local-fixture-key')
+    monkeypatch.setenv('OCA_WORKSPACE_ROOT', str(tmp_path / 'workspace'))
+    monkeypatch.setenv('OCA_CODEX_HOME', str(tmp_path / 'codex-home'))
     personal_home = tmp_path / 'personal-codex'
     personal_home.mkdir()
     personal_config = b'approval_policy = "on-request"\nsandbox_mode = "read-only"\n'
@@ -36,7 +36,7 @@ def test_installed_codex_executes_noca_wrapper_and_persists_result(tmp_path, mon
         session = re.search(r'Process running with session ID (\d+)', outputs[-1]) if outputs else None
         if len(requests) == 1:
             names = {tool['name'] for tool in payload['tools'] if tool.get('type') == 'function'}
-            command = 'noca-progress report --message image-smoke; noca-task terminate --status success --message NOCA_CODEX_IMAGE_OK'
+            command = 'oca-progress report --message image-smoke; oca-task terminate --status success --message OCA_CODEX_IMAGE_OK'
             if 'exec_command' in names:
                 name, arguments = 'exec_command', {'cmd': command, 'yield_time_ms': 10000}
             else:
@@ -53,7 +53,7 @@ def test_installed_codex_executes_noca_wrapper_and_persists_result(tmp_path, mon
                     'status': 'completed'}
         else:
             item = {'id': 'msg_smoke', 'type': 'message', 'role': 'assistant', 'status': 'completed',
-                    'content': [{'type': 'output_text', 'text': 'NOCA_CODEX_IMAGE_OK', 'annotations': []}]}
+                    'content': [{'type': 'output_text', 'text': 'OCA_CODEX_IMAGE_OK', 'annotations': []}]}
         response = {'id': response_id, 'object': 'response', 'status': 'completed', 'output': [item],
                     'usage': {'input_tokens': 10, 'output_tokens': 5, 'total_tokens': 15}}
         events = [
@@ -85,7 +85,7 @@ def test_installed_codex_executes_noca_wrapper_and_persists_result(tmp_path, mon
         str(path.relative_to(tmp_path)): path.read_text()
         for path in (tmp_path / 'state').rglob('*.log')
     })
-    assert result['final']['conclusion'] == 'NOCA_CODEX_IMAGE_OK'
+    assert result['final']['conclusion'] == 'OCA_CODEX_IMAGE_OK'
     assert len(requests) >= 2
     assert result['used_requests'] == len(requests)
     events = Store(tmp_path / 'state').events('image-smoke', limit=1000)

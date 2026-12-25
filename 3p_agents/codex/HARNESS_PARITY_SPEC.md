@@ -1,7 +1,7 @@
 # Shared native task contract
 
-Codex imports `noca_agent.store.Store` from the native-agent package in the pinned
-NOCA release image. Local development installs the repository's `agent` package.
+Codex imports `oca_agent.store.Store` from the native-agent package in the pinned
+OCA release image. Local development installs the repository's `agent` package.
 No schema is copied or maintained in this harness.
 
 Both runtimes use `tasks.sqlite3`, schema version 1, with these exact columns:
@@ -54,7 +54,7 @@ create separate sessions/process groups. Resume must reobserve uncertain externa
 
 ## Parallel execution
 
-There remains exactly one task owner per Store directory, as in native NOCA.
+There remains exactly one task owner per Store directory, as in native OCA.
 Codex may delegate agents and launch concurrent tool processes beneath that
 owner. All share its private IPC channel and model proxy; concurrent requests
 are counted and audit records are serialized by the Store. The coordinator

@@ -3,7 +3,7 @@ import os
 
 
 def _build_logger() -> logging.Logger:
-    level_name = os.environ.get("NOCA_LOG_LEVEL", "INFO").upper()
+    level_name = os.environ.get("OCA_LOG_LEVEL", "INFO").upper()
     level = getattr(logging, level_name, logging.INFO)
     logging.basicConfig(
         level=level,

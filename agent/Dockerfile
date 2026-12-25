@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: Apache-2.0
 
 FROM docker.io/library/ubuntu:24.04 AS base
-COPY scripts/apt-update.sh /usr/local/bin/noca-apt-update
-RUN sh /usr/local/bin/noca-apt-update -y --no-install-recommends --only-upgrade \
+COPY scripts/apt-update.sh /usr/local/bin/oca-apt-update
+RUN sh /usr/local/bin/oca-apt-update -y --no-install-recommends --only-upgrade \
         apt=2.8.4ubuntu0.1 libapt-pkg6.0t64=2.8.4ubuntu0.1 \
     && rm -rf /var/lib/apt/lists/*
-RUN mkdir -p /opt/noca \
+RUN mkdir -p /opt/oca \
     && dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' \
-        > /opt/noca/base-packages.tsv
+        > /opt/oca/base-packages.tsv
 
 FROM base AS build
-RUN sh /usr/local/bin/noca-apt-update -y --no-install-recommends \
+RUN sh /usr/local/bin/oca-apt-update -y --no-install-recommends \
         python3.12=3.12.3-1ubuntu0.19 \
         python3.12-minimal=3.12.3-1ubuntu0.19 \
         python3.12-venv=3.12.3-1ubuntu0.19 \
@@ -32,15 +32,15 @@ RUN python -m pip install --no-cache-dir uv==0.12.7 \
 
 # Export the exact application wheel installed below for local qualification.
 FROM scratch AS wheel
-COPY --from=build /wheels/noca_agent-*.whl /
+COPY --from=build /wheels/oca_agent-*.whl /
 
 FROM base AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     LANG=C.UTF-8 \
-    NOCA_AGENT_STATE_DIR=/var/lib/noca \
+    OCA_AGENT_STATE_DIR=/var/lib/oca \
     SHELL=/bin/bash
-RUN sh /usr/local/bin/noca-apt-update -y --no-install-recommends \
+RUN sh /usr/local/bin/oca-apt-update -y --no-install-recommends \
         python3.12=3.12.3-1ubuntu0.19 \
         python3.12-minimal=3.12.3-1ubuntu0.19 \
         python3.12-venv=3.12.3-1ubuntu0.19 \
@@ -57,22 +57,22 @@ RUN sh /usr/local/bin/noca-apt-update -y --no-install-recommends \
     && ln -s /usr/bin/python3.12 /usr/local/bin/python3.12 \
     && groupadd --gid 10001 agent \
     && useradd --uid 10001 --gid agent --create-home --shell /bin/bash agent \
-    && install -d -o agent -g agent -m 700 /var/lib/noca
+    && install -d -o agent -g agent -m 700 /var/lib/oca
 COPY --from=build /wheels /wheels
 # Ubuntu marks its Python environment as externally managed. Install the locked
 # application wheels into /usr/local; leave APT-managed files under /usr intact.
 RUN python3 -m pip install --break-system-packages --no-cache-dir --no-index \
-        --find-links=/wheels /wheels/noca_agent-*.whl \
+        --find-links=/wheels /wheels/oca_agent-*.whl \
     && rm -rf /wheels
-COPY compliance/ /opt/noca/build-inputs/compliance/
-COPY third_party/ /opt/noca/build-inputs/third_party/
-COPY scripts/prepare-publishing.py /opt/noca/build-inputs/scripts/prepare-publishing.py
-COPY scripts/check-publishing.py /opt/noca/build-inputs/scripts/check-publishing.py
-COPY LICENSE NOTICE README.md /opt/noca/
-RUN python3 /opt/noca/build-inputs/scripts/prepare-publishing.py capture
+COPY compliance/ /opt/oca/build-inputs/compliance/
+COPY third_party/ /opt/oca/build-inputs/third_party/
+COPY scripts/prepare-publishing.py /opt/oca/build-inputs/scripts/prepare-publishing.py
+COPY scripts/check-publishing.py /opt/oca/build-inputs/scripts/check-publishing.py
+COPY LICENSE NOTICE README.md /opt/oca/
+RUN python3 /opt/oca/build-inputs/scripts/prepare-publishing.py capture
 USER agent
 WORKDIR /home/agent
-ENTRYPOINT ["noca-agent"]
+ENTRYPOINT ["oca-agent"]
 CMD ["--help"]
 
 # Build tools and source downloads stay out of the runnable software layer.
@@ -80,16 +80,16 @@ CMD ["--help"]
 FROM runtime AS source-bundle
 USER root
 RUN python3 -c 'from pathlib import Path; p=Path("/etc/apt/sources.list.d/ubuntu.sources"); p.write_text(p.read_text().replace("Types: deb\n", "Types: deb deb-src\n"))' \
-    && sh /usr/local/bin/noca-apt-update -y --no-install-recommends dpkg-dev
-RUN --mount=type=cache,target=/var/cache/noca-sources,sharing=locked \
-    python3 /opt/noca/build-inputs/scripts/prepare-publishing.py collect
+    && sh /usr/local/bin/oca-apt-update -y --no-install-recommends dpkg-dev
+RUN --mount=type=cache,target=/var/cache/oca-sources,sharing=locked \
+    python3 /opt/oca/build-inputs/scripts/prepare-publishing.py collect
 
 FROM scratch AS publishing-artifacts
-COPY --from=source-bundle /opt/noca/open-source/ /
+COPY --from=source-bundle /opt/oca/open-source/ /
 
 FROM runtime AS final
-COPY --from=source-bundle /opt/noca/open-source/ /opt/noca/open-source/
+COPY --from=source-bundle /opt/oca/open-source/ /opt/oca/open-source/
 USER root
-RUN ln -s /opt/noca/open-source/THIRD-PARTY.txt /THIRD-PARTY.txt
+RUN ln -s /opt/oca/open-source/THIRD-PARTY.txt /THIRD-PARTY.txt
 USER agent
-RUN python3 /opt/noca/build-inputs/scripts/check-publishing.py --bundle-dir /opt/noca/open-source
+RUN python3 /opt/oca/build-inputs/scripts/check-publishing.py --bundle-dir /opt/oca/open-source

@@ -7,7 +7,7 @@ import os
 
 
 def main() -> None:
-    parser = common_parser("NOCA task wrapper")
+    parser = common_parser("OCA task wrapper")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
     terminate_parser = subparsers.add_parser("terminate")
     terminate_parser.add_argument("--status", required=True, choices=["success", "failure"])
@@ -19,7 +19,7 @@ def main() -> None:
 
     store = task_store_from_env()
     if not store:
-        emit_output({"error": "Run task commands through an active persisted task (NOCA_TASK_SOCKET is required)."}, args.as_json)
+        emit_output({"error": "Run task commands through an active persisted task (OCA_TASK_SOCKET is required)."}, args.as_json)
         raise SystemExit(2)
 
     if args.subcommand == "check-control":
@@ -31,6 +31,6 @@ def main() -> None:
         emit_output({"result": "Summary updated.", "message": args.message}, args.as_json)
         return
 
-    payload = {"task_id": os.environ["NOCA_TASK_ID"], "status": args.status, "message": args.message, "created_at": datetime.now(timezone.utc).isoformat()}
+    payload = {"task_id": os.environ["OCA_TASK_ID"], "status": args.status, "message": args.message, "created_at": datetime.now(timezone.utc).isoformat()}
     task_call("intent", payload)
     emit_output({"result": "Terminal intent recorded.", "status": args.status}, args.as_json)

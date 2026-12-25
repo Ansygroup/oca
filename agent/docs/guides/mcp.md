@@ -43,8 +43,8 @@ Things to know:
 
 ### Registry file
 
-The easiest way is the CLI: `noca mcp add`, `noca mcp list` and
-`noca mcp remove` manage `~/.noca/mcp/servers.yaml`. A registry looks like this:
+The easiest way is the CLI: `oca mcp add`, `oca mcp list` and
+`oca mcp remove` manage `~/.oca/mcp/servers.yaml`. A registry looks like this:
 
 ```yaml
 servers:
@@ -78,7 +78,7 @@ servers:
 For direct agent runs, point the agent at the registry:
 
 ```sh
-noca-agent --config agent.toml --mcp-registry ~/.noca/mcp/servers.yaml \
+oca-agent --config agent.toml --mcp-registry ~/.oca/mcp/servers.yaml \
   run --task-id docs-task --mode sequential --query 'Find the deployment guide'
 ```
 
@@ -105,11 +105,11 @@ variables in the **agent process**, and the values are read only when a server i
 used. They are never printed by configuration commands and never stored in the
 catalog. Set those variables on the machine or sandbox that runs the agent. Registry
 entries that hold an explicit `authorization` value still work, and the value is
-redacted in configuration output. `noca mcp add` can also store references to saved
+redacted in configuration output. `oca mcp add` can also store references to saved
 credentials (`--header-ref`, `--env-ref`, `--authorization-ref`); these are resolved
 only on the host.
 
-The agent reads only the NOCA registry and the environment references you name. It
+The agent reads only the OCA registry and the environment references you name. It
 does not import another client's MCP configuration or browser session.
 
 ## Checking a server
@@ -117,12 +117,12 @@ does not import another client's MCP configuration or browser session.
 To test one server without a model or a task:
 
 ```sh
-noca-agent --mcp-registry servers.yaml mcp-check --server docs
+oca-agent --mcp-registry servers.yaml mcp-check --server docs
 ```
 
 This connects, lists the tools, and prints the server name, transport and tool count.
 No tool runs and the full catalog is not printed. From the CLI, use
-`noca mcp check docs`, which runs locally and needs no agent installed. Add
+`oca mcp check docs`, which runs locally and needs no agent installed. Add
 `--sandbox <target>` to check using the registry synced into a sandbox, and `--timeout`
 (1–300 seconds, default 60) to bound the check.
 
@@ -170,14 +170,14 @@ actual tool call follow the normal executor [recovery rules](budgets-and-audit.m
 For servers that use OAuth, sign in explicitly from the machine with the browser:
 
 ```sh
-noca mcp login  <name>
-noca mcp logout <name>
+oca mcp login  <name>
+oca mcp logout <name>
 ```
 
 `login` also accepts `--client-id`, `--scope` (repeatable), `--callback-host`,
 `--callback-port`, `--timeout` (1–1000 seconds, default 300) and `--force`, which
 clears saved credentials first. The agent's own commands are
-`noca-agent mcp-login --server <name>` and `mcp-logout --server <name>`.
+`oca-agent mcp-login --server <name>` and `mcp-logout --server <name>`.
 
 - A registration holds only public settings: `oauth.client_id`, `oauth.scopes`,
   `oauth.callback_host` and `oauth.callback_port`. If no client ID is configured, the
@@ -209,7 +209,7 @@ connection.
 ```text
 Your machine (macOS / Linux / Windows)
   OAuth store, header and environment references
-  noca mcp relay <sandbox>          <- managed service, or foreground if unlinked
+  oca mcp relay <sandbox>          <- managed service, or foreground if unlinked
         ^
         | managed SSH channel
         |
@@ -221,8 +221,8 @@ Sandbox
 How it behaves:
 
 - For a sandbox linked to a VM, the relay runs as a managed background service.
-  `noca mcp relay <sandbox>` makes sure it is running, and `noca sandbox mcp sync`
-  restarts it. For an unlinked sandbox, run `noca mcp relay <sandbox>` in the
+  `oca mcp relay <sandbox>` makes sure it is running, and `oca sandbox mcp sync`
+  restarts it. For an unlinked sandbox, run `oca mcp relay <sandbox>` in the
   foreground, which starts the sandbox's managed SSH connection and hosts the MCP
   connections. Restart it after adding registrations. Stopping it closes the sessions
   and removes the socket. Without a relay, calls report `mcp_relay_unavailable`. The same relay carries
@@ -245,7 +245,7 @@ approval to the exact sandbox, task, server registration, tool schema and argume
 
 - Approval applies only to that exact call. Changing the arguments needs a new approval.
 - File transfers (`transfer_artifact`) are authorized through the same host-side approval.
-- Denials and outcomes are saved and can be reviewed with `noca mcp audit`.
+- Denials and outcomes are saved and can be reviewed with `oca mcp audit`.
 - A completed call that is retried returns the saved response. A call whose dispatch
   was ambiguous becomes `unknown` and is never retried automatically.
 - Revocation, relay leases, replay protection and signed response sequences close

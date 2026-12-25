@@ -10,10 +10,10 @@ import unittest
 
 import httpx2
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import Settings
-from noca_agent.executor import configured_model, execute_step
-from noca_agent.planner import Plan, create_plan
+from oca_agent.clients import ServiceClients
+from oca_agent.config import Settings
+from oca_agent.executor import configured_model, execute_step
+from oca_agent.planner import Plan, create_plan
 
 PATTERN = "Invalid tool schema: keyword 'pattern' is not supported in tools[0].function.parameters"
 UNION = "Invalid schema for function 'computer_action': oneOf is not supported"
@@ -25,7 +25,7 @@ def reply(name, args):
     tool = {"type": "function", "id": "c1", "function": {"name": name, "arguments": json.dumps(args)}}
     message = {"role": "assistant", "content": None, "tool_calls": [tool]}
     return httpx2.Response(200, json={
-        "object": "chat.completion", "model": "noca/general", "created": 1, "id": "r1",
+        "object": "chat.completion", "model": "oca/general", "created": 1, "id": "r1",
         "choices": [{"index": 0, "message": message, "finish_reason": "tool_calls"}]})
 
 
@@ -41,7 +41,7 @@ def actions(request):
 class SchemaFallbackTests(unittest.IsolatedAsyncioTestCase):
     async def run_agent(self, identity, responses, *, planner=False, budget=3, retries=2, **overrides):
         sent, events, charged = [], [], []
-        settings = Settings(models={"default": dict(model="noca/general", profile_model=identity,
+        settings = Settings(models={"default": dict(model="oca/general", profile_model=identity,
                             base_url="https://mock.invalid/v1", **overrides)}, limits={"model_retries": retries})
 
         def provider(request):
@@ -65,7 +65,7 @@ class SchemaFallbackTests(unittest.IsolatedAsyncioTestCase):
                                                     approval_required=lambda *_: True, **kwargs)
         self.assertEqual(len(sent), result.model_requests)
         self.assertEqual(len(charged), len(sent))
-        self.assertTrue(all(r["model"] == "noca/general" for r in sent))
+        self.assertTrue(all(r["model"] == "oca/general" for r in sent))
         return result, sent, events
 
     async def test_plan_retries_only_the_provider_request_and_validates_the_result(self):

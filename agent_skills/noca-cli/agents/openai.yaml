@@ -1,4 +1,1 @@
-interface:
-  display_name: "NOCA CLI"
-  short_description: "Manage NOCA sandboxes, VMs, tasks, and Lite sessions"
-  default_prompt: "Use $noca-cli to inspect available sandboxes and VMs before starting a task."
+Moved: this file now lives at agent_skills/oca-cli/agents/openai.yaml. See docs/oca-migration.md.

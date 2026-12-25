@@ -12,14 +12,14 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 
-from noca_agent.config import MCPServerSettings, Settings
-from noca_agent.mcp_authorization import AuthorizationGate, fingerprint
-from noca_agent.mcp_authorization_store import AuthorizationStore
-from noca_agent.mcp_relay_identity import RuntimeIdentity
-from noca_agent.mcp_relay_protocol import CALL_META, RelayError, digest, public_key, strict_json, verify
-from noca_agent.mcp_relay_protocol import VERSION, canonical, sign
-from noca_agent.mcp_relay_transport import RelayConnection
-from noca_agent.mcp_relay_transport import wire_message
+from oca_agent.config import MCPServerSettings, Settings
+from oca_agent.mcp_authorization import AuthorizationGate, fingerprint
+from oca_agent.mcp_authorization_store import AuthorizationStore
+from oca_agent.mcp_relay_identity import RuntimeIdentity
+from oca_agent.mcp_relay_protocol import CALL_META, RelayError, digest, public_key, strict_json, verify
+from oca_agent.mcp_relay_protocol import VERSION, canonical, sign
+from oca_agent.mcp_relay_transport import RelayConnection
+from oca_agent.mcp_relay_transport import wire_message
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 
@@ -193,7 +193,7 @@ class AuthorizationTests(unittest.TestCase):
                 self.store.get(db, "batch", "forged")
 
     def test_required_sdk_protocol_metadata_is_bound_to_the_approved_catalog(self):
-        from noca_agent.mcp_authorization import PROTOCOL_VERSION_META_KEY, CLIENT_INFO_META_KEY
+        from oca_agent.mcp_authorization import PROTOCOL_VERSION_META_KEY, CLIENT_INFO_META_KEY
         metadata = {PROTOCOL_VERSION_META_KEY: "2026-07-28", CLIENT_INFO_META_KEY: {"name": "test", "version": "1"}}
         self.gate.catalog(self.scope, "math", [{"name": "add", "inputSchema": {"type": "object"}}], metadata)
         call = {**self.call, "call_id": "modern-call"}

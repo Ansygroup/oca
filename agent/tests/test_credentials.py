@@ -12,8 +12,8 @@ from unittest.mock import patch
 
 from pydantic import ValidationError
 
-from noca_agent import credentials
-from noca_agent.config import (
+from oca_agent import credentials
+from oca_agent.config import (
     ConfigurationError, MCPServerSettings, ModelSettings, ParserSettings,
     ServiceSettings, Settings, TransferSettings, load_settings,
 )
@@ -30,10 +30,10 @@ SCALAR_SOURCES = (
 class CredentialTests(unittest.TestCase):
     def test_host_credential_root(self):
         with tempfile.TemporaryDirectory() as home, patch.object(Path, "home", return_value=Path(home)), \
-                patch.object(credentials, "_credential_command", return_value="noca"), \
+                patch.object(credentials, "_credential_command", return_value="oca"), \
                 patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, b"synthetic")) as run:
-            for override, expected in (("", Path(home) / ".noca"), ("custom-root", Path("custom-root"))):
-                with self.subTest(root=override), patch.dict(os.environ, {"NOCA_CREDENTIAL_ROOT": override}):
+            for override, expected in (("", Path(home) / ".oca"), ("custom-root", Path("custom-root"))):
+                with self.subTest(root=override), patch.dict(os.environ, {"OCA_CREDENTIAL_ROOT": override}):
                     credentials.read(REF)
                     self.assertEqual(run.call_args.args[0][1:4], ["credentials", "--root", str(expected)])
 
@@ -59,16 +59,16 @@ class CredentialTests(unittest.TestCase):
     @unittest.skipIf(os.name == "nt", "POSIX synthetic CLI fixture")
     def test_interruption_after_link_preserves_the_published_key(self):
         """Keep published keys usable even if interruption precedes os.link's return."""
-        from noca_agent.mcp_authorization_store import AuthorizationStore
-        from noca_agent.mcp_oauth import PrivateOAuthStore
+        from oca_agent.mcp_authorization_store import AuthorizationStore
+        from oca_agent.mcp_oauth import PrivateOAuthStore
 
         command = Path(__file__).parent / "fixtures" / "credential_cli.py"
         original_link = os.link
         for kind in ("authorization", "oauth"):
-            module = "noca_agent.mcp_authorization_store" if kind == "authorization" else "noca_agent.mcp_oauth"
-            with self.subTest(store=kind), tempfile.TemporaryDirectory(prefix="noca-test-vault-") as vault, \
+            module = "oca_agent.mcp_authorization_store" if kind == "authorization" else "oca_agent.mcp_oauth"
+            with self.subTest(store=kind), tempfile.TemporaryDirectory(prefix="oca-test-vault-") as vault, \
                     tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {
-                        "NOCA_CREDENTIAL_COMMAND": str(command.resolve()), "NOCA_CREDENTIAL_ROOT": vault}):
+                        "OCA_CREDENTIAL_COMMAND": str(command.resolve()), "OCA_CREDENTIAL_ROOT": vault}):
                 settings = Settings(mcp={"registry_file": Path(directory).resolve() / "servers.yaml", "servers": {
                     "documents": {"url": "https://example.invalid/mcp", "oauth": {}}}})
 
@@ -96,10 +96,10 @@ class CredentialTests(unittest.TestCase):
     @unittest.skipIf(os.name == "nt", "POSIX executable ownership and permissions")
     def test_path_discovery_accepts_a_trusted_system_executable(self):
         """Keep direct runs working with executables in protected system directories."""
-        with patch.dict(os.environ, {"NOCA_CREDENTIAL_COMMAND": ""}), \
+        with patch.dict(os.environ, {"OCA_CREDENTIAL_COMMAND": ""}), \
                 patch.object(credentials.shutil, "which", return_value="/bin/sh") as which:
             self.assertEqual(credentials._credential_command(), str(Path("/bin/sh").resolve()))
-            which.assert_called_once_with("noca")
+            which.assert_called_once_with("oca")
 
     @unittest.skipIf(os.name == "nt", "POSIX executable ownership and permissions")
     def test_unsafe_path_discovery_never_receives_secret_bytes(self):
@@ -107,29 +107,29 @@ class CredentialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             root.chmod(0o777)
-            command = root / "noca"
+            command = root / "oca"
             command.write_text("#!/bin/sh\nexit 0\n"); command.chmod(0o755)
-            with patch.dict(os.environ, {"NOCA_CREDENTIAL_COMMAND": "", "PATH": str(root)}), \
+            with patch.dict(os.environ, {"OCA_CREDENTIAL_COMMAND": "", "PATH": str(root)}), \
                     patch.object(subprocess, "run") as run:
                 with self.assertRaisesRegex(ConfigurationError, "^credential_access_denied$"):
                     credentials.protect_key(b"synthetic-cache-key")
                 run.assert_not_called()
-            with patch.dict(os.environ, {"NOCA_CREDENTIAL_COMMAND": str(command)}):
+            with patch.dict(os.environ, {"OCA_CREDENTIAL_COMMAND": str(command)}):
                 self.assertEqual(credentials._credential_command(), str(command))
 
     @unittest.skipIf(os.name == "nt", "POSIX synthetic CLI fixture")
     def test_key_publication_race_retires_only_the_losing_key(self):
         """Keep the winner's backend key usable when another creator publishes first."""
         from cryptography.fernet import Fernet
-        from noca_agent.mcp_authorization_store import AuthorizationStore
-        from noca_agent.mcp_oauth import PrivateOAuthStore
+        from oca_agent.mcp_authorization_store import AuthorizationStore
+        from oca_agent.mcp_oauth import PrivateOAuthStore
 
         command = Path(__file__).parent / "fixtures" / "credential_cli.py"
         for kind in ("authorization", "oauth"):
-            module = "noca_agent.mcp_authorization_store" if kind == "authorization" else "noca_agent.mcp_oauth"
-            with self.subTest(store=kind), tempfile.TemporaryDirectory(prefix="noca-test-vault-") as vault, \
+            module = "oca_agent.mcp_authorization_store" if kind == "authorization" else "oca_agent.mcp_oauth"
+            with self.subTest(store=kind), tempfile.TemporaryDirectory(prefix="oca-test-vault-") as vault, \
                     tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {
-                        "NOCA_CREDENTIAL_COMMAND": str(command.resolve()), "NOCA_CREDENTIAL_ROOT": vault}):
+                        "OCA_CREDENTIAL_COMMAND": str(command.resolve()), "OCA_CREDENTIAL_ROOT": vault}):
                 winner = credentials.protect_key(Fernet.generate_key())
 
                 def publish_winner(source, destination):
@@ -156,24 +156,24 @@ class CredentialTests(unittest.TestCase):
     @unittest.skipIf(os.name == "nt", "POSIX synthetic CLI fixture")
     def test_failed_key_publication_retires_returned_backend_credentials(self):
         """Retire both stores' unpublished keys after errors and interruptions."""
-        from noca_agent.mcp_authorization_store import AuthorizationStore
-        from noca_agent.mcp_oauth import PrivateOAuthStore
+        from oca_agent.mcp_authorization_store import AuthorizationStore
+        from oca_agent.mcp_oauth import PrivateOAuthStore
 
         command = Path(__file__).parent / "fixtures" / "credential_cli.py"
         for kind in ("authorization", "oauth"):
-            module = "noca_agent.mcp_authorization_store" if kind == "authorization" else "noca_agent.mcp_oauth"
+            module = "oca_agent.mcp_authorization_store" if kind == "authorization" else "oca_agent.mcp_oauth"
             for operation, error_type in (("fsync", OSError), ("link", OSError),
                                           ("fsync", KeyboardInterrupt), ("link", KeyboardInterrupt)):
                 for cleanup_fails in (False, True):
                     with self.subTest(store=kind, operation=operation, error=error_type, cleanup_fails=cleanup_fails), \
-                            tempfile.TemporaryDirectory(prefix="noca-test-vault-") as vault, \
+                            tempfile.TemporaryDirectory(prefix="oca-test-vault-") as vault, \
                             tempfile.TemporaryDirectory() as directory:
                         root = Path(directory).resolve()
                         settings = Settings(mcp={"registry_file": root / "servers.yaml", "servers": {
                             "documents": {"url": "https://example.invalid/mcp", "oauth": {}}}})
                         error = error_type("synthetic publication failure")
-                        environment = {"NOCA_CREDENTIAL_COMMAND": str(command.resolve()),
-                                       "NOCA_CREDENTIAL_ROOT": vault}
+                        environment = {"OCA_CREDENTIAL_COMMAND": str(command.resolve()),
+                                       "OCA_CREDENTIAL_ROOT": vault}
                         with patch.dict(os.environ, environment), \
                                 patch(module + ".protect_key", wraps=credentials.protect_key), \
                                 patch(module + ".os." + operation, side_effect=error), \
@@ -211,7 +211,7 @@ class CredentialTests(unittest.TestCase):
 
     def test_mutated_header_collisions_fail_before_credential_resolution(self):
         """Reject ambiguous headers from modified settings before fetching secrets."""
-        from noca_agent.mcp import server_toolset
+        from oca_agent.mcp import server_toolset
 
         for sources in (
             {"headers_ref": {"Authorization": REF}, "headers_env": {"authorization": "TOKEN"}},
@@ -241,12 +241,12 @@ class CredentialTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "POSIX synthetic CLI fixture")
     def test_linux_key_adapter_round_trip_and_retirement_through_cli(self):
-        from noca_agent import mcp_host
+        from oca_agent import mcp_host
 
         command = Path(__file__).parent / "fixtures" / "credential_cli.py"
-        with tempfile.TemporaryDirectory(prefix="noca-test-vault-") as directory:
-            environment = {"NOCA_CREDENTIAL_COMMAND": str(command.resolve()),
-                           "NOCA_CREDENTIAL_ROOT": directory}
+        with tempfile.TemporaryDirectory(prefix="oca-test-vault-") as directory:
+            environment = {"OCA_CREDENTIAL_COMMAND": str(command.resolve()),
+                           "OCA_CREDENTIAL_ROOT": directory}
             with patch.dict(os.environ, environment), patch.object(mcp_host.sys, "platform", "linux"):
                 marker = mcp_host.protect_key(b"synthetic-cache-key")
                 self.assertTrue(marker.startswith(credentials.KEY_PREFIX))
@@ -289,7 +289,7 @@ class CredentialTests(unittest.TestCase):
                                     if source == "toml":
                                         data[field + "_ref"] = value
                                     else:
-                                        key = "NOCA_AGENT_" + section.replace(".", "__").upper() + "__" + field.upper() + "_REF"
+                                        key = "OCA_AGENT_" + section.replace(".", "__").upper() + "__" + field.upper() + "_REF"
                                         environ[key] = value
                                     config.write_text(f"[{section}]\n" + "\n".join(f"{key}={json.dumps(item)}" for key, item in data.items()))
                                     with self.assertRaisesRegex(ConfigurationError, "must not be blank") as caught:
@@ -300,14 +300,14 @@ class CredentialTests(unittest.TestCase):
 
     def test_bridge_passes_values_only_on_stdin_and_returns_reference(self):
         completed = type("Result", (), {"returncode": 0, "stdout": json.dumps({"reference": REF}).encode(), "stderr": b""})()
-        with patch.dict(os.environ, {"NOCA_CREDENTIAL_COMMAND": "/trusted/noca"}), patch("subprocess.run", return_value=completed) as run:
+        with patch.dict(os.environ, {"OCA_CREDENTIAL_COMMAND": "/trusted/oca"}), patch("subprocess.run", return_value=completed) as run:
             self.assertEqual(credentials.create("provider", "id", b"synthetic-secret"), REF)
             self.assertNotIn("synthetic-secret", repr(run.call_args.args))
             self.assertEqual(run.call_args.kwargs["input"], b"synthetic-secret")
 
     def test_backend_diagnostics_are_not_exposed(self):
         completed = type("Result", (), {"returncode": 1, "stdout": b"", "stderr": b"credential_locked secret-must-not-appear"})()
-        with patch.dict(os.environ, {"NOCA_CREDENTIAL_COMMAND": "/trusted/noca"}), patch("subprocess.run", return_value=completed):
+        with patch.dict(os.environ, {"OCA_CREDENTIAL_COMMAND": "/trusted/oca"}), patch("subprocess.run", return_value=completed):
             with self.assertRaisesRegex(ConfigurationError, "^credential_locked$"):
                 credentials.read(REF)
 

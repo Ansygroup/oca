@@ -90,13 +90,13 @@ terminal_use_url = "{url}"
 max_model_requests = 10
 request_timeout_seconds = 5
 ''', encoding="utf-8")
-            env = {k: v for k, v in os.environ.items() if not k.startswith("NOCA_AGENT_")}
-            if not env.get("NOCA_TEST_INSTALLED"):
+            env = {k: v for k, v in os.environ.items() if not k.startswith("OCA_AGENT_")}
+            if not env.get("OCA_TEST_INSTALLED"):
                 env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
             env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
 
             def invoke(*args, expect=0):
-                command = [sys.executable, "-B", "-m", "noca_agent", "--config", str(config), *args]
+                command = [sys.executable, "-B", "-m", "oca_agent", "--config", str(config), *args]
                 child = subprocess.run(command,
                                        cwd=root, env=env, capture_output=True, text=True, timeout=30)
                 self.assertEqual(child.returncode, expect, child.stderr)

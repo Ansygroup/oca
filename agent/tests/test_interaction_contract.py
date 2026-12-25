@@ -3,7 +3,7 @@
 
 """Optional comparison against the actual service OpenAPI and golden actions.
 
-Set NOCA_SERVICES_ROOT to the main-ax checkout and install jsonschema to run.
+Set OCA_SERVICES_ROOT to the main-ax checkout and install jsonschema to run.
 No service process or desktop is used.
 """
 
@@ -15,19 +15,19 @@ import unittest
 import httpx2
 from pydantic import TypeAdapter, ValidationError
 
-from noca_agent.interaction_models import Action
+from oca_agent.interaction_models import Action
 import test_interaction as fixtures
 
 
-@unittest.skipUnless(os.environ.get("NOCA_SERVICES_ROOT"),
-                     "set NOCA_SERVICES_ROOT for service contract comparison")
+@unittest.skipUnless(os.environ.get("OCA_SERVICES_ROOT"),
+                     "set OCA_SERVICES_ROOT for service contract comparison")
 class ServiceContractTests(unittest.IsolatedAsyncioTestCase):
     asyncSetUp = fixtures.InteractionTests.asyncSetUp
 
     async def test_requests_validate_against_service_openapi(self):
         from jsonschema import Draft202012Validator
 
-        root = Path(os.environ["NOCA_SERVICES_ROOT"])
+        root = Path(os.environ["OCA_SERVICES_ROOT"])
         contract = root / "computer_interaction/tests/fixtures/contracts/v1"
         spec = json.loads((contract / "openapi.json").read_text())
         requests = []
@@ -48,7 +48,7 @@ class ServiceContractTests(unittest.IsolatedAsyncioTestCase):
             requests.append(request)
             return httpx2.Response(200, json={"ok": True, "data": {}})
 
-        from noca_agent.clients import ServiceClients
+        from oca_agent.clients import ServiceClients
         async with ServiceClients(self.settings, transport=httpx2.MockTransport(service)) as clients:
             await clients.interaction.computer(root_id="root_test")
             await clients.interaction.computer("screen")

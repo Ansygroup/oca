@@ -16,10 +16,10 @@ from contextlib import redirect_stderr
 from io import StringIO
 
 from pydantic_ai import ModelRetry
-from noca_agent.clients import ServiceClients, ServiceError
-from noca_agent.config import load_settings
-from noca_agent.profiles import profile_tools
-from noca_agent.task_command import prepare_workspace, task_workspace, run_local_command
+from oca_agent.clients import ServiceClients, ServiceError
+from oca_agent.config import load_settings
+from oca_agent.profiles import profile_tools
+from oca_agent.task_command import prepare_workspace, task_workspace, run_local_command
 
 
 class TaskWorkspaceTests(unittest.TestCase):
@@ -44,12 +44,12 @@ class TaskWorkspaceTests(unittest.TestCase):
 
 class UnsupportedPlatformTests(unittest.IsolatedAsyncioTestCase):
     async def test_no_unrestricted_fallback(self):
-        with patch('noca_agent.task_command.sys.platform', 'unsupported'):
+        with patch('oca_agent.task_command.sys.platform', 'unsupported'):
             with self.assertRaisesRegex(ServiceError, 'task_write_guard_unavailable'):
                 await run_local_command(Path('/state/a'), 'echo unsafe', 1)
 
     async def test_failed_guard_reports_underlying_error(self):
-        from noca_agent import _write_guard
+        from oca_agent import _write_guard
         captured = StringIO()
         with (patch.object(sys, 'argv', ['guard', '/tmp', 'command', 'echo unsafe']),
               patch.object(_write_guard, 'restrict_writes', side_effect=OSError(1, 'Landlock restrict_self')),
@@ -59,7 +59,7 @@ class UnsupportedPlatformTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('[Errno 1]', captured.getvalue())
 
     async def test_failed_guard_never_executes_command(self):
-        from noca_agent import _write_guard
+        from oca_agent import _write_guard
         with (patch.object(sys, 'argv', ['guard', '/tmp', 'command', 'echo unsafe']),
               patch.object(_write_guard, 'restrict_writes', side_effect=OSError('blocked')),
               patch.object(_write_guard.os, 'execv') as execute,
@@ -79,13 +79,13 @@ class TaskCommandEnvironmentTests(unittest.IsolatedAsyncioTestCase):
                     'PATH': os.defpath, 'LANG': 'C', 'LC_ALL': 'C', 'OPENSHELL': 'true',
                     'HOME': '/parent-home', 'TMPDIR': '/parent-tmp',
                     'XDG_CACHE_HOME': '/parent-cache', 'PYTHONDONTWRITEBYTECODE': '0',
-                    'API_TOKEN': 'secret', 'NOCA_AGENT_AUTH_TOKEN': 'agent-secret',
+                    'API_TOKEN': 'secret', 'OCA_AGENT_AUTH_TOKEN': 'agent-secret',
                 }
                 # Exercise a real Bash child on every platform; Linux guard behavior
                 # is covered separately by TaskCommandTests.
                 with (patch.dict(os.environ, inherited, clear=True),
-                      patch('noca_agent.task_command.task_workspace', return_value=root),
-                      patch('noca_agent.task_command.guarded_argv',
+                      patch('oca_agent.task_command.task_workspace', return_value=root),
+                      patch('oca_agent.task_command.guarded_argv',
                             side_effect=lambda root, action, command:
                             ['/bin/bash', '--noprofile', '--norc', '-c', command])):
                     result = await tools['task_command'](
@@ -100,7 +100,7 @@ class TaskCommandEnvironmentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(environment['XDG_CACHE_HOME'], str(root / '.cache'))
                 self.assertEqual(environment['PYTHONDONTWRITEBYTECODE'], '1')
                 self.assertNotIn('API_TOKEN', environment)
-                self.assertFalse(any(key.startswith('NOCA_AGENT_') for key in environment))
+                self.assertFalse(any(key.startswith('OCA_AGENT_') for key in environment))
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'requires deployed Linux write guard')
@@ -219,7 +219,7 @@ if __name__ == '__main__':
         self.assertIn('Permission denied', result['stderr'])
         result = await self.python(
             'import os, uuid; from pathlib import Path; '
-            'p = Path("/dev/shm") / ("noca-test-" + uuid.uuid4().hex); '
+            'p = Path("/dev/shm") / ("oca-test-" + uuid.uuid4().hex); '
             f'p.symlink_to({str(self.secret)!r}); '
             '\ntry:\n    p.write_text("bad")\n'
             'except PermissionError:\n    pass\n'

@@ -12,16 +12,16 @@ import unittest
 from uuid import uuid4
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("NOCA_NATIVE_VM"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("OCA_NATIVE_VM"),
                      "requires a real model and exclusively assigned Multipass POSIX VM")
 class NativeRecoveryTests(unittest.TestCase):
     def test_killed_runner_never_repeats_a_confirmed_remote_append(self):
-        state = Path(tempfile.mkdtemp(prefix="noca-native-recovery-"))
-        target = "/tmp/noca-recovery-" + uuid4().hex
+        state = Path(tempfile.mkdtemp(prefix="oca-native-recovery-"))
+        target = "/tmp/oca-recovery-" + uuid4().hex
         done = target + "-done"
         print("Native recovery evidence:", state, flush=True)
         (state / "manifest.json").write_text(json.dumps({"target": target, "done": done}), encoding="utf-8")
-        prefix = ["noca-agent", "--config", os.environ["NOCA_NATIVE_ORCHESTRATOR_CONFIG"], "--state-dir", str(state)]
+        prefix = ["oca-agent", "--config", os.environ["OCA_NATIVE_ORCHESTRATOR_CONFIG"], "--state-dir", str(state)]
         count = 0
 
         def invoke(command, *args):
@@ -40,7 +40,7 @@ class NativeRecoveryTests(unittest.TestCase):
             return payload["data"]
 
         def actual():
-            process = subprocess.run(["multipass", "exec", os.environ["NOCA_NATIVE_VM"], "--", "python3", "-c",
+            process = subprocess.run(["multipass", "exec", os.environ["OCA_NATIVE_VM"], "--", "python3", "-c",
                 "from pathlib import Path; import json,sys; p=Path(sys.argv[1]); print(json.dumps({'text':p.read_text() if p.exists() else '', 'done':Path(sys.argv[2]).exists()}))",
                 target, done], capture_output=True, text=True, check=True, timeout=30)
             return json.loads(process.stdout)

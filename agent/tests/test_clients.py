@@ -9,10 +9,10 @@ import unittest
 import httpx2
 from pydantic_ai import ModelRetry
 
-from noca_agent.clients import ServiceClients, ServiceError
-from noca_agent.config import load_settings
+from oca_agent.clients import ServiceClients, ServiceError
+from oca_agent.config import load_settings
 from test_config import VALID
-from noca_agent.interaction_models import Click, PointTarget, Point
+from oca_agent.interaction_models import Click, PointTarget, Point
 
 
 class ClientTests(unittest.IsolatedAsyncioTestCase):
@@ -241,7 +241,7 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         }
         parsed = await self.clients.parse_screenshot("base64-image")
         self.assertEqual(self.payload(), {"image": "base64-image"})
-        self.assertEqual(self.requests[-1].headers["X-Model-Id"], "noca/parser")
+        self.assertEqual(self.requests[-1].headers["X-Model-Id"], "oca/parser")
         self.assertNotIn("Authorization", self.requests[-1].headers)
         self.assertEqual(parsed, self.response)
 

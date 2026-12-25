@@ -15,15 +15,15 @@ import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
-from noca_agent.config import Settings
-from noca_agent.mcp import MCPConnectionError, MCPEnvironmentError, check_server, server_toolset
-from noca_agent.mcp_oauth import PrivateOAuthStore, login_server, logout_server
-from noca_agent.mcp_relay import FrameWriter, host_bridge, private_socket, read_frame
-from noca_agent.mcp_authorization import AuthorizationGate, fingerprint
-from noca_agent.mcp_authorization_store import AuthorizationStore
-from noca_agent.mcp_relay_identity import RuntimeIdentity
-from noca_agent.mcp_relay_protocol import CALL_META
-from noca_agent.mcp_relay_transport import runtime_identity
+from oca_agent.config import Settings
+from oca_agent.mcp import MCPConnectionError, MCPEnvironmentError, check_server, server_toolset
+from oca_agent.mcp_oauth import PrivateOAuthStore, login_server, logout_server
+from oca_agent.mcp_relay import FrameWriter, host_bridge, private_socket, read_frame
+from oca_agent.mcp_authorization import AuthorizationGate, fingerprint
+from oca_agent.mcp_authorization_store import AuthorizationStore
+from oca_agent.mcp_relay_identity import RuntimeIdentity
+from oca_agent.mcp_relay_protocol import CALL_META
+from oca_agent.mcp_relay_transport import runtime_identity
 from tests.fixtures.oauth_server import oauth_server
 from tests.fixtures.linux_runtime import capability_free_source
 from tests.test_mcp_oauth import browser_visit
@@ -46,11 +46,11 @@ async def relay(settings, names, root):
     token = runtime_identity.set(identity)
     # Use the production entry point. Only source ownership checks are waived
     # in a development install; image qualification must keep them enabled.
-    command = [sys.executable, "-I", "-m", "noca_agent.mcp_relay"]
-    if not os.environ.get("NOCA_TEST_IMMUTABLE_RUNTIME"):
+    command = [sys.executable, "-I", "-m", "oca_agent.mcp_relay"]
+    if not os.environ.get("OCA_TEST_IMMUTABLE_RUNTIME"):
         command = [sys.executable, "-I", "-c", "from unittest.mock import patch; "
-                   "from noca_agent.mcp_relay import main; "
-                   "patch('noca_agent.mcp_relay_identity.immutable_path').start(); "
+                   "from oca_agent.mcp_relay import main; "
+                   "patch('oca_agent.mcp_relay_identity.immutable_path').start(); "
                    "raise SystemExit(main())"]
     process = await asyncio.create_subprocess_exec(
         *command, "listen", "--socket", str(socket),
@@ -105,10 +105,10 @@ class MCPRelayTests(unittest.IsolatedAsyncioTestCase):
 import json, os, sys
 from types import SimpleNamespace
 from unittest.mock import patch
-from noca_agent.config import Settings
-from noca_agent.mcp_secure_launch import launch
-if not os.environ.get("NOCA_TEST_IMMUTABLE_RUNTIME"):
-    patch("noca_agent.mcp_relay_identity.immutable_path").start()
+from oca_agent.config import Settings
+from oca_agent.mcp_secure_launch import launch
+if not os.environ.get("OCA_TEST_IMMUTABLE_RUNTIME"):
+    patch("oca_agent.mcp_relay_identity.immutable_path").start()
 settings = Settings.model_validate_json(sys.argv[1])
 arguments = SimpleNamespace(**json.loads(sys.argv[2]))
 print(json.dumps(launch(settings, arguments)), flush=True)
@@ -169,12 +169,12 @@ print(json.dumps(launch(settings, arguments)), flush=True)
         with oauth_server() as (endpoint, state):
             settings = Settings(mcp={"registry_file": self.root / "host.yaml", "servers": {
                 "docs": {"url": endpoint, "oauth": {"client_id": "custom-client"}}}})
-            with patch("noca_agent.mcp_oauth.open_browser", side_effect=browser_visit):
+            with patch("oca_agent.mcp_oauth.open_browser", side_effect=browser_visit):
                 await login_server(settings, "docs", timeout=15)
             store = PrivateOAuthStore(settings, "docs", settings.mcp.servers["docs"])
             await store.put(endpoint + "/token_expiry", {"expires_at": 1}, collection="mcp-oauth-token-expiry")
             async with relay(settings, {"docs"}, self.root) as (routed, socket, _):
-                with patch("noca_agent.mcp_oauth.open_browser", side_effect=AssertionError("relay opened a browser")):
+                with patch("oca_agent.mcp_oauth.open_browser", side_effect=AssertionError("relay opened a browser")):
                     self.assertEqual((await check_server(routed, "docs"))["tool_count"], 1)
                     self.assertEqual(state["refreshes"], 1)
                     self.assertFalse((socket.parent / "auth").exists())
@@ -209,7 +209,7 @@ print(json.dumps(launch(settings, arguments)), flush=True)
 
     async def test_unavailable_relay_returns_actionable_error(self):
         settings = Settings(mcp={"servers": {"docs": {"command": sys.executable,
-            "args": ["-m", "noca_agent.mcp_relay", "connect", "--socket", str(self.root / "missing"), "--server", "docs"]}}})
+            "args": ["-m", "oca_agent.mcp_relay", "connect", "--socket", str(self.root / "missing"), "--server", "docs"]}}})
         with self.assertRaises(MCPConnectionError) as caught:
             await check_server(settings, "docs")
         self.assertEqual(caught.exception.code, "mcp_relay_unavailable")
@@ -264,7 +264,7 @@ print(json.dumps(launch(settings, arguments)), flush=True)
                 writer.close()
                 await writer.wait_closed()
 
-        with patch("noca_agent.mcp_relay.host_session", side_effect=session):
+        with patch("oca_agent.mcp_relay.host_session", side_effect=session):
             server = await asyncio.start_server(serve, "127.0.0.1", 0)
             async with server:
                 reader, writer = await asyncio.open_connection("127.0.0.1", server.sockets[0].getsockname()[1])

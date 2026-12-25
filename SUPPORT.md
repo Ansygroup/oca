@@ -1,12 +1,12 @@
 # Support
 
-NOCA is open-source software and community support is best-effort unless a specific NVIDIA product agreement states otherwise.
+OCA is open-source software and community support is best-effort unless a specific NVIDIA product agreement states otherwise.
 
 ## Questions and issues
 
 Use GitHub Issues for reproducible bugs, feature requests, and documentation problems. Include:
 
-- NOCA version or commit;
+- OCA version or commit;
 - operating system and CPU architecture;
 - Go, Docker, OpenShell, and Multipass versions when relevant;
 - the command you ran, expected behavior, and actual behavior; and

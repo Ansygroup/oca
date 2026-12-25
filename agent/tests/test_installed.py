@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Run with the installed wheel's Python and NOCA_TEST_INSTALLED=1."""
+"""Run with the installed wheel's Python and OCA_TEST_INSTALLED=1."""
 
 import importlib.metadata
 import json
@@ -15,18 +15,18 @@ import tempfile
 import unittest
 
 
-@unittest.skipUnless(os.environ.get("NOCA_TEST_INSTALLED"), "requires a clean wheel installation")
+@unittest.skipUnless(os.environ.get("OCA_TEST_INSTALLED"), "requires a clean wheel installation")
 class InstalledPackageTests(unittest.TestCase):
     def test_both_entrypoints_report_real_error_exit_codes(self):
         from test_config import VALID
-        executable = Path(sysconfig.get_path("scripts")) / ("noca-agent.exe" if os.name == "nt" else "noca-agent")
+        executable = Path(sysconfig.get_path("scripts")) / ("oca-agent.exe" if os.name == "nt" else "oca-agent")
         with tempfile.TemporaryDirectory() as directory:
             config = Path(directory) / "agent.toml"
             config.write_text(VALID + '\n[models.browser_use]\nmodel="browser"\nbase_url="https://browser.example/v1"\n[limits]\nmax_model_requests=80\n')
             malformed = Path(directory) / "bad.toml"
             malformed.write_text('secret_value = ["do-not-echo')
             env = {key: value for key, value in os.environ.items()
-                   if not key.startswith(("NOCA_", "PYTHONPATH", "PYTHONHOME"))}
+                   if not key.startswith(("OCA_", "PYTHONPATH", "PYTHONHOME"))}
             env["PYTHONDONTWRITEBYTECODE"] = "1"
             cases = [
                 (["run", "--task-id", "t"], 2, "invalid_arguments"),
@@ -37,7 +37,7 @@ class InstalledPackageTests(unittest.TestCase):
                 (["--state-dir", str(Path(directory) / "missing"), "lite-terminate"], 2, "session_not_found"),
                 (["lite-request", "--service", "terminal", "--method", "GET", "--path", "/../x"], 2, "invalid_path"),
             ]
-            for prefix in ([str(executable)], [sys.executable, "-I", "-B", "-m", "noca_agent"]):
+            for prefix in ([str(executable)], [sys.executable, "-I", "-B", "-m", "oca_agent"]):
                 inspected = subprocess.run([*prefix, "--config", str(config), "config", "--check"],
                                            cwd=directory, env=env, capture_output=True, text=True)
                 self.assertEqual(inspected.returncode, 0, inspected.stderr)
@@ -54,14 +54,14 @@ class InstalledPackageTests(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in Path(directory).iterdir()), ["agent.toml", "bad.toml"])
 
     def test_wheel_runs_offline_outside_checkout_with_readonly_install(self):
-        import noca_agent
-        package = Path(noca_agent.__file__).parent
+        import oca_agent
+        package = Path(oca_agent.__file__).parent
         checkout = Path(__file__).resolve().parents[1]
         self.assertFalse(package.is_relative_to(checkout))
-        dist = importlib.metadata.distribution("noca-agent")
+        dist = importlib.metadata.distribution("oca-agent")
         direct = json.loads(dist.read_text("direct_url.json"))
         self.assertFalse(direct.get("dir_info", {}).get("editable", False))
-        executable = Path(sysconfig.get_path("scripts")) / ("noca-agent.exe" if os.name == "nt" else "noca-agent")
+        executable = Path(sysconfig.get_path("scripts")) / ("oca-agent.exe" if os.name == "nt" else "oca-agent")
         self.assertTrue(executable.is_file())
         # The audit hook makes unexpected networking/writes fail on every platform;
         # chmod additionally tests normal read-only package permissions on POSIX.
@@ -91,11 +91,11 @@ import runpy
         try:
             with tempfile.TemporaryDirectory() as directory:
                 env = {key: value for key, value in os.environ.items()
-                       if not key.startswith(("NOCA_", "PYTHONPATH", "PYTHONHOME"))}
+                       if not key.startswith(("OCA_", "PYTHONPATH", "PYTHONHOME"))}
                 env["PYTHONDONTWRITEBYTECODE"] = "1"
                 for args in (["--help"], ["run", "--help"], ["config"], ["lite-tools"]):
                     commands = [
-                        [sys.executable, "-I", "-B", "-c", guard + "runpy.run_module('noca_agent',run_name='__main__')", *args],
+                        [sys.executable, "-I", "-B", "-c", guard + "runpy.run_module('oca_agent',run_name='__main__')", *args],
                         [str(executable), *args],
                     ]
                     if os.name != "nt":
@@ -105,7 +105,7 @@ import runpy
                             result = subprocess.run(command, cwd=directory, env=env, text=True, capture_output=True)
                             self.assertEqual(result.returncode, 0, result.stderr)
                             self.assertTrue(result.stdout)
-                imports = subprocess.run([sys.executable, "-I", "-B", "-c", guard + "import noca_agent, noca_agent.cli, noca_agent.config"],
+                imports = subprocess.run([sys.executable, "-I", "-B", "-c", guard + "import oca_agent, oca_agent.cli, oca_agent.config"],
                                          cwd=directory, env=env, text=True, capture_output=True)
                 self.assertEqual(imports.returncode, 0, imports.stderr)
                 self.assertEqual(list(Path(directory).iterdir()), [])

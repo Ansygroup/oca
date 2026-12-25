@@ -7,7 +7,7 @@ from app.audit import configured_secrets, redact
 
 
 def test_main_config_controls_model_services_and_state(tmp_path, monkeypatch):
-    for name in ('NOCA_RUNS_DIR', 'NOCA_CODEX_HOME', 'NOCA_WORKSPACE_ROOT'):
+    for name in ('OCA_RUNS_DIR', 'OCA_CODEX_HOME', 'OCA_WORKSPACE_ROOT'):
         monkeypatch.delenv(name, raising=False)
     source = tmp_path / 'config.toml'
     source.write_text('''state_dir = "/tmp/main-config-state"
@@ -18,7 +18,7 @@ api_key = "test-main-secret"
 [services]
 base_host = "test-vm"
 ''')
-    monkeypatch.setenv('NOCA_CONFIG_FILE', str(source))
+    monkeypatch.setenv('OCA_CONFIG_FILE', str(source))
     settings = AppConfig.model_validate(_load_toml_config())
     assert settings.codex_provider_metadata['model'] == 'router/custom-model'
     assert settings.codex_provider_metadata['base_url'] == 'https://router.example/v1'
@@ -38,10 +38,10 @@ def test_example_uses_shared_config_without_path_overrides():
     assert AppConfig.model_validate(data).default_model_settings is not None
 
 
-def test_noca_image_state_directory_and_explicit_harness_override(tmp_path, monkeypatch):
-    monkeypatch.delenv('NOCA_RUNS_DIR', raising=False)
-    monkeypatch.setenv('NOCA_AGENT_STATE_DIR', str(tmp_path / 'image-state'))
+def test_oca_image_state_directory_and_explicit_harness_override(tmp_path, monkeypatch):
+    monkeypatch.delenv('OCA_RUNS_DIR', raising=False)
+    monkeypatch.setenv('OCA_AGENT_STATE_DIR', str(tmp_path / 'image-state'))
     settings = AppConfig(state_dir=str(tmp_path / 'config-state'))
     assert settings.resolved_runs_dir == tmp_path / 'image-state'
-    monkeypatch.setenv('NOCA_RUNS_DIR', str(tmp_path / 'override'))
+    monkeypatch.setenv('OCA_RUNS_DIR', str(tmp_path / 'override'))
     assert settings.resolved_runs_dir == tmp_path / 'override'

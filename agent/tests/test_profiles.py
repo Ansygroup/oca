@@ -15,10 +15,10 @@ from unittest.mock import AsyncMock, patch
 import httpx2
 from pydantic_ai import ModelRetry, Tool
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings, TransferSettings
-from noca_agent.profiles import PROFILE_INSTRUCTIONS, profile_instructions, profile_tools
-from noca_agent.task_command import prepare_workspace
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings, TransferSettings
+from oca_agent.profiles import PROFILE_INSTRUCTIONS, profile_instructions, profile_tools
+from oca_agent.task_command import prepare_workspace
 from test_config import VALID
 
 
@@ -65,7 +65,7 @@ class ProfileTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_transfer_delegates_to_authenticated_broker(self):
         from types import SimpleNamespace
-        with patch("noca_agent.transfer.transfer", new_callable=AsyncMock) as send:
+        with patch("oca_agent.transfer.transfer", new_callable=AsyncMock) as send:
             send.return_value = {"state": "completed"}
             result = await self.tools["transfer_artifact"](
                 SimpleNamespace(tool_call_id="call-1"), "upload", "input.bin", "input.bin"
@@ -111,7 +111,7 @@ class ProfileTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('"x":0.5,"y":0.25', Tool(grid[1]).description)
 
     async def test_both_command_names_use_the_same_write_guard(self):
-        with patch("noca_agent.profiles.run_local_command", new_callable=AsyncMock) as run:
+        with patch("oca_agent.profiles.run_local_command", new_callable=AsyncMock) as run:
             for name in ("local_command", "task_command"):
                 await self.tools[name]("echo hello", timeout=7)
                 run.assert_awaited_with(self.identity, "echo hello", 7)

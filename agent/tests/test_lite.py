@@ -15,9 +15,9 @@ from unittest.mock import patch
 
 import httpx2
 
-from noca_agent import lite
-from noca_agent.cli import main
-from noca_agent.config import load_settings
+from oca_agent import lite
+from oca_agent.cli import main
+from oca_agent.config import load_settings
 from interaction_fixtures import PNG, image_payload, screenshot
 from test_config import VALID
 
@@ -266,7 +266,7 @@ class CommandTests(unittest.TestCase):
 
     def test_service_failures_exit_five(self):
         self.run_cli("lite-start")
-        with patch("noca_agent.lite.request", side_effect=lite.LiteError("service_timeout")):
+        with patch("oca_agent.lite.request", side_effect=lite.LiteError("service_timeout")):
             code, out = self.run_cli("lite-request", "--service", "terminal", "--method", "GET", "--path", "/status")
         self.assertEqual((code, out["error"]["code"]), (5, "service_timeout"))
 

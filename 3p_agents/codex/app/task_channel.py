@@ -16,7 +16,7 @@ MAX_FRAME = 32 * 1024 * 1024
 
 
 def call(operation, payload=None):
-    path = os.environ.get('NOCA_TASK_SOCKET')
+    path = os.environ.get('OCA_TASK_SOCKET')
     if not path:
         raise RuntimeError('This command requires an active persisted task')
     data = json.dumps({'operation': operation, 'payload': payload or {}}).encode() + b'\n'

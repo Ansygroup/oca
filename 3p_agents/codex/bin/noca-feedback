@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-from app.commands.feedback import main
-
-if __name__ == "__main__":
-    main()
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+import sys
+print("moved: use oca-feedback instead (see docs/oca-migration.md)", file=sys.stderr)
+raise SystemExit(1)

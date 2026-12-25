@@ -1,0 +1,5 @@
+version: 1
+interface:
+  display_name: "OCA Runtime"
+  short_description: "Codex harness runtime skill for oca-* wrapper commands"
+  default_prompt: "Use the oca-* wrapper commands, report progress, ask for feedback when blocked, and terminate cleanly."

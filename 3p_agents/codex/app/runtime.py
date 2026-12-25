@@ -1,4 +1,4 @@
-"""Codex execution over noca-agent's authoritative task store."""
+"""Codex execution over oca-agent's authoritative task store."""
 from __future__ import annotations
 
 import asyncio
@@ -11,9 +11,9 @@ import tempfile
 import sys
 from uuid import uuid4
 
-from noca_agent.executor import ExecutionResult, StepOutput
-from noca_agent.planner import Plan, PlanStep
-from noca_agent.store import Store, StoreError, TERMINAL
+from oca_agent.executor import ExecutionResult, StepOutput
+from oca_agent.planner import Plan, PlanStep
+from oca_agent.store import Store, StoreError, TERMINAL
 from pydantic_ai import RunUsage
 
 from app import audit
@@ -104,13 +104,13 @@ class Runtime:
             'browser': config.services.browser_url, 'terminal': config.services.terminal_use_url}
         context['previous_step_results'] = [{'step_id': s['step_id'], 'status': s['status'], 'output': s['output']} for s in task['steps']]
         return [{'role': 'system', 'content': (
-            'Execute the user task with Codex. Use the noca-runtime skill and noca-* wrappers for target services. '
-            'Codex shell commands execute inside the sandbox. noca-terminal executes on the target machine. '
-            f'Use {sys.executable} for local Python scripts. Run harness scripts with the local Codex shell, never through noca-terminal. '
-            'Service TLS and authentication are configured. Check noca-task --json check-control between operations. '
+            'Execute the user task with Codex. Use the oca-runtime skill and oca-* wrappers for target services. '
+            'Codex shell commands execute inside the sandbox. oca-terminal executes on the target machine. '
+            f'Use {sys.executable} for local Python scripts. Run harness scripts with the local Codex shell, never through oca-terminal. '
+            'Service TLS and authentication are configured. Check oca-task --json check-control between operations. '
             'Pause/stop requests require promptly ending this run; pending corrections take priority over the original query. '
-            'Use noca-feedback ask for missing input and then exit. Use noca-progress report for milestones. '
-            'Finish with noca-task terminate --status success|failure --message describing verified results. '
+            'Use oca-feedback ask for missing input and then exit. Use oca-progress report for milestones. '
+            'Finish with oca-task terminate --status success|failure --message describing verified results. '
             'Never modify the harness, its configuration, database, or task environment variables. '
             'The database is authoritative; do not create task state files or nested harness runs. '
             'The plan uses the native Plan format; execute its requirements and prioritize subsequent corrections. '
@@ -204,8 +204,8 @@ class Runtime:
                                 self.usage.requests += 1
                             async with model_proxy(upstream, before_request, self.audit, config.default_model_settings) as url:
                                 runner = CodexRunner(workspace, provider_base_url=url, env_overrides={
-                                    'NOCA_RUNS_DIR': str(self.root), 'NOCA_TASK_ID': self.task_id,
-                                    'NOCA_TASK_SOCKET': str(channel_path)})
+                                    'OCA_RUNS_DIR': str(self.root), 'OCA_TASK_ID': self.task_id,
+                                    'OCA_TASK_SOCKET': str(channel_path)})
                                 process = await runner.start(messages, logs/'codex.stdout.log', logs/'codex.stderr.log')
                                 wait = asyncio.create_task(runner.wait(process))
                                 try:

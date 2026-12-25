@@ -9,7 +9,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-.noca_runs/
+.oca_runs/
 .codex-home/
 workspace/
 config/config.toml

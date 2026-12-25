@@ -1,5 +1,1 @@
-version: 1
-interface:
-  display_name: "NOCA Runtime"
-  short_description: "Codex harness runtime skill for noca-* wrapper commands"
-  default_prompt: "Use the noca-* wrapper commands, report progress, ask for feedback when blocked, and terminate cleanly."
+Moved: this file now lives at 3p_agents/codex/skills/oca-runtime/agents/openai.yaml. See docs/oca-migration.md.

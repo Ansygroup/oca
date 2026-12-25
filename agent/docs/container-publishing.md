@@ -13,7 +13,7 @@ Go CLI's sandbox provisioning have separate inventories and release reviews.
 | GPL/LGPL use and NVIDIA connections | [Use and linking report](../compliance/COPYLEFT_USAGE.md). Source-package copyright terms retain their per-file scope. |
 | Approved managed base | Ubuntu 24.04, approval reference Bug 4960044, from `docker.io/library/ubuntu`. Pinned digest below. |
 | Source delivery | Sources for additions and base-version supplements are shipped inside each final image. The NVIDIA-hosted base source archive covers the other base versions. Locations are below. |
-| Attribution delivery | Repository [THIRD-PARTY.txt](../../THIRD-PARTY.txt); inside the image at `/THIRD-PARTY.txt` and `/opt/noca/open-source/THIRD-PARTY.txt`. Original license files are retained. |
+| Attribution delivery | Repository [THIRD-PARTY.txt](../../THIRD-PARTY.txt); inside the image at `/THIRD-PARTY.txt` and `/opt/oca/open-source/THIRD-PARTY.txt`. Original license files are retained. |
 | Source file notices | Imported NVIDIA source headers and added sidecars; upstream source archives retain their own headers and notices. `check-licenses.py` checks project headers and retained upstream hashes. |
 | Public repository layout | Existing root LICENSE, NOTICE, README, CONTRIBUTING, SECURITY, SUPPORT, and third-party records were checked against the NVIDIA PLC OSS template. Existing project policy is retained. No template placeholders or new support promises are introduced. |
 | Automatically accessed materials | Exact required notice in root and agent READMEs, with retrieval locations. User-selected model services and MCP servers retain their own terms. |
@@ -75,13 +75,13 @@ base sources on NVIDIA hosting. No written offer is used.
 
 | Material | Recipient location |
 | --- | --- |
-| Agent source and build recipe | [NVIDIA/NOCA agent source](https://example.invalid/oca-private/tree/main/agent); installed `.py` modules under `/usr/local/lib/python3.12/dist-packages/noca_agent/`. Use the matching release revision for a shipped image. |
+| Agent source and build recipe | [NVIDIA/OCA agent source](https://example.invalid/oca-private/tree/main/agent); installed `.py` modules under `/usr/local/lib/python3.12/dist-packages/oca_agent/`. Use the matching release revision for a shipped image. |
 | Unchanged base sources matching 84 binary versions | [NVIDIA base source archive](https://developer.download.nvidia.com/assets/dlfw/cuda_dl_base-26.10-cuda13.4-devel-ubuntu24.04.tar). Its verified package manifest is retained as `NVIDIA_BASE_SOURCE_MANIFEST.txt` inside the image. |
-| Eight remaining base binaries | Five exact source packages for apt, audit, systemd, xz-utils, and zlib, under `/opt/noca/open-source/sources/ubuntu/`. These supplement version differences in the NVIDIA archive. |
-| Added Ubuntu packages | `/opt/noca/open-source/sources/ubuntu/`, including exact `.dsc`, original archives, and distribution patches for 22 source identities. |
-| Added Python packages | `/opt/noca/open-source/sources/python/`, 64 source archives verified against `uv.lock`. Vendored Python sources remain in those archives. |
-| Native libraries incorporated into wheels | `/opt/noca/open-source/sources/native/`, including Pillow libraries, statically linked OpenSSL, and statically linked libffi. |
-| Rust source and standard library | `sources/rust-crates/`, `sources/rust-git/`, `sources/rust-stdlib/`, and `sources/rust-stdlib-submodules/`, below `/opt/noca/open-source/`. Registry sources have Cargo.lock checksums; compiler and submodule archives use exact commits observed in installed binaries. |
+| Eight remaining base binaries | Five exact source packages for apt, audit, systemd, xz-utils, and zlib, under `/opt/oca/open-source/sources/ubuntu/`. These supplement version differences in the NVIDIA archive. |
+| Added Ubuntu packages | `/opt/oca/open-source/sources/ubuntu/`, including exact `.dsc`, original archives, and distribution patches for 22 source identities. |
+| Added Python packages | `/opt/oca/open-source/sources/python/`, 64 source archives verified against `uv.lock`. Vendored Python sources remain in those archives. |
+| Native libraries incorporated into wheels | `/opt/oca/open-source/sources/native/`, including Pillow libraries, statically linked OpenSSL, and statically linked libffi. |
+| Rust source and standard library | `sources/rust-crates/`, `sources/rust-git/`, `sources/rust-stdlib/`, and `sources/rust-stdlib-submodules/`, below `/opt/oca/open-source/`. Registry sources have Cargo.lock checksums; compiler and submodule archives use exact commits observed in installed binaries. |
 | Supplemental missing license texts | `sources/notice-supplements/` and `licenses/` below the same directory; missing fastmcp/logfire notices are also in the application wheel. |
 
 `SOURCE_INDEX.json` lists all delivered source paths, hashes, and ingestion
@@ -116,9 +116,9 @@ the build context. From `agent/`:
 ```sh
 docker login ghcr.io
 docker build --pull --no-cache-filter build,runtime,source-bundle \
-  --platform linux/arm64 -t noca-agent:review .
-docker run --rm --read-only --tmpfs /tmp --entrypoint python noca-agent:review \
-  /opt/noca/build-inputs/scripts/check-publishing.py --bundle-dir /opt/noca/open-source
+  --platform linux/arm64 -t oca-agent:review .
+docker run --rm --read-only --tmpfs /tmp --entrypoint python oca-agent:review \
+  /opt/oca/build-inputs/scripts/check-publishing.py --bundle-dir /opt/oca/open-source
 docker build --platform linux/arm64 --target publishing-artifacts \
   --output type=local,dest=/tmp/agent-publishing .
 python scripts/check-publishing.py --bundle-dir /tmp/agent-publishing
@@ -180,9 +180,9 @@ Configure these repository or organization Actions secrets before releasing:
 For an existing local key, set the key contents and enter the password at the prompt:
 
 ```sh
-gh secret set COSIGN_PRIVATE_KEY --repo NVIDIA/NOCA \
-  < "$HOME/.config/noca-signing/cosign.key"
-gh secret set COSIGN_PASSWORD --repo NVIDIA/NOCA
+gh secret set COSIGN_PRIVATE_KEY --repo NVIDIA/OCA \
+  < "$HOME/.config/oca-signing/cosign.key"
+gh secret set COSIGN_PASSWORD --repo NVIDIA/OCA
 ```
 
 GHCR authentication uses the workflow's `GITHUB_TOKEN` with `packages: write`.
@@ -191,15 +191,15 @@ permission. The NVIDIA organization must also allow the workflow to create the
 new packages. Repository renaming does not rename GHCR packages or copy their
 access settings.
 
-For each package, open **Settings → Manage Actions access**, add `NVIDIA/NOCA`,
+For each package, open **Settings → Manage Actions access**, add `NVIDIA/OCA`,
 and select **Write**, unless that access is already inherited from the linked
 repository. Check both packages separately:
 
-- [`noca`](https://github.com/orgs/NVIDIA/packages/container/noca/settings)
-- [`noca/signatures`](https://github.com/orgs/NVIDIA/packages/container/noca%2Fsignatures/settings)
+- [`oca`](https://github.com/orgs/NVIDIA/packages/container/oca/settings)
+- [`oca/signatures`](https://github.com/orgs/NVIDIA/packages/container/oca%2Fsignatures/settings)
 
 Image builds include the `org.opencontainers.image.source` label for
-`NVIDIA/NOCA`. Check the repository link and Actions access for the separate
+`NVIDIA/OCA`. Check the repository link and Actions access for the separate
 Cosign signature package as well. Existing Cosign and NGC secrets remain valid;
 a separate GHCR PAT is not required when package creation and access are allowed.
 Private pulls require read access to both packages. Set package visibility
@@ -207,7 +207,7 @@ separately if anonymous pulls are intended.
 
 The new path receives images from future releases. Existing native release tags
 are not copied automatically. Codex uses the locally built image
-`noca-codex:local`; it is not published to a container registry.
+`oca-codex:local`; it is not published to a container registry.
 
 Build staging tags can remain after a failed release. Consumer references use
 the signed release tag or digest. Existing source-delivery and legal review

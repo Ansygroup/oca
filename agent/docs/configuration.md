@@ -1,6 +1,6 @@
 # Configuration
 
-This page covers the `noca-agent` commands and settings. MCP settings are in
+This page covers the `oca-agent` commands and settings. MCP settings are in
 [MCP servers](guides/mcp.md). For a first run, see the
 [quickstart](../README.md#quickstart).
 
@@ -9,7 +9,7 @@ This page covers the `noca-agent` commands and settings. MCP settings are in
 Global options come before the command:
 
 ```sh
-noca-agent [--config PATH] [--state-dir PATH] [--mcp-registry PATH] <command> ...
+oca-agent [--config PATH] [--state-dir PATH] [--mcp-registry PATH] <command> ...
 ```
 
 | Command | Purpose |
@@ -25,7 +25,7 @@ noca-agent [--config PATH] [--state-dir PATH] [--mcp-registry PATH] <command> ..
 | `replan --task-id ID --message TEXT` | Give a task new instructions. |
 | `lite-*` | Model-free direct requests. See [Lite mode](guides/lite.md). |
 | `mcp-check`, `mcp-login`, `mcp-logout` | Test and sign in to MCP servers. See [MCP servers](guides/mcp.md). |
-| `mcp-relay`, `mcp-control`, `secure-launch` | Host relay and sandbox plumbing that the NOCA CLI runs for you. You normally do not call these. See [MCP servers](guides/mcp.md#linked-sandboxes-and-host-credentials). |
+| `mcp-relay`, `mcp-control`, `secure-launch` | Host relay and sandbox plumbing that the OCA CLI runs for you. You normally do not call these. See [MCP servers](guides/mcp.md#linked-sandboxes-and-host-credentials). |
 
 Task and server IDs are 1–128 ASCII letters, digits, dots, underscores or hyphens,
 starting with a letter or digit. Unknown or abbreviated flags are errors.
@@ -56,7 +56,7 @@ task succeeded: read the task's `status`.
 From lowest to highest priority:
 
 1. Built-in defaults
-2. The TOML file selected with `--config` (or `NOCA_AGENT_CONFIG`)
+2. The TOML file selected with `--config` (or `OCA_AGENT_CONFIG`)
 3. Environment variables
 4. Command-line path options
 
@@ -65,12 +65,12 @@ Notes:
 - There is no automatic file search. Files are not merged: only the selected one is read.
 - Relative paths in the TOML file resolve against the file's directory. Paths from the
   environment or command line resolve against the current directory.
-- Environment variables start with `NOCA_AGENT_`, and a double underscore separates
-  nested names. For example `NOCA_AGENT_MODELS__DEFAULT__MODEL`,
-  `NOCA_AGENT_SERVICES__CA_FILE`, `NOCA_AGENT_LIMITS__MAX_MODEL_REQUESTS`.
-  `NOCA_AGENT_STATE_DIR` sets the state directory.
+- Environment variables start with `OCA_AGENT_`, and a double underscore separates
+  nested names. For example `OCA_AGENT_MODELS__DEFAULT__MODEL`,
+  `OCA_AGENT_SERVICES__CA_FILE`, `OCA_AGENT_LIMITS__MAX_MODEL_REQUESTS`.
+  `OCA_AGENT_STATE_DIR` sets the state directory.
 - Unknown settings are errors, which catches typos. Environment variables without the
-  `NOCA_AGENT_` prefix are ignored, but an unrecognized `NOCA_AGENT_` variable is an error.
+  `OCA_AGENT_` prefix are ignored, but an unrecognized `OCA_AGENT_` variable is an error.
 - `--help` works even when the configuration is missing or broken.
 
 ## Example
@@ -89,7 +89,7 @@ base_url = "https://your-model-endpoint.example/v1"
 # temperature = 0.2
 # reasoning_effort = "medium"
 # ca_file = "/path/to/model-ca.pem"
-# Set NOCA_AGENT_MODELS__DEFAULT__API_KEY in the environment if required.
+# Set OCA_AGENT_MODELS__DEFAULT__API_KEY in the environment if required.
 
 # Optional dedicated models for individual roles:
 # [models.browser_use]
@@ -97,14 +97,14 @@ base_url = "https://your-model-endpoint.example/v1"
 # base_url = "https://your-browser-model-endpoint.example/v1"
 
 [services]
-# Supply the host at launch with NOCA_AGENT_SERVICES__BASE_HOST, or set it here.
+# Supply the host at launch with OCA_AGENT_SERVICES__BASE_HOST, or set it here.
 # base_host = "target.example"
 computer_use_port = 8000
 browser_port = 8001
 terminal_use_port = 8002
 # ca_file = "/path/to/service-ca.pem"
 # auth_header = "Authorization"
-# Set NOCA_AGENT_SERVICES__AUTH_TOKEN in the environment if required.
+# Set OCA_AGENT_SERVICES__AUTH_TOKEN in the environment if required.
 
 [parser]
 enabled = false
@@ -159,7 +159,7 @@ do not configure. It can be left out if every role has an entry.
 
 The [recommended model configurations](../examples/models/) show the settings
 for each covered release. These files are optional. Managed deployments already
-select the defaults below. Use `noca sandbox config view <sandbox>` to see
+select the defaults below. Use `oca sandbox config view <sandbox>` to see
 the effective settings. The [managed CLI](../examples/models/README.md#use-the-managed-cli)
 can save overrides per sandbox. It owns the `sandbox_model_overrides` table in the
 sandbox TOML. Only matching upstream profiles use the saved settings, and explicit
@@ -246,7 +246,7 @@ The agent controls the target through three HTTPS services.
 - `auth_header` (default `Authorization`) and a bearer token authenticate requests to
   the services.
 
-The agent does not discover or provision targets. Use the [NOCA CLI](../../docs/cli/README.md)
+The agent does not discover or provision targets. Use the [OCA CLI](../../docs/cli/README.md)
 to set up a VM and its services.
 
 ## File transfers and skills
@@ -257,10 +257,10 @@ relay socket path:
 
 ```toml
 [transfer]
-relay_socket = "/sandbox/.noca/mcp/relay/socket"
+relay_socket = "/sandbox/.oca/mcp/relay/socket"
 ```
 
-`NOCA_AGENT_TRANSFER__RELAY_SOCKET` sets the same path. The older `host`, `username`,
+`OCA_AGENT_TRANSFER__RELAY_SOCKET` sets the same path. The older `host`, `username`,
 `port`, `identity_file` and `password` settings are no longer accepted. See
 [Host VM transfers](guides/host-vm-transfer.md).
 
@@ -289,7 +289,7 @@ These are explained in [Budgets, retries and audit](guides/budgets-and-audit.md)
 [Context compaction](guides/context-compaction.md). Limits bound requests, not tokens, cost
 or wall-clock time.
 
-`state_dir` defaults to `~/.noca-agent`. In a sandbox or container, mount a
+`state_dir` defaults to `~/.oca-agent`. In a sandbox or container, mount a
 persistent volume there so tasks survive restarts.
 
 ## Secrets

@@ -15,7 +15,7 @@ import (
 
 var agentSkillCmd = &cobra.Command{
 	Use:   "agent-skill",
-	Short: "Install NOCA Agent Skills",
+	Short: "Install OCA Agent Skills",
 	Args:  cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runAgentSkillInstall(cmd)
@@ -24,7 +24,7 @@ var agentSkillCmd = &cobra.Command{
 
 var agentSkillInstallCmd = &cobra.Command{
 	Use:   "install",
-	Short: "Install the NOCA CLI skill for local agents",
+	Short: "Install the OCA CLI skill for local agents",
 	Args:  cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runAgentSkillInstall(cmd)
@@ -33,7 +33,7 @@ var agentSkillInstallCmd = &cobra.Command{
 
 var agentSkillUninstallCmd = &cobra.Command{
 	Use:   "uninstall",
-	Short: "Uninstall the NOCA CLI skill from local agents",
+	Short: "Uninstall the OCA CLI skill from local agents",
 	Args:  cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return runAgentSkillUninstall(cmd)

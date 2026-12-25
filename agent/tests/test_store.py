@@ -15,8 +15,8 @@ import unittest
 
 from pydantic_ai import BinaryContent, RunUsage
 from pydantic_ai.messages import ModelRequest, UserPromptPart
-from noca_agent.executor import ExecutionResult, HumanRequest, Observation, StepOutput
-from noca_agent.store import Store, StoreError, decode_result, encode_result
+from oca_agent.executor import ExecutionResult, HumanRequest, Observation, StepOutput
+from oca_agent.store import Store, StoreError, decode_result, encode_result
 
 
 class StoreTests(unittest.TestCase):
@@ -27,7 +27,7 @@ class StoreTests(unittest.TestCase):
         self.store = Store(self.root, create=True, busy_timeout=0.05)
         self.store.create_task("t", "build and verify", "parallel")
         self.child_env = dict(os.environ)
-        if not self.child_env.get("NOCA_TEST_INSTALLED"):
+        if not self.child_env.get("OCA_TEST_INSTALLED"):
             self.child_env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
 
     def result(self, step="s"):
@@ -153,7 +153,7 @@ class StoreTests(unittest.TestCase):
         # Resumed usage must remain numeric, rather than the JSON string form.
         loaded.usage.incr(RunUsage(cost=cost))
         self.assertEqual(loaded.usage.cost, cost + cost)
-        command = subprocess.run([sys.executable, "-m", "noca_agent", "--state-dir", str(self.root),
+        command = subprocess.run([sys.executable, "-m", "oca_agent", "--state-dir", str(self.root),
                                   "result", "--task-id", "t"], env=self.child_env,
                                  capture_output=True, text=True, timeout=20)
         self.assertEqual(command.returncode, 0, command.stderr)
@@ -414,7 +414,7 @@ class StoreTests(unittest.TestCase):
         self.store.create_task("other", "second", "sequential")
         code = """from pathlib import Path
 import sys,time
-from noca_agent.store import Store
+from oca_agent.store import Store
 s=Store(Path(sys.argv[1]))
 with s.runner("t"):
  print("owned",flush=True)
@@ -462,7 +462,7 @@ with s.runner("t"):
                     sys.executable,
                     "-B",
                     "-m",
-                    "noca_agent",
+                    "oca_agent",
                     "--state-dir",
                     str(self.root),
                     command,
@@ -611,7 +611,7 @@ with s.runner("t"):
                     sys.executable,
                     "-B",
                     "-m",
-                    "noca_agent",
+                    "oca_agent",
                     "--state-dir",
                     str(self.root),
                     command,
@@ -676,7 +676,7 @@ with s.runner("t"):
     def test_forked_child_cannot_release_parent_ownership(self):
         code = """import os,sys
 from pathlib import Path
-from noca_agent.store import Store
+from oca_agent.store import Store
 s=Store(Path(sys.argv[1]))
 with s.runner("t") as token:
  pid=os.fork()

@@ -55,7 +55,7 @@ def test_unauthenticated_services_allow_remote_http(token):
 
 
 def test_shared_service_settings_still_allow_authenticated_remote_http():
-    from noca_agent.config import ServiceSettings as NativeServiceSettings
+    from oca_agent.config import ServiceSettings as NativeServiceSettings
     settings = NativeServiceSettings(browser_url='http://remote.example:8001', auth_token='secret')
     assert settings.browser_url == 'http://remote.example:8001'
 

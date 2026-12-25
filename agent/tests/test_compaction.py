@@ -9,8 +9,8 @@ from datetime import datetime, UTC, timedelta
 from pydantic_ai.usage import RequestUsage
 
 from pydantic_ai.messages import BinaryContent, ModelRequest, ModelResponse, UserPromptPart, ToolCallPart, ToolReturnPart, TextPart, ModelMessagesTypeAdapter, ToolSearchReturnPart, ToolAvailabilityDeltaPart
-from noca_agent.compaction import ExecutorCompaction, IMAGE_PLACEHOLDER, MAX_IMAGE_BYTES, MAX_SUMMARY_FAILURES, SUMMARY_PREFIX, image_bytes, archive_lineage, as_plain_conversation, estimated_tokens, read_archive, referenced_archives
-from noca_agent.config import Limits, ModelSettings, ConfigurationError
+from oca_agent.compaction import ExecutorCompaction, IMAGE_PLACEHOLDER, MAX_IMAGE_BYTES, MAX_SUMMARY_FAILURES, SUMMARY_PREFIX, image_bytes, archive_lineage, as_plain_conversation, estimated_tokens, read_archive, referenced_archives
+from oca_agent.config import Limits, ModelSettings, ConfigurationError
 import test_executor as executor
 
 
@@ -507,7 +507,7 @@ class ExecutorCompactionTests(unittest.IsolatedAsyncioTestCase):
         self.assertGreater(len(result.archives), 3)
 
     async def test_deleted_older_archive_is_reported_before_resume(self):
-        from noca_agent.store import Store
+        from oca_agent.store import Store
         self.compacting()
         result = await self.run_step(self.lineage_model([], turns=30))
         self.assertGreater(len(result.archives), 1)
@@ -858,7 +858,7 @@ class RequestSizeCompactionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_failed_summary_drops_old_screenshots_instead_of_growing(self):
         async def failing(prefix):
-            from noca_agent.compaction import CompactionError
+            from oca_agent.compaction import CompactionError
             raise CompactionError('context_compaction_failed')
         self.compactor.summarize = failing
         messages = screenshot_history(17, 1_500_000)
@@ -876,7 +876,7 @@ class RequestSizeCompactionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_failed_summary_accepts_pruning_that_meets_the_media_limit(self):
         async def failing(prefix):
-            from noca_agent.compaction import CompactionError
+            from oca_agent.compaction import CompactionError
             raise CompactionError('context_compaction_failed')
         self.compactor.summarize = failing
         # Older screenshots total 15 MB and the latest one is 12 MB: pruning leaves 12 MB, above the
@@ -893,7 +893,7 @@ class RequestSizeCompactionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_successful_summary_resets_the_failure_count(self):
         async def failing(prefix):
-            from noca_agent.compaction import CompactionError
+            from oca_agent.compaction import CompactionError
             raise CompactionError('context_compaction_failed')
         working = self.compactor.summarize
         # Failures separated by a success never add up to MAX_SUMMARY_FAILURES.
@@ -909,7 +909,7 @@ class RequestSizeCompactionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_after_repeated_summary_failures_screenshots_are_still_bounded(self):
         async def failing(prefix):
-            from noca_agent.compaction import CompactionError
+            from oca_agent.compaction import CompactionError
             raise CompactionError('context_compaction_failed')
         self.compactor.summarize = failing
         self.compactor.summary_failures = MAX_SUMMARY_FAILURES - 1

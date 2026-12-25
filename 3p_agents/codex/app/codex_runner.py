@@ -28,7 +28,7 @@ class CodexRunner:
         env = os.environ.copy()
         env.update(self.env_overrides)
         env["PATH"] = f"{Path(sys.executable).parent}:{config.resolved_project_codex_dir.parent / 'bin'}:{env.get('PATH', '')}"
-        env["NOCA_RUN_ID"] = stdout_path.parent.name
+        env["OCA_RUN_ID"] = stdout_path.parent.name
         if config.resolved_codex_home:
             config.resolved_codex_home.mkdir(parents=True, exist_ok=True)
             (config.resolved_codex_home / "sessions").mkdir(parents=True, exist_ok=True)
@@ -44,7 +44,7 @@ class CodexRunner:
             if skill_source.is_dir():
                 shutil.copytree(skill_source, config.resolved_codex_home / "skills" / config.codex.skill_name, dirs_exist_ok=True)
             env["CODEX_HOME"] = str(config.resolved_codex_home)
-        api_key_env_var = "NOCA_PROVIDER_API_KEY"
+        api_key_env_var = "OCA_PROVIDER_API_KEY"
         model_settings = config.default_model_settings
         if not env.get(api_key_env_var) and model_settings and model_settings.api_key:
             env[api_key_env_var] = model_settings.api_key.get_secret_value()
@@ -61,7 +61,7 @@ class CodexRunner:
         config_overrides.extend([
             f'model_provider={json.dumps(provider_id)}',
             f'model={json.dumps(provider_metadata["model"])}',
-            f'model_providers.{provider_id}.name="NOCA"',
+            f'model_providers.{provider_id}.name="OCA"',
             f'model_providers.{provider_id}.env_key={json.dumps(api_key_env_var)}',
             f'model_providers.{provider_id}.wire_api="responses"',
             f'model_providers.{provider_id}.base_url={json.dumps(base_url)}',
@@ -84,7 +84,7 @@ class CodexRunner:
             provider_metadata["model"],
             provider_metadata["config_source"],
         )
-        if env.get("NOCA_TASK_ID") and env.get("NOCA_RUNS_DIR"):
+        if env.get("OCA_TASK_ID") and env.get("OCA_RUNS_DIR"):
             from app.audit import record
             record("codex_bootstrap",
                 {"messages": bootstrap_messages, "provider": provider_metadata}, source="model", run_id=stdout_path.parent.name)
@@ -180,8 +180,8 @@ class CodexRunner:
         from app.audit import record, redact, configured_secrets
         destination.parent.mkdir(parents=True, exist_ok=True)
         env = self.audit_env
-        task_id = env.get("NOCA_TASK_ID")
-        audited = bool(task_id and env.get("NOCA_RUNS_DIR"))
+        task_id = env.get("OCA_TASK_ID")
+        audited = bool(task_id and env.get("OCA_RUNS_DIR"))
         source = "codex.stdout" if destination.name.endswith("stdout.log") else "codex.stderr"
         secrets = configured_secrets() + [v for k, v in env.items() if "API_KEY" in k or "AUTH_TOKEN" in k]
         def export_line(raw, fh):

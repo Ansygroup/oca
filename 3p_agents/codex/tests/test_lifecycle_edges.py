@@ -3,9 +3,9 @@ import asyncio
 import json
 
 import pytest
-from noca_agent.planner import Plan
-from noca_agent.config import ModelSettings
-from noca_agent.store import Store, StoreError
+from oca_agent.planner import Plan
+from oca_agent.config import ModelSettings
+from oca_agent.store import Store, StoreError
 from app.config import config
 from app.runtime import Runtime
 from test_shared_store import fake_runner, succeed
@@ -13,7 +13,7 @@ from test_shared_store import fake_runner, succeed
 
 @pytest.fixture(autouse=True)
 def environment(monkeypatch, tmp_path):
-    monkeypatch.setenv('NOCA_WORKSPACE_ROOT', str(tmp_path / 'workspace'))
+    monkeypatch.setenv('OCA_WORKSPACE_ROOT', str(tmp_path / 'workspace'))
     monkeypatch.setattr(config, 'models', {'default': ModelSettings(model='test', base_url='https://example.test/v1')})
 
 

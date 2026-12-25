@@ -11,8 +11,8 @@ from PIL import Image
 from pydantic import ValidationError
 from pydantic_ai import ModelRetry, Tool
 
-from noca_agent.executor import Observation
-from noca_agent.visual_tools import visual_tools
+from oca_agent.executor import Observation
+from oca_agent.visual_tools import visual_tools
 
 
 class VisualToolsTests(unittest.IsolatedAsyncioTestCase):

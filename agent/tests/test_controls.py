@@ -13,10 +13,10 @@ import httpx2
 from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import FunctionModel
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
-from noca_agent.orchestrator import Orchestrator, _settle_operations, control_task
-from noca_agent.store import Store, StoreError
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
+from oca_agent.orchestrator import Orchestrator, _settle_operations, control_task
+from oca_agent.store import Store, StoreError
 from test_config import VALID
 from interaction_fixtures import screenshot, action_result
 from test_executor import PNG
@@ -117,7 +117,7 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
         # Rows saved before archive tracking list no archives; resume must still
         # check what their history depends on before any continuation acts.
         from pydantic_ai.messages import ModelMessagesTypeAdapter, ModelRequest, UserPromptPart
-        from noca_agent.compaction import SUMMARY_PREFIX
+        from oca_agent.compaction import SUMMARY_PREFIX
         first = await self.invoke()
         self.assertEqual(first["status"], "awaiting_input")
         row = json.loads(sqlite3.connect(self.settings.state_dir / "tasks.sqlite3").execute(

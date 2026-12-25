@@ -37,7 +37,7 @@
     }
   ],
   "delivery": "in-container",
-  "source_directory": "/opt/noca/open-source/sources",
+  "source_directory": "/opt/oca/open-source/sources",
   "source_repository": "https://example.invalid/oca-private/tree/main/agent",
   "primary_sources": [
     {

@@ -11,8 +11,8 @@ from unittest.mock import AsyncMock
 import httpx
 import pytest
 
-from noca_agent.config import ModelSettings
-from noca_agent.store import Store, StoreError
+from oca_agent.config import ModelSettings
+from oca_agent.store import Store, StoreError
 from app import audit
 from app.config import config
 from app.runtime import Runtime, control_task
@@ -31,7 +31,7 @@ def fake_runner(monkeypatch, runtime, action):
 
 @pytest.fixture(autouse=True)
 def environment(monkeypatch, tmp_path):
-    monkeypatch.setenv('NOCA_WORKSPACE_ROOT', str(tmp_path / 'workspace'))
+    monkeypatch.setenv('OCA_WORKSPACE_ROOT', str(tmp_path / 'workspace'))
     monkeypatch.setattr(config, 'models', {'default': ModelSettings(model='test', base_url='https://example.test/v1')})
 
 
@@ -125,14 +125,14 @@ def test_replan_and_recovery(tmp_path, monkeypatch):
 
 def test_ipc_audit_redaction_and_cursor(tmp_path, monkeypatch):
     from app.task_channel import TaskChannel
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'test-private-key')
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'test-private-key')
     runtime = Runtime('audit', tmp_path, 'Observe')
     runtime.store = Store(tmp_path, create=True)
     runtime.run_id = 'test-run'
     async def exercise():
         with tempfile.TemporaryDirectory(prefix='codex-test-') as directory:
             socket_path = Path(directory)/'task.sock'
-            monkeypatch.setenv('NOCA_TASK_SOCKET', str(socket_path))
+            monkeypatch.setenv('OCA_TASK_SOCKET', str(socket_path))
             async with TaskChannel(socket_path, runtime.handle):
                 await asyncio.gather(*(asyncio.to_thread(call, 'audit', {'event':'sample', 'text':'test-private-key', 'i':i}) for i in range(12)))
                 await asyncio.to_thread(call, 'intent', {'status':'success', 'message':'done', 'run_id':''})
@@ -151,7 +151,7 @@ def test_ipc_audit_redaction_and_cursor(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("configured", [False, True])
 def test_model_proxy_counts_actual_requests_and_preserves_stream(tmp_path, configured):
-    from noca_agent.config import ModelSettings
+    from oca_agent.config import ModelSettings
     settings = ModelSettings(model="test", base_url="http://localhost/v1", max_output_tokens=1234, temperature=0.2) if configured else None
     store = Store(tmp_path, create=True)
     async def exercise(token):
@@ -203,10 +203,10 @@ def test_model_proxy_counts_actual_requests_and_preserves_stream(tmp_path, confi
 def test_codex_stream_fragments_and_secrets_use_native_audit(tmp_path, monkeypatch):
     from app.codex_runner import CodexRunner
     from app import audit
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'private-test-key')
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'private-test-key')
     store = Store(tmp_path, create=True)
     runner = CodexRunner(tmp_path/'workspace')
-    runner.audit_env = {'NOCA_TASK_ID':'stream', 'NOCA_RUNS_DIR':str(tmp_path)}
+    runner.audit_env = {'OCA_TASK_ID':'stream', 'OCA_RUNS_DIR':str(tmp_path)}
     runner.audit_run_id = 'run'
     class Fragmented:
         chunks = iter([b'{"type":"item.completed","text":"private-', b'test-key"}\n[1,2]\nplain ', b'error'])
@@ -228,20 +228,20 @@ def test_real_subprocess_proxy_ipc_and_usage(tmp_path, monkeypatch):
     script.write_text('#!'+sys.executable+'\n'+r'''
 import os,sys,json,socket,urllib.request
 sys.stdin.read()
-url=next(json.loads(a.split('=',1)[1]) for a in sys.argv if a.startswith('model_providers.noca_proxy.base_url='))+'/responses'
+url=next(json.loads(a.split('=',1)[1]) for a in sys.argv if a.startswith('model_providers.oca_proxy.base_url='))+'/responses'
 request=urllib.request.Request(url,data=json.dumps({'model':'test','input':'hello'}).encode(),headers={'Content-Type':'application/json'})
 with urllib.request.urlopen(request) as response:
     assert response.status==200
 with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as client:
-    client.connect(os.environ['NOCA_TASK_SOCKET'])
+    client.connect(os.environ['OCA_TASK_SOCKET'])
     client.sendall(json.dumps({'operation':'intent','payload':{'status':'success','message':'proxy and IPC verified'}}).encode()+b'\n')
     assert json.loads(client.makefile('rb').readline())['ok']
 print(json.dumps({'type':'turn.completed'}))
 ''')
     script.chmod(0o700)
     monkeypatch.setattr(config.codex, 'binary', str(script))
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY','test-key')
-    monkeypatch.setenv('NOCA_CODEX_HOME',str(tmp_path/'home'))
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY','test-key')
+    monkeypatch.setenv('OCA_CODEX_HOME',str(tmp_path/'home'))
     async def exercise():
         async def upstream(reader,writer):
             headers=await reader.readuntil(b'\r\n\r\n')

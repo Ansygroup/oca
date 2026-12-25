@@ -16,17 +16,17 @@ from unittest.mock import AsyncMock
 
 import httpx2
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
 from test_config import VALID
 
 
 @unittest.skipUnless(
-    os.environ.get("NOCA_LEGACY_ROOT"), "set NOCA_LEGACY_ROOT for source comparisons"
+    os.environ.get("OCA_LEGACY_ROOT"), "set OCA_LEGACY_ROOT for source comparisons"
 )
 class LegacyClientTests(unittest.IsolatedAsyncioTestCase):
     def method(self, file, classname, name):
-        path = Path(os.environ["NOCA_LEGACY_ROOT"]) / file
+        path = Path(os.environ["OCA_LEGACY_ROOT"]) / file
         cls = next(
             n
             for n in ast.parse(path.read_text()).body

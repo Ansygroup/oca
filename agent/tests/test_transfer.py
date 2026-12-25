@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import AsyncMock, patch
 
 from pydantic_ai import ModelRetry
-from noca_agent import transfer as module
+from oca_agent import transfer as module
 
 
 class TransferTests(unittest.IsolatedAsyncioTestCase):
@@ -123,13 +123,13 @@ class TransferTests(unittest.IsolatedAsyncioTestCase):
 class TransferRelayTests(unittest.IsolatedAsyncioTestCase):
     def settings(self):
         return SimpleNamespace(mcp=SimpleNamespace(servers={}), transfer=SimpleNamespace(
-            relay_socket=Path('/sandbox/.noca/mcp/relay/socket')))
+            relay_socket=Path('/sandbox/.oca/mcp/relay/socket')))
 
     async def test_unmanaged_transfer_cannot_contact_host(self):
         token = module.runtime_identity.set(None)
         try:
             with patch.object(module, 'control', new_callable=AsyncMock) as control:
-                with self.assertRaisesRegex(ModelRetry, 'noca mcp relay'):
+                with self.assertRaisesRegex(ModelRetry, 'oca mcp relay'):
                     await module.rpc(self.settings(), 'status', transfer_id='a' * 64)
                 control.assert_not_awaited()
         finally:
@@ -150,7 +150,7 @@ class TransferRelayTests(unittest.IsolatedAsyncioTestCase):
             module.runtime_identity.reset(token)
 
     async def test_transfer_approval_is_published_without_mcp_servers(self):
-        from noca_agent import mcp_relay_transport as transport
+        from oca_agent import mcp_relay_transport as transport
 
         settings = self.settings()
         call = {'call_id': 'transfer-call', 'tool': 'transfer_artifact',

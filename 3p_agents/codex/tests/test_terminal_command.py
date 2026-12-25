@@ -6,7 +6,7 @@ from app.commands._common import ToolServiceHTTPError
 
 
 def test_remote_failure_exits_nonzero_and_preserves_result(monkeypatch,capsys):
-    monkeypatch.setattr('sys.argv',['noca-terminal','--json','run_command','--shell-command','exit 7'])
+    monkeypatch.setattr('sys.argv',['oca-terminal','--json','run_command','--shell-command','exit 7'])
     with patch.object(terminal,'request',return_value={'success':False,'return_code':7,'output':'detail','error':'exit 7'}):
         with pytest.raises(SystemExit) as error: terminal.main()
     assert error.value.code == 1
@@ -14,7 +14,7 @@ def test_remote_failure_exits_nonzero_and_preserves_result(monkeypatch,capsys):
 
 
 def test_terminal_http_error_is_structured(monkeypatch,capsys):
-    monkeypatch.setattr('sys.argv',['noca-terminal','--json','read_file','--path','/missing'])
+    monkeypatch.setattr('sys.argv',['oca-terminal','--json','read_file','--path','/missing'])
     with patch.object(terminal,'request',side_effect=ToolServiceHTTPError(404,{'detail':'absent'})):
         with pytest.raises(SystemExit) as error: terminal.main()
     assert error.value.code == 1

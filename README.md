@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/noca-dark.svg">
-    <img src="docs/readme/noca-light.svg" width="820" alt="Open Computer Agent (OCA)">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/oca-dark.svg">
+    <img src="docs/readme/oca-light.svg" width="820" alt="Open Computer Agent (OCA)">
   </picture>
 </p>
 
@@ -10,15 +10,15 @@
 <p align="center">
   <a href="https://github.com/NVIDIA"><img src="docs/readme/nvidia.svg" alt="NVIDIA"></a>
   <a href="https://arxiv.org/abs/2612.29645"><img src="docs/readme/arxiv.svg" alt="arXiv 2612.29645"></a>
-  <a href="https://arxiv.org/pdf/2612.29645"><img src="docs/readme/paper.svg" alt="NOCA paper (PDF)"></a>
+  <a href="https://arxiv.org/pdf/2612.29645"><img src="docs/readme/paper.svg" alt="OCA paper (PDF)"></a>
   <a href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"><img src="docs/readme/blog.svg" alt="Blog NVIDIA"></a>
   <a href="LICENSE"><img src="docs/readme/license.svg" alt="License: Apache 2.0"></a>
 </p>
 
 <p align="center">
   <strong>
-  <a href="https://nvidia-noca.docs.buildwithfern.com/noca/docs/overview">Docs</a> &nbsp;·&nbsp;
-  <a href="https://nvidia-noca.docs.buildwithfern.com/noca/docs/quickstart">Quick Start</a> &nbsp;·&nbsp;
+  <a href="https://nvidia-oca.docs.buildwithfern.com/oca/docs/overview">Docs</a> &nbsp;·&nbsp;
+  <a href="https://nvidia-oca.docs.buildwithfern.com/oca/docs/quickstart">Quick Start</a> &nbsp;·&nbsp;
   <a href="docs/cli/README.md">CLI Reference</a> &nbsp;·&nbsp;
   <a href="examples/demos/README.md">Examples</a> &nbsp;·&nbsp;
   <a href="https://arxiv.org/abs/2612.29645">Paper</a> &nbsp;·&nbsp;
@@ -27,9 +27,9 @@
   </strong>
 </p>
 
-**NOCA** is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes.
+**OCA** is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes.
 
-NOCA provides the agent and tools to configure, run, and inspect experiments. [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session.
+OCA provides the agent and tools to configure, run, and inspect experiments. [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session.
 
 https://github.com/user-attachments/assets/e2138b01-bcf1-4cb4-9120-080ea8edf0b7
 
@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/e2138b01-bcf1-4cb4-9120-080ea8edf0b7
   <sub>An example experiment with eight VMs, eight sandboxes and eight tasks running in parallel, scripted from one terminal.</sub>
 </p>
 
-Start with the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up NOCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the [repeatable examples](examples/demos/README.md).
+Start with the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up OCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the [repeatable examples](examples/demos/README.md).
 
 ## Research focus
 
@@ -50,7 +50,7 @@ The code, setup guides and example runs support experimentation and evaluation.
 
 ## Benchmark Results
 
-These results come from NOCA runs with the models listed below. For OSWorld, the first percentage shows the share of tasks completed in full. The percentage in parentheses includes partial credit.
+These results come from OCA runs with the models listed below. For OSWorld, the first percentage shows the share of tasks completed in full. The percentage in parentheses includes partial credit.
 
 | Benchmark | Model | Tasks | Metric | Result |
 | --- | --- | ---: | --- | ---: |
@@ -72,7 +72,7 @@ These results come from NOCA runs with the models listed below. For OSWorld, the
 
 ## How it works
 
-![NOCA architecture: the operator drives the CLI, which creates an OpenShell sandbox running the agent, which controls the target VM through HTTPS tool services](docs/architecture.svg)
+![OCA architecture: the operator drives the CLI, which creates an OpenShell sandbox running the agent, which controls the target VM through HTTPS tool services](docs/architecture.svg)
 
 1. You or your automation run CLI commands. The CLI provisions a target VM (Multipass, or your own machine over SSH) and starts the computer, browser and terminal services on it.
 2. The CLI creates an OpenShell sandbox from the agent image and links it to the VM.
@@ -83,7 +83,7 @@ See the [architecture overview](docs/architecture.md) and the [agent architectur
 
 ## Run an experiment
 
-Follow the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up NOCA, run a desktop observation task and inspect the answer and event log.
+Follow the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up OCA, run a desktop observation task and inspect the answer and event log.
 
 After that, choose a task from the [repeatable examples](examples/demos/README.md). The landing page explains what each example does and links to its task prompt, input files, setup, model settings, and expected result.
 
@@ -104,16 +104,16 @@ To run the agent on its own, follow the [agent README](agent/README.md).
 
 ### Inspect a recorded run
 
-A real OSWorld 2.1 run of the same colour-grading task is available in the [NOCA traces dataset](https://huggingface.co/datasets/ssam12345/OSWorld-NOCA-Traces). Task `061` in run `weekly-2.1-full-20261119T234636Z-c15bb5c` used agent revision `c15bb5c`. This is a recorded benchmark run, not output from the quickstart or a run of the current release. Dataset access is currently restricted.
+A real OSWorld 2.1 run of the same colour-grading task is available in the [OCA traces dataset](https://huggingface.co/datasets/ssam12345/OSWorld-OCA-Traces). Task `061` in run `weekly-2.1-full-20261119T234636Z-c15bb5c` used agent revision `c15bb5c`. This is a recorded benchmark run, not output from the quickstart or a run of the current release. Dataset access is currently restricted.
 
-At prediction 7, the [trajectory](https://huggingface.co/datasets/ssam12345/OSWorld-NOCA-Traces/blob/main/osworld-v2/weekly-2.1-full-20261119T234636Z-c15bb5c/runs-a1/061-a1/20261120T090812549453Z/tasks/061/runs/20261120T090812801659Z/tasks/061/traj.jsonl) records a terminal action that saves the edited photo and checks the file. Selected output from that action, which returned code `0`:
+At prediction 7, the [trajectory](https://huggingface.co/datasets/ssam12345/OSWorld-OCA-Traces/blob/main/osworld-v2/weekly-2.1-full-20261119T234636Z-c15bb5c/runs-a1/061-a1/20261120T090812549453Z/tasks/061/runs/20261120T090812801659Z/tasks/061/traj.jsonl) records a terminal action that saves the edited photo and checks the file. Selected output from that action, which returned code `0`:
 
 ```text
 -rw-r--r-- 1 user user 8640099 Nov 20 17:14 IMG_7318_edited.jpg
 JPEG (6048, 8064) RGB 596
 ```
 
-Selected fields from the same run's [summary](https://huggingface.co/datasets/ssam12345/OSWorld-NOCA-Traces/blob/main/osworld-v2/weekly-2.1-full-20261119T234636Z-c15bb5c/runs-a1/061-a1/20261120T090812549453Z/tasks/061/runs/20261120T090812801659Z/tasks/061/summary.json):
+Selected fields from the same run's [summary](https://huggingface.co/datasets/ssam12345/OSWorld-OCA-Traces/blob/main/osworld-v2/weekly-2.1-full-20261119T234636Z-c15bb5c/runs-a1/061-a1/20261120T090812549453Z/tasks/061/runs/20261120T090812801659Z/tasks/061/summary.json):
 
 ```json
 {
@@ -127,7 +127,7 @@ Selected fields from the same run's [summary](https://huggingface.co/datasets/ss
 
 The summary reports task completion and the benchmark score. This run used terminal operations as well as desktop interactions. For your own runs, inspect [task events](agent/docs/guides/budgets-and-audit.md#audit-traces), the result and saved artifacts.
 
-Each recording shows an individual NOCA run, sped up to about three minutes with the steps captioned on screen. Results depend on the configured model, task and target environment.
+Each recording shows an individual OCA run, sped up to about three minutes with the steps captioned on screen. Results depend on the configured model, task and target environment.
 
 ### Find where a photo was taken
 
@@ -173,7 +173,7 @@ https://github.com/user-attachments/assets/038f621f-9bc9-4807-9cf4-c246461f04a9
 
 ## Citation
 
-If you use NOCA in your research, please cite [our paper](https://arxiv.org/abs/2612.29645).
+If you use OCA in your research, please cite [our paper](https://arxiv.org/abs/2612.29645).
 
 ```bibtex
 @article{li2026noca,
@@ -200,7 +200,7 @@ NVIDIA-authored project code is licensed under the Apache License 2.0; see [LICE
 
 | Source or collection | Component | License terms | License and notice files |
 | --- | --- | --- | --- |
-| [`agent/`](agent/) | NOCA Python agent source | Apache-2.0 for NVIDIA-authored code; dependencies retain their own terms | [`agent/LICENSE`](agent/LICENSE), [`agent/NOTICE`](agent/NOTICE), and [agent dependency scope](THIRD_PARTY_NOTICES.md#agent-source) |
+| [`agent/`](agent/) | OCA Python agent source | Apache-2.0 for NVIDIA-authored code; dependencies retain their own terms | [`agent/LICENSE`](agent/LICENSE), [`agent/NOTICE`](agent/NOTICE), and [agent dependency scope](THIRD_PARTY_NOTICES.md#agent-source) |
 | [`3p_agents/codex/`](3p_agents/codex/README.md) | Local Codex harness and image build | Apache-2.0 for the harness and OpenAI Codex CLI; incorporated components retain their terms | [Codex third-party notices](3p_agents/codex/THIRD_PARTY_NOTICES.md), retained upstream LICENSE and NOTICE |
 | [`internal/vmdashboard/assets/vendor/novnc/`](internal/vmdashboard/assets/vendor/novnc/) | noVNC 1.6.0 and incorporated DES code | MPL-2.0, BSD-2-Clause, and BSD-3-Clause | [`LICENSE.txt`](internal/vmdashboard/assets/vendor/novnc/LICENSE.txt), [`LICENSE.MPL-2.0`](internal/vmdashboard/assets/vendor/novnc/docs/LICENSE.MPL-2.0), [`LICENSE.BSD-2-Clause`](internal/vmdashboard/assets/vendor/novnc/docs/LICENSE.BSD-2-Clause), [`LICENSE.BSD-3-Clause`](internal/vmdashboard/assets/vendor/novnc/docs/LICENSE.BSD-3-Clause), and retained copies under [`third_party/licenses/vendor/noVNC/`](third_party/licenses/vendor/noVNC/) |
 | [`internal/vmdashboard/assets/vendor/novnc/lib/vendor/pako/`](internal/vmdashboard/assets/vendor/novnc/lib/vendor/pako/) | pako | MIT | [`internal/vmdashboard/assets/vendor/novnc/lib/vendor/pako/LICENSE`](internal/vmdashboard/assets/vendor/novnc/lib/vendor/pako/LICENSE) and retained copy [`third_party/licenses/vendor/noVNC/LICENSE.pako-MIT`](third_party/licenses/vendor/noVNC/LICENSE.pako-MIT) |
@@ -219,8 +219,8 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and distrib
 NOTICE AND DISCLAIMER: This software automatically retrieves, accesses or interacts with external materials.  Those retrieved materials are not distributed with this software and are governed solely by separate terms, conditions and licenses.  You are solely responsible for finding, reviewing and complying with all applicable terms, conditions, and licenses, and for verifying the security, integrity and suitability of any retrieved materials for your specific use case. This software is provided "AS IS", without warranty of any kind. The author makes no representations or warranties regarding any retrieved materials, and assumes no liability for any losses, damages, liabilities or legal consequences from your use or inability to use this software or any retrieved materials. Use this software and the retrieved materials at your own risk.
 
 Automatic NVIDIA retrievals include [OpenShell releases](https://github.com/NVIDIA/OpenShell/releases),
-[NOCA agent images](https://example.invalid/oca-private/pkgs/container/noca),
-and [NOCA services release archives](https://example.invalid/oca-private/releases).
+[OCA agent images](https://example.invalid/oca-private/pkgs/container/oca),
+and [OCA services release archives](https://example.invalid/oca-private/releases).
 The agent image build uses `docker.io/library/ubuntu:24.04` from NVIDIA's registry.
 Configured model providers, MCP servers, and remote services retain their own
 terms. See [agent container publishing evidence](agent/docs/container-publishing.md)

@@ -4,7 +4,7 @@
   "scanner_findings_closed": false,
   "scan_report": "dt_nspect_container_scan_vulns (1).csv",
   "scan_report_sha256": "95d7f777bef25eaa23f641e0396be51f0cf30d7bc3293fb3f80a4bf85bd3eab1",
-  "reported_image": "ghcr.io/nvidia/nemocua:v0.0.3",
+  "reported_image": "ghcr.io/ansygroup/oca:v0.0.3",
   "reported_package": "pillow",
   "reported_version": "12.3.0",
   "reported_finding_count": 54,
@@ -48,7 +48,7 @@
     ]
   },
   "application_usage": {
-    "file": "src/nemocua_agent/visual_tools.py",
+    "file": "src/oca_agent/visual_tools.py",
     "function": "visual_tools.zoom_screenshot",
     "operations": [
       "Image.open",
@@ -60,7 +60,7 @@
   },
   "tested_images": [
     {
-      "local_image_tag": "nemocua-agent:pillow13-arm64",
+      "local_image_tag": "oca-agent:pillow13-arm64",
       "image_id": "sha256:1831ecb3f8c7154e528045555d5dd365131322720257a7d6ea95f9427ba2aad8",
       "pip_check": "passed",
       "platform": "linux/arm64",
@@ -80,7 +80,7 @@
       "ghostscript_installed": false
     },
     {
-      "local_image_tag": "nemocua-agent:pillow13-amd64",
+      "local_image_tag": "oca-agent:pillow13-amd64",
       "image_id": "sha256:54f7e6f35ef05e4c554c96c4d71c98a3f7f3c7288a07808db803687237ad7f7a",
       "pip_check": "passed",
       "platform": "linux/amd64",

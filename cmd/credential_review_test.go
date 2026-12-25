@@ -63,7 +63,7 @@ func TestCredentialPutRequiresResourceBeforeReading(t *testing.T) {
 }
 
 func TestProviderReferenceStatusAndLabel(t *testing.T) {
-	t.Setenv("NOCA_CREDENTIAL_ROOT", t.TempDir())
+	t.Setenv("OCA_CREDENTIAL_ROOT", t.TempDir())
 	ref := "ncu1:" + strings.Repeat("a", 32) + ":provider:" + strings.Repeat("b", 64) + ":" + strings.Repeat("c", 32)
 	p := router.Provider{Type: "openai", APIKeyRef: ref}
 	result := newProviderListJSON(router.Config{Providers: map[string]router.Provider{"test": p}})

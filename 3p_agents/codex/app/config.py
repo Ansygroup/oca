@@ -11,27 +11,27 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
-PROJECT_ROOT = Path(os.environ.get("NOCA_PROJECT_ROOT", Path(__file__).resolve().parent.parent)).resolve()
+PROJECT_ROOT = Path(os.environ.get("OCA_PROJECT_ROOT", Path(__file__).resolve().parent.parent)).resolve()
 
 
 class HarnessSettings(BaseModel):
-    runs_dir: str = "./.noca_runs"
+    runs_dir: str = "./.oca_runs"
     workspace_root: str = "./workspace"
 
 
 class CodexSettings(BaseModel):
     binary: str = "codex"
     args: List[str] = Field(default_factory=lambda: ["exec", "--skip-git-repo-check", "--json"])
-    skill_name: str = "noca-runtime"
+    skill_name: str = "oca-runtime"
     project_config_enabled: bool = True
     project_config_dir: str = ".codex"
     code_home_dir: Optional[str] = ".codex-home"
-    default_model: str = "noca/general"
+    default_model: str = "oca/general"
     graceful_shutdown_seconds: int = 5
 
 
-from noca_agent.config import ModelSettings, ServiceSettings as NativeServiceSettings
-from noca_agent.clients import tls_context
+from oca_agent.config import ModelSettings, ServiceSettings as NativeServiceSettings
+from oca_agent.clients import tls_context
 
 
 class ServiceSettings(NativeServiceSettings):
@@ -80,12 +80,12 @@ class AppConfig(BaseModel):
 
     @property
     def resolved_runs_dir(self) -> Path:
-        raw = os.environ.get("NOCA_RUNS_DIR") or os.environ.get("NOCA_AGENT_STATE_DIR") or self.state_dir or self.harness.runs_dir
+        raw = os.environ.get("OCA_RUNS_DIR") or os.environ.get("OCA_AGENT_STATE_DIR") or self.state_dir or self.harness.runs_dir
         return (PROJECT_ROOT / raw).resolve() if not Path(raw).is_absolute() else Path(raw).resolve()
 
     @property
     def resolved_workspace_root(self) -> Path:
-        raw = os.environ.get("NOCA_WORKSPACE_ROOT", self.harness.workspace_root)
+        raw = os.environ.get("OCA_WORKSPACE_ROOT", self.harness.workspace_root)
         return (PROJECT_ROOT / raw).resolve() if not Path(raw).is_absolute() else Path(raw).resolve()
 
     @property
@@ -96,7 +96,7 @@ class AppConfig(BaseModel):
     @property
     def resolved_codex_home(self) -> Path:
         # This directory is harness-owned; never overwrite an inherited Codex home.
-        raw = os.environ.get("NOCA_CODEX_HOME") or self.codex.code_home_dir or ".codex-home"
+        raw = os.environ.get("OCA_CODEX_HOME") or self.codex.code_home_dir or ".codex-home"
         return (PROJECT_ROOT / raw).resolve() if not Path(raw).is_absolute() else Path(raw).resolve()
 
     @property
@@ -117,15 +117,15 @@ class AppConfig(BaseModel):
         # execution defaults, not a second model/provider endpoint selection.
         model = self.default_model_settings
         return {
-            "provider_id": "noca_proxy",
+            "provider_id": "oca_proxy",
             "model": model.model if model else self.codex.default_model,
             "base_url": model.base_url if model else "http://host.openshell.internal:8090/v1",
-            "config_source": os.environ.get("NOCA_CONFIG_FILE", "main agent config (or defaults)"),
+            "config_source": os.environ.get("OCA_CONFIG_FILE", "main agent config (or defaults)"),
         }
 
 
 def _load_toml_config() -> dict:
-    explicit = os.environ.get("NOCA_CONFIG_FILE")
+    explicit = os.environ.get("OCA_CONFIG_FILE")
     if explicit:
         with Path(explicit).open("rb") as fh:
             return tomllib.load(fh)

@@ -82,7 +82,7 @@ ELF dependency chains. Recheck this report if a future layer adds one.
 
 Package versions and exact per-file terms are in `licenses.json` and
 `third_party/licenses/ubuntu-sources/`. Sources and patches are delivered at
-`/opt/noca/open-source/sources/`. The source index records hashes and locations.
+`/opt/oca/open-source/sources/`. The source index records hashes and locations.
 The source plan records native library features, publisher SBOMs and build recipes.
 
 The retained `LINKAGE.json` records runtime imports, ELF dependencies, and native

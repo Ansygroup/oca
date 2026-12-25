@@ -16,11 +16,11 @@ from pydantic import TypeAdapter
 from pydantic_ai import BinaryContent, ModelRetry
 from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart
 
-from noca_agent.clients import ServiceClients, ServiceError
-from noca_agent.config import load_settings, ServiceSettings
-from noca_agent.executor import Observation
-from noca_agent.interaction import ComputerInteraction
-from noca_agent.interaction_models import Action
+from oca_agent.clients import ServiceClients, ServiceError
+from oca_agent.config import load_settings, ServiceSettings
+from oca_agent.executor import Observation
+from oca_agent.interaction import ComputerInteraction
+from oca_agent.interaction_models import Action
 from test_config import VALID
 import test_executor as fixtures
 
@@ -104,7 +104,7 @@ class InteractionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.requests, [])
 
     async def test_direct_approval_cannot_change_screenshot_units_on_resume(self):
-        from noca_agent.store import decode_result, encode_result
+        from oca_agent.store import decode_result, encode_result
 
         action = {"action": "click", "target": point(467, 386)}
         args = {"state_id": "state_test", "actions": [action]}

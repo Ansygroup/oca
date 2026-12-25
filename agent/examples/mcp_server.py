@@ -4,7 +4,7 @@
 """Local stdio MCP demo with durable receipts for verifying real tool execution.
 
 Run with Python from an environment containing the MCP SDK 2.x. Register the
-script's path on the agent host using `noca mcp add ... --command python3`.
+script's path on the agent host using `oca mcp add ... --command python3`.
 """
 import argparse
 from datetime import datetime, timezone

@@ -11,8 +11,8 @@ from pydantic_ai.messages import ModelResponse, ToolCallPart, ThinkingPart, Text
 
 import test_controls as controls
 import test_executor as executor
-from noca_agent.audit import redact
-from noca_agent.store import Store, StoreError
+from oca_agent.audit import redact
+from oca_agent.store import Store, StoreError
 
 
 class ExecutorSubstepsTests(unittest.IsolatedAsyncioTestCase):
@@ -170,8 +170,8 @@ class ManagedAuditTests(unittest.IsolatedAsyncioTestCase):
         from pydantic_ai.models.function import FunctionModel
         from pydantic_ai.messages import ToolReturnPart
         import httpx2
-        from noca_agent.clients import ServiceClients
-        from noca_agent.orchestrator import Orchestrator
+        from oca_agent.clients import ServiceClients
+        from oca_agent.orchestrator import Orchestrator
         self.settings.limits.max_substeps = 3
         self.settings.limits.max_model_requests = 6
         self.plans[0]["steps"].append({"id": "b", "description": "Independent check", "profile": "browser_use", "dependencies": []})
@@ -238,7 +238,7 @@ class ManagedAuditTests(unittest.IsolatedAsyncioTestCase):
         code = """
 import os, sys
 from pathlib import Path
-from noca_agent.store import Store
+from oca_agent.store import Store
 store = Store(Path(sys.argv[1]))
 with store.runner('t', new_task=('test', 'sequential')) as token:
     store.reserve_model_request('t', token, 10, step_id='a', substep_limit=1)
@@ -265,9 +265,9 @@ with store.runner('t', new_task=('test', 'sequential')) as token:
         self.assertEqual(self.store.step_history("t", "a")[-1].error, "substep_budget_exhausted")
 
     async def test_config_exposes_positive_substep_limit_to_harness(self):
-        from noca_agent.config import load_settings, Limits
+        from oca_agent.config import load_settings, Limits
         from pydantic import ValidationError
-        settings = load_settings(self.root / "agent.toml", environ={"NOCA_AGENT_LIMITS__MAX_SUBSTEPS": "7"})
+        settings = load_settings(self.root / "agent.toml", environ={"OCA_AGENT_LIMITS__MAX_SUBSTEPS": "7"})
         self.assertEqual(settings.limits.max_substeps, 7)
         for invalid in (0, -1):
             with self.assertRaises(ValidationError):
@@ -278,7 +278,7 @@ with store.runner('t', new_task=('test', 'sequential')) as token:
         import subprocess
         import sys
         await self.invoke(approve=True)
-        completed = subprocess.run([sys.executable, "-m", "noca_agent", "--state-dir",
+        completed = subprocess.run([sys.executable, "-m", "oca_agent", "--state-dir",
                                     str(self.settings.state_dir), "events", "--task-id", "t", "--limit", "1000"],
                                    capture_output=True, text=True, env=os.environ.copy(), timeout=30)
         self.assertEqual(completed.returncode, 0, completed.stderr)

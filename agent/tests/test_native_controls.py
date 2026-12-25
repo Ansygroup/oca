@@ -12,13 +12,13 @@ import unittest
 from uuid import uuid4
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("NOCA_NATIVE_VM"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("OCA_NATIVE_VM"),
                      "requires a real model and exclusively assigned Multipass POSIX VM")
 class NativeControlTests(unittest.TestCase):
     def test_browser_approvals_restore_the_real_session(self):
-        state = Path(tempfile.mkdtemp(prefix="noca-native-browser-approval-"))
+        state = Path(tempfile.mkdtemp(prefix="oca-native-browser-approval-"))
         print("Native browser approval evidence:", state, flush=True)
-        prefix = ["noca-agent", "--config", os.environ["NOCA_NATIVE_ORCHESTRATOR_CONFIG"], "--state-dir", str(state)]
+        prefix = ["oca-agent", "--config", os.environ["OCA_NATIVE_ORCHESTRATOR_CONFIG"], "--state-dir", str(state)]
         count = 0
 
         def invoke(command, *args):
@@ -51,18 +51,18 @@ class NativeControlTests(unittest.TestCase):
         self.assertTrue(any("Example Domain" in str(o["result"]) for s in current["steps"] for o in s["observations"]))
 
     def test_clarification_approval_and_denial_through_fresh_processes(self):
-        commands = [["noca-agent"]]
+        commands = [["oca-agent"]]
         for prefix in commands:
             with self.subTest(command=prefix):
-                state = Path(tempfile.mkdtemp(prefix="noca-native-controls-"))
-                target = "/tmp/noca-human-" + uuid4().hex
+                state = Path(tempfile.mkdtemp(prefix="oca-native-controls-"))
+                target = "/tmp/oca-human-" + uuid4().hex
                 print("Native interaction evidence:", state, flush=True)
                 (state / "manifest.json").write_text(json.dumps({"target": target, "command": prefix}), encoding="utf-8")
                 count = 0
 
                 def invoke(command, *args, success=True):
                     nonlocal count
-                    invocation = prefix + ["--config", os.environ["NOCA_NATIVE_ORCHESTRATOR_CONFIG"],
+                    invocation = prefix + ["--config", os.environ["OCA_NATIVE_ORCHESTRATOR_CONFIG"],
                         "--state-dir", str(state), command, "--task-id", "human", *args]
                     process = subprocess.run(invocation,
                         capture_output=True, text=True, timeout=600)
@@ -74,7 +74,7 @@ class NativeControlTests(unittest.TestCase):
                     return payload.get("data", payload.get("error"))
 
                 def actual():
-                    process = subprocess.run(["multipass", "exec", os.environ["NOCA_NATIVE_VM"], "--", "python3", "-c",
+                    process = subprocess.run(["multipass", "exec", os.environ["OCA_NATIVE_VM"], "--", "python3", "-c",
                         "from pathlib import Path; import sys; p=Path(sys.argv[1]); sys.stdout.write(p.read_text() if p.exists() else '')",
                         target], capture_output=True, text=True, timeout=30, check=True)
                     return process.stdout
@@ -111,8 +111,8 @@ class NativeControlTests(unittest.TestCase):
                 self.assertEqual(actual(), "release-A\n")
 
                 # A separate task is denied before the first target action.
-                state = Path(tempfile.mkdtemp(prefix="noca-native-denial-"))
-                target = "/tmp/noca-denied-" + uuid4().hex
+                state = Path(tempfile.mkdtemp(prefix="oca-native-denial-"))
+                target = "/tmp/oca-denied-" + uuid4().hex
                 print("Native denial evidence:", state, flush=True)
                 current = invoke("run", "--query", f"Use terminal_use to write the text denied to the new file {target} and verify it.",
                                  "--mode", "sequential")
@@ -133,10 +133,10 @@ class NativeControlTests(unittest.TestCase):
         self._control_during_real_command("stop")
 
     def _control_during_real_command(self, control):
-        state = Path(tempfile.mkdtemp(prefix=f"noca-native-{control}-"))
-        target = f"/tmp/noca-{control}-" + uuid4().hex
+        state = Path(tempfile.mkdtemp(prefix=f"oca-native-{control}-"))
+        target = f"/tmp/oca-{control}-" + uuid4().hex
         print(f"Native {control} evidence:", state, flush=True)
-        prefix = ["noca-agent", "--config", os.environ["NOCA_NATIVE_ORCHESTRATOR_CONFIG"], "--state-dir", str(state)]
+        prefix = ["oca-agent", "--config", os.environ["OCA_NATIVE_ORCHESTRATOR_CONFIG"], "--state-dir", str(state)]
 
         def invocation(command, *args):
             return prefix + [command, "--task-id", "pause", *args]
@@ -150,7 +150,7 @@ class NativeControlTests(unittest.TestCase):
             return payload.get("data", payload.get("error"))
 
         def actual():
-            return subprocess.run(["multipass", "exec", os.environ["NOCA_NATIVE_VM"], "--", "python3", "-c",
+            return subprocess.run(["multipass", "exec", os.environ["OCA_NATIVE_VM"], "--", "python3", "-c",
                 "from pathlib import Path; import sys; p=Path(sys.argv[1]); sys.stdout.write(p.read_text() if p.exists() else '')",
                 target], capture_output=True, text=True, check=True, timeout=30).stdout
 

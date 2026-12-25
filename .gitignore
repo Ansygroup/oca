@@ -1,6 +1,6 @@
 # Binaries
-/noca
-/noca-cli
+/oca
+/oca-cli
 *.exe
 *.exe~
 *.dll

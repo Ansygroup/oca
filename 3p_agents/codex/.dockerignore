@@ -1,6 +1,6 @@
 .git
 .venv
-.noca_runs
+.oca_runs
 workspace
 .codex-home
 __pycache__
@@ -14,7 +14,7 @@ build/
 dist/
 README.md
 HARNESS_PARITY_SPEC.md
-noca_agent_harnesses.egg-info/
+oca_agent_harnesses.egg-info/
 config/config.toml
 config/config.toml.local
 .env

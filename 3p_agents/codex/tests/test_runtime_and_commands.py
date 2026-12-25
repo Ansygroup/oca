@@ -13,7 +13,7 @@ from app.config import config
 
 @pytest.fixture
 def launch(tmp_path, monkeypatch):
-    monkeypatch.setenv("NOCA_CODEX_HOME", str(tmp_path / ".codex-home"))
+    monkeypatch.setenv("OCA_CODEX_HOME", str(tmp_path / ".codex-home"))
     monkeypatch.setattr(config, "models", {})
     captured = {}
 
@@ -61,15 +61,15 @@ def test_codex_runner_preserves_personal_home(tmp_path, monkeypatch, launch, hom
     personal_config = b'approval_policy = "on-request"\nsandbox_mode = "read-only"\n'
     (personal_home / 'config.toml').write_bytes(personal_config)
     monkeypatch.setenv('CODEX_HOME', str(personal_home))
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'test-key')
-    monkeypatch.delenv('NOCA_CODEX_HOME', raising=False)
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'test-key')
+    monkeypatch.delenv('OCA_CODEX_HOME', raising=False)
     project_config = config.resolved_project_codex_dir
     monkeypatch.setattr(config.codex, 'project_config_dir', str(project_config))
     monkeypatch.setattr('app.config.PROJECT_ROOT', tmp_path)
     expected_home = tmp_path / '.codex-home'
     if home_source == 'environment':
         expected_home = tmp_path / 'harness-home'
-        monkeypatch.setenv('NOCA_CODEX_HOME', str(expected_home))
+        monkeypatch.setenv('OCA_CODEX_HOME', str(expected_home))
         monkeypatch.setattr(config.codex, 'code_home_dir', 'other-home')
     elif home_source == 'config':
         expected_home = tmp_path / 'configured-home'
@@ -83,18 +83,18 @@ def test_codex_runner_preserves_personal_home(tmp_path, monkeypatch, launch, hom
     assert list(personal_home.iterdir()) == [personal_home / 'config.toml']
     assert captured['env']['CODEX_HOME'] == str(expected_home)
     assert (expected_home / 'config.toml').read_bytes() == (project_config / 'config.toml').read_bytes()
-    assert (expected_home / 'skills/noca-runtime/SKILL.md').is_file()
+    assert (expected_home / 'skills/oca-runtime/SKILL.md').is_file()
     assert (expected_home / 'sessions').is_dir()
     assert (expected_home / 'log').is_dir()
 
 
 def test_codex_runner_requires_provider_api_key(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "models", {})
-    monkeypatch.delenv("NOCA_PROVIDER_API_KEY", raising=False)
-    monkeypatch.setenv("NOCA_CODEX_HOME", str(tmp_path / ".codex-home"))
+    monkeypatch.delenv("OCA_PROVIDER_API_KEY", raising=False)
+    monkeypatch.setenv("OCA_CODEX_HOME", str(tmp_path / ".codex-home"))
     runner = CodexRunner(workspace_dir=tmp_path / "workspace" / "task")
 
-    with pytest.raises(RuntimeError, match="NOCA_PROVIDER_API_KEY"):
+    with pytest.raises(RuntimeError, match="OCA_PROVIDER_API_KEY"):
         asyncio.run(
             runner.start(
                 [{"role": "system", "content": "system"}, {"role": "user", "content": "user"}],
@@ -107,8 +107,8 @@ def test_codex_runner_requires_provider_api_key(tmp_path, monkeypatch):
 @pytest.mark.parametrize('outcome', ['write_error', 'drain_error', 'cancel', 'success'])
 def test_codex_runner_startup_cleanup(tmp_path, monkeypatch, outcome):
     monkeypatch.setattr(config, 'models', {})
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'test-key')
-    monkeypatch.setenv('NOCA_CODEX_HOME', str(tmp_path / '.codex-home'))
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'test-key')
+    monkeypatch.setenv('OCA_CODEX_HOME', str(tmp_path / '.codex-home'))
     real_exec = asyncio.create_subprocess_exec
 
     async def check():
@@ -187,8 +187,8 @@ def test_codex_runner_startup_cleanup(tmp_path, monkeypatch, outcome):
 @pytest.mark.parametrize('failed_stream', ['stdout', 'stderr'])
 def test_codex_runner_startup_cancellation_drains_failed_exporter(tmp_path, monkeypatch, failed_stream):
     monkeypatch.setattr(config, 'models', {})
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'test-key')
-    monkeypatch.setenv('NOCA_CODEX_HOME', str(tmp_path / '.codex-home'))
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'test-key')
+    monkeypatch.setenv('OCA_CODEX_HOME', str(tmp_path / '.codex-home'))
     real_exec = asyncio.create_subprocess_exec
 
     async def check():
@@ -352,28 +352,28 @@ def test_codex_runner_uses_main_config_and_internal_proxy(tmp_path, monkeypatch,
     source.write_text(source.read_text().replace('model_context_window = 200000',
                                                f'model_context_window = {context_window}'))
     monkeypatch.setattr(config.codex, 'project_config_dir', str(project / '.codex'))
-    monkeypatch.setenv("NOCA_PROVIDER_API_KEY", "test-key")
-    monkeypatch.setenv("NOCA_CODEX_HOME", str(tmp_path / ".codex-home"))
+    monkeypatch.setenv("OCA_PROVIDER_API_KEY", "test-key")
+    monkeypatch.setenv("OCA_CODEX_HOME", str(tmp_path / ".codex-home"))
 
     if main_model:
-        from noca_agent.config import ModelSettings
+        from oca_agent.config import ModelSettings
         monkeypatch.setattr(config, 'models', {'default': ModelSettings(
             model='main-config-model', base_url='https://main.example/v1',
             api_key='main-test-secret', context_window=155000, reasoning_effort='low')})
-        monkeypatch.delenv('NOCA_PROVIDER_API_KEY', raising=False)
+        monkeypatch.delenv('OCA_PROVIDER_API_KEY', raising=False)
 
     captured = launch(provider_base_url="http://127.0.0.1:12345/v1")
 
     import sys
     assert captured["env"]["PATH"].split(":")[0] == str(Path(sys.executable).parent)
     assert captured["cwd"] == str(config.resolved_project_codex_dir.parent)
-    assert captured["env"]["NOCA_PROVIDER_API_KEY"] == ("main-test-secret" if main_model else "test-key")
+    assert captured["env"]["OCA_PROVIDER_API_KEY"] == ("main-test-secret" if main_model else "test-key")
     assert "main-test-secret" not in json.dumps(captured["command"])
     assert "main-test-secret" not in json.dumps(config.codex_provider_metadata)
-    assert (Path(captured["env"]["CODEX_HOME"]) / "skills/noca-runtime/SKILL.md").is_file()
-    assert 'model_provider="noca_proxy"' in captured["command"]
-    assert ('model="main-config-model"' if main_model else 'model="noca/general"') in captured["command"]
-    assert 'model_providers.noca_proxy.base_url="http://127.0.0.1:12345/v1"' in captured["command"]
+    assert (Path(captured["env"]["CODEX_HOME"]) / "skills/oca-runtime/SKILL.md").is_file()
+    assert 'model_provider="oca_proxy"' in captured["command"]
+    assert ('model="main-config-model"' if main_model else 'model="oca/general"') in captured["command"]
+    assert 'model_providers.oca_proxy.base_url="http://127.0.0.1:12345/v1"' in captured["command"]
     assert ('model_context_window=155000' in captured['command']) == main_model
     assert ('model_reasoning_effort="low"' in captured['command']) == main_model
     saved_config = Path(captured['env']['CODEX_HOME']) / 'config.toml'
@@ -383,15 +383,15 @@ def test_codex_runner_uses_main_config_and_internal_proxy(tmp_path, monkeypatch,
 
 
 def test_codex_runner_uses_configured_upstream_without_proxy(monkeypatch, launch):
-    from noca_agent.config import ModelSettings
+    from oca_agent.config import ModelSettings
     monkeypatch.setattr(config, "models", {"default": ModelSettings(
         model="configured-model", base_url="https://configured.example/v1", api_key="configured-key")})
-    monkeypatch.delenv("NOCA_PROVIDER_API_KEY", raising=False)
+    monkeypatch.delenv("OCA_PROVIDER_API_KEY", raising=False)
     captured = launch()
     command = captured["command"]
     assert 'model="configured-model"' in command
-    assert 'model_provider="noca_proxy"' in command
-    assert 'model_providers.noca_proxy.base_url="https://configured.example/v1"' in command
+    assert 'model_provider="oca_proxy"' in command
+    assert 'model_providers.oca_proxy.base_url="https://configured.example/v1"' in command
     assert "--dangerously-bypass-approvals-and-sandbox" not in command
     assert not any(arg.startswith("sandbox_mode=") for arg in command)
-    assert captured["env"]["NOCA_PROVIDER_API_KEY"] == "configured-key"
+    assert captured["env"]["OCA_PROVIDER_API_KEY"] == "configured-key"

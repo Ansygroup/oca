@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
-  "name": "NOCA",
+  "name": "OCA",
   "build": {
     "dockerfile": "Dockerfile",
     "args": {
@@ -35,7 +35,7 @@
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
-      "label": "NOCA documentation",
+      "label": "OCA documentation",
       "onAutoForward": "notify"
     }
   },

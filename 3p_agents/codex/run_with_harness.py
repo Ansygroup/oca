@@ -1,4 +1,4 @@
-"""Native task CLI contract backed by noca_agent.store.Store."""
+"""Native task CLI contract backed by oca_agent.store.Store."""
 from __future__ import annotations
 
 import argparse
@@ -8,8 +8,8 @@ import os
 from pathlib import Path
 from uuid import uuid4
 
-from noca_agent.cli import Parser, CommandError, identifier, nonblank, nonnegative, event_limit, emit
-from noca_agent.store import Store, StoreError
+from oca_agent.cli import Parser, CommandError, identifier, nonblank, nonnegative, event_limit, emit
+from oca_agent.store import Store, StoreError
 
 
 def build_parser():
@@ -63,7 +63,7 @@ def main(argv=None):
         emit(None, None, code='invalid_arguments', message=str(error))
         return 2
     if args.config:
-        os.environ['NOCA_CONFIG_FILE'] = str(args.config)
+        os.environ['OCA_CONFIG_FILE'] = str(args.config)
     from app.config import config
     root = (args.state_dir or config.resolved_runs_dir).resolve()
     task_id = getattr(args, 'task_id', None)

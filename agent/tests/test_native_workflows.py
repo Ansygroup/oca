@@ -3,7 +3,7 @@
 
 """Opt-in full workflows through the installed CLI and an assigned POSIX VM.
 
-These fixtures invoke noca-agent directly. The supported outer-CLI/OpenShell
+These fixtures invoke oca-agent directly. The supported outer-CLI/OpenShell
 workflow is exercised by live_tests/providers/run.py.
 """
 import datetime
@@ -16,17 +16,17 @@ import unittest
 from uuid import uuid4
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("NOCA_NATIVE_VM"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_ORCHESTRATOR_CONFIG") and os.environ.get("OCA_NATIVE_VM"),
                      "requires a model and an exclusively assigned POSIX VM")
 class NativeWorkflowTests(unittest.TestCase):
     def vm(self, script, *args):
-        return subprocess.run(["multipass", "exec", os.environ["NOCA_NATIVE_VM"], "--",
+        return subprocess.run(["multipass", "exec", os.environ["OCA_NATIVE_VM"], "--",
                                "python3", "-c", script, *args], capture_output=True, text=True,
                               timeout=60, check=True).stdout
 
     def invoke(self, evidence, task, operation, *args):
-        config = os.environ["NOCA_NATIVE_ORCHESTRATOR_CONFIG"]
-        command = ["noca-agent", "--config", config, "--state-dir", str(evidence / "state"), operation]
+        config = os.environ["OCA_NATIVE_ORCHESTRATOR_CONFIG"]
+        command = ["oca-agent", "--config", config, "--state-dir", str(evidence / "state"), operation]
         result = subprocess.run([*command, "--task-id", task, *args], capture_output=True,
                                 text=True, timeout=900)
         self.assertTrue(result.stdout, "No JSON response; inspect runtime availability")
@@ -37,7 +37,7 @@ class NativeWorkflowTests(unittest.TestCase):
         return payload["data"]
 
     def exercise_collection(self, mode):
-        evidence = Path(tempfile.mkdtemp(prefix="noca-full-collection-"))
+        evidence = Path(tempfile.mkdtemp(prefix="oca-full-collection-"))
         task = "collection-" + uuid4().hex[:12]
         target = "/tmp/" + task
         print("Full collection evidence:", evidence, flush=True)
@@ -83,7 +83,7 @@ class NativeWorkflowTests(unittest.TestCase):
 
     def test_browser_desktop_terminal_report_with_revised_requirements(self):
         """New workflow: join distinct sources, then revise a verified report."""
-        evidence = Path(tempfile.mkdtemp(prefix="noca-full-report-"))
+        evidence = Path(tempfile.mkdtemp(prefix="oca-full-report-"))
         task = "report-" + uuid4().hex[:12]
         target = "/tmp/" + task
         print("Full report evidence:", evidence, flush=True)

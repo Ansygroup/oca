@@ -30,7 +30,7 @@ they are not a complete inventory of every component compiled into Codex.
 
 ## Other runtime dependencies
 
-The three direct requirements already have matching license texts in NOCA's
+The three direct requirements already have matching license texts in OCA's
 shared collection. The current image resolves them as follows:
 
 | Requirement | Installed version | License | Retained upstream text |
@@ -47,7 +47,7 @@ installed versions and license hashes. The lower bounds for HTTPX and Pydantic
 are not version pins: update this record if a changed base or dependency upgrade
 resolves different versions.
 
-The pinned NOCA base supplies `noca-agent` and its dependencies and notices.
+The pinned OCA base supplies `oca-agent` and its dependencies and notices.
 The harness adds psutil, installs Codex via npm, and uses Ubuntu's Node.js, npm,
 Git and certificate packages. Preserve the installed Python `.dist-info`
 license files, npm package notices and `/usr/share/doc` copyright files. See

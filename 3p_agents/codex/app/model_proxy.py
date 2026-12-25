@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 import json
 
 import httpx
-from noca_agent.clients import model_headers, tls_context
+from oca_agent.clients import model_headers, tls_context
 
 
 @asynccontextmanager

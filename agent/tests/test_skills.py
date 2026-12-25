@@ -15,16 +15,16 @@ import httpx2
 from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart
 from pydantic_ai.models.function import FunctionModel
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
-from noca_agent.executor import Observation, execute_step, needs_approval
-from noca_agent.orchestrator import eligible_evidence
-from noca_agent.planner import PlanStep
-from noca_agent.skill_library import (KINDS, MAX_ASSIGNED, PROFILES, SkillError, assigned_instructions,
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
+from oca_agent.executor import Observation, execute_step, needs_approval
+from oca_agent.orchestrator import eligible_evidence
+from oca_agent.planner import PlanStep
+from oca_agent.skill_library import (KINDS, MAX_ASSIGNED, PROFILES, SkillError, assigned_instructions,
                                           catalog, load_library, parse_skill, skills_for)
 from test_config import VALID
 from interaction_fixtures import action_result, screenshot
-import noca_agent.skill_library as skill_library
+import oca_agent.skill_library as skill_library
 
 FIXTURE_SKILLS = Path(__file__).parent / "fixtures" / "skills"
 PACKAGED_SKILLS = skill_library.SKILLS_DIR
@@ -147,7 +147,7 @@ class SkillLibraryTests(unittest.TestCase):
 
     def test_ledger_records_assigned_and_loaded_skills_without_their_text(self):
         from types import SimpleNamespace
-        from noca_agent.ledger import record
+        from oca_agent.ledger import record
         result = SimpleNamespace(step_id="a", profile="terminal_use", status="completed", error=None, output=None,
                                  uncertain_call_id=None,
                                  observations=[Observation("obs-skill", "load_capability", "c1", {"instructions": "x"},
@@ -205,7 +205,7 @@ class ExecutorSkillTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn(library["desktop-basics"].description, seen["instructions"])
         self.assertNotIn(library["desktop-basics"].instructions, seen["instructions"])
 
-        await self.run_step(model, skills=["media-recipe"], environ={"NOCA_AGENT_SKILLS__ENABLED": "false"})
+        await self.run_step(model, skills=["media-recipe"], environ={"OCA_AGENT_SKILLS__ENABLED": "false"})
         self.assertNotIn("# Skill: media-recipe", seen["instructions"])
 
     async def test_executor_sees_catalog_and_loads_a_skill_without_approval(self):
@@ -226,7 +226,7 @@ class ExecutorSkillTests(unittest.IsolatedAsyncioTestCase):
                 "terminate", {"status": "failed", "conclusion": "needs a fresh check", "evidence": []})])
 
         from unittest.mock import patch
-        import noca_agent.executor as executor_module
+        import oca_agent.executor as executor_module
         original = executor_module.uuid4
         def record(*args):  # Capture the observation ID the executor assigns to the load.
             value = original()
@@ -253,7 +253,7 @@ class ExecutorSkillTests(unittest.IsolatedAsyncioTestCase):
             return ModelResponse(parts=[ToolCallPart(
                 "terminate", {"status": "failed", "conclusion": "nothing to do", "evidence": []})])
 
-        await self.run_step(model, environ={"NOCA_AGENT_SKILLS__ENABLED": "false"})
+        await self.run_step(model, environ={"OCA_AGENT_SKILLS__ENABLED": "false"})
         self.assertNotIn("load_capability", seen["tools"])
         self.assertNotIn("media-recipe", seen["instructions"])
 
@@ -266,7 +266,7 @@ class ExecutorSkillTests(unittest.IsolatedAsyncioTestCase):
                 "terminate", {"status": "failed", "conclusion": "nothing to do", "evidence": []})])
 
         from unittest.mock import patch
-        import noca_agent.executor as executor_module
+        import oca_agent.executor as executor_module
         with patch.object(executor_module, "skills_for", lambda profile: []):
             await self.run_step(model, profile="browser_use")
         self.assertNotIn("load_capability", seen["tools"])
@@ -296,8 +296,8 @@ class OrchestratorSkillTests(unittest.IsolatedAsyncioTestCase):
     service = __import__("test_controls").ControlTests.service
 
     async def invoke(self, environ=None):
-        from noca_agent.orchestrator import Orchestrator
-        from noca_agent.store import Store
+        from oca_agent.orchestrator import Orchestrator
+        from oca_agent.store import Store
         if environ:
             self.settings = load_settings(self.root / "agent.toml", state_dir=self.root / "state", environ=environ)
         self.store = Store(self.settings.state_dir)
@@ -327,8 +327,8 @@ class OrchestratorSkillTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("skill_checks", self.planner_contexts[0])
 
     async def test_reused_step_restores_recorded_skills(self):
-        from noca_agent.orchestrator import Orchestrator
-        from noca_agent.planner import Plan
+        from oca_agent.orchestrator import Orchestrator
+        from oca_agent.planner import Plan
         async with ServiceClients(self.settings, transport=httpx2.MockTransport(self.service)) as clients:
             runner = Orchestrator(self.settings, self.store, clients, approve_tools=True,
                                   approval_required=lambda tool, args: False)
@@ -344,7 +344,7 @@ class OrchestratorSkillTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_disabled_skills_hide_the_catalog_from_the_planner(self):
         self.plans[0]["steps"][0]["skills"] = []
-        state = await self.invoke(environ={"NOCA_AGENT_SKILLS__ENABLED": "false"})
+        state = await self.invoke(environ={"OCA_AGENT_SKILLS__ENABLED": "false"})
         self.assertEqual(state["status"], "succeeded", state["final"])
         self.assertNotIn("skills", self.planner_contexts[0])
         self.assertNotIn("# Skill:", self.executor_instructions[0])

@@ -7,9 +7,9 @@ release:
   name_template: "Open Computer Agent (OCA) {{ .Tag }}"
 
 builds:
-  - id: noca
+  - id: oca
     main: .
-    binary: noca
+    binary: oca
     ldflags:
       - -s -w
       - -X ansy/oca/internal/buildinfo.Version={{.Version}}
@@ -25,7 +25,7 @@ builds:
 archives:
   - id: default
     format: tar.gz
-    name_template: "noca_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    name_template: "oca_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     files:
       - LICENSE
       - NOTICE

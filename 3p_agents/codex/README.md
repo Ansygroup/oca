@@ -1,27 +1,27 @@
 # Codex agent
 
 Codex 0.162.1 executes tasks over the **same Store implementation and SQLite
-schema as noca-agent**. See [the shared contract](HARNESS_PARITY_SPEC.md).
+schema as oca-agent**. See [the shared contract](HARNESS_PARITY_SPEC.md).
 
 ## Build
 
-From the NOCA repository root, enter this directory and build against the pinned
-NOCA v0.0.1 release image:
+From the OCA repository root, enter this directory and build against the pinned
+OCA v0.0.1 release image:
 
 ```bash
 cd 3p_agents/codex
-docker build -t noca-codex:local .
+docker build -t oca-codex:local .
 ```
 
-The default base digest matches the NOCA v0.0.1 release manifest for Linux
-ARM64 and AMD64. Override `NOCA_BASE_IMAGE` only with a compatible NOCA image.
+The default base digest matches the OCA v0.0.1 release manifest for Linux
+ARM64 and AMD64. Override `OCA_BASE_IMAGE` only with a compatible OCA image.
 Use `--platform linux/amd64` or `--platform linux/arm64` to build for a specific
 architecture. With a Docker image store that supports multiple platforms, load
 both architectures under one local tag:
 
 ```bash
 docker buildx build --platform linux/arm64,linux/amd64 --load \
-  -t noca-codex:local .
+  -t oca-codex:local .
 ```
 
 Codex uses this local image only; it is not published to a container registry.
@@ -30,8 +30,8 @@ Verify the installed image and all harness tests (test dependencies live only in
 a disposable container):
 
 ```bash
-bash scripts/verify-image.sh noca-codex:local
-PLATFORM=linux/amd64 bash scripts/verify-image.sh noca-codex:local
+bash scripts/verify-image.sh oca-codex:local
+PLATFORM=linux/amd64 bash scripts/verify-image.sh oca-codex:local
 ```
 
 For local Python development, install the native package first:
@@ -43,33 +43,33 @@ python -m pytest tests -q
 
 ## CLI integration
 
-With the NOCA CLI built or installed from this checkout:
+With the OCA CLI built or installed from this checkout:
 
 ```bash
-noca sandbox create --codex --name codex-review
-noca sandbox link codex-review <vm-name>
-noca sandbox tools codex-review
-noca task start codex-review --task-id smoke --query 'Verify terminal connectivity.'
-noca task status codex-review --task-id smoke
-noca task events codex-review --task-id smoke
-noca task logs codex-review --task-id smoke --limit 50
+oca sandbox create --codex --name codex-review
+oca sandbox link codex-review <vm-name>
+oca sandbox tools codex-review
+oca task start codex-review --task-id smoke --query 'Verify terminal connectivity.'
+oca task status codex-review --task-id smoke
+oca task events codex-review --task-id smoke
+oca task logs codex-review --task-id smoke --limit 50
 ```
 
-The CLI defaults to `noca-codex:local` with pull policy `never`; build the image
+The CLI defaults to `oca-codex:local` with pull policy `never`; build the image
 on the Docker daemon used by the CLI before creating a sandbox.
 
-The CLI supplies the same main `/app/config/config.toml` as noca-agent.
+The CLI supplies the same main `/app/config/config.toml` as oca-agent.
 Codex reads the model, endpoint, and optional credentials from `[models.default]`,
 and HTTPS settings from `[services]`. The image uses defaults for the workspace,
 SQLite directory, and Codex home; no separate harness-config template is needed.
 Provider credentials stay in the host router. Configure a provider and a
-Responses-capable `noca/general` route with `noca router provider` and
-`noca router route`, then start the router. The sandbox's main config uses that
+Responses-capable `oca/general` route with `oca router provider` and
+`oca router route`, then start the router. The sandbox's main config uses that
 alias and a placeholder key.
 
 ```toml
 [models.default]
-model = "noca/general"
+model = "oca/general"
 base_url = "http://host.openshell.internal:8090/v1"
 api_key = "dummy"
 # Optional model settings:
@@ -83,12 +83,12 @@ context window remains 200000 unless `models.default.context_window` overrides i
 `max_output_tokens` and `temperature`, when supplied, are applied to upstream
 Responses requests. Codex uses the Responses API; native planner/model-profile
 settings do not control Codex's internal planning. Its private home receives the
-execution defaults and runtime skill at launch. Only the optional `NOCA_PROVIDER_API_KEY` credential override takes precedence
+execution defaults and runtime skill at launch. Only the optional `OCA_PROVIDER_API_KEY` credential override takes precedence
 over the main-config key. Model and upstream endpoint come from the main config;
-the internal provider ID is fixed to `noca_proxy`. Sandbox and approval
+the internal provider ID is fixed to `oca_proxy`. Sandbox and approval
 settings come from `.codex/config.toml`.
 
-Service settings inherit noca-agent's `ServiceSettings` and TLS context:
+Service settings inherit oca-agent's `ServiceSettings` and TLS context:
 
 ```toml
 [services]
@@ -96,7 +96,7 @@ base_host = "services-vm"
 computer_use_port = 8000
 browser_port = 8001
 terminal_use_port = 8002
-ca_file = "/app/config/noca-service-ca.pem"
+ca_file = "/app/config/oca-service-ca.pem"
 # auth_token is injected privately by the CLI
 ```
 
@@ -107,9 +107,9 @@ Certificate and hostname verification stay enabled. Service traffic uses the man
 The direct entrypoint follows the native CLI contract:
 
 ```bash
-python run_with_harness.py --state-dir /app/.noca_runs run \
+python run_with_harness.py --state-dir /app/.oca_runs run \
   --task-id smoke --mode sequential --query 'Verify terminal connectivity.'
-python run_with_harness.py --state-dir /app/.noca_runs events \
+python run_with_harness.py --state-dir /app/.oca_runs events \
   --task-id smoke --after 0 --limit 100
 ```
 
@@ -121,13 +121,13 @@ SELECT seq, json_extract(payload, '$.event') AS event,
 FROM events WHERE task_id = 'smoke' AND kind = 'audit' ORDER BY seq;
 ```
 
-`NOCA_CONFIG_FILE` selects the main agent TOML. Optional overrides are
-`NOCA_RUNS_DIR`, `NOCA_AGENT_STATE_DIR`, `NOCA_WORKSPACE_ROOT`, `NOCA_CODEX_HOME`,
-`NOCA_PROVIDER_API_KEY`, and `NOCA_LOG_LEVEL`. Task/run IDs and the private
+`OCA_CONFIG_FILE` selects the main agent TOML. Optional overrides are
+`OCA_RUNS_DIR`, `OCA_AGENT_STATE_DIR`, `OCA_WORKSPACE_ROOT`, `OCA_CODEX_HOME`,
+`OCA_PROVIDER_API_KEY`, and `OCA_LOG_LEVEL`. Task/run IDs and the private
 control socket are supplied by the harness, not configured by users.
 
 The harness uses its own Codex home: `.codex-home` under the project root
-(`/app/.codex-home` in the image). Set `NOCA_CODEX_HOME` or `[codex].code_home_dir`
+(`/app/.codex-home` in the image). Set `OCA_CODEX_HOME` or `[codex].code_home_dir`
 to select another dedicated directory; the harness manages its configuration
 and runtime skill there. An inherited `CODEX_HOME` is left untouched. Only the
 Codex child process receives the harness directory as `CODEX_HOME`.
@@ -141,16 +141,16 @@ documents are excluded. For source development, install test dependencies with
 `python -m pytest tests -q`.
 
 The image verification script includes a deterministic Responses fixture that
-runs the actual installed Codex binary, executes NOCA wrappers, and checks the
+runs the actual installed Codex binary, executes OCA wrappers, and checks the
 persisted result. It makes no external model calls and does not validate the
 managed router or a linked VM. For a live integration check, create a sandbox
-from the rebuilt image, link the VM, run `noca router probe <sandbox>`, and start
-a sample task with `noca task start`. Keep the managed model URL above and verify
-real requests in `noca router status`, plus task results, events, and logs. Upload
-any disposable task files through `noca sandbox upload`.
+from the rebuilt image, link the VM, run `oca router probe <sandbox>`, and start
+a sample task with `oca task start`. Keep the managed model URL above and verify
+real requests in `oca router status`, plus task results, events, and logs. Upload
+any disposable task files through `oca sandbox upload`.
 
-The [runtime skill](skills/noca-runtime/SKILL.md) documents browser, terminal,
-and Computer Interaction v1 wrappers. `noca-service` discovers the live
+The [runtime skill](skills/oca-runtime/SKILL.md) documents browser, terminal,
+and Computer Interaction v1 wrappers. `oca-service` discovers the live
 OpenAPI schema and validates paths, methods and parameters before dispatch.
 Structured service failures, including refused input under HTTP 200, produce
 nonzero exits and remain queryable in SQLite.
@@ -165,7 +165,7 @@ and `sandbox_mode = "danger-full-access"` are explicit in the Codex config.
 The CLI rejects `--approve-tools` for Codex sandboxes, including on resume; that
 flag is for native-agent tasks. "Approved by default" does not bypass denied
 actions, service permissions, or the outer OpenShell restrictions. Explicit
-`noca-feedback` questions remain available.
+`oca-feedback` questions remain available.
 
 ## Licenses
 

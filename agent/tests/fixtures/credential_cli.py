@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     root = Path(args.root)
-    if not root.name.startswith("noca-test-vault-"):
+    if not root.name.startswith("oca-test-vault-"):
         raise SystemExit("test adapter requires its isolated test directory")
     lock = os.open(root / "lock", os.O_RDWR | os.O_CREAT, 0o600)
     try:

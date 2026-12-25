@@ -21,11 +21,11 @@ from urllib.parse import parse_qs, urlsplit
 
 import httpx2
 from fastmcp.client.auth import OAuth
-from noca_agent.config import ConfigurationError, MCPServerSettings, Settings, load_settings
-from noca_agent.mcp import MCPConnectionError, check_server
-from noca_agent.mcp_oauth import (DISCOVERY_KEY, METADATA_COLLECTION, METADATA_KEY, LoopbackCallback,
+from oca_agent.config import ConfigurationError, MCPServerSettings, Settings, load_settings
+from oca_agent.mcp import MCPConnectionError, check_server
+from oca_agent.mcp_oauth import (DISCOVERY_KEY, METADATA_COLLECTION, METADATA_KEY, LoopbackCallback,
                                     PrivateOAuthStore, login_server, logout_server, oauth_provider, open_browser)
-from noca_agent.mcp_host import windows_host
+from oca_agent.mcp_host import windows_host
 from tests.fixtures.oauth_server import oauth_server
 
 
@@ -60,7 +60,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         with oauth_server() as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client', scopes=['documents.read'])
             urls = []
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 result = await login_server(settings, 'documents', timeout=15, progress=urls.append)
             self.assertTrue(result['authenticated'])
             self.assertEqual(urls[1], {'event': 'mcp_oauth_browser_status', 'opened': True})
@@ -79,7 +79,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(path.stat().st_mode & 0o777, 0o600)
                 self.assertNotIn(b'TEST_ACCESS_SECRET', path.read_bytes())
                 self.assertNotIn(b'TEST_REFRESH_SECRET', path.read_bytes())
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=AssertionError('noninteractive check opened a browser')):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=AssertionError('noninteractive check opened a browser')):
                 self.assertEqual((await check_server(settings, 'documents'))['tool_count'], 1)
                 await store.put(endpoint + '/token_expiry', {'expires_at': 1}, collection='mcp-oauth-token-expiry')
                 self.assertEqual((await check_server(settings, 'documents'))['tool_count'], 1)
@@ -100,11 +100,11 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         # process must refresh there, not at the SDK's <origin>/token fallback.
         with oauth_server(token_path='/oauth/v2/token') as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client', scopes=['documents.read'])
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 self.assertTrue((await login_server(settings, 'documents', timeout=15))['authenticated'])
             store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
             await store.put(endpoint + '/token_expiry', {'expires_at': 1}, collection='mcp-oauth-token-expiry')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=AssertionError('noninteractive check opened a browser')):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=AssertionError('noninteractive check opened a browser')):
                 self.assertEqual((await check_server(settings, 'documents'))['tool_count'], 1)
             self.assertEqual(state['refreshes'], 1)
             self.assertEqual(state['authorization_requests'], 1)
@@ -114,7 +114,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         # on a step-up and request the /mcp URL instead of the advertised resource.
         with oauth_server(token_path='/oauth/v2/token', parent_resource=True) as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 self.assertTrue((await login_server(settings, 'documents', timeout=15))['authenticated'])
                 state['required_scope'] = 'documents.write'
                 self.assertTrue((await login_server(settings, 'documents', timeout=15))['authenticated'])
@@ -125,14 +125,14 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
             store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
             await store.put(endpoint + '/token_expiry', {'expires_at': 1}, collection='mcp-oauth-token-expiry')
             state['required_scope'] = None
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=AssertionError('noninteractive check opened a browser')):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=AssertionError('noninteractive check opened a browser')):
                 self.assertEqual((await check_server(settings, 'documents'))['tool_count'], 1)
             self.assertEqual(state['refreshes'], 1)
 
     async def test_fresh_process_refresh_preserves_the_advertised_parent_resource(self):
         with oauth_server(token_path='/oauth/v2/token', parent_resource=True) as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client', scopes=['documents.read'])
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15)
             store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
             await store.put(endpoint + '/token_expiry', {'expires_at': 1}, collection='mcp-oauth-token-expiry')
@@ -141,8 +141,8 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
             registry.chmod(0o600)
             # Start a real child interpreter with the same package under test. No
             # provider context or in-memory tokens can survive this process boundary.
-            package_root = str(Path(sys.modules['noca_agent'].__file__).parent.parent)
-            bootstrap = f'import sys; sys.path.insert(0, {package_root!r}); from noca_agent.cli import main; main()'
+            package_root = str(Path(sys.modules['oca_agent'].__file__).parent.parent)
+            bootstrap = f'import sys; sys.path.insert(0, {package_root!r}); from oca_agent.cli import main; main()'
             result = await asyncio.to_thread(subprocess.run, [sys.executable, '-I', '-B', '-c', bootstrap,
                 '--state-dir', str(self.root / 'state'), '--mcp-registry', str(registry),
                 'mcp-check', '--server', 'documents'], capture_output=True, text=True, timeout=30)
@@ -157,7 +157,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_scope_step_up_after_cached_refresh_still_rediscovers(self):
         with oauth_server(parent_resource=True) as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15)
                 store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
                 await store.put(endpoint + '/token_expiry', {'expires_at': 1}, collection='mcp-oauth-token-expiry')
@@ -172,14 +172,14 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_legacy_endpoint_cache_rediscovers_resource_without_a_browser(self):
         with oauth_server(token_path='/oauth/v2/token', parent_resource=True) as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15)
             store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
             saved = await store.get(DISCOVERY_KEY, collection=METADATA_COLLECTION)
             await store.put(METADATA_KEY, saved['authorization_server'], collection=METADATA_COLLECTION)
             store._path(DISCOVERY_KEY, METADATA_COLLECTION).unlink()
             await store.put(endpoint + '/token_expiry', {'expires_at': 1}, collection='mcp-oauth-token-expiry')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=AssertionError('migration opened a browser')):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=AssertionError('migration opened a browser')):
                 self.assertEqual((await check_server(settings, 'documents'))['tool_count'], 1)
             migrated = await store.get(DISCOVERY_KEY, collection=METADATA_COLLECTION)
             self.assertEqual(migrated['protected_resource']['resource'], endpoint.removesuffix('/mcp') + '/')
@@ -189,7 +189,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_invalid_cached_resource_never_sends_a_refresh_token(self):
         with oauth_server(parent_resource=True) as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15)
             store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
             saved = await store.get(DISCOVERY_KEY, collection=METADATA_COLLECTION)
@@ -204,7 +204,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_refresh_builder_failure_restores_the_previous_context(self):
         with oauth_server(parent_resource=True) as (endpoint, _):
             settings = self.settings(endpoint, client_id='custom-client')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15)
             provider = oauth_provider(settings, 'documents', settings.mcp.servers['documents'])
             await provider._initialize()
@@ -217,19 +217,19 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_dynamic_registration_and_denied_login_are_generic(self):
         with oauth_server() as (endpoint, state):
             settings = self.settings(endpoint)
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15)
             self.assertTrue(any(name.startswith('dynamic-') for name in state['clients']))
         with oauth_server(deny=True) as (endpoint, _):
             settings = self.settings(endpoint, client_id='custom-client')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit), self.assertRaises(MCPConnectionError) as caught:
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit), self.assertRaises(MCPConnectionError) as caught:
                 await login_server(settings, 'documents', timeout=15)
             self.assertEqual(caught.exception.code, 'mcp_oauth_denied')
 
     async def test_sso_authorization_uses_browser_session_without_background_request(self):
         with oauth_server(browser_session_required=True) as (endpoint, state):
             settings = self.settings(endpoint)
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=lambda url: browser_visit(url, cookies={'fixture_sso': 'active'})) as browser:
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=lambda url: browser_visit(url, cookies={'fixture_sso': 'active'})) as browser:
                 result = await login_server(settings, 'documents', timeout=15)
             self.assertTrue(result['authenticated'])
             browser.assert_called_once()
@@ -240,7 +240,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         with oauth_server(scopes=('documents.read', 'documents.write')) as (endpoint, _):
             settings = self.settings(endpoint, scopes=['documents.read'])
             urls = []
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 await login_server(settings, 'documents', timeout=15, progress=urls.append)
             self.assertEqual(parse_qs(urlsplit(urls[0]['authorization_url']).query)['scope'], ['documents.read'])
 
@@ -248,12 +248,12 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         with oauth_server(dynamic=False, redirect_host='localhost') as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client', callback_host='localhost')
             events = []
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 result = await login_server(settings, 'documents', timeout=15, progress=events.append)
             self.assertTrue(result['authenticated'])
             query = parse_qs(urlsplit(events[0]['authorization_url']).query)
             self.assertEqual(urlsplit(query['redirect_uri'][0]).hostname, 'localhost')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=AssertionError('check opened a browser')):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=AssertionError('check opened a browser')):
                 self.assertEqual((await check_server(settings, 'documents'))['tool_count'], 1)
             self.assertEqual(state['tool_calls'], 0)
 
@@ -273,7 +273,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
 
         with oauth_server(dynamic=False, redirect_host='localhost') as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client', callback_host='localhost')
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=ipv6_browser):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=ipv6_browser):
                 result = await login_server(settings, 'documents', timeout=3)
             self.assertTrue(result['authenticated'])
             self.assertEqual(state['authorization_requests'], 1)
@@ -317,11 +317,11 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
 
                 callback = LoopbackCallback()
                 callback.state = 'expected-state'
-                with patch('noca_agent.mcp_oauth.socket.socket', side_effect=create_socket):
+                with patch('oca_agent.mcp_oauth.socket.socket', side_effect=create_socket):
                     async with callback.listen(0, 'localhost') as port:
                         # The client needs ordinary sockets; simulate unsupported
                         # families only during listener initialization.
-                        with patch('noca_agent.mcp_oauth.socket.socket', original_socket):
+                        with patch('oca_agent.mcp_oauth.socket.socket', original_socket):
                             async with httpx2.AsyncClient(timeout=2) as client:
                                 response = await client.get(f'http://{supported_host}:{port}/callback?code=test&state=expected-state')
                                 self.assertEqual(response.status_code, 200)
@@ -394,7 +394,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         config = self.root / 'agent.toml'
         config.write_text(f'[mcp]\nregistry_file = {json.dumps(str(registry.relative_to(self.root)))}\n')
         sources = {'TOML': {'config_path': config, 'environ': {}},
-                   'environment': {'environ': {'NOCA_AGENT_MCP__REGISTRY_FILE': str(registry)}},
+                   'environment': {'environ': {'OCA_AGENT_MCP__REGISTRY_FILE': str(registry)}},
                    'CLI': {'mcp_registry_file': registry, 'environ': {}},
                    'relative CLI': {'mcp_registry_file': registry.relative_to(self.root), 'environ': {}}}
         for source, arguments in sources.items():
@@ -424,7 +424,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
 
     def test_registry_ancestor_inspection_errors_fail_safely(self):
         settings = self.settings('https://documents.example/mcp')
-        with patch('noca_agent.mcp_oauth.linked_path', side_effect=PermissionError('PRIVATE_PATH')), \
+        with patch('oca_agent.mcp_oauth.linked_path', side_effect=PermissionError('PRIVATE_PATH')), \
                 self.assertRaisesRegex(ConfigurationError, 'Cannot inspect MCP registry directories') as caught:
             PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
         self.assertNotIn('PRIVATE_PATH', str(caught.exception))
@@ -474,7 +474,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_missing_client_is_safe(self):
         with oauth_server(dynamic=False) as (endpoint, _):
             settings = self.settings(endpoint)
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=AssertionError('unsupported registration opened a browser')), self.assertRaises(MCPConnectionError) as caught:
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=AssertionError('unsupported registration opened a browser')), self.assertRaises(MCPConnectionError) as caught:
                 await login_server(settings, 'documents', timeout=10)
             self.assertEqual(caught.exception.code, 'mcp_oauth_client_id_required')
 
@@ -487,8 +487,8 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
 
         settings = self.settings('https://documents.example/PRIVATE', client_id='custom-client')
         events = []
-        with patch('noca_agent.mcp.server_toolset', return_value=blocked_source()), \
-                patch('noca_agent.mcp_oauth.open_browser') as browser, \
+        with patch('oca_agent.mcp.server_toolset', return_value=blocked_source()), \
+                patch('oca_agent.mcp_oauth.open_browser') as browser, \
                 self.assertRaises(MCPConnectionError) as caught:
             await login_server(settings, 'documents', timeout=0.1, progress=events.append)
         self.assertEqual(caught.exception.code, 'mcp_oauth_timeout')
@@ -504,7 +504,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         provider = oauth_provider(settings, 'documents', settings.mcp.servers['documents'],
                                   callback=callback, port=8123, progress=events.append)
         url = 'https://identity.example/authorize?state=expected-state'
-        with patch('noca_agent.mcp_oauth.open_browser', return_value=False) as browser:
+        with patch('oca_agent.mcp_oauth.open_browser', return_value=False) as browser:
             await provider.redirect_handler(url)
         browser.assert_called_once_with(url)
         self.assertEqual(callback.state, 'expected-state')
@@ -515,8 +515,8 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
 
     def test_macos_uses_native_url_launcher_and_reports_failures(self):
         url = 'https://identity.example/authorize?state=public-state'
-        with patch('noca_agent.mcp_host.sys.platform', 'darwin'), patch.dict('os.environ', {'BROWSER': ''}), \
-                patch('noca_agent.mcp_host.subprocess.run') as launch, patch('webbrowser.open') as browser:
+        with patch('oca_agent.mcp_host.sys.platform', 'darwin'), patch.dict('os.environ', {'BROWSER': ''}), \
+                patch('oca_agent.mcp_host.subprocess.run') as launch, patch('webbrowser.open') as browser:
             launch.return_value.returncode = 0
             self.assertTrue(open_browser(url))
             self.assertEqual(launch.call_args.args, (['/usr/bin/open', url],))
@@ -525,8 +525,8 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
             launch.side_effect = subprocess.TimeoutExpired('open', 10)
             self.assertFalse(open_browser(url))
             browser.assert_not_called()
-        with patch('noca_agent.mcp_host.sys.platform', 'darwin'), patch.dict('os.environ', {'BROWSER': 'test-browser %s'}), \
-                patch('noca_agent.mcp_host.subprocess.run') as launch, patch('webbrowser.open', return_value=True) as browser:
+        with patch('oca_agent.mcp_host.sys.platform', 'darwin'), patch.dict('os.environ', {'BROWSER': 'test-browser %s'}), \
+                patch('oca_agent.mcp_host.subprocess.run') as launch, patch('webbrowser.open', return_value=True) as browser:
             self.assertTrue(open_browser(url))
             browser.assert_called_once_with(url)
             launch.assert_not_called()
@@ -549,7 +549,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     @unittest.skipUnless(sys.platform == 'linux', 'requires Linux credential reference retirement')
     async def test_interrupted_cleanup_reports_force_login_and_recovers(self):
         """Keep interrupted retirement actionable and recover through forced login."""
-        from noca_agent import credentials
+        from oca_agent import credentials
 
         with oauth_server() as (endpoint, state):
             settings = self.settings(endpoint, client_id='custom-client')
@@ -581,11 +581,11 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
                         else:
                             await store.put('token', {'secret': 'PRIVATE_NEW_SECRET'})
                     self.assertNotIn('PRIVATE', str(caught.exception))
-            with patch('noca_agent.mcp_oauth.open_browser') as browser:
+            with patch('oca_agent.mcp_oauth.open_browser') as browser:
                 with self.assertRaisesRegex(ConfigurationError, 'mcp-login --force'):
                     await login_server(settings, 'documents', timeout=15)
                 browser.assert_not_called()
-            with patch('noca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
+            with patch('oca_agent.mcp_oauth.open_browser', side_effect=browser_visit):
                 result = await login_server(settings, 'documents', timeout=15, force=True)
             self.assertTrue(result['authenticated'])
             self.assertEqual(state['authorization_requests'], 1)
@@ -607,7 +607,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
                 source.rename(target)
                 source.symlink_to(target, target_is_directory=kind == 'directory')
                 saved = {p.name: p.read_bytes() for p in target.iterdir()} if kind == 'directory' else target.read_bytes()
-                with patch('noca_agent.mcp_oauth.oauth_provider') as provider:
+                with patch('oca_agent.mcp_oauth.oauth_provider') as provider:
                     with self.assertRaises(ConfigurationError) as caught:
                         await login_server(settings, 'documents', timeout=1, force=True)
                     provider.assert_not_called()
@@ -623,8 +623,8 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
         protector = Fernet(Fernet.generate_key())
         def protect(value, *, decrypt):
             return protector.decrypt(value) if decrypt else protector.encrypt(value)
-        with patch('noca_agent.mcp_host.windows_host', return_value=True), \
-                patch('noca_agent.mcp_host._windows_data_protection', side_effect=protect) as native:
+        with patch('oca_agent.mcp_host.windows_host', return_value=True), \
+                patch('oca_agent.mcp_host._windows_data_protection', side_effect=protect) as native:
             await self.test_browser_pkce_cache_refresh_logout_and_no_tool_calls()
             settings = self.settings('https://documents.example/mcp', client_id='custom-client')
             store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
@@ -634,7 +634,7 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await store.get('token'))['secret'], 'TEST_WINDOWS_SECRET')
             self.assertTrue(any(not call.kwargs['decrypt'] for call in native.call_args_list))
             self.assertTrue(any(call.kwargs['decrypt'] for call in native.call_args_list))
-            with patch('noca_agent.mcp_host._windows_data_protection', side_effect=ConfigurationError('Cannot unlock Windows key')):
+            with patch('oca_agent.mcp_host._windows_data_protection', side_effect=ConfigurationError('Cannot unlock Windows key')):
                 with self.assertRaises(ConfigurationError):
                     await store.get('token')
             store._path('token', None).write_bytes(b'invalid-encrypted-record')
@@ -644,8 +644,8 @@ class MCPOAuthTests(unittest.IsolatedAsyncioTestCase):
     async def test_windows_protection_failure_never_saves_a_plain_key(self):
         settings = self.settings('https://documents.example/mcp', client_id='custom-client')
         store = PrivateOAuthStore(settings, 'documents', settings.mcp.servers['documents'])
-        with patch('noca_agent.mcp_host.windows_host', return_value=True), \
-                patch('noca_agent.mcp_host._windows_data_protection', side_effect=ConfigurationError('Windows protection unavailable')):
+        with patch('oca_agent.mcp_host.windows_host', return_value=True), \
+                patch('oca_agent.mcp_host._windows_data_protection', side_effect=ConfigurationError('Windows protection unavailable')):
             with self.assertRaises(ConfigurationError):
                 await store.put('token', {'secret': 'TEST_WINDOWS_SECRET'})
         self.assertEqual(list(store.directory.iterdir()), [])

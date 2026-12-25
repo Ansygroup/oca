@@ -6,15 +6,15 @@ to the target's computer, browser or terminal service. The agent only validates 
 request, sends it and records what happened.
 
 Use Lite mode when you want deterministic control, when you are building your own
-automation on top of NOCA, or when you want to test a target machine's services
+automation on top of OCA, or when you want to test a target machine's services
 without model costs.
 
 Lite needs only the `[services]` section of the agent configuration. It does not need
 a model, a model provider or an API key.
 
-If you use the NOCA CLI, you rarely call these commands yourself: `noca task send`,
-`noca task view` and `noca task session` run them inside a sandbox. This page
-describes the underlying `noca-agent` commands.
+If you use the OCA CLI, you rarely call these commands yourself: `oca task send`,
+`oca task view` and `oca task session` run them inside a sandbox. This page
+describes the underlying `oca-agent` commands.
 
 ## How it works
 
@@ -39,11 +39,11 @@ describes the underlying `noca-agent` commands.
 ## Example
 
 ```sh
-noca-agent lite-start --session-id demo
-noca-agent lite-view
-noca-agent lite-request --service terminal --method POST --path /command/execute \
+oca-agent lite-start --session-id demo
+oca-agent lite-view
+oca-agent lite-request --service terminal --method POST --path /command/execute \
   --json '{"command": "uname -a", "timeout": 30}' --timeout 60
-noca-agent lite-terminate
+oca-agent lite-terminate
 ```
 
 ## Sending requests

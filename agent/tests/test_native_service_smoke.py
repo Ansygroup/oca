@@ -3,10 +3,10 @@
 
 """Opt-in browser/terminal smoke checks against exclusively assigned services.
 
-Set NOCA_NATIVE_SERVICES_CONFIG to an agent config. No model API is used.
-Browser checks also require NOCA_NATIVE_BROWSER_FIXTURE_URL, serving the
+Set OCA_NATIVE_SERVICES_CONFIG to an agent config. No model API is used.
+Browser checks also require OCA_NATIVE_BROWSER_FIXTURE_URL, serving the
 test page described in docs/service-update.md.
-Set NOCA_NATIVE_TARGET_OS=windows for a Windows PowerShell terminal.
+Set OCA_NATIVE_TARGET_OS=windows for a Windows PowerShell terminal.
 """
 
 import asyncio
@@ -21,22 +21,22 @@ from uuid import uuid4
 
 from pydantic_ai.messages import ModelResponse, ToolCallPart
 
-from noca_agent.clients import ServiceClients, ServiceError
-from noca_agent.config import load_settings
+from oca_agent.clients import ServiceClients, ServiceError
+from oca_agent.config import load_settings
 import test_executor as fixtures
 
 
-@unittest.skipUnless(os.environ.get("NOCA_NATIVE_SERVICES_CONFIG"),
+@unittest.skipUnless(os.environ.get("OCA_NATIVE_SERVICES_CONFIG"),
                      "requires isolated live browser/terminal services")
 class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.settings = load_settings(Path(os.environ["NOCA_NATIVE_SERVICES_CONFIG"]), environ={})
+        self.settings = load_settings(Path(os.environ["OCA_NATIVE_SERVICES_CONFIG"]), environ={})
         self.clients = ServiceClients(self.settings)
         self.addAsyncCleanup(self.clients.aclose)
-        workspace = tempfile.TemporaryDirectory(prefix="noca-service-smoke-")
+        workspace = tempfile.TemporaryDirectory(prefix="oca-service-smoke-")
         self.addCleanup(workspace.cleanup)
         self.root = Path(workspace.name)
-        self.windows = os.environ.get("NOCA_NATIVE_TARGET_OS") == "windows"
+        self.windows = os.environ.get("OCA_NATIVE_TARGET_OS") == "windows"
 
     run_step = fixtures.ExecutorTests.run_step
     finish = staticmethod(fixtures.ExecutorTests.finish)
@@ -108,7 +108,7 @@ class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(evidence["return_code"], 7)
         self.assertIn("executor-failure-marker", evidence["output"])
 
-    @unittest.skipUnless(os.environ.get("NOCA_NATIVE_BROWSER_FIXTURE_URL"),
+    @unittest.skipUnless(os.environ.get("OCA_NATIVE_BROWSER_FIXTURE_URL"),
                          "requires the isolated browser fixture page")
     async def test_browser_executor_navigation_and_dom_evidence(self):
         calls = 0
@@ -117,7 +117,7 @@ class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
             nonlocal calls
             calls += 1
             commands = [
-                {"command": "navigate", "url": os.environ["NOCA_NATIVE_BROWSER_FIXTURE_URL"]},
+                {"command": "navigate", "url": os.environ["OCA_NATIVE_BROWSER_FIXTURE_URL"]},
                 {"command": "state"}, {"command": "content"},
             ]
             if calls <= len(commands):
@@ -128,10 +128,10 @@ class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
             result = await self.run_step(model, profile="browser_use")
             self.assertEqual(result.status, "completed", result.error)
             self.assertEqual(len(result.observations), 3)
-            self.assertIn("noca browser fixture", json.dumps(result.observations[-1].result).lower())
+            self.assertIn("oca browser fixture", json.dumps(result.observations[-1].result).lower())
             state = result.observations[1].result["result"]
             self.assertIn("interactive_elements", state)
-            self.assertEqual(state["url"], os.environ["NOCA_NATIVE_BROWSER_FIXTURE_URL"])
+            self.assertEqual(state["url"], os.environ["OCA_NATIVE_BROWSER_FIXTURE_URL"])
             # Requires services MR !47: state must expose screenshot as well as DOM.
             self.assertTrue(result.observations[1].artifacts, "Browser state omitted its screenshot")
             self.assertTrue(Path(result.observations[1].artifacts[0]).is_file())
@@ -140,7 +140,7 @@ class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
                 await self.clients.browser("cleanup")
         self.assertIsNone(self.clients.browser_session_id)
 
-    @unittest.skipUnless(os.environ.get("NOCA_NATIVE_BROWSER_FIXTURE_URL"),
+    @unittest.skipUnless(os.environ.get("OCA_NATIVE_BROWSER_FIXTURE_URL"),
                          "requires the isolated browser fixture page")
     async def test_browser_input_dropdown_click_and_navigation(self):
         async def index(pattern):
@@ -150,7 +150,7 @@ class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
             return int(match.group(1))
 
         try:
-            url = os.environ["NOCA_NATIVE_BROWSER_FIXTURE_URL"]
+            url = os.environ["OCA_NATIVE_BROWSER_FIXTURE_URL"]
             await self.clients.browser("navigate", url=url)
             session = self.clients.browser_session_id
             element = await index(r"\[(\d+)\]<input id=name\b")
@@ -174,7 +174,7 @@ class NativeServiceSmokeTests(unittest.IsolatedAsyncioTestCase):
             await self.clients.browser("back")
             await self.clients.browser("refresh")
             content = await self.clients.browser("content")
-            self.assertIn("noca browser fixture", json.dumps(content).lower())
+            self.assertIn("oca browser fixture", json.dumps(content).lower())
         finally:
             if self.clients.browser_session_id:
                 await self.clients.browser("cleanup")

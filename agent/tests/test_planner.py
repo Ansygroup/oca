@@ -20,10 +20,10 @@ from pydantic_ai.exceptions import ModelHTTPError, UsageLimitExceeded
 from pydantic_ai.messages import ModelResponse, ToolCallPart, RetryPromptPart
 from pydantic_ai.models.function import FunctionModel
 
-from noca_agent.config import load_settings
-from noca_agent.planner import repair_plan_arguments, Plan, create_plan, assess_task
-from noca_agent.executor import configured_model
-from noca_agent.skill_library import MAX_ASSIGNED, SKILLS_DIR_ENV, load_library
+from oca_agent.config import load_settings
+from oca_agent.planner import repair_plan_arguments, Plan, create_plan, assess_task
+from oca_agent.executor import configured_model
+from oca_agent.skill_library import MAX_ASSIGNED, SKILLS_DIR_ENV, load_library
 from test_config import VALID
 
 
@@ -518,7 +518,7 @@ class PlannerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.output.requirements[0].evidence[0].observation_id, "obs-1")
 
     async def test_zero_budget_does_not_construct_provider_or_call_model(self):
-        with patch("noca_agent.planner.configured_model") as configured:
+        with patch("oca_agent.planner.configured_model") as configured:
             result = await create_plan("verify", settings=self.settings, request_budget=0)
         configured.assert_not_called()
         self.assertEqual(asdict(result), {"output": None, "error": "model_request_budget_exhausted",
@@ -571,7 +571,7 @@ class PlannerTests(unittest.IsolatedAsyncioTestCase):
                 raise ModelHTTPError(503, "test", "private-secret")
             return ModelResponse(parts=[ToolCallPart("propose_plan", {"steps": "bad"} if len(calls) == 2
                                                     else {"steps": [step("a")]})])
-        with patch("noca_agent.audit.asyncio.sleep", new=AsyncMock()):
+        with patch("oca_agent.audit.asyncio.sleep", new=AsyncMock()):
             result = await create_plan("Verify", settings=self.settings, request_budget=3,
                                        model=FunctionModel(model), on_request=lambda: reservations.append(1),
                                        audit=events.append)
@@ -595,7 +595,7 @@ class PlannerTests(unittest.IsolatedAsyncioTestCase):
             def model(messages, info):
                 calls.append(1)
                 raise ModelHTTPError(503, "test", "private-secret")
-            with patch("noca_agent.audit.asyncio.sleep", new=AsyncMock()):
+            with patch("oca_agent.audit.asyncio.sleep", new=AsyncMock()):
                 result = await create_plan("Verify", settings=self.settings, request_budget=budget,
                                            model=FunctionModel(model), on_request=reserve)
             self.assertEqual(result.error, "model_request_budget_exhausted")
@@ -609,7 +609,7 @@ class PlannerTests(unittest.IsolatedAsyncioTestCase):
             await asyncio.Event().wait()
         def model(messages, info):
             raise ModelHTTPError(503, "test", "private-secret")
-        with patch("noca_agent.audit.asyncio.sleep", side_effect=pause):
+        with patch("oca_agent.audit.asyncio.sleep", side_effect=pause):
             task = asyncio.create_task(create_plan("Verify", settings=self.settings,
                                                   request_budget=3, model=FunctionModel(model)))
             await asyncio.wait_for(started.wait(), timeout=5)
@@ -644,7 +644,7 @@ class PlannerTests(unittest.IsolatedAsyncioTestCase):
             if len(calls) == 1:
                 raise ModelHTTPError(503, "test", "private-secret")
             return ModelResponse(parts=[ToolCallPart("propose_plan", {"steps": "bad"})])
-        with patch("noca_agent.audit.asyncio.sleep", new=AsyncMock()):
+        with patch("oca_agent.audit.asyncio.sleep", new=AsyncMock()):
             result = await create_plan("Verify", settings=self.settings, request_budget=10,
                                        model=FunctionModel(model))
         self.assertEqual(result.error, "invalid_plan")
@@ -652,12 +652,12 @@ class PlannerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(calls), 4)
 
 
-@unittest.skipUnless(os.environ.get("NOCA_LEGACY_ROOT"), "set NOCA_LEGACY_ROOT for source comparisons")
+@unittest.skipUnless(os.environ.get("OCA_LEGACY_ROOT"), "set OCA_LEGACY_ROOT for source comparisons")
 class LegacyPlannerComparisonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Run the actual pure converter, without importing legacy startup/config.
-        source = Path(os.environ["NOCA_LEGACY_ROOT"]) / "app/workflow/parallel_planner.py"
+        source = Path(os.environ["OCA_LEGACY_ROOT"]) / "app/workflow/parallel_planner.py"
         tree = ast.parse(source.read_text(encoding="utf-8"))
         owner = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "ParallelPlanner")
         convert = deepcopy(next(n for n in owner.body if isinstance(n, ast.FunctionDef)
@@ -687,7 +687,7 @@ class LegacyPlannerComparisonTests(unittest.TestCase):
         self.assertEqual(new.steps[0].dependencies, ["prepare"])
 
     def test_legacy_skips_adjustment_after_final_step_even_if_work_was_missed(self):
-        # Contrast with the integrated missing-work test: NOCA still assesses
+        # Contrast with the integrated missing-work test: OCA still assesses
         # requirements and can add work after every generated step has finished.
         owner = SimpleNamespace(build_group_summary=lambda *args: "Finished the generated steps")
         plan = SimpleNamespace(steps={"a": SimpleNamespace(status="completed", description="Partial objective")})

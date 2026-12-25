@@ -20,21 +20,21 @@ from run_data import load_run, model_family_version  # noqa: E402
 
 SETTINGS = """# Launch settings 2026-11-21T00:14:57Z (secrets removed)
 run=weekly-2.1-full-astra-20261121T001456Z-7f1d40e
-agent_folder=/home/ubuntu/osworld/weekly-2.1/results_noca/agent-noca-7f1d40e
-agent_version: agent: NVIDIA/NOCA osworld-2.1-astra-run 7f1d40e3092d961e2f4ea56e973a675d43833c90
+agent_folder=/home/ubuntu/osworld/weekly-2.1/results_noca/agent-oca-7f1d40e
+agent_version: agent: NVIDIA/OCA osworld-2.1-astra-run 7f1d40e3092d961e2f4ea56e973a675d43833c90
 agent_version: skills packaged: 17
 extra_env=scripts/launch/astra.env
 driver_args=--max-predictions 500 --task-minutes 900 --episode-minutes 930 --harness-retries 3 --concurrency 12 --max-attempts 1
-NOCA_ACCESSIBILITY=1
-NOCA_TERMINAL=1
-NOCA_AGENT_MODELS__PLANNER__MODEL=openai/openai/gpt-6.2-astra
-NOCA_AGENT_MODELS__PLANNER__REASONING_EFFORT=xhigh
-NOCA_AGENT_MODELS__PLANNER__MAX_OUTPUT_TOKENS=128000
-NOCA_AGENT_MODELS__PLANNER__STREAM=true
-NOCA_AGENT_MODELS__COMPUTER_USE__MODEL=openai/openai/gpt-6.2-astra
-NOCA_AGENT_MODELS__COMPUTER_USE__REASONING_EFFORT=high
-NOCA_REF=osworld-2.1-astra-run
-NOCA_SHA=7f1d40e3092d961e2f4ea56e973a675d43833c90
+OCA_ACCESSIBILITY=1
+OCA_TERMINAL=1
+OCA_AGENT_MODELS__PLANNER__MODEL=openai/openai/gpt-6.2-astra
+OCA_AGENT_MODELS__PLANNER__REASONING_EFFORT=xhigh
+OCA_AGENT_MODELS__PLANNER__MAX_OUTPUT_TOKENS=128000
+OCA_AGENT_MODELS__PLANNER__STREAM=true
+OCA_AGENT_MODELS__COMPUTER_USE__MODEL=openai/openai/gpt-6.2-astra
+OCA_AGENT_MODELS__COMPUTER_USE__REASONING_EFFORT=high
+OCA_REF=osworld-2.1-astra-run
+OCA_SHA=7f1d40e3092d961e2f4ea56e973a675d43833c90
 OSWORLD_AGENT_MODEL=astra
 OSWORLD_EVAL_MODEL_NAME=aws/anthropic/claude-opus-4-5
 OSWORLD_USER_SIM_MODEL=azure/openai/gpt-4.1
@@ -155,7 +155,7 @@ class ReportTests(unittest.TestCase):
         for heading in ["## Result", "## Models", "## Agent", "## Task set", "## Environment", "## Settings",
                         "## Scoring rules", "## Commands", "## Known failures"]:
             self.assertIn(heading, md)
-        self.assertIn("# OSWorld 2.1: NOCA full run on GPT 6.2 Astra, Nov 21, 2026", md)
+        self.assertIn("# OSWorld 2.1: OCA full run on GPT 6.2 Astra, Nov 21, 2026", md)
         self.assertIn("| This run (GPT 6.2 Astra) | 1 / 3 | 42.0% |", md)
         self.assertIn("| Previous run (Opus 5.5) | 1 / 3 | 61.3% |", md)
         self.assertIn("**Worse on 1 tasks** (-0.58 points): 014 0.84 → 0.26.", md)
@@ -167,7 +167,7 @@ class ReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             run = load_run(make_run(Path(tmp)), "2.1")
             self.assertTrue(rep.skills_enabled(run))
-            build = Path(tmp) / "agent" / "noca_agent"
+            build = Path(tmp) / "agent" / "oca_agent"
             build.mkdir(parents=True)
             (build / "config.py").write_text("class SkillSettings(SettingsModel):\n    enabled: bool = False\n")
             run.settings["agent_folder"] = str(build.parent)

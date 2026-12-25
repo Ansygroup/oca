@@ -8,9 +8,9 @@ from pydantic import TypeAdapter, ValidationError
 from pydantic_ai.messages import ToolCallPart
 from pydantic_ai.tools import ToolDefinition
 
-from noca_agent.argument_repair import decode_json_strings
-from noca_agent.audit import AuditHooks
-from noca_agent.interaction_models import Action
+from oca_agent.argument_repair import decode_json_strings
+from oca_agent.audit import AuditHooks
+from oca_agent.interaction_models import Action
 from test_model_compat import computer_action_schema
 
 

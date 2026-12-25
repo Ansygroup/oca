@@ -23,7 +23,7 @@ COMMANDS = {
 
 
 def main() -> None:
-    parser = common_parser("NOCA terminal wrapper")
+    parser = common_parser("OCA terminal wrapper")
     parser.add_argument("command", choices=sorted(COMMANDS))
     parser.add_argument("--shell-command")
     parser.add_argument("--working-directory")

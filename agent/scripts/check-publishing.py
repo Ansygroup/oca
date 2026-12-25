@@ -88,7 +88,7 @@ def check_config(root):
     parsed = urllib.parse.urlsplit(plan["base_source_archive"])
     if parsed.scheme != "https" or not (parsed.hostname or "").endswith(".nvidia.com"):
         raise ValueError("Base source delivery must use an NVIDIA-managed HTTPS location")
-    if plan["delivery"] != "in-container" or plan["source_directory"] != "/opt/noca/open-source/sources":
+    if plan["delivery"] != "in-container" or plan["source_directory"] != "/opt/oca/open-source/sources":
         raise ValueError("This release profile requires in-container source delivery")
     definitions = set()
     for definition in registry["definitions"]:

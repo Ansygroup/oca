@@ -13,9 +13,9 @@ import tempfile
 import unittest
 from pydantic_ai.messages import ModelMessagesTypeAdapter
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
-from noca_agent.executor import execute_step
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
+from oca_agent.executor import execute_step
 
 
 def native_approval_required(tool, args):
@@ -38,21 +38,21 @@ def native_approval_required(tool, args):
     if tool == "terminal":
         return not (
             args.get("command") == "run"
-            and args.get("shell_command", "").strip() == "echo noca-native-check"
+            and args.get("shell_command", "").strip() == "echo oca-native-check"
         )
     return True
 
 
 @unittest.skipUnless(
-    os.environ.get("NOCA_NATIVE_CONFIG"),
+    os.environ.get("OCA_NATIVE_CONFIG"),
     "requires a configured model and native target services",
 )
 class NativeExecutorTests(unittest.IsolatedAsyncioTestCase):
     async def run_native(self, profile, instructions):
-        settings = load_settings(Path(os.environ["NOCA_NATIVE_CONFIG"]))
+        settings = load_settings(Path(os.environ["OCA_NATIVE_CONFIG"]))
         settings.validate_execution()
         workspace = Path(
-            os.environ.get("NOCA_NATIVE_WORKSPACE") or tempfile.mkdtemp(prefix="noca-native-")
+            os.environ.get("OCA_NATIVE_WORKSPACE") or tempfile.mkdtemp(prefix="oca-native-")
         )
         async with ServiceClients(settings) as clients:
             try:
@@ -97,7 +97,7 @@ class NativeExecutorTests(unittest.IsolatedAsyncioTestCase):
                         any(
                             isinstance(o.result, dict)
                             and o.result.get("return_code") == 0
-                            and "noca-native-check" in (o.result.get("output") or "")
+                            and "oca-native-check" in (o.result.get("output") or "")
                             for o in result.observations
                         )
                     )
@@ -120,18 +120,18 @@ class NativeExecutorTests(unittest.IsolatedAsyncioTestCase):
     async def test_terminal(self):
         await self.run_native(
             "terminal_use",
-            "Run echo noca-native-check on the target and verify the output marker and zero exit code.",
+            "Run echo oca-native-check on the target and verify the output marker and zero exit code.",
         )
 
 
 @unittest.skipUnless(
-    os.environ.get("NOCA_NATIVE_TERMINAL_CONFIG"),
+    os.environ.get("OCA_NATIVE_TERMINAL_CONFIG"),
     "requires native terminal services on an exclusively assigned POSIX target",
 )
 class NativeTerminalFailureTests(unittest.IsolatedAsyncioTestCase):
     async def test_nonzero_exit_is_preserved_synchronously_and_asynchronously(self):
         # No model needed: this verifies the real service protocol, including failure results.
-        settings = load_settings(Path(os.environ["NOCA_NATIVE_TERMINAL_CONFIG"]))
+        settings = load_settings(Path(os.environ["OCA_NATIVE_TERMINAL_CONFIG"]))
         async with ServiceClients(settings) as clients:
             for mode in ("run", "run_async"):
                 with self.subTest(mode=mode):

@@ -7,17 +7,17 @@ import sys
 
 import pytest
 import psutil
-from noca_agent.config import ModelSettings
-from noca_agent.store import Store
+from oca_agent.config import ModelSettings
+from oca_agent.store import Store
 from app.config import config
 from app.runtime import Runtime
 
 
 @pytest.fixture
 def executable(tmp_path, monkeypatch):
-    monkeypatch.setenv('NOCA_WORKSPACE_ROOT', str(tmp_path/'workspace'))
-    monkeypatch.setenv('NOCA_PROVIDER_API_KEY', 'multiprocess-test-key')
-    monkeypatch.setenv('NOCA_CODEX_HOME', str(tmp_path/'home'))
+    monkeypatch.setenv('OCA_WORKSPACE_ROOT', str(tmp_path/'workspace'))
+    monkeypatch.setenv('OCA_PROVIDER_API_KEY', 'multiprocess-test-key')
+    monkeypatch.setenv('OCA_CODEX_HOME', str(tmp_path/'home'))
     # Import the checkout under test in children, even with a normal installation.
     monkeypatch.setenv('PYTHONPATH', str(Path(__file__).resolve().parents[1]))
     script = tmp_path/'codex-process-fixture'
@@ -47,7 +47,7 @@ call('audit', {'event':'worker_finished','worker':worker})
 import subprocess, sys, json
 from app.task_channel import call
 sys.stdin.read()
-endpoint = next(json.loads(a.split('=',1)[1]) for a in sys.argv if a.startswith('model_providers.noca_proxy.base_url='))
+endpoint = next(json.loads(a.split('=',1)[1]) for a in sys.argv if a.startswith('model_providers.oca_proxy.base_url='))
 children = [subprocess.Popen([sys.executable, {str(worker)!r}, str(i), endpoint]) for i in range(4)]
 assert all(p.wait() == 0 for p in children)
 call('intent', {{'status':'success','message':'all four workers joined'}})
@@ -126,7 +126,7 @@ else:
                 pytest.fail('workers never became ready')
             # A second process must not steal the owner, even for another task.
             contender = await asyncio.create_subprocess_exec(sys.executable, '-c',
-                'from noca_agent.store import Store, StoreError\nfrom pathlib import Path\n'
+                'from oca_agent.store import Store, StoreError\nfrom pathlib import Path\n'
                 'try:\n with Store(Path('+repr(str(root))+')).runner("other", new_task=("Work","parallel")): pass\n'
                 'except StoreError as e:\n assert e.code == "runner_active"\n'
                 'else: raise AssertionError("stole owner")')

@@ -12,10 +12,10 @@ from unittest.mock import AsyncMock, patch
 
 from pydantic_ai.mcp import MCPToolset
 
-from noca_agent import credentials
-from noca_agent.config import Settings
-from noca_agent.mcp import check_server, mcp_tools
-from noca_agent.mcp_relay import upstream
+from oca_agent import credentials
+from oca_agent.config import Settings
+from oca_agent.mcp import check_server, mcp_tools
+from oca_agent.mcp_relay import upstream
 from test_credentials import REF
 
 
@@ -92,7 +92,7 @@ class AsyncCredentialTests(unittest.IsolatedAsyncioTestCase):
     async def test_oauth_cache_key_resolution_allows_concurrent_work(self):
         """Keep OAuth token cache reads/writes responsive while resolving their cache key."""
         from cryptography.fernet import Fernet
-        from noca_agent.mcp_oauth import PrivateOAuthStore
+        from oca_agent.mcp_oauth import PrivateOAuthStore
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -103,7 +103,7 @@ class AsyncCredentialTests(unittest.IsolatedAsyncioTestCase):
             path = store.directory / "key"
             path.write_bytes(credentials.KEY_PREFIX + REF.encode() + b"\n"); path.chmod(0o600)
             key = Fernet.generate_key()
-            with patch("noca_agent.mcp_oauth.unprotect_key", new=credentials.unprotect_key):
+            with patch("oca_agent.mcp_oauth.unprotect_key", new=credentials.unprotect_key):
                 await self.while_credentials_wait(lambda: store.put("token", {"value": "synthetic"}), secret=key)
                 result = await self.while_credentials_wait(lambda: store.get("token"), secret=key)
                 self.assertEqual(result, {"value": "synthetic"})

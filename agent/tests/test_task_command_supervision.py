@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from noca_agent.task_command import prepare_workspace, run_local_command
+from oca_agent.task_command import prepare_workspace, run_local_command
 
 
 @unittest.skipUnless(sys.platform == 'linux', 'requires Linux subreaper')
@@ -80,7 +80,7 @@ class CommandSupervisionTests(unittest.IsolatedAsyncioTestCase):
     async def test_agent_exit_closes_control_pipe_and_cleans_descendants(self):
         # The separate caller exits abruptly, without Python finally blocks.
         code = ("import asyncio,os; from pathlib import Path; "
-                "from noca_agent.task_command import run_local_command; "
+                "from oca_agent.task_command import run_local_command; "
                 "async def main():\n"
                 f"    asyncio.create_task(run_local_command(Path({str(self.identity)!r}), {self.detached(wait=True)!r}, 30))\n"
                 f"    while not Path({str(self.root / 'child.pid')!r}).exists(): await asyncio.sleep(.01)\n"

@@ -1,6 +1,6 @@
 # Third-party notices
 
-NOCA includes and uses third-party open-source software. Each component retains its own license terms; the NOCA Apache License does not replace them.
+OCA includes and uses third-party open-source software. Each component retains its own license terms; the OCA Apache License does not replace them.
 
 The Go and npm inventories cover the current source manifests. Separate service and agent image collections describe the inspected artifacts. Components installed from unpinned OS packages or container images require an inventory of the resolved release environment for each shipped build.
 
@@ -24,7 +24,7 @@ The native host MCP relay adds the official Go MCP SDK and a CGO-free SQLite dri
 
 The VM dashboard embeds noVNC 1.6.0, based on upstream commit `a8dfd6a3ea3c74244f5ebdaa5a7f1023007a7820`, under `internal/vmdashboard/assets/vendor/novnc/`. noVNC uses MPL-2.0 and applicable BSD-2-Clause/BSD-3-Clause terms for incorporated code. Its pako library, regenerator-runtime, and Babel helpers use MIT. The corresponding license and attribution files are retained beside the vendored source and under [third_party/licenses/vendor](third_party/licenses/vendor/).
 
-NOCA modifies `lib/util/browser.js` to replace top-level `await` with asynchronous promise handling and generates `core/rfb.js` from the vendored `lib/` tree. Binary recipients can obtain the corresponding Source Code Form from the source archive for the matching NOCA tag on [NVIDIA/NOCA Releases](https://github.com/NVIDIA/NOCA/releases), at the same vendored source path. Preserve this source availability and the upstream copyright headers when publishing.
+OCA modifies `lib/util/browser.js` to replace top-level `await` with asynchronous promise handling and generates `core/rfb.js` from the vendored `lib/` tree. Binary recipients can obtain the corresponding Source Code Form from the source archive for the matching OCA tag on [NVIDIA/OCA Releases](https://github.com/NVIDIA/OCA/releases), at the same vendored source path. Preserve this source availability and the upstream copyright headers when publishing.
 
 ## Documentation and separately installed components
 
@@ -69,7 +69,7 @@ Unchanged base packages and optional source-lock references are excluded.
 The base uses the NVIDIA-managed Ubuntu `24.04` tag (approval
 reference Bug 4960044). The final image delivers source archives and distribution
 patches for additions, native libraries, Rust source closure, and four base
-source supplements under `/opt/noca/open-source/sources/`. The remaining base
+source supplements under `/opt/oca/open-source/sources/`. The remaining base
 sources are available in the linked NVIDIA archive. [Publishing evidence](agent/docs/container-publishing.md)
 records exact locations and [GPL/LGPL usage](agent/compliance/COPYLEFT_USAGE.md).
 [THIRD-PARTY.txt](THIRD-PARTY.txt) supplies consolidated container attribution;

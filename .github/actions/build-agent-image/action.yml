@@ -65,13 +65,13 @@ runs:
       shell: bash
       working-directory: agent
       env:
-        NOCA_CONTAINER_IMAGE: ${{ inputs.image }}
+        OCA_CONTAINER_IMAGE: ${{ inputs.image }}
       run: |
         wheels=("$RUNNER_TEMP"/agent-wheel/*.whl)
         test "${#wheels[@]}" -eq 1
         python scripts/check-licenses.py --wheel "${wheels[0]}"
         python -m unittest discover -s tests -p test_release_image.py -v
-        export NOCA_TEST_WHEEL="${wheels[0]}"
+        export OCA_TEST_WHEEL="${wheels[0]}"
         python -m unittest discover -s tests -p test_container.py -v
     - name: Check source delivery and attribution
       shell: bash
@@ -80,8 +80,8 @@ runs:
         AGENT_IMAGE: ${{ inputs.image }}
       run: |
         docker run --rm --read-only --tmpfs /tmp --entrypoint python "$AGENT_IMAGE" \
-          /opt/noca/build-inputs/scripts/check-publishing.py \
-          --bundle-dir /opt/noca/open-source
+          /opt/oca/build-inputs/scripts/check-publishing.py \
+          --bundle-dir /opt/oca/open-source
     - name: Native runtime and installed package tests
       shell: bash
       working-directory: agent
@@ -89,5 +89,5 @@ runs:
         AGENT_IMAGE: ${{ inputs.image }}
       run: |
         tar -cf - tests examples/models | docker run --rm -i --init --read-only --tmpfs /tmp:rw,exec,nosuid,nodev \
-          -e NOCA_TEST_INSTALLED=1 --entrypoint /bin/bash "$AGENT_IMAGE" -ec \
+          -e OCA_TEST_INSTALLED=1 --entrypoint /bin/bash "$AGENT_IMAGE" -ec \
           'mkdir /tmp/verification; tar -xf - -C /tmp/verification; cd /tmp/verification; python -B -m unittest discover -s tests -q'

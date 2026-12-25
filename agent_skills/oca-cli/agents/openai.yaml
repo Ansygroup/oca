@@ -1,0 +1,4 @@
+interface:
+  display_name: "OCA CLI"
+  short_description: "Manage OCA sandboxes, VMs, tasks, and Lite sessions"
+  default_prompt: "Use $oca-cli to inspect available sandboxes and VMs before starting a task."

@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from noca_agent.cli import build_parser
-from noca_agent.mcp_secure_launch import execute_task
+from oca_agent.cli import build_parser
+from oca_agent.mcp_secure_launch import execute_task
 
 
 class ProtectedApprovalTests(unittest.IsolatedAsyncioTestCase):
@@ -18,7 +18,7 @@ class ProtectedApprovalTests(unittest.IsolatedAsyncioTestCase):
             if approved:
                 argv.append("--approve-tools")
             args = build_parser().parse_args(argv)
-            with patch("noca_agent.orchestrator.run_task", new_callable=AsyncMock) as run:
+            with patch("oca_agent.orchestrator.run_task", new_callable=AsyncMock) as run:
                 run.return_value = {"status": "succeeded"}
                 self.assertEqual(await execute_task(None, args), run.return_value)
                 self.assertEqual(run.await_args.kwargs["approve_tools"], approved)
@@ -27,6 +27,6 @@ class ProtectedApprovalTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_resume_uses_saved_policy(self):
         args = SimpleNamespace(operation="resume", task_id="task", approve_tools=True)
-        with patch("noca_agent.orchestrator.resume_task", new_callable=AsyncMock) as resume:
+        with patch("oca_agent.orchestrator.resume_task", new_callable=AsyncMock) as resume:
             await execute_task(None, args)
             resume.assert_awaited_once_with(None, "task")

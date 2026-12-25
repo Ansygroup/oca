@@ -27,7 +27,7 @@ class ToolServiceHTTPError(RuntimeError):
 
 
 def task_store_from_env():
-    return bool(os.environ.get("NOCA_TASK_SOCKET"))
+    return bool(os.environ.get("OCA_TASK_SOCKET"))
 
 
 def common_parser(description: str) -> argparse.ArgumentParser:
@@ -89,7 +89,7 @@ def request(method: str, url: str, *, json_payload: Optional[Dict[str, Any]] = N
             ("terminal", config.services.terminal_use_url)) if url.startswith(base + "/")), "")
         record(event, {
             "client_request_id": client_request_id, "request": json_payload, "query": dict(parse_qsl(urlsplit(url).query)), "response": response, "error": error,
-        }, source="service", run_id=os.environ.get("NOCA_RUN_ID", ""), service=service,
+        }, source="service", run_id=os.environ.get("OCA_RUN_ID", ""), service=service,
             method=method.upper(), path=urlsplit(url).path, status_code=status_code)
 
     audit(None, event="service_request_started")

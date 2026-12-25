@@ -96,11 +96,11 @@ class Run:
 
     @property
     def planner_model(self) -> str:
-        return self.settings.get("NOCA_AGENT_MODELS__PLANNER__MODEL", "")
+        return self.settings.get("OCA_AGENT_MODELS__PLANNER__MODEL", "")
 
     @property
     def planner_effort(self) -> str:
-        return self.settings.get("NOCA_AGENT_MODELS__PLANNER__REASONING_EFFORT", "") or "default"
+        return self.settings.get("OCA_AGENT_MODELS__PLANNER__REASONING_EFFORT", "") or "default"
 
     @property
     def model_family_version(self) -> tuple[str, str]:
@@ -123,11 +123,11 @@ class Run:
 
     @property
     def agent_ref(self) -> str:
-        return self.settings.get("NOCA_REF", "")
+        return self.settings.get("OCA_REF", "")
 
     @property
     def agent_sha(self) -> str:
-        return self.settings.get("NOCA_SHA", "") or self.sha
+        return self.settings.get("OCA_SHA", "") or self.sha
 
 
 def model_family_version(model_id: str, fallback: str = "") -> tuple[str, str]:

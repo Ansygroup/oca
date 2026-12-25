@@ -6,10 +6,10 @@ The agent transfer configuration contains only the relay socket path:
 
 ```toml
 [transfer]
-relay_socket = "/sandbox/.noca/mcp/relay/socket"
+relay_socket = "/sandbox/.oca/mcp/relay/socket"
 ```
 
-The `NOCA_AGENT_TRANSFER__RELAY_SOCKET` environment variable can set the same
+The `OCA_AGENT_TRANSFER__RELAY_SOCKET` environment variable can set the same
 path. Relative configuration paths resolve against the configuration directory. If a
 registered MCP server is routed through the host relay, that server's relay socket takes
 precedence, and `[transfer].relay_socket` is used only when there is none.
@@ -18,7 +18,7 @@ settings are no longer accepted. Configure the VM connection on the host.
 
 A managed task in a linked sandbox uses the host relay even if no MCP servers
 are registered. The Go CLI manages the linked sandbox's relay. To ensure it is
-running, execute `noca mcp relay <sandbox>` on the host. A standalone agent
+running, execute `oca mcp relay <sandbox>` on the host. A standalone agent
 without a managed runtime identity cannot use these transfer tools.
 
 ## Agent tools

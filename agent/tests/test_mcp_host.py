@@ -9,8 +9,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from noca_agent.config import ConfigurationError
-from noca_agent.mcp_host import (
+from oca_agent.config import ConfigurationError
+from oca_agent.mcp_host import (
     _DataBlob, _windows_data_protection, linked_path, open_browser,
     owner_only_permissions, protect_key, restrict_permissions, unprotect_key,
 )
@@ -20,9 +20,9 @@ class MCPHostTests(unittest.TestCase):
     def test_linux_and_windows_browser_launch_and_manual_fallback(self):
         url = 'https://identity.example/authorize?state=public-state'
         for platform in ('linux', 'win32'):
-            with self.subTest(platform=platform), patch('noca_agent.mcp_host.sys.platform', platform), \
-                    patch('noca_agent.mcp_host.webbrowser.open', return_value=True) as browser, \
-                    patch('noca_agent.mcp_host.subprocess.run') as launch:
+            with self.subTest(platform=platform), patch('oca_agent.mcp_host.sys.platform', platform), \
+                    patch('oca_agent.mcp_host.webbrowser.open', return_value=True) as browser, \
+                    patch('oca_agent.mcp_host.subprocess.run') as launch:
                 self.assertTrue(open_browser(url))
                 browser.assert_called_once_with(url)
                 launch.assert_not_called()
@@ -33,8 +33,8 @@ class MCPHostTests(unittest.TestCase):
 
     def test_windows_uses_key_protection_instead_of_posix_mode_bits(self):
         path = Mock(spec=Path)
-        with patch('noca_agent.mcp_host.windows_host', return_value=True), \
-                patch('noca_agent.mcp_host._windows_data_protection', return_value=b'protected') as protect:
+        with patch('oca_agent.mcp_host.windows_host', return_value=True), \
+                patch('oca_agent.mcp_host._windows_data_protection', return_value=b'protected') as protect:
             restrict_permissions(path, 0o700)
             path.chmod.assert_not_called()
             self.assertTrue(owner_only_permissions(SimpleNamespace(st_mode=0o777)))
@@ -42,8 +42,8 @@ class MCPHostTests(unittest.TestCase):
             protect.assert_called_once_with(b'key', decrypt=False)
             unprotect_key(b'protected')
             self.assertEqual(protect.call_args.kwargs, {'decrypt': True})
-        with patch('noca_agent.mcp_host.windows_host', return_value=False), \
-                patch('noca_agent.mcp_host.sys.platform', 'darwin'):
+        with patch('oca_agent.mcp_host.windows_host', return_value=False), \
+                patch('oca_agent.mcp_host.sys.platform', 'darwin'):
             restrict_permissions(path, 0o700)
             path.chmod.assert_called_once_with(0o700)
             self.assertFalse(owner_only_permissions(SimpleNamespace(st_mode=0o644)))
@@ -80,7 +80,7 @@ class MCPHostTests(unittest.TestCase):
                     return True
                 protect, unprotect = Mock(side_effect=operation), Mock(side_effect=operation)
                 free = Mock()
-                with patch('noca_agent.mcp_host._load_windows_crypto', return_value=(
+                with patch('oca_agent.mcp_host._load_windows_crypto', return_value=(
                         SimpleNamespace(CryptProtectData=protect, CryptUnprotectData=unprotect),
                         SimpleNamespace(LocalFree=free))):
                     self.assertEqual(_windows_data_protection(b'PRIVATE_KEY', decrypt=decrypt), b'protected-result')
@@ -94,7 +94,7 @@ class MCPHostTests(unittest.TestCase):
                         _windows_data_protection(b'PRIVATE_KEY', decrypt=decrypt)
                     self.assertNotIn('PRIVATE_KEY', str(caught.exception))
                     self.assertEqual(free.call_count, 1)
-        with patch('noca_agent.mcp_host._load_windows_crypto', side_effect=OSError('PRIVATE_NATIVE_ERROR')):
+        with patch('oca_agent.mcp_host._load_windows_crypto', side_effect=OSError('PRIVATE_NATIVE_ERROR')):
             with self.assertRaises(ConfigurationError) as caught:
                 _windows_data_protection(b'key', decrypt=False)
             self.assertNotIn('PRIVATE_NATIVE_ERROR', str(caught.exception))

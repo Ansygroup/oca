@@ -13,7 +13,7 @@ def run(monkeypatch, capsys, argv, result=None):
         return result or {"ok": True, "data": {}}
     monkeypatch.setattr(computer, "request", request)
     monkeypatch.setattr(computer, "append_wrapper_event", lambda *a: None)
-    monkeypatch.setattr("sys.argv", ["noca-computer", "--json", *argv])
+    monkeypatch.setattr("sys.argv", ["oca-computer", "--json", *argv])
     computer.main()
     captured["output"] = json.loads(capsys.readouterr().out)
     return captured
@@ -72,7 +72,7 @@ def test_structured_error(monkeypatch, capsys):
     def request(*a, **kw):
         raise ToolServiceHTTPError(409, {'ok': False, 'error': {'code': 'state_stale'}})
     monkeypatch.setattr(computer, 'request', request)
-    monkeypatch.setattr('sys.argv', ['noca-computer', '--json', 'ax_snapshot', '--payload', '{}'])
+    monkeypatch.setattr('sys.argv', ['oca-computer', '--json', 'ax_snapshot', '--payload', '{}'])
     with pytest.raises(SystemExit) as exc:
         computer.main()
     assert exc.value.code == 1
@@ -86,7 +86,7 @@ def test_artifact_download(monkeypatch, capsys, tmp_path):
         captured.update(method=method, url=url, **kwargs)
         return b'\x89PNGtest'
     monkeypatch.setattr(computer, 'request', request)
-    monkeypatch.setattr('sys.argv', ['noca-computer', '--json', 'artifact', '--artifact-id', 'artifact_test', '--output', str(output)])
+    monkeypatch.setattr('sys.argv', ['oca-computer', '--json', 'artifact', '--artifact-id', 'artifact_test', '--output', str(output)])
     computer.main()
     assert output.read_bytes() == b'\x89PNGtest'
     assert captured['binary'] is True

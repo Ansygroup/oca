@@ -139,7 +139,7 @@ class ImageReleaseTests(unittest.TestCase):
                 self.publish()
 
     def stage(self, architecture="amd64", tag="v1.2.3"):
-        self.release.stage_image("noca-agent:release", architecture, tag, self.revision, self.root / "record.json")
+        self.release.stage_image("oca-agent:release", architecture, tag, self.revision, self.root / "record.json")
 
     def fake_stage(self, *args, capture=False, env=None):
         self.calls.append(args)

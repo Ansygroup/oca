@@ -38,18 +38,18 @@ COMMANDS = {
 
 
 def _read_default_session_id() -> str | None:
-    if os.environ.get("NOCA_TASK_SOCKET"):
+    if os.environ.get("OCA_TASK_SOCKET"):
         return task_call("browser_session")
     return None
 
 
 def _write_default_session_id(session_id: str | None) -> None:
-    if os.environ.get("NOCA_TASK_SOCKET"):
+    if os.environ.get("OCA_TASK_SOCKET"):
         task_call("set_browser_session", {"session_id": session_id})
 
 
 def main() -> None:
-    parser = common_parser("NOCA browser wrapper")
+    parser = common_parser("OCA browser wrapper")
     parser.add_argument("command", choices=sorted(COMMANDS))
     parser.add_argument("--session-id")
     parser.add_argument("--url")

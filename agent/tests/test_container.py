@@ -11,7 +11,7 @@ import unittest
 from uuid import uuid4
 
 
-@unittest.skipUnless(os.environ.get("NOCA_CONTAINER_IMAGE"), "requires a built image and Docker")
+@unittest.skipUnless(os.environ.get("OCA_CONTAINER_IMAGE"), "requires a built image and Docker")
 class ContainerTests(unittest.TestCase):
     def docker(self, *args, success=True):
         result = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=120)
@@ -20,7 +20,7 @@ class ContainerTests(unittest.TestCase):
 
     def run_image(self, *args, options=(), success=True):
         return self.docker("run", "--rm", "--read-only", "--tmpfs", "/tmp",
-                           *options, os.environ["NOCA_CONTAINER_IMAGE"], *args, success=success)
+                           *options, os.environ["OCA_CONTAINER_IMAGE"], *args, success=success)
 
     def test_apt_packages_include_cve_2026_109518_fix(self):
         """Reject a final image with missing or vulnerable Ubuntu 24.04 APT packages."""
@@ -41,9 +41,9 @@ done
             with self.subTest(executable=executable):
                 details = json.loads(self.run_image(
                     "-i", "PATH=/usr/bin:/bin", executable, "-c",
-                    "import json, os, sys, noca_agent; "
+                    "import json, os, sys, oca_agent; "
                     "print(json.dumps([os.getuid(), os.path.realpath(sys.executable), "
-                    "list(sys.version_info[:2]), noca_agent.__file__]))",
+                    "list(sys.version_info[:2]), oca_agent.__file__]))",
                     options=("--entrypoint", "/usr/bin/env")))
                 self.assertEqual(details[0], 10001)
                 self.assertEqual(details[1], "/usr/bin/python3.12")
@@ -54,9 +54,9 @@ done
         self.run_image("-c", """
 import json, os
 from pathlib import Path
-root = Path('/opt/noca/open-source')
+root = Path('/opt/oca/open-source')
 index = json.loads((root / 'SOURCE_INDEX.json').read_text())
-plan = json.loads(Path('/opt/noca/build-inputs/compliance/source-plan.json').read_text())
+plan = json.loads(Path('/opt/oca/build-inputs/compliance/source-plan.json').read_text())
 assert os.getuid() == 10001
 assert index['delivery'] == 'in-container'
 assert index['base_image'] == plan['base_image']
@@ -69,9 +69,9 @@ for item in index['archives']:
 
     def test_interactive_and_login_bash_in_container_terminal(self):
         # Exercise a real PTY through docker exec, independent of terminal tools.
-        name = "noca-shell-test-" + uuid4().hex
+        name = "oca-shell-test-" + uuid4().hex
         self.docker("run", "-d", "--name", name, "--read-only", "--tmpfs", "/tmp",
-                    "--entrypoint", "/bin/sleep", os.environ["NOCA_CONTAINER_IMAGE"], "120")
+                    "--entrypoint", "/bin/sleep", os.environ["OCA_CONTAINER_IMAGE"], "120")
         self.addCleanup(self.docker, "rm", "-f", name)
         script = """
 set -euo pipefail
@@ -79,7 +79,7 @@ set -euo pipefail
 [[ -t 1 && $(id -u) == 10001 ]]
 [[ $(getent passwd agent) == *:/bin/bash ]]
 for executable in python python3; do
-    "$executable" -c 'import noca_agent, sys; assert sys.version_info[:2] == (3, 12)'
+    "$executable" -c 'import oca_agent, sys; assert sys.version_info[:2] == (3, 12)'
 done
 printf 'terminal-ok\\n'
 """
@@ -94,9 +94,9 @@ printf 'terminal-ok\\n'
         details = json.loads(self.run_image("-c", """
 import importlib.metadata, json, os, platform, shutil, sys
 from pathlib import Path
-import noca_agent
-print(json.dumps({'uid': os.getuid(), 'package': noca_agent.__file__,
-                  'version': importlib.metadata.version('noca-agent'),
+import oca_agent
+print(json.dumps({'uid': os.getuid(), 'package': oca_agent.__file__,
+                  'version': importlib.metadata.version('oca-agent'),
                   'scp': shutil.which('scp'), 'sshpass': shutil.which('sshpass'),
                   'os_release': dict(line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line),
                   'python': list(sys.version_info[:2]), 'libc': platform.libc_ver()}))
@@ -110,32 +110,32 @@ print(json.dumps({'uid': os.getuid(), 'package': noca_agent.__file__,
         self.assertEqual(details["libc"][0], "glibc")
         self.assertGreaterEqual(tuple(map(int, details["libc"][1].split('.'))), (2, 39))
         config = json.loads(self.run_image("config", options=(
-            "-e", "NOCA_AGENT_MODELS__DEFAULT__MODEL=test-model",
-            "-e", "NOCA_AGENT_MODELS__DEFAULT__BASE_URL=https://example.com/v1",
-            "-e", "NOCA_AGENT_MODELS__DEFAULT__API_KEY=container-secret-marker")))
+            "-e", "OCA_AGENT_MODELS__DEFAULT__MODEL=test-model",
+            "-e", "OCA_AGENT_MODELS__DEFAULT__BASE_URL=https://example.com/v1",
+            "-e", "OCA_AGENT_MODELS__DEFAULT__API_KEY=container-secret-marker")))
         self.assertTrue(config["ok"])
         self.assertNotIn("container-secret-marker", json.dumps(config))
         error = json.loads(self.run_image("--config", "/missing.toml", "config", success=False))
         self.assertFalse(error["ok"])
 
     def test_human_state_survives_container_replacement(self):
-        volume = "noca-container-test-" + uuid4().hex
+        volume = "oca-container-test-" + uuid4().hex
         self.docker("volume", "create", volume)
         self.addCleanup(self.docker, "volume", "rm", volume)
         # Environment configuration works with remote Docker daemons (including
         # CI's docker:dind), where host bind-mount paths are unavailable.
-        options = ("--mount", f"type=volume,src={volume},dst=/var/lib/noca",
-                   "-e", "NOCA_AGENT_MODELS__DEFAULT__MODEL=test",
-                   "-e", "NOCA_AGENT_MODELS__DEFAULT__BASE_URL=https://example.com/v1")
+        options = ("--mount", f"type=volume,src={volume},dst=/var/lib/oca",
+                   "-e", "OCA_AGENT_MODELS__DEFAULT__MODEL=test",
+                   "-e", "OCA_AGENT_MODELS__DEFAULT__BASE_URL=https://example.com/v1")
         # Real orchestrator/store/SDK, with a deterministic planning question.
         self.run_image("-c", """
 import asyncio
 from pydantic_ai.messages import ModelResponse, ToolCallPart
 from pydantic_ai.models.function import FunctionModel
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
-from noca_agent.orchestrator import Orchestrator
-from noca_agent.store import Store
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
+from oca_agent.orchestrator import Orchestrator
+from oca_agent.store import Store
 async def main():
     settings = load_settings()
     async with ServiceClients(settings) as clients:
@@ -162,16 +162,16 @@ asyncio.run(main())
         self.assertEqual(invoke("stop")["task_status"], "stopped")
         self.assertEqual(invoke("status")["status"], "stopped")
 
-    @unittest.skipUnless(os.environ.get("NOCA_TEST_WHEEL"), "requires the exported application wheel")
+    @unittest.skipUnless(os.environ.get("OCA_TEST_WHEEL"), "requires the exported application wheel")
     def test_image_contains_the_exported_application_wheel(self):
-        with zipfile.ZipFile(os.environ["NOCA_TEST_WHEEL"]) as wheel:
+        with zipfile.ZipFile(os.environ["OCA_TEST_WHEEL"]) as wheel:
             expected = {name: hashlib.sha256(wheel.read(name)).hexdigest()
-                        for name in wheel.namelist() if name.startswith("noca_agent/") and not name.endswith("/")}
+                        for name in wheel.namelist() if name.startswith("oca_agent/") and not name.endswith("/")}
         self.assertTrue(expected)
         actual = json.loads(self.run_image("-c", """
-import hashlib,json,pathlib,noca_agent
-root=pathlib.Path(noca_agent.__file__).parent
-print(json.dumps({"noca_agent/"+str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
+import hashlib,json,pathlib,oca_agent
+root=pathlib.Path(oca_agent.__file__).parent
+print(json.dumps({"oca_agent/"+str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts}))
 """, options=("--entrypoint", "python")))
         self.assertEqual(actual, expected)

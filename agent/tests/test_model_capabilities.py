@@ -9,8 +9,8 @@ import httpx2
 from pydantic import BaseModel
 from pydantic_ai import Agent, ToolOutput
 
-from noca_agent.config import ModelSettings
-from noca_agent.executor import configured_model
+from oca_agent.config import ModelSettings
+from oca_agent.executor import configured_model
 
 
 class Answer(BaseModel):
@@ -104,7 +104,7 @@ class ModelCapabilitiesTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('please include your response in a tool call', json.dumps(requests[1]['messages']).lower())
 
     def test_unspecified_and_legacy_profiles(self):
-        from noca_agent.executor import backend_model_profile
+        from oca_agent.executor import backend_model_profile
         from pydantic_ai.profiles.openai import openai_model_profile
         self.assertEqual(backend_model_profile(None), {})
         self.assertEqual(backend_model_profile("gpt-5.6-sol"), openai_model_profile("gpt-5.6-sol"))
@@ -112,7 +112,7 @@ class ModelCapabilitiesTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(backend_model_profile("nvidia:" + name), openai_model_profile(name))
 
     def test_sdk_is_source_of_model_capabilities(self):
-        from noca_agent.executor import backend_model_profile
+        from oca_agent.executor import backend_model_profile
         from pydantic_ai.providers.openai import OpenAIProvider
         from pydantic_ai.profiles.anthropic import anthropic_model_profile
         self.assertEqual(backend_model_profile("openai:gpt-6-luna"),

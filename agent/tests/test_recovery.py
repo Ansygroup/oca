@@ -17,7 +17,7 @@ from pydantic_ai.messages import ModelResponse, ToolCallPart, UserPromptPart
 
 import test_controls as fixtures
 from interaction_fixtures import screenshot, type_action
-from noca_agent.store import Store, StoreError
+from oca_agent.store import Store, StoreError
 
 
 class ProcessLost(BaseException):
@@ -219,8 +219,8 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_failed_batch_save_merges_completed_and_cancelling_sibling_results(self):
         from pydantic_ai.models.function import FunctionModel
-        from noca_agent.clients import ServiceClients
-        from noca_agent.orchestrator import Orchestrator, execute_step
+        from oca_agent.clients import ServiceClients
+        from oca_agent.orchestrator import Orchestrator, execute_step
         self.plans[0]["steps"].append({"id": "b", "description": "Inspect browser",
                                       "profile": "browser_use", "dependencies": []})
         ready = asyncio.Event()
@@ -255,7 +255,7 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
             runner = Orchestrator(self.settings, self.store, clients, approval_required=lambda *args: False,
                                   approve_tools=True, planner_model=FunctionModel(self.planning),
                                   executor_model=FunctionModel(executing))
-            with patch("noca_agent.orchestrator.execute_step", delayed_result), patch.object(Store, "save_progress", fail_once):
+            with patch("oca_agent.orchestrator.execute_step", delayed_result), patch.object(Store, "save_progress", fail_once):
                 with self.assertRaisesRegex(StoreError, "storage_busy"):
                     await runner.run("t", "Verify release", "parallel")
         self.assertEqual(batches, [["a"], ["a", "b"]])
@@ -365,10 +365,10 @@ from pathlib import Path
 import httpx2
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.messages import ModelResponse, ToolCallPart, UserPromptPart
-from noca_agent.clients import ServiceClients
-from noca_agent.config import load_settings
-from noca_agent.orchestrator import Orchestrator
-from noca_agent.store import Store
+from oca_agent.clients import ServiceClients
+from oca_agent.config import load_settings
+from oca_agent.orchestrator import Orchestrator
+from oca_agent.store import Store
 async def main():
     config, state, marker, effect = map(Path, sys.argv[1:])
     settings = load_settings(config, state_dir=state, environ={})
@@ -388,7 +388,7 @@ async def main():
 asyncio.run(main())
 """
         env = dict(os.environ)
-        if not env.get("NOCA_TEST_INSTALLED"):
+        if not env.get("OCA_TEST_INSTALLED"):
             env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
         child = subprocess.Popen([sys.executable, "-B", "-c", script, str(self.root / "agent.toml"),
                                   str(self.settings.state_dir), str(marker), str(effect)],
@@ -528,8 +528,8 @@ asyncio.run(main())
 
     async def test_parallel_crash_retains_completed_sibling(self):
         from pydantic_ai.models.function import FunctionModel
-        from noca_agent.clients import ServiceClients
-        from noca_agent.orchestrator import Orchestrator
+        from oca_agent.clients import ServiceClients
+        from oca_agent.orchestrator import Orchestrator
         self.plans[0]["steps"].append({"id": "b", "description": "Open page", "profile": "browser_use", "dependencies": []})
         original_service, original_executing = self.service, self.executing
 

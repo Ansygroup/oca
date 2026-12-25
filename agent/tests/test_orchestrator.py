@@ -13,13 +13,13 @@ from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart, Us
 from pydantic_ai import RunUsage
 from pydantic_ai.models.function import FunctionModel
 
-from noca_agent.clients import ServiceClients
-from noca_agent.config import MCPServerSettings, load_settings
-from noca_agent.orchestrator import Orchestrator
-from noca_agent.planner import Assessment, Plan
-from noca_agent.orchestrator import completion_errors
-from noca_agent.store import Store, StoreError
-from noca_agent.executor import ExecutionResult, Observation, StepOutput
+from oca_agent.clients import ServiceClients
+from oca_agent.config import MCPServerSettings, load_settings
+from oca_agent.orchestrator import Orchestrator
+from oca_agent.planner import Assessment, Plan
+from oca_agent.orchestrator import completion_errors
+from oca_agent.store import Store, StoreError
+from oca_agent.executor import ExecutionResult, Observation, StepOutput
 from test_config import VALID
 from interaction_fixtures import action_result, screenshot
 from test_planner import step
@@ -1038,7 +1038,7 @@ class OrchestratorTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_assessor_gets_cited_and_final_screenshots_of_current_plan_steps(self):
         from types import SimpleNamespace
-        from noca_agent.planner import Plan, _prompt
+        from oca_agent.planner import Plan, _prompt
         root = Path(self.temp.name)
         def shot(name):
             (root / name).write_bytes(b"png")
@@ -1066,7 +1066,7 @@ class OrchestratorTests(unittest.IsolatedAsyncioTestCase):
     async def test_assessor_receives_jpeg_and_gif_with_their_original_media_types(self):
         from types import SimpleNamespace
         from PIL import Image
-        from noca_agent.planner import Plan, _prompt
+        from oca_agent.planner import Plan, _prompt
 
         observations = []
         for image_format, suffix in (("JPEG", ".jpg"), ("GIF", ".gif")):
@@ -1086,7 +1086,7 @@ class OrchestratorTests(unittest.IsolatedAsyncioTestCase):
     async def test_assessor_uses_saved_media_type_and_excludes_non_image_artifacts(self):
         from types import SimpleNamespace
         from PIL import Image
-        from noca_agent.planner import Plan, _prompt
+        from oca_agent.planner import Plan, _prompt
 
         path = self.root / "image.bin"
         Image.new("RGB", (8, 8), "red").save(path, format="JPEG")
@@ -1147,8 +1147,8 @@ class OrchestratorTests(unittest.IsolatedAsyncioTestCase):
     async def test_target_fingerprint_ignores_capture_ids_but_detects_identity_and_focus_changes(self):
         from copy import deepcopy
         from unittest.mock import AsyncMock
-        from noca_agent.planner import Plan
-        from noca_agent.clients import ServiceError
+        from oca_agent.planner import Plan
+        from oca_agent.clients import ServiceError
         from interaction_fixtures import PNG
         runner = Orchestrator(self.settings, self.store, self.clients, approval_required=lambda *args: True)
         runner.plan = Plan.model_validate({"steps": [step("a", profile="computer_use")]})
@@ -1183,7 +1183,7 @@ class OrchestratorTests(unittest.IsolatedAsyncioTestCase):
         # Live desktops repaint clocks and cursors between reads; pixels are not identity.
         from copy import deepcopy
         from unittest.mock import AsyncMock
-        from noca_agent.planner import Plan
+        from oca_agent.planner import Plan
         from interaction_fixtures import PNG
         runner = Orchestrator(self.settings, self.store, self.clients, approval_required=lambda *args: True)
         runner.plan = Plan.model_validate({"steps": [step("a", profile="computer_use")]})

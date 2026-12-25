@@ -15,17 +15,17 @@ from pydantic import ValidationError
 from pydantic_ai.messages import ToolCallPart
 from pydantic_ai.tools import ToolDefinition
 
-from noca_agent.audit import AuditHooks
-from noca_agent.clients import ServiceClients
-from noca_agent.compatibility import ModelCompatibility, compatibility
-from noca_agent.config import ROLES, ModelSettings, Settings, load_settings
-from noca_agent.executor import Observation, configured_model, execute_step
-from noca_agent.interaction_models import RefTarget
-from noca_agent.planner import Plan, create_plan
+from oca_agent.audit import AuditHooks
+from oca_agent.clients import ServiceClients
+from oca_agent.compatibility import ModelCompatibility, compatibility
+from oca_agent.config import ROLES, ModelSettings, Settings, load_settings
+from oca_agent.executor import Observation, configured_model, execute_step
+from oca_agent.interaction_models import RefTarget
+from oca_agent.planner import Plan, create_plan
 
 
 def entry(identity, **kwargs):
-    return ModelSettings(model="noca/general", base_url="https://mock.invalid/v1",
+    return ModelSettings(model="oca/general", base_url="https://mock.invalid/v1",
                          profile_model=identity, **kwargs)
 
 
@@ -70,7 +70,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
                          "local:not-gemma-4-31b-it", "local:unknown", "nvidia:nvidia/zai-org/not-glm-5.3-flash"]:
             general.profile_model = identity
             self.assertEqual(settings.compatibility_for("computer_use"), ModelCompatibility())
-        self.assertEqual(general.model, "noca/general")
+        self.assertEqual(general.model, "oca/general")
         self.assertEqual(Settings().compatibility_for("computer_use"), ModelCompatibility())
 
     def test_release_names_match_across_namespaces_without_changing_routes(self):
@@ -98,7 +98,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(compatibility(direct), expected)
                     self.assertEqual(compatibility(managed), expected)
                     self.assertEqual(direct.model, name)
-                    self.assertEqual(managed.model, "noca/general")
+                    self.assertEqual(managed.model, "oca/general")
 
     def test_similar_names_and_routing_aliases_do_not_enable_defaults(self):
         for name in ("lab/my-glm-5.3-flash", "lab/glm-5.3-flash:preview", "lab/deepseeker-v4",
@@ -192,10 +192,10 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
 
     def test_environment_explicit_overrides_and_bounds(self):
         settings = load_settings(environ={
-            "NOCA_AGENT_MODELS__DEFAULT__BASE_URL": "http://localhost:8080/v1",
-            "NOCA_AGENT_MODELS__DEFAULT__MODEL": "custom",
-            "NOCA_AGENT_MODELS__DEFAULT__COORDINATE_SCALE": "1000",
-            "NOCA_AGENT_MODELS__DEFAULT__FLAT_ACTIONS": "true",
+            "OCA_AGENT_MODELS__DEFAULT__BASE_URL": "http://localhost:8080/v1",
+            "OCA_AGENT_MODELS__DEFAULT__MODEL": "custom",
+            "OCA_AGENT_MODELS__DEFAULT__COORDINATE_SCALE": "1000",
+            "OCA_AGENT_MODELS__DEFAULT__FLAT_ACTIONS": "true",
         })
         self.assertEqual(settings.compatibility_for("computer_use"),
                          ModelCompatibility(coordinate_scale=1000, flat_actions=True))
@@ -230,7 +230,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
                 {"type": "function", "id": "call-1",
                  "function": {"name": name, "arguments": json.dumps(args)}}]}
             return httpx2.Response(200, json={
-                "object": "chat.completion", "model": "noca/general", "created": 1, "id": "r1",
+                "object": "chat.completion", "model": "oca/general", "created": 1, "id": "r1",
                 "choices": [{"index": 0, "message": message, "finish_reason": "tool_calls"}]})
 
         settings = Settings(models={"default": model}, skills={"enabled": False})
@@ -320,7 +320,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(actions["maxItems"], 20)
 
     async def test_managed_hub_uses_upstream_identity_and_respects_overrides(self):
-        model = ModelSettings(model="noca/general", base_url="http://host.openshell.internal:8090/v1",
+        model = ModelSettings(model="oca/general", base_url="http://host.openshell.internal:8090/v1",
                               profile_model="nvidia:nvidia/nvidia/nemotron-3.5-super-vl")
         for override, choice in ((None, "auto"), (True, "required"), (False, "auto")):
             model.force_tool_calls = override
@@ -334,7 +334,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(compatibility(model).force_tool_calls)
         model.profile_model = "custom:openai/openai/gpt-6.2-astra"
         self.assertEqual(compatibility(model), ModelCompatibility())
-        self.assertEqual(model.model, "noca/general")
+        self.assertEqual(model.model, "oca/general")
 
     async def test_nemotron_and_cloud_use_independent_settings(self):
         hub = ModelSettings(model="nvidia/nvidia/nemotron-3.5-super-vl", base_url="https://example.invalid/v1")

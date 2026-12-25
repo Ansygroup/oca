@@ -24,7 +24,7 @@ max_model_requests = 500 # optional; omit for no global cap
 ```
 
 You can also set `max_substeps` with the environment variable
-`NOCA_AGENT_LIMITS__MAX_SUBSTEPS`.
+`OCA_AGENT_LIMITS__MAX_SUBSTEPS`.
 
 ### What a substep is
 
@@ -130,7 +130,7 @@ Every model and tool exchange is recorded in the task's event log. No external
 tracing service is needed. Read it with the `events` command:
 
 ```sh
-noca-agent --state-dir ./agent-state events --task-id example --after 0 --limit 1000
+oca-agent --state-dir ./agent-state events --task-id example --after 0 --limit 1000
 ```
 
 Use the `seq` of the last event as `--after` to fetch the next page. The trace is a

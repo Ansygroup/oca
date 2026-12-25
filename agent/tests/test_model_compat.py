@@ -13,9 +13,9 @@ from pydantic import TypeAdapter, ValidationError
 from pydantic_ai import Tool
 from pydantic_ai.tools import ToolDefinition
 
-from noca_agent.interaction import ComputerInteraction
-from noca_agent.interaction_models import Action
-from noca_agent.model_compat import (CompactActionSchema, FlatActionSchema, flatten_actions, needs_flat_actions,
+from oca_agent.interaction import ComputerInteraction
+from oca_agent.interaction_models import Action
+from oca_agent.model_compat import (CompactActionSchema, FlatActionSchema, flatten_actions, needs_flat_actions,
                                      without_length_limits)
 
 

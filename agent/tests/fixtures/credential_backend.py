@@ -15,16 +15,16 @@ import tempfile
 
 def install_unit_credential_backend():
     """Install an isolated synthetic backend for ordinary Linux unit tests."""
-    if sys.platform != "linux" or os.environ.get("NOCA_CREDENTIAL_COMMAND"):
+    if sys.platform != "linux" or os.environ.get("OCA_CREDENTIAL_COMMAND"):
         return
-    directory = tempfile.TemporaryDirectory(prefix="noca-test-vault-")
+    directory = tempfile.TemporaryDirectory(prefix="oca-test-vault-")
     atexit.register(directory.cleanup)
-    os.environ["NOCA_CREDENTIAL_ROOT"] = directory.name
-    os.environ["NOCA_CREDENTIAL_COMMAND"] = str(Path(__file__).with_name("credential_cli.py"))
+    os.environ["OCA_CREDENTIAL_ROOT"] = directory.name
+    os.environ["OCA_CREDENTIAL_COMMAND"] = str(Path(__file__).with_name("credential_cli.py"))
 
 
 def credential_environment():
     """Retain interpreter lookup and backend plumbing, excluding upstream secrets."""
-    keys = {"PATH", "NOCA_CREDENTIAL_COMMAND", "NOCA_CREDENTIAL_ROOT",
+    keys = {"PATH", "OCA_CREDENTIAL_COMMAND", "OCA_CREDENTIAL_ROOT",
             "DBUS_SESSION_BUS_ADDRESS", "XDG_RUNTIME_DIR", "GNOME_KEYRING_CONTROL"}
     return {name: value for name, value in os.environ.items() if name in keys}

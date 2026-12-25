@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 
 def main() -> None:
-    parser = common_parser("NOCA feedback wrapper")
+    parser = common_parser("OCA feedback wrapper")
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
     ask_parser = subparsers.add_parser("ask")
     ask_parser.add_argument("--query", required=True)
@@ -22,7 +22,7 @@ def main() -> None:
 
     store = task_store_from_env()
     if not store:
-        emit_output({"error": "Run feedback commands through an active persisted task (NOCA_TASK_SOCKET is required)."}, args.as_json)
+        emit_output({"error": "Run feedback commands through an active persisted task (OCA_TASK_SOCKET is required)."}, args.as_json)
         raise SystemExit(2)
 
     if args.subcommand == "list":

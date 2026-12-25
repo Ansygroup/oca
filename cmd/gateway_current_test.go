@@ -147,13 +147,13 @@ func TestGatewayStopIsIdempotentWhenManifestIsAlreadyStopped(t *testing.T) {
 	service := &fakeManagedGatewayService{}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	loadGatewayManifest = func() (managedgateway.Manifest, error) {
-		return managedgateway.Manifest{Name: "noca-test", Endpoint: "https://127.0.0.1:8080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}, nil
+		return managedgateway.Manifest{Name: "oca-test", Endpoint: "https://127.0.0.1:8080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}, nil
 	}
 	var stdout bytes.Buffer
 	if err := runGatewayStop(context.Background(), &stdout); err != nil {
 		t.Fatal(err)
 	}
-	if got := stdout.String(); got != "gateway noca-test stopped; registration and data were preserved\n" {
+	if got := stdout.String(); got != "gateway oca-test stopped; registration and data were preserved\n" {
 		t.Fatalf("stdout = %q", got)
 	}
 	if service.stopCalls != 1 {
@@ -166,17 +166,17 @@ func TestStoppedManagedGatewaySuppressesExpectedConnectionRefusedDiagnostic(t *t
 	defer func() { loadGatewayManifest, gatewayServiceManager = originalLoad, originalService }()
 	gatewayServiceManager = func() managedGatewayService { return &fakeManagedGatewayService{} }
 	loadGatewayManifest = func() (managedgateway.Manifest, error) {
-		return managedgateway.Manifest{Name: "noca-test", Endpoint: "https://127.0.0.1:8080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}, nil
+		return managedgateway.Manifest{Name: "oca-test", Endpoint: "https://127.0.0.1:8080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}, nil
 	}
 
 	view := gatewayStatusView{Status: "disconnected", Diagnostic: "tcp connect error: Connection refused (os error 61)"}
-	enrichGatewayView(context.Background(), &view, gatewayRegistration{Name: "noca-test", Endpoint: "https://127.0.0.1:8080"})
+	enrichGatewayView(context.Background(), &view, gatewayRegistration{Name: "oca-test", Endpoint: "https://127.0.0.1:8080"})
 	if view.Status != "stopped" || view.Diagnostic != "" {
 		t.Fatalf("stopped view = %#v, want stopped without expected connection diagnostic", view)
 	}
 
 	view.Diagnostic = errors.New("client certificate is invalid").Error()
-	enrichGatewayView(context.Background(), &view, gatewayRegistration{Name: "noca-test", Endpoint: "https://127.0.0.1:8080"})
+	enrichGatewayView(context.Background(), &view, gatewayRegistration{Name: "oca-test", Endpoint: "https://127.0.0.1:8080"})
 	if view.Diagnostic == "" {
 		t.Fatal("unexpected stopped-gateway diagnostics must remain visible")
 	}
@@ -233,7 +233,7 @@ func TestOperationalRuntimeResolversRejectEveryNonRunningLifecycle(t *testing.T)
 	}
 	for _, tc := range tests {
 		t.Run(tc.lifecycle, func(t *testing.T) {
-			manifest := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: tc.lifecycle, DestroyStage: tc.stage}
+			manifest := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: tc.lifecycle, DestroyStage: tc.stage}
 			loadGatewayManifest = func() (managedgateway.Manifest, error) { return manifest, nil }
 			checks := []func() error{
 				func() error { _, err := resolveManifestBoundRuntime(io.Discard, io.Discard); return err },
@@ -270,7 +270,7 @@ func TestGatewaySelectRejectsTransitionalLifecycleBeforeRegistrationMutation(t *
 		{managedgateway.LifecycleStopping, "", "gateway stop"},
 		{managedgateway.LifecycleDestroying, managedgateway.DestroyStageRegistration, "gateway destroy"},
 	} {
-		manifest := managedgateway.Manifest{Name: "noca-owned", Lifecycle: tc.lifecycle, DestroyStage: tc.stage}
+		manifest := managedgateway.Manifest{Name: "oca-owned", Lifecycle: tc.lifecycle, DestroyStage: tc.stage}
 		loadGatewayManifest = func() (managedgateway.Manifest, error) { return manifest, nil }
 		if err := runGatewaySelect(context.Background(), io.Discard, manifest.Name); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Fatalf("select lifecycle %q error = %v", tc.lifecycle, err)
@@ -284,7 +284,7 @@ func TestGatewayStartIgnoresExternalRegistrationsAndCreatesManagedGateway(t *tes
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleProvisioning, TLSDir: "/tmp/tls"}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleProvisioning, TLSDir: "/tmp/tls"}
 	service := &fakeManagedGatewayService{manifest: managed}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managedgateway.Manifest{}, os.ErrNotExist }
@@ -311,7 +311,7 @@ func TestGatewayStartIgnoresExternalRegistrationsAndCreatesManagedGateway(t *tes
 	if strings.Contains(strings.Join(joined, "\n"), "--gateway nemoclaw") {
 		t.Fatalf("external gateway was probed: %#v", joined)
 	}
-	if !containsString(joined, "gateway add https://127.0.0.1:18080 --local --name noca-owned") {
+	if !containsString(joined, "gateway add https://127.0.0.1:18080 --local --name oca-owned") {
 		t.Fatalf("managed registration not created: %#v", joined)
 	}
 	if len(saved) == 0 || saved[len(saved)-1].Ownership != managedgateway.OwnershipOwned {
@@ -325,13 +325,13 @@ func TestGatewayStartReusesOnlyManagedManifest(t *testing.T) {
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	saveGatewayManifest = func(managedgateway.Manifest) error { return nil }
 	service := &fakeManagedGatewayService{}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"nemoclaw","endpoint":"https://127.0.0.1:8080","active":true},{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":false}]`},
+		{Stdout: `[{"name":"nemoclaw","endpoint":"https://127.0.0.1:8080","active":true},{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":false}]`},
 		{},
 		{Stdout: `{"status":"connected","authentication":{"status":"authenticated"},"version":"0.1.4"}`},
 	}}
@@ -345,8 +345,8 @@ func TestGatewayStartReusesOnlyManagedManifest(t *testing.T) {
 	}
 	want := [][]string{
 		{"gateway", "list", "--output", "json"},
-		{"gateway", "select", "noca-owned"},
-		{"--gateway", "noca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "status", "--output", "json"},
+		{"gateway", "select", "oca-owned"},
+		{"--gateway", "oca-owned", "--gateway-endpoint", "https://127.0.0.1:18080", "status", "--output", "json"},
 	}
 	if !reflect.DeepEqual(fake.argsHistory, want) {
 		t.Fatalf("OpenShell calls = %#v, want %#v", fake.argsHistory, want)
@@ -357,18 +357,18 @@ func TestGatewaySelectAcceptsOnlyManagedManifestName(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	originalResolve, originalLoad := resolveGatewayRuntime, loadGatewayManifest
 	t.Cleanup(func() { resolveGatewayRuntime, loadGatewayManifest = originalResolve, originalLoad })
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, TLSDir: "/tmp/tls"}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, TLSDir: "/tmp/tls"}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) {
 		t.Fatal("external selection must be rejected before resolving OpenShell")
 		return nil, nil
 	}
-	if err := runGatewaySelect(context.Background(), io.Discard, "nemoclaw"); err == nil || !strings.Contains(err.Error(), `is not the NOCA-managed gateway "noca-owned"`) {
+	if err := runGatewaySelect(context.Background(), io.Discard, "nemoclaw"); err == nil || !strings.Contains(err.Error(), `is not the OCA-managed gateway "oca-owned"`) {
 		t.Fatalf("external select error = %v", err)
 	}
 
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":false}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":false}]`},
 		{},
 	}}
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) { return fake, nil }
@@ -389,7 +389,7 @@ func TestGatewaySelectWaitsForDestroyAndCannotRecreateRegistration(t *testing.T)
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
 
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
 	managedName := managed.Name
 	destroyed := make(chan struct{})
 	manifestLoaded := make(chan struct{}, 2)
@@ -412,10 +412,10 @@ func TestGatewaySelectWaitsForDestroyAndCannotRecreateRegistration(t *testing.T)
 	service := &fakeManagedGatewayService{removeStarted: removeStarted, releaseRemove: releaseRemove}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{Stdout: `[]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{},
 		{Stdout: `[]`},
 	}}
@@ -451,7 +451,7 @@ func TestGatewaySelectWaitsForDestroyAndCannotRecreateRegistration(t *testing.T)
 	if selectLoadedDuringDestroy {
 		t.Fatal("gateway select loaded stale managed state while destroy held the mutation lock")
 	}
-	if got := selectOutput.String(); got != "No gateway configured. Run `noca gateway start`.\n" {
+	if got := selectOutput.String(); got != "No gateway configured. Run `oca gateway start`.\n" {
 		t.Fatalf("select output = %q", got)
 	}
 	if len(fake.argsHistory) != 6 {
@@ -467,7 +467,7 @@ func TestGatewaySelectWaitsForDestroyAndCannotRecreateRegistration(t *testing.T)
 func TestGatewayStatusAndInfoAreManifestScoped(t *testing.T) {
 	originalResolve, originalLoad := resolveGatewayRuntime, loadGatewayManifest
 	t.Cleanup(func() { resolveGatewayRuntime, loadGatewayManifest = originalResolve, originalLoad })
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
 		{Stdout: `{"gateway":"external","server":"http://127.0.0.1:9","status":"connected","authentication":{"status":"authenticated"},"version":"0.1.4"}`},
@@ -508,7 +508,7 @@ func TestGatewayStopRestartPreservesSandboxRegistryIdentity(t *testing.T) {
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning, TLSDir: "/tmp/tls"}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning, TLSDir: "/tmp/tls"}
 	service := &fakeManagedGatewayService{persisted: &managed}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
@@ -522,7 +522,7 @@ func TestGatewayStopRestartPreservesSandboxRegistryIdentity(t *testing.T) {
 		t.Fatal(err)
 	}
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{},
 		{Stdout: `{"status":"connected","authentication":{"status":"authenticated"},"version":"0.1.4"}`},
 	}}
@@ -552,19 +552,19 @@ func TestGatewayDestroyDeletesEverySandboxAndRetainsCache(t *testing.T) {
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	saveGatewayManifest = func(value managedgateway.Manifest) error { managed = value; return nil }
 	service := &fakeManagedGatewayService{}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{Stdout: `[{"id":"obj-1","name":"one","workspace":"default","phase":"Ready"},{"id":"obj-2","name":"two","workspace":"other","phase":"Ready"}]`},
 		{},
 		{},
 		{Stdout: `[]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{},
 		{Stdout: `[]`},
 	}}
@@ -590,7 +590,7 @@ func TestGatewayDestroyDeletesEverySandboxAndRetainsCache(t *testing.T) {
 	if err := runGatewayDestroy(context.Background(), &stdout, true); err != nil {
 		t.Fatal(err)
 	}
-	if stdout.String() != "destroyed NOCA gateway noca-owned; OpenShell cache retained\n" {
+	if stdout.String() != "destroyed OCA gateway oca-owned; OpenShell cache retained\n" {
 		t.Fatalf("stdout = %q", stdout.String())
 	}
 	if service.removeCalls != 1 {
@@ -606,8 +606,8 @@ func TestGatewayDestroyDeletesEverySandboxAndRetainsCache(t *testing.T) {
 		t.Fatalf("cache data = %q, error = %v", data, err)
 	}
 	wantDeletes := []string{
-		"--gateway noca-owned --gateway-endpoint https://127.0.0.1:18080 --workspace default sandbox delete one",
-		"--gateway noca-owned --gateway-endpoint https://127.0.0.1:18080 --workspace other sandbox delete two",
+		"--gateway oca-owned --gateway-endpoint https://127.0.0.1:18080 --workspace default sandbox delete one",
+		"--gateway oca-owned --gateway-endpoint https://127.0.0.1:18080 --workspace other sandbox delete two",
 	}
 	requireRuntimeCalls(t, fake.argsHistory, wantDeletes...)
 }
@@ -632,11 +632,11 @@ func TestGatewayDestroyRequiresYesAndRejectsRegistrationDriftWithoutMutation(t *
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	service := &fakeManagedGatewayService{}
 	gatewayServiceManager = func() managedGatewayService { return service }
-	fake := &fakeGatewayRuntime{result: openshell.Result{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:19090","active":true}]`}}
+	fake := &fakeGatewayRuntime{result: openshell.Result{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:19090","active":true}]`}}
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) { return fake, nil }
 	if err := runGatewayDestroy(context.Background(), io.Discard); err == nil || !strings.Contains(err.Error(), "endpoint changed") {
 		t.Fatalf("drift error = %v", err)
@@ -645,7 +645,7 @@ func TestGatewayDestroyRequiresYesAndRejectsRegistrationDriftWithoutMutation(t *
 		t.Fatalf("mutation occurred: calls=%#v service=%#v", fake.argsHistory, service)
 	}
 
-	fake = &fakeGatewayRuntime{result: openshell.Result{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`}}
+	fake = &fakeGatewayRuntime{result: openshell.Result{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`}}
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) { return fake, nil }
 	if err := runGatewayDestroy(context.Background(), io.Discard); err == nil || !strings.Contains(err.Error(), "requires --yes") {
 		t.Fatalf("non-interactive error = %v", err)
@@ -661,9 +661,9 @@ func TestGatewayDestroyCancellationPerformsNoGatewayMutation(t *testing.T) {
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, isInteractiveSession, promptForConfirmation = originalResolve, originalLoad, originalInteractive, originalPrompt
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
-	fake := &fakeGatewayRuntime{result: openshell.Result{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`}}
+	fake := &fakeGatewayRuntime{result: openshell.Result{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`}}
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) { return fake, nil }
 	isInteractiveSession = func(io.Writer) bool { return true }
 	var gotPrompt string
@@ -675,7 +675,7 @@ func TestGatewayDestroyCancellationPerformsNoGatewayMutation(t *testing.T) {
 	if err := runGatewayDestroy(context.Background(), &stdout); err != nil {
 		t.Fatal(err)
 	}
-	wantPrompt := "Destroy gateway noca-owned and permanently delete every sandbox hosted by it? [y/N]: "
+	wantPrompt := "Destroy gateway oca-owned and permanently delete every sandbox hosted by it? [y/N]: "
 	if gotPrompt != wantPrompt || stdout.String() != "Gateway destroy canceled.\n" {
 		t.Fatalf("prompt = %q, stdout = %q", gotPrompt, stdout.String())
 	}
@@ -691,17 +691,17 @@ func TestGatewayDestroyRestartsStoppedGatewayBeforeInventory(t *testing.T) {
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStopped}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	saveGatewayManifest = func(value managedgateway.Manifest) error { managed = value; return nil }
 	service := &fakeManagedGatewayService{}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{Stdout: `{"status":"connected","authentication":{"status":"authenticated"},"version":"0.1.4"}`},
 		{Stdout: `[]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{},
 		{Stdout: `[]`},
 	}}
@@ -724,17 +724,17 @@ func TestGatewayDestroyUsesObservedStoppedStateInsteadOfRunningManifest(t *testi
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleRunning}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	saveGatewayManifest = func(value managedgateway.Manifest) error { managed = value; return nil }
 	service := &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleStopped, observeDiagnostic: "manifest lifecycle is running but the managed service is stopped"}
 	gatewayServiceManager = func() managedGatewayService { return service }
 	fake := &fakeGatewayRuntime{results: []openshell.Result{
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{Stdout: `{"status":"connected","authentication":{"status":"authenticated"},"version":"0.1.4"}`},
 		{Stdout: `[]`},
-		{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
+		{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080","active":true}]`},
 		{},
 		{Stdout: `[]`},
 	}}
@@ -755,7 +755,7 @@ func TestGatewayDestroyResumesRegistrationStageWithoutConfirmation(t *testing.T)
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 		isInteractiveSession, promptForConfirmation = originalInteractive, originalPrompt
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageRegistration}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageRegistration}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	var saved []managedgateway.Manifest
 	saveGatewayManifest = func(value managedgateway.Manifest) error {
@@ -783,7 +783,7 @@ func TestGatewayDestroyResumesRegistrationStageWithoutConfirmation(t *testing.T)
 		t.Fatalf("service calls: start=%d remove=%d verify=%d", service.startCalls, service.removeCalls, service.verifyCalls)
 	}
 	for _, args := range fake.argsHistory {
-		if strings.Join(args, " ") == "gateway add https://127.0.0.1:18080 --local --name noca-owned" {
+		if strings.Join(args, " ") == "gateway add https://127.0.0.1:18080 --local --name oca-owned" {
 			t.Fatalf("resumed destroy recreated registration: %#v", fake.argsHistory)
 		}
 	}
@@ -796,7 +796,7 @@ func TestGatewayDestroySupersedesProvisioningWithoutCreatingRegistration(t *test
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleProvisioning}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleProvisioning}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	saveGatewayManifest = func(value managedgateway.Manifest) error { managed = value; return nil }
 	service := &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleStopped, observeDiagnostic: "gateway provisioning is incomplete; managed service is stopped"}
@@ -837,7 +837,7 @@ func TestGatewayDestroyFailuresRetainCurrentDurableStage(t *testing.T) {
 			name:    "sandbox cleanup",
 			stage:   managedgateway.DestroyStageSandboxes,
 			service: &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleRunning},
-			runtime: &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}, errs: []error{nil, wantErr}},
+			runtime: &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}, errs: []error{nil, wantErr}},
 		},
 		{
 			name:    "service removal",
@@ -849,7 +849,7 @@ func TestGatewayDestroyFailuresRetainCurrentDurableStage(t *testing.T) {
 			name:    "registration removal",
 			stage:   managedgateway.DestroyStageRegistration,
 			service: &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleStopped},
-			runtime: &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}, errs: []error{nil, wantErr}},
+			runtime: &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}, errs: []error{nil, wantErr}},
 		},
 		{
 			name:    "final verification",
@@ -861,7 +861,7 @@ func TestGatewayDestroyFailuresRetainCurrentDurableStage(t *testing.T) {
 			name:      "sandbox stage advancement",
 			stage:     managedgateway.DestroyStageSandboxes,
 			service:   &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleRunning},
-			runtime:   &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {Stdout: `[]`}}},
+			runtime:   &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {Stdout: `[]`}}},
 			failStage: managedgateway.DestroyStageService,
 		},
 		{
@@ -875,7 +875,7 @@ func TestGatewayDestroyFailuresRetainCurrentDurableStage(t *testing.T) {
 			name:      "registration stage advancement",
 			stage:     managedgateway.DestroyStageRegistration,
 			service:   &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleStopped},
-			runtime:   &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}},
+			runtime:   &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}},
 			failStage: managedgateway.DestroyStageState,
 		},
 	}
@@ -886,7 +886,7 @@ func TestGatewayDestroyFailuresRetainCurrentDurableStage(t *testing.T) {
 			t.Cleanup(func() {
 				resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager, promptForConfirmation = originalResolve, originalLoad, originalSave, originalService, originalPrompt
 			})
-			managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: tc.stage}
+			managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: tc.stage}
 			loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 			saveGatewayManifest = func(value managedgateway.Manifest) error {
 				if value.DestroyStage == tc.failStage && tc.failStage != "" {
@@ -920,7 +920,7 @@ func TestGatewayDestroyRetriesAfterRegistrationWasRemovedBeforeStageSave(t *test
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager = originalResolve, originalLoad, originalSave, originalService
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageRegistration}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageRegistration}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	wantErr := errors.New("simulated manifest save interruption")
 	failSave := true
@@ -933,7 +933,7 @@ func TestGatewayDestroyRetriesAfterRegistrationWasRemovedBeforeStageSave(t *test
 	}
 	service := &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleStopped}
 	gatewayServiceManager = func() managedGatewayService { return service }
-	first := &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"noca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}}
+	first := &fakeGatewayRuntime{results: []openshell.Result{{Stdout: `[{"name":"oca-owned","endpoint":"https://127.0.0.1:18080"}]`}, {}}}
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) { return first, nil }
 	if err := runGatewayDestroy(context.Background(), io.Discard); !errors.Is(err, wantErr) {
 		t.Fatalf("first destroy error = %v", err)
@@ -962,7 +962,7 @@ func TestGatewayDestroyStateRemovalFailureRetainsFinalStage(t *testing.T) {
 	t.Cleanup(func() {
 		resolveGatewayRuntime, loadGatewayManifest, saveGatewayManifest, gatewayServiceManager, removeGatewayState = originalResolve, originalLoad, originalSave, originalService, originalRemove
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	saveGatewayManifest = func(value managedgateway.Manifest) error { managed = value; return nil }
 	service := &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleStopped}
@@ -1001,7 +1001,7 @@ func TestGatewayDestroyResumesFinalStateFromOperation(t *testing.T) {
 		promptForConfirmation = originalPrompt
 	})
 
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managedgateway.Manifest{}, os.ErrNotExist }
 	operationPresent := true
 	loadGatewayDestroyOperation = func() (managedgateway.Manifest, error) {
@@ -1051,7 +1051,7 @@ func TestGatewayDestroyResumesFinalStateFromOperation(t *testing.T) {
 	if service.removeCalls != 0 || service.verifyCalls != 1 {
 		t.Fatalf("service calls: remove=%d verify=%d", service.removeCalls, service.verifyCalls)
 	}
-	if !strings.Contains(stdout.String(), "destroyed NOCA gateway noca-owned") {
+	if !strings.Contains(stdout.String(), "destroyed OCA gateway oca-owned") {
 		t.Fatalf("stdout = %q", stdout.String())
 	}
 }
@@ -1075,7 +1075,7 @@ func TestGatewayDestroyRetainsOperationUntilStateRemovalSucceeds(t *testing.T) {
 		removeGatewayState = originalRemoveState
 	})
 
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managedgateway.Manifest{}, os.ErrNotExist }
 	operationPresent := true
 	loadGatewayDestroyOperation = func() (managedgateway.Manifest, error) {
@@ -1131,7 +1131,7 @@ func TestGatewayStatusAndStartRecognizeDestroyOperation(t *testing.T) {
 		output = originalOutput
 	})
 
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageState}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managedgateway.Manifest{}, os.ErrNotExist }
 	loadGatewayDestroyOperation = func() (managedgateway.Manifest, error) { return managed, nil }
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) {
@@ -1165,7 +1165,7 @@ func TestGatewayLifecycleStateValidatesManifestAndOperationTogether(t *testing.T
 	})
 	createdAt := time.Now().UTC()
 	manifest := managedgateway.Manifest{
-		Name:            "noca-owned",
+		Name:            "oca-owned",
 		Endpoint:        "https://127.0.0.1:18080",
 		Port:            18080,
 		Lifecycle:       managedgateway.LifecycleDestroying,
@@ -1187,7 +1187,7 @@ func TestGatewayLifecycleStateValidatesManifestAndOperationTogether(t *testing.T
 	}
 
 	conflict := manifest
-	conflict.Name = "noca-other"
+	conflict.Name = "oca-other"
 	loadGatewayDestroyOperation = func() (managedgateway.Manifest, error) { return conflict, nil }
 	if _, _, err := loadGatewayLifecycleState(); err == nil || !strings.Contains(err.Error(), "manifest identity") {
 		t.Fatalf("identity conflict error = %v", err)
@@ -1204,7 +1204,7 @@ func TestGatewayLifecycleStateValidatesManifestAndOperationTogether(t *testing.T
 func TestGatewayStatusKeepsLifecycleSeparateFromObservedServiceState(t *testing.T) {
 	originalLoad, originalService := loadGatewayManifest, gatewayServiceManager
 	t.Cleanup(func() { loadGatewayManifest, gatewayServiceManager = originalLoad, originalService })
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStarting}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleStarting}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	gatewayServiceManager = func() managedGatewayService {
 		return &fakeManagedGatewayService{observedLifecycle: managedgateway.LifecycleRunning, observeDiagnostic: "gateway start is incomplete; managed service is running"}
@@ -1224,7 +1224,7 @@ func TestGatewayStatusRendersLocalLifecycleWhenRuntimeIsUnavailable(t *testing.T
 	t.Cleanup(func() {
 		loadGatewayManifest, resolveGatewayRuntime, gatewayServiceManager, output = originalLoad, originalResolve, originalService, originalOutput
 	})
-	managed := managedgateway.Manifest{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageRegistration}
+	managed := managedgateway.Manifest{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080", Ownership: managedgateway.OwnershipOwned, Lifecycle: managedgateway.LifecycleDestroying, DestroyStage: managedgateway.DestroyStageRegistration}
 	loadGatewayManifest = func() (managedgateway.Manifest, error) { return managed, nil }
 	resolveGatewayRuntime = func(io.Writer) (gatewayCommandRunner, error) { return nil, errors.New("OpenShell probe unavailable") }
 	gatewayServiceManager = func() managedGatewayService {
@@ -1267,7 +1267,7 @@ func TestDeleteAllLiveSandboxesInventoriesEveryPageBeforeDeleting(t *testing.T) 
 	}
 	lastPage := `[ {"id":"obj-last","name":"sandbox-last","workspace":"other","phase":"ready"} ]`
 	fake := &fakeGatewayRuntime{results: []openshell.Result{{Stdout: string(firstPage)}, {Stdout: lastPage}}, result: openshell.Result{Stdout: `[]`}}
-	reg := gatewayRegistration{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}
+	reg := gatewayRegistration{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}
 	if err := deleteAllLiveSandboxes(context.Background(), fake, reg); err != nil {
 		t.Fatal(err)
 	}
@@ -1318,7 +1318,7 @@ func TestDeleteAllLiveSandboxesReconcilesSandboxCreatedAfterInitialInventory(t *
 		}
 		return openshell.Result{}, fmt.Errorf("unexpected OpenShell call: %s", joined)
 	}}
-	reg := gatewayRegistration{Name: "noca-owned", Endpoint: "https://127.0.0.1:18080"}
+	reg := gatewayRegistration{Name: "oca-owned", Endpoint: "https://127.0.0.1:18080"}
 	if err := deleteAllLiveSandboxes(context.Background(), fake, reg); err != nil {
 		t.Fatal(err)
 	}
