@@ -13,7 +13,7 @@ import (
 )
 
 func TestRewriteModelProfilesAPIVariants(t *testing.T) {
-	for _, provider := range []string{"openai", "anthropic", "nvidia"} {
+	for _, provider := range []string{"openai", "anthropic", "local"} {
 		for _, api := range []string{"", "chat", "responses", "messages"} {
 			t.Run(provider+"/"+api, func(t *testing.T) {
 				checkProfileAPIVariant(t, provider, api)

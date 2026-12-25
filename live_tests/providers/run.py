@@ -21,7 +21,7 @@ from state_backup import BACKUP_NAME, StateBackup
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-KEYS = ("NVIDIA_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY")
+KEYS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY")
 STATE_DIR_NAME = ".noca"
 GATEWAY_MANIFEST = Path("openshell/gateway/manifest.yaml")
 
@@ -44,7 +44,7 @@ def parse_env_line(line, path, number):
 
 
 def load_env(environ, paths):
-    """Parse only the three keys as data, never source/execute dotenv files."""
+    """Parse only the supported keys as data, never source/execute dotenv files."""
     values = {}
     for path in paths:
         if not path.exists():
@@ -354,9 +354,9 @@ def run_provider(cli, env, config_path, output, vm, agent_image=None):
 def validate_live_args(parser, args):
     if not args.vm:
         parser.error("--vm is required for live tests")
-    args.providers = args.providers or ["nvidia", "openai", "anthropic"]
-    if any(provider not in ("nvidia", "openai", "anthropic") for provider in args.providers):
-        parser.error("providers must be nvidia, openai, or anthropic")
+    args.providers = args.providers or ["openai", "anthropic"]
+    if any(provider not in ("openai", "anthropic") for provider in args.providers):
+        parser.error("providers must be openai or anthropic")
     args.providers = list(dict.fromkeys(args.providers))
     env_paths = [args.env_file] if args.env_file else [REPO / ".env", HERE / ".env"]
     if args.env_file and not args.env_file.is_file():
@@ -386,7 +386,7 @@ def run_selected_providers(args, cli, env, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("providers", nargs="*", metavar="PROVIDER", help="nvidia, openai, anthropic (default: all)")
+    parser.add_argument("providers", nargs="*", metavar="PROVIDER", help="openai, anthropic (default: all)")
     parser.add_argument("--cli", type=Path, help="Existing CLI binary; otherwise build this checkout")
     parser.add_argument("--env-file", type=Path, help="Explicit dotenv file (instead of default files)")
     parser.add_argument("--restore-backup", action="store_true", help="Restore saved host files after test gateway/router cleanup")

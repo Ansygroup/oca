@@ -143,7 +143,7 @@ func TestSimpleProviderActionsStayUnderRouter(t *testing.T) {
 	model, _ = model.Update(tea.WindowSizeMsg{Width: 180, Height: 50})
 	model, _ = model.Update(SnapshotMsg(state.Snapshot{
 		AuthStatus: "missing key",
-		Providers:  []state.Provider{{Name: "nvidia-prod", Status: "missing"}},
+		Providers:  []state.Provider{{Name: "openai-prod", Status: "missing"}},
 	}))
 
 	m := model.(Model)
@@ -269,7 +269,7 @@ func TestSimpleProgressRendersReadinessCheckpoints(t *testing.T) {
 		Router:     "running :8090",
 		Gateway:    "connected",
 		DefaultSbx: "sbx-live",
-		Providers:  []state.Provider{{Name: "nvidia"}},
+		Providers:  []state.Provider{{Name: "openai"}},
 		Routes:     []state.Route{{Alias: "noca/planning", Model: "planning"}},
 		Sandboxes:  []state.Sandbox{{ID: "sbx-live", Name: "sbx-live", State: state.SandboxReady}},
 		BYOVMs:     []state.BYOVM{{ID: "vm-live", Name: "vm-live", SSH: state.SSHUp}},
@@ -309,7 +309,7 @@ func TestSimpleReadinessRouterRequiresServiceProviderAndRoute(t *testing.T) {
 		t.Fatalf("router reported ready without provider/route config (detail=%q)", router.detail)
 	}
 
-	m.snap.Providers = []state.Provider{{Name: "nvidia"}}
+	m.snap.Providers = []state.Provider{{Name: "openai"}}
 	m.snap.Routes = []state.Route{{Alias: "noca/planning"}}
 	router = simpleReadyByLabel(t, m.simpleReadiness(), "router")
 	if !router.ok {
@@ -322,7 +322,7 @@ func TestSimpleReadinessRouterReportsMissingProviderCredentials(t *testing.T) {
 	m.snap = state.Snapshot{
 		AuthStatus: "missing key",
 		Router:     "running :8090",
-		Providers:  []state.Provider{{Name: "nvidia-prod", Status: "missing"}},
+		Providers:  []state.Provider{{Name: "openai-prod", Status: "missing"}},
 	}
 
 	router := simpleReadyByLabel(t, m.simpleReadiness(), "router")
@@ -353,7 +353,7 @@ func TestSimpleReadinessTargetRequiresLiveSandboxAndSSH(t *testing.T) {
 	m.snap = state.Snapshot{
 		AuthStatus: "ok",
 		Router:     "running :8090",
-		Providers:  []state.Provider{{Name: "nvidia"}},
+		Providers:  []state.Provider{{Name: "openai"}},
 		Routes:     []state.Route{{Alias: "noca/planning"}},
 		Sandboxes:  []state.Sandbox{{ID: "sbx-1", Name: "sbx-1", State: state.SandboxProvisioning}},
 		BYOVMs:     []state.BYOVM{{ID: "vm-1", Name: "vm-1", SSH: state.SSHDown}},

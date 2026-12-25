@@ -531,19 +531,19 @@ func TestProxy_ParserRoutePostsToProviderBaseURL(t *testing.T) {
 	}))
 	defer upstream.Close()
 
-	t.Setenv("NVCF_TEST_KEY", "nvapi-test")
+	t.Setenv("PARSER_TEST_KEY", "parser-test")
 	cfg := Config{
 		Listen: "127.0.0.1:8090",
 		Routes: map[string]Route{
 			"noca/parser": {
-				Provider:   "nvcf-parser",
+				Provider:   "parser",
 				Model:      "omni-parser",
 				Capability: CapabilityParser,
 				Timeout:    30,
 			},
 		},
 		Providers: map[string]Provider{
-			"nvcf-parser": {Type: "nvcf", BaseURL: upstream.URL + "/v2/nvcf/pexec/functions/test-fn", APIKeyEnv: "NVCF_TEST_KEY"},
+			"parser": {Type: "local", BaseURL: upstream.URL + "/v1/parser/test-fn", APIKeyEnv: "PARSER_TEST_KEY"},
 		},
 	}
 	proxy := newTestProxy(cfg)
@@ -552,10 +552,10 @@ func TestProxy_ParserRoutePostsToProviderBaseURL(t *testing.T) {
 	if w.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d: %s", w.Code, w.Body.String())
 	}
-	if gotPath != "/v2/nvcf/pexec/functions/test-fn" {
+	if gotPath != "/v1/parser/test-fn" {
 		t.Fatalf("upstream path = %q, want full provider base_url path", gotPath)
 	}
-	if gotAuth != "Bearer nvapi-test" {
+	if gotAuth != "Bearer parser-test" {
 		t.Fatalf("Authorization = %q, want bearer token", gotAuth)
 	}
 	if gotPayload["image"] != "base64-image" {

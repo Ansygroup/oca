@@ -113,15 +113,15 @@ func TestLoadConfig_ParserRoute(t *testing.T) {
 	content := `listen: "127.0.0.1:8090"
 routes:
   noca/parser:
-    provider: nvcf-parser
+    provider: parser
     model: omni-parser
     capability: parser
     timeout: 30
 providers:
-  nvcf-parser:
-    type: nvcf
-    base_url: https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/test
-    api_key_env: NVCF_API_KEY
+  parser:
+    type: local
+    base_url: https://parser.example.invalid/v1
+    api_key_env: PARSER_API_KEY
 `
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
@@ -147,10 +147,10 @@ func TestSaveConfig(t *testing.T) {
 	original := Config{
 		Listen: "127.0.0.1:8090",
 		Routes: map[string]Route{
-			"chat": {Provider: "nvidia-nim", Model: "llama3", Timeout: 45},
+			"chat": {Provider: "local-nim", Model: "llama3", Timeout: 45},
 		},
 		Providers: map[string]Provider{
-			"nvidia-nim": {Type: "nvidia", APIKeyEnv: "NVIDIA_API_KEY"},
+			"local-nim": {Type: "local", BaseURL: "http://127.0.0.1:8000/v1", APIKeyEnv: "LOCAL_API_KEY"},
 		},
 	}
 
@@ -169,14 +169,14 @@ func TestSaveConfig(t *testing.T) {
 	if !ok {
 		t.Fatal("expected route chat")
 	}
-	if r.Provider != "nvidia-nim" || r.Model != "llama3" || r.Timeout != 45 {
+	if r.Provider != "local-nim" || r.Model != "llama3" || r.Timeout != 45 {
 		t.Errorf("route mismatch: %+v", r)
 	}
-	p, ok := loaded.Providers["nvidia-nim"]
+	p, ok := loaded.Providers["local-nim"]
 	if !ok {
-		t.Fatal("expected provider nvidia-nim")
+		t.Fatal("expected provider local-nim")
 	}
-	if p.Type != "nvidia" || p.APIKeyEnv != "NVIDIA_API_KEY" {
+	if p.Type != "local" || p.APIKeyEnv != "LOCAL_API_KEY" {
 		t.Errorf("provider mismatch: %+v", p)
 	}
 }
@@ -278,12 +278,12 @@ func TestAddRouteWithOptions_Parser(t *testing.T) {
 		Listen: "127.0.0.1:8090",
 		Routes: map[string]Route{},
 		Providers: map[string]Provider{
-			"nvcf-parser": {Type: "nvcf", APIKeyEnv: "NVCF_API_KEY"},
+			"parser": {Type: "local", BaseURL: "https://parser.example.invalid/v1", APIKeyEnv: "PARSER_API_KEY"},
 		},
 	}
 	err := cfg.AddRouteWithOptions(
 		"noca/parser",
-		"nvcf-parser",
+		"parser",
 		"omni-parser",
 		CapabilityParser,
 		30,
@@ -514,11 +514,11 @@ func TestUpdateProvider_AllFields(t *testing.T) {
 		},
 	}
 
-	if err := cfg.UpdateProvider("p", "nvidia", "https://nvidia.com", "NVIDIA_KEY"); err != nil {
+	if err := cfg.UpdateProvider("p", "local", "https://local.example.invalid", "LOCAL_KEY"); err != nil {
 		t.Fatal(err)
 	}
 	p := cfg.Providers["p"]
-	if p.Type != "nvidia" || p.BaseURL != "https://nvidia.com" || p.APIKeyEnv != "NVIDIA_KEY" {
+	if p.Type != "local" || p.BaseURL != "https://local.example.invalid" || p.APIKeyEnv != "LOCAL_KEY" {
 		t.Errorf("got %+v", p)
 	}
 }

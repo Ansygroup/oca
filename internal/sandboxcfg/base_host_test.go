@@ -169,7 +169,7 @@ func TestParserEnabledRewriteUpdatesExistingEnabledAndPreservesFields(t *testing
 		"[parser]",
 		"enabled = false",
 		"model = \"noca/parser\"",
-		"base_url = \"https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/abc\"",
+		"base_url = \"https://parser.example.invalid/v1\"",
 		"api_key = \"not-needed\"",
 		"timeout = 30",
 		"",
@@ -186,7 +186,7 @@ func TestParserEnabledRewriteUpdatesExistingEnabledAndPreservesFields(t *testing
 	for _, want := range []string{
 		"enabled = true",
 		"model = \"noca/parser\"",
-		"base_url = \"https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/abc\"",
+		"base_url = \"https://parser.example.invalid/v1\"",
 		"api_key = \"not-needed\"",
 		"timeout = 30",
 		"[services]",

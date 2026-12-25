@@ -181,10 +181,10 @@ func TestWizardDynamicFieldsRefreshDependentDefaults(t *testing.T) {
 		DynamicFields: func(values map[string]string) []Field {
 			providerType := values["type"]
 			if providerType == "" {
-				providerType = "nvidia"
+				providerType = "anthropic"
 			}
 			return []Field{
-				{Label: "Type", Key: "type", Initial: providerType, Options: []string{"nvidia", "openai"}},
+				{Label: "Type", Key: "type", Initial: providerType, Options: []string{"anthropic", "openai"}},
 				{Label: "Key", Key: "key", Initial: strings.ToUpper(providerType) + "_API_KEY"},
 			}
 		},

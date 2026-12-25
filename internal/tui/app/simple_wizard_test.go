@@ -33,7 +33,7 @@ func TestSubmitRouterSetupWizardCallsSetupRouteWithExistingProvider(t *testing.T
 	rt := &capturingInferenceRuntime{}
 	toast := submitRouterSetupWizard(rt, map[string]string{
 		"capability":      "chat",
-		"provider_source": "nvidia-prod",
+		"provider_source": "openai-prod",
 		"model":           "gpt-4o",
 		"alias":           "noca/x",
 		"timeout":         "60",
@@ -56,7 +56,7 @@ func TestSubmitRouterSetupWizardTimeoutErrorSkipsSetupRoute(t *testing.T) {
 	rt := &capturingInferenceRuntime{}
 	toast := submitRouterSetupWizard(rt, map[string]string{
 		"capability":      "chat",
-		"provider_source": "nvidia-prod",
+		"provider_source": "openai-prod",
 		"model":           "gpt-4o",
 		"alias":           "noca/x",
 		"timeout":         "not-a-number",

@@ -40,11 +40,11 @@ func TestRouterProviderCredentialsUseStdinAndPersistOnlyReference(t *testing.T) 
 		t.Run(operation, func(t *testing.T) {
 			path := seedRouterConfig(t, nil)
 			const key = "distinctive-router-secret-123"
-			t.Setenv("NVIDIA_API_KEY", "")
-			source, args := routerProviderCreateCmd, []string{"--name", "new-provider", "--type", "nvidia", "--api-key-stdin"}
+			t.Setenv("OPENAI_API_KEY", "")
+			source, args := routerProviderCreateCmd, []string{"--name", "new-provider", "--type", "openai", "--api-key-stdin"}
 			name := "new-provider"
 			if operation == "update" {
-				source, args, name = routerProviderUpdateCmd, []string{"nvidia", "--api-key-stdin"}, "nvidia"
+				source, args, name = routerProviderUpdateCmd, []string{"openai", "--api-key-stdin"}, "openai"
 			}
 			command, output := providerCredentialCommand(t, source)
 			command.SetIn(strings.NewReader(key + "\n"))
@@ -63,7 +63,7 @@ func assertProviderCredentialReference(t *testing.T, path, name, key, output str
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.Providers[name].APIKeyEnv != "NVIDIA_API_KEY" || os.Getenv("NVIDIA_API_KEY") != key {
+	if cfg.Providers[name].APIKeyEnv != "OPENAI_API_KEY" || os.Getenv("OPENAI_API_KEY") != key {
 		t.Fatal("API key environment/reference did not match")
 	}
 	data, err := os.ReadFile(path)
@@ -148,10 +148,10 @@ func (apiKeyErrorReader) Read([]byte) (int, error) {
 
 func TestRouterProviderEnvironmentReferenceDoesNotReadStdin(t *testing.T) {
 	cfgPath := seedRouterConfig(t, nil)
-	t.Setenv("NVIDIA_API_KEY", "existing-secret")
+	t.Setenv("OPENAI_API_KEY", "existing-secret")
 	command, _ := providerCredentialCommand(t, routerProviderCreateCmd)
 	command.SetIn(apiKeyErrorReader{})
-	command.SetArgs([]string{"--name", "env-provider", "--type", "nvidia", "--from-existing"})
+	command.SetArgs([]string{"--name", "env-provider", "--type", "openai", "--from-existing"})
 	if err := command.Execute(); err != nil {
 		t.Fatal(err)
 	}
@@ -159,8 +159,8 @@ func TestRouterProviderEnvironmentReferenceDoesNotReadStdin(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := cfg.Providers["env-provider"].BaseURL; got != "https://integrate.api.nvidia.com" {
-		t.Fatalf("persisted NVIDIA default = %q", got)
+	if got := cfg.Providers["env-provider"].BaseURL; got != "https://api.openai.com" {
+		t.Fatalf("persisted OpenAI default = %q", got)
 	}
 
 }

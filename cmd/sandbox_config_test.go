@@ -25,8 +25,8 @@ import (
 func setupModelConfig(t *testing.T) (*fakeGatewayRuntime, string) {
 	t.Helper()
 	seedRouterConfig(t, map[string]router.Route{
-		"noca/general":   {Provider: "nvidia", Model: "qwen4-35b-a3b", Capability: router.CapabilityChat, Timeout: 60},
-		"noca/unrelated": {Provider: "nvidia", Model: "unused-route", Capability: router.CapabilityChat, Timeout: 60},
+		"noca/general":   {Provider: "openai", Model: "qwen4-35b-a3b", Capability: router.CapabilityChat, Timeout: 60},
+		"noca/unrelated": {Provider: "openai", Model: "unused-route", Capability: router.CapabilityChat, Timeout: 60},
 	})
 	stubManagedGatewayManifest(t)
 	runtime := &fakeGatewayRuntime{currentAgent: true}
@@ -63,7 +63,7 @@ func modelConfigRunner(t *testing.T, stored *string) func([]string) (openshell.R
 		case strings.HasSuffix(command, " list"):
 			return openshell.Result{Stdout: `{"tasks":[]}`}, nil
 		case strings.Contains(command, "config --model-settings"):
-			return openshell.Result{Stdout: `{"default":{"model":"noca/general","profile_model":"nvidia:qwen4-35b-a3b","effective":{"flat_actions":false}}}`}, nil
+			return openshell.Result{Stdout: `{"default":{"model":"noca/general","profile_model":"openai:qwen4-35b-a3b","effective":{"flat_actions":false}}}`}, nil
 		case strings.Contains(command, "cat /app/config/config.toml"):
 			return openshell.Result{Stdout: *stored}, nil
 		case strings.Contains(command, "os.replace(name,p)"):
@@ -92,7 +92,7 @@ func TestSandboxConfigSetViewReset(t *testing.T) {
 		t.Fatalf("view: %s, %v", out, err)
 	}
 	if args := strings.Join(runtime.args, " "); !strings.Contains(args, "config --model-settings") ||
-		!strings.Contains(args, "nvidia:qwen4-35b-a3b") || strings.Contains(args, "NVIDIA_API_KEY") ||
+		!strings.Contains(args, "openai:qwen4-35b-a3b") || strings.Contains(args, "OPENAI_API_KEY") ||
 		strings.Contains(args, "unused-route") {
 		t.Fatalf("unexpected model view: %s", args)
 	}

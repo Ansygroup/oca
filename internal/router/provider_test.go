@@ -13,8 +13,6 @@ func TestDefaultBaseURL(t *testing.T) {
 		providerType string
 		want         string
 	}{
-		{"nvidia", "https://integrate.api.nvidia.com"},
-		{"nvcf", "https://api.nvcf.nvidia.com"},
 		{"openai", "https://api.openai.com"},
 		{"anthropic", "https://api.anthropic.com"},
 		{"local", ""},
@@ -32,7 +30,7 @@ func TestDefaultBaseURL(t *testing.T) {
 
 func TestResolveBaseURL_ExplicitOverride(t *testing.T) {
 	p := Provider{
-		Type:    "nvidia",
+		Type:    "openai",
 		BaseURL: "https://custom.example.com",
 	}
 	got, err := ResolveBaseURL(p)

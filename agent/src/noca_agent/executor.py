@@ -341,7 +341,7 @@ class StreamingChatModel(OpenAIChatModel):
     """A chat model that streams each request and returns the assembled response.
 
     Callers see an ordinary request. A gateway that cuts off long non-streamed requests (about
-    5.5 minutes on the NVIDIA gateway, which max-effort thinking can exceed) keeps a streamed
+    5.5 minutes on a hosted gateway, which max-effort thinking can exceed) keeps a streamed
     response open while tokens arrive.
     """
 

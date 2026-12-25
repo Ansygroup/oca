@@ -32,7 +32,7 @@ func TestGuardrailConfigureUpdatesRouterWithoutEnablingIt(t *testing.T) {
 	cmd.SetOut(&output)
 	cmd.SetErr(&output)
 	cmd.SetIn(strings.NewReader("private-key\n"))
-	cmd.SetArgs([]string{"configure", "--model", "nvidia/nemotron-3-ultra-550b-a55b", "--endpoint", "https://integrate.api.nvidia.com/v1", "--api-key-stdin", "--timeout-seconds", "45"})
+	cmd.SetArgs([]string{"configure", "--model", "nvidia/nemotron-3-ultra-550b-a55b", "--endpoint", "http://127.0.0.1:8000/v1", "--api-key-stdin", "--timeout-seconds", "45"})
 	if err := cmd.Execute(); err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +59,7 @@ func TestGuardrailConfigureUpdatesRouterWithoutEnablingIt(t *testing.T) {
 	}
 }
 
-func TestGuardrailConfigureRejectsNVIDIAEndpointWithoutV1(t *testing.T) {
+func TestGuardrailConfigureRejectsInvalidEndpoint(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	installFakeDockerForCommand(t)
 	mgr := guardrailManager()
@@ -68,9 +68,9 @@ func TestGuardrailConfigureRejectsNVIDIAEndpointWithoutV1(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := newGuardrailCommand()
-	cmd.SetArgs([]string{"configure", "--endpoint", "https://integrate.api.nvidia.com"})
+	cmd.SetArgs([]string{"configure", "--endpoint", "not-a-url"})
 	if err := cmd.Execute(); err == nil {
-		t.Fatal("expected missing /v1 to be rejected")
+		t.Fatal("expected invalid endpoint to be rejected")
 	}
 	cfg, err := guardrail.Load(path)
 	if err != nil || cfg.Endpoint != guardrail.DefaultEndpoint {
@@ -114,7 +114,7 @@ func TestGuardrailDisablePreservesSettingsAndEnableRequiresRunningService(t *tes
 
 func TestGuardrailCommandsToggleRouterPolicy(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	t.Setenv("NVIDIA_API_KEY", "test-key")
+	t.Setenv("GUARDRAIL_API_KEY", "test-key")
 	installFakeDockerForCommand(t)
 	mgr := guardrailManager()
 	runGuardrailTestCommand(t, "setup")

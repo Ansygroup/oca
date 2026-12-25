@@ -324,10 +324,6 @@ var routerProviderCmd = &cobra.Command{
 // defaultAPIKeyEnv maps provider types to their default env var names.
 func defaultAPIKeyEnv(providerType string) string {
 	switch providerType {
-	case "nvidia":
-		return "NVIDIA_API_KEY"
-	case "nvcf":
-		return "NVCF_API_KEY"
 	case "openai":
 		return "OPENAI_API_KEY"
 	case "anthropic":
@@ -774,7 +770,7 @@ func init() {
 	routerRouteUpdateCmd.Flags().Int("timeout", 0, "Per-request timeout in seconds")
 
 	routerProviderCreateCmd.Flags().String("name", "", "Provider name")
-	routerProviderCreateCmd.Flags().String("type", "", "Provider type (nvidia|nvcf|openai|anthropic|local)")
+	routerProviderCreateCmd.Flags().String("type", "", "Provider type (openai|anthropic|local)")
 	routerProviderCreateCmd.Flags().String(baseURLFlagName, "", "Base URL override (default derived from type; required for local)")
 	routerProviderCreateCmd.Flags().String("api-key-ref", "", "Saved credential reference")
 	routerProviderCreateCmd.Flags().String(apiKeyEnvFlagName, "", "Environment variable name for API key (default derived from type)")
@@ -794,7 +790,7 @@ func init() {
 	routerRouteCmd.AddCommand(routerRouteListCmd)
 	routerRouteCmd.AddCommand(routerRouteRemoveCmd)
 
-	routerProviderUpdateCmd.Flags().String("type", "", "Provider type (nvidia|nvcf|openai|anthropic|local)")
+	routerProviderUpdateCmd.Flags().String("type", "", "Provider type (openai|anthropic|local)")
 	routerProviderUpdateCmd.Flags().String(baseURLFlagName, "", "Base URL override")
 	routerProviderUpdateCmd.Flags().String("api-key-ref", "", "Saved credential reference")
 	routerProviderUpdateCmd.Flags().String(apiKeyEnvFlagName, "", "Environment variable name for API key")

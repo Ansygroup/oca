@@ -19,7 +19,7 @@ import (
 const (
 	Version         = "0.24.1"
 	ConfigID        = "noca-input"
-	DefaultEndpoint = "https://integrate.api.nvidia.com/v1"
+	DefaultEndpoint = "http://127.0.0.1:8000/v1"
 )
 
 var environmentVariableName = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
@@ -35,7 +35,7 @@ type Config struct {
 }
 
 func DefaultConfig() Config {
-	return Config{Model: "meta/llama-3.3-70b-instruct", Endpoint: DefaultEndpoint, APIKeyEnv: "NVIDIA_API_KEY", CredentialSource: "env", Port: 8000, TimeoutSeconds: 30}
+	return Config{Model: "meta/llama-3.3-70b-instruct", Endpoint: DefaultEndpoint, APIKeyEnv: "GUARDRAIL_API_KEY", CredentialSource: "env", Port: 8000, TimeoutSeconds: 30}
 }
 
 func (c Config) Validate() error {
@@ -48,9 +48,6 @@ func (c Config) Validate() error {
 	}
 	if u.Hostname() == "inference.local" || u.Hostname() == "host.openshell.internal" {
 		return errors.New("guardrail endpoint must not route back through NOCA")
-	}
-	if u.Hostname() == "integrate.api.nvidia.com" && strings.TrimRight(u.Path, "/") != "/v1" {
-		return errors.New("NVIDIA Guardrails endpoint must include /v1")
 	}
 	return c.validateCredentialsAndLimits()
 }

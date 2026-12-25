@@ -61,7 +61,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_command_timeout_preserves_partial_redacted_output(self):
         with tempfile.TemporaryDirectory() as directory:
-            runner = run.Runner('/fake/noca', {'NVIDIA_API_KEY': 'secret'}, Path(directory))
+            runner = run.Runner('/fake/noca', {'OPENAI_API_KEY': 'secret'}, Path(directory))
             failure = subprocess.TimeoutExpired(['echo'], 3, output=b'partial secret', stderr=b'error secret')
             with patch('run.subprocess.run', side_effect=failure):
                 with self.assertRaisesRegex(RuntimeError, r'commands.log, command #1'):
@@ -89,11 +89,11 @@ class ProviderTests(unittest.TestCase):
             providers = root / 'live_tests' / 'providers'
             providers.mkdir(parents=True)
             parent, local = root / '.env', providers / '.env'
-            parent.write_text('export NVIDIA_API_KEY="parent"\nOPENAI_API_KEY=parent\nIGNORED=secret\n')
-            local.write_text("NVIDIA_API_KEY='$(touch never)' # literal\nANTHROPIC_API_KEY=local\n")
+            parent.write_text('export ANTHROPIC_API_KEY="parent"\nOPENAI_API_KEY=parent\nIGNORED=secret\n')
+            local.write_text("UNRELATED_API_KEY='$(touch never)' # literal\nANTHROPIC_API_KEY=local\n")
             env = run.load_env({'OPENAI_API_KEY': 'exported'}, [parent, local])
-            self.assertEqual(env, {'NVIDIA_API_KEY': '$(touch never)',
-                                  'OPENAI_API_KEY': 'exported', 'ANTHROPIC_API_KEY': 'local'})
+            self.assertEqual(env, {'ANTHROPIC_API_KEY': 'local',
+                                  'OPENAI_API_KEY': 'exported'})
             self.assertEqual(run.load_env({}, [parent, local])['OPENAI_API_KEY'], 'parent')
             self.assertFalse((root / 'never').exists())
 
@@ -190,8 +190,7 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(manifest.read_text(), 'existing gateway')
 
     def test_configs_preserve_models(self):
-        expected = {'nvidia': 'nvidia/nemotron-3.5-lightning-30b-a3b',
-                    'openai': 'gpt-6-luna', 'anthropic': 'claude-sonnet-5-5'}
+        expected = {'openai': 'gpt-6-luna', 'anthropic': 'claude-sonnet-5-5'}
         for provider, model in expected.items():
             config = json.loads((run.HERE / 'configs' / f'{provider}.json').read_text())
             self.assertEqual(list(config['routes']), ['live-test/file-writer'])
@@ -251,10 +250,10 @@ class ProviderTests(unittest.TestCase):
             def failed_provider(*args):
                 (home / '.noca' / run.BACKUP_NAME).mkdir(parents=True)
                 raise RuntimeError('cleanup failed')
-            argv = ['run.py', 'anthropic', 'nvidia', '--vm', 'local', '--cli', '/fake/noca',
+            argv = ['run.py', 'anthropic', 'openai', '--vm', 'local', '--cli', '/fake/noca',
                     '--output', str(home / 'output')]
             with patch('run.Path.home', return_value=home), patch('run.sys.argv', argv), \
-                    patch('run.load_env', return_value={'ANTHROPIC_API_KEY': 'fake', 'NVIDIA_API_KEY': 'fake'}) as load_env, \
+                    patch('run.load_env', return_value={'ANTHROPIC_API_KEY': 'fake', 'OPENAI_API_KEY': 'fake'}) as load_env, \
                     patch('run.run_provider', side_effect=failed_provider) as provider:
                 self.assertEqual(run.main(), 1)
             self.assertEqual(load_env.call_args.args[1], [run.REPO / '.env', run.HERE / '.env'])
@@ -280,20 +279,20 @@ class ProviderTests(unittest.TestCase):
     def test_main_deduplicates_providers_and_removes_gateway_overrides(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
-            argv = ['run.py', 'openai', 'nvidia', 'openai', '--vm', 'local',
+            argv = ['run.py', 'openai', 'anthropic', 'openai', '--vm', 'local',
                     '--cli', '/fake/noca', '--output', str(home / 'output')]
-            env = {'OPENAI_API_KEY': 'fake', 'NVIDIA_API_KEY': 'fake',
+            env = {'OPENAI_API_KEY': 'fake', 'ANTHROPIC_API_KEY': 'fake',
                    'OPENSHELL_GATEWAY': 'old', 'OPENSHELL_GATEWAY_ENDPOINT': 'old',
                    'OPENSHELL_WORKSPACE': 'old'}
             with patch('run.Path.home', return_value=home), patch('run.sys.argv', argv), \
                     patch('run.load_env', return_value=env), patch('run.subprocess.run') as build, \
                     patch('run.run_provider') as provider:
                 self.assertEqual(run.main(), 0)
-            self.assertEqual([call.args[2].stem for call in provider.call_args_list], ['openai', 'nvidia'])
-            self.assertEqual(set(provider.call_args.args[1]), {'OPENAI_API_KEY', 'NVIDIA_API_KEY'})
+            self.assertEqual([call.args[2].stem for call in provider.call_args_list], ['openai', 'anthropic'])
+            self.assertEqual(set(provider.call_args.args[1]), {'OPENAI_API_KEY', 'ANTHROPIC_API_KEY'})
             build.assert_not_called()
             self.assertEqual(json.loads((home / 'output/summary.json').read_text()),
-                             {'openai': {'passed': True}, 'nvidia': {'passed': True}})
+                             {'openai': {'passed': True}, 'anthropic': {'passed': True}})
 
     def _workflow_command(self, manifest, commands, failure, args):
         args = list(map(str, args))

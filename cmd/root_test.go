@@ -161,8 +161,6 @@ func TestDefaultAPIKeyEnv(t *testing.T) {
 		providerType string
 		want         string
 	}{
-		{"nvidia", "NVIDIA_API_KEY"},
-		{"nvcf", "NVCF_API_KEY"},
 		{"openai", "OPENAI_API_KEY"},
 		{"anthropic", "ANTHROPIC_API_KEY"},
 		{"local", ""},

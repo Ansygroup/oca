@@ -19,7 +19,7 @@ import (
 )
 
 // seedRouterConfig points the config dir at a temp HOME and writes a router
-// config containing the given routes plus a single "nvidia" provider.
+// config containing the given routes plus a single "openai" provider.
 func seedRouterConfig(t *testing.T, routes map[string]router.Route) string {
 	t.Helper()
 	home := t.TempDir()
@@ -29,7 +29,7 @@ func seedRouterConfig(t *testing.T, routes map[string]router.Route) string {
 	cfg := router.Config{
 		Listen: "127.0.0.1:8090",
 		Providers: map[string]router.Provider{
-			"nvidia": {Type: "nvidia", APIKeyEnv: "NVIDIA_API_KEY"},
+			"openai": {Type: "openai", APIKeyEnv: "OPENAI_API_KEY"},
 		},
 		Routes: routes,
 	}
@@ -61,10 +61,10 @@ func runRouteUpdate(t *testing.T, oldAlias, alias, provider, model, capability, 
 
 func TestRouterRouteUpdateAppliesCapability(t *testing.T) {
 	cfgPath := seedRouterConfig(t, map[string]router.Route{
-		"noca/planning": {Provider: "nvidia", Model: "cua-vl-72b", Capability: router.CapabilityChat, Timeout: 60},
+		"noca/planning": {Provider: "openai", Model: "cua-vl-72b", Capability: router.CapabilityChat, Timeout: 60},
 	})
 
-	if err := runRouteUpdate(t, "noca/planning", "noca/planning", "nvidia", "cua-vl-72b", router.CapabilityParser, "90"); err != nil {
+	if err := runRouteUpdate(t, "noca/planning", "noca/planning", "openai", "cua-vl-72b", router.CapabilityParser, "90"); err != nil {
 		t.Fatalf("route update RunE error = %v", err)
 	}
 
@@ -86,7 +86,7 @@ func TestRouterRouteUpdateAppliesCapability(t *testing.T) {
 
 func TestRouterRouteUpdatePreservesUnspecifiedFields(t *testing.T) {
 	cfgPath := seedRouterConfig(t, map[string]router.Route{
-		"noca/planning": {Provider: "nvidia", Model: "cua-vl-72b", Capability: router.CapabilityParser, Timeout: 60},
+		"noca/planning": {Provider: "openai", Model: "cua-vl-72b", Capability: router.CapabilityParser, Timeout: 60},
 	})
 
 	// Change only --timeout; everything else should be preserved.
@@ -102,7 +102,7 @@ func TestRouterRouteUpdatePreservesUnspecifiedFields(t *testing.T) {
 	if !ok {
 		t.Fatal("route noca/planning missing after update")
 	}
-	if route.Provider != "nvidia" || route.Model != "cua-vl-72b" || route.Capability != router.CapabilityParser {
+	if route.Provider != "openai" || route.Model != "cua-vl-72b" || route.Capability != router.CapabilityParser {
 		t.Fatalf("unspecified fields changed: %+v", route)
 	}
 	if route.Timeout != 120 {
@@ -111,7 +111,7 @@ func TestRouterRouteUpdatePreservesUnspecifiedFields(t *testing.T) {
 }
 
 func TestRouterRouteUpdateInvalidProviderLeavesRouteIntact(t *testing.T) {
-	original := router.Route{Provider: "nvidia", Model: "cua-vl-72b", Capability: router.CapabilityChat, Timeout: 60}
+	original := router.Route{Provider: "openai", Model: "cua-vl-72b", Capability: router.CapabilityChat, Timeout: 60}
 	cfgPath := seedRouterConfig(t, map[string]router.Route{
 		"noca/planning": original,
 	})
@@ -135,14 +135,14 @@ func TestRouterRouteUpdateInvalidProviderLeavesRouteIntact(t *testing.T) {
 }
 
 func TestRouterRouteUpdateAliasCollisionIsRejected(t *testing.T) {
-	routeA := router.Route{Provider: "nvidia", Model: "model-a", Capability: router.CapabilityChat, Timeout: 60}
-	routeB := router.Route{Provider: "nvidia", Model: "model-b", Capability: router.CapabilityParser, Timeout: 90}
+	routeA := router.Route{Provider: "openai", Model: "model-a", Capability: router.CapabilityChat, Timeout: 60}
+	routeB := router.Route{Provider: "openai", Model: "model-b", Capability: router.CapabilityParser, Timeout: 90}
 	cfgPath := seedRouterConfig(t, map[string]router.Route{
 		"noca/a": routeA,
 		"noca/b": routeB,
 	})
 
-	err := runRouteUpdate(t, "noca/a", "noca/b", "nvidia", "model-a", router.CapabilityChat, "60")
+	err := runRouteUpdate(t, "noca/a", "noca/b", "openai", "model-a", router.CapabilityChat, "60")
 	if err == nil {
 		t.Fatal("expected error renaming route onto an existing alias, got nil")
 	}
@@ -230,7 +230,7 @@ func TestRouterProbeRejectsBindingDriftBeforeStartingRouter(t *testing.T) {
 
 func TestNewSupervisorKeepsRouterAvailableWhenManagedGatewayIsMissing(t *testing.T) {
 	cfgPath := seedRouterConfig(t, map[string]router.Route{
-		"noca/planning": {Provider: "nvidia", Model: "model", Capability: router.CapabilityChat, Timeout: 60},
+		"noca/planning": {Provider: "openai", Model: "model", Capability: router.CapabilityChat, Timeout: 60},
 	})
 	cfg, err := router.LoadConfig(cfgPath)
 	if err != nil {

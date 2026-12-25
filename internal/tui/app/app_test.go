@@ -751,7 +751,7 @@ func TestInferenceLowerPaneMirrorsRecentRequestTelemetry(t *testing.T) {
 		Build:      "test",
 		Routes: []state.Route{{
 			Alias:      "noca/planning",
-			ProviderID: state.ProviderNVIDIA,
+			ProviderID: state.ProviderOpenAI,
 			Model:      "aws/anthropic/bedrock-claude-opus-4-6",
 		}},
 		Recent: []state.RecentRequest{{

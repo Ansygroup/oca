@@ -261,10 +261,10 @@ func TestInferenceProvidersUseCompactTableWhenNarrow(t *testing.T) {
 	screen := newInferenceScreen(fakeInferenceRuntime{})
 	screen.SetSnapshot(state.Snapshot{
 		Providers: []state.Provider{{
-			Name:     "nvidia",
-			Type:     "nvidia",
-			Endpoint: "https://integrate.api.nvidia.com/v1",
-			KeyLabel: "NVIDIA_API_KEY",
+			Name:     "openai",
+			Type:     "openai",
+			Endpoint: "https://api.openai.com/v1",
+			KeyLabel: "OPENAI_API_KEY",
 			Status:   "ok",
 			Models:   []string{"model-a", "model-b"},
 			P50ms:    12,
@@ -276,7 +276,7 @@ func TestInferenceProvidersUseCompactTableWhenNarrow(t *testing.T) {
 	if strings.Contains(view, "p50") {
 		t.Fatalf("narrow providers table should move p50 out of the table:\n%s", view)
 	}
-	for _, want := range []string{"endpoint", "NVIDIA_API_KEY", "type: nvidia", "models: model-a, model-b"} {
+	for _, want := range []string{"endpoint", "OPENAI_API_KEY", "type: openai", "models: model-a, model-b"} {
 		if !strings.Contains(view, want) {
 			t.Fatalf("providers panel missing %q:\n%s", want, view)
 		}
@@ -365,7 +365,7 @@ func TestInferenceRoutesTableShowsCapabilityColumn(t *testing.T) {
 		Routes: []state.Route{
 			// alias/provider/model deliberately avoid the substring "parser"
 			// so finding it proves the cap column rendered the capability.
-			{Alias: "noca/vision", ProviderID: "nvcf-omni", Model: "omni-vl", Capability: "parser", TimeoutSec: 30},
+			{Alias: "noca/vision", ProviderID: "local-omni", Model: "omni-vl", Capability: "parser", TimeoutSec: 30},
 		},
 	})
 
@@ -383,7 +383,7 @@ func TestInferenceRoutesTableDefaultsEmptyCapabilityToChat(t *testing.T) {
 	screen := newInferenceScreen(fakeInferenceRuntime{})
 	screen.SetSnapshot(state.Snapshot{
 		Routes: []state.Route{
-			{Alias: "noca/general", ProviderID: "nvidia-prod", Model: "nemotron", Capability: "", TimeoutSec: 60},
+			{Alias: "noca/general", ProviderID: "openai-prod", Model: "nemotron", Capability: "", TimeoutSec: 60},
 		},
 	})
 
@@ -445,8 +445,8 @@ func TestSetupWizardChatBranchCallsSetupRouteWithNewProvider(t *testing.T) {
 	if rt.setupCalls != 1 {
 		t.Fatalf("expected one SetupRoute call, got %d", rt.setupCalls)
 	}
-	if rt.lastNew == nil || rt.lastNew.Type != "nvidia" {
-		t.Fatalf("expected a new nvidia provider, got %#v", rt.lastNew)
+	if rt.lastNew == nil || rt.lastNew.Type != "openai" {
+		t.Fatalf("expected a new openai provider, got %#v", rt.lastNew)
 	}
 	if rt.lastCap != "chat" {
 		t.Fatalf("expected chat capability, got %q", rt.lastCap)
@@ -465,15 +465,15 @@ func TestSetupWizardRefreshesKeyForSelectedProviderType(t *testing.T) {
 	screen = advanceWizard(screen)
 	screen, _ = screen.Update(wkey("tab"))
 	screen, _ = screen.Update(wkey("right"))
-	if got := screen.wizard.Values()["key"]; got != "OPENAI_API_KEY" {
-		t.Fatalf("key env = %q, want OPENAI_API_KEY", got)
+	if got := screen.wizard.Values()["key"]; got != "ANTHROPIC_API_KEY" {
+		t.Fatalf("key env = %q, want ANTHROPIC_API_KEY", got)
 	}
 	screen = advanceWizard(screen)
 	screen = advanceWizard(screen)
 	screen = advanceWizard(screen)
 	screen = advanceWizard(screen)
-	if rt.lastNew == nil || rt.lastNew.APIKeyEnv != "OPENAI_API_KEY" {
-		t.Fatalf("new provider = %#v, want OPENAI_API_KEY", rt.lastNew)
+	if rt.lastNew == nil || rt.lastNew.APIKeyEnv != "ANTHROPIC_API_KEY" {
+		t.Fatalf("new provider = %#v, want ANTHROPIC_API_KEY", rt.lastNew)
 	}
 }
 
@@ -481,11 +481,11 @@ func TestSetupWizardReuseExistingProviderPassesNilNewProvider(t *testing.T) {
 	rt := &capturingInferenceRuntime{}
 	screen := newInferenceScreen(rt)
 	screen.SetSnapshot(state.Snapshot{
-		Providers: []state.Provider{{Name: "nvidia-prod", Type: "nvidia"}},
+		Providers: []state.Provider{{Name: "openai-prod", Type: "openai"}},
 	})
 
 	screen, _ = screen.Update(wkey("n")) // Capability (chat)
-	screen = advanceWizard(screen)       // → provider_source (defaults to existing "nvidia-prod")
+	screen = advanceWizard(screen)       // → provider_source (defaults to existing "openai-prod")
 	// provider_new is skipped because an existing provider is selected
 	screen = advanceWizard(screen) // → model
 	screen = advanceWizard(screen) // → route
@@ -513,7 +513,7 @@ func TestSetupWizardParserBranchEndToEnd(t *testing.T) {
 	// provider_new requires a Base URL; focus moves name→type→base_url, then type it.
 	screen, _ = screen.Update(wkey("tab")) // focus → provider_type
 	screen, _ = screen.Update(wkey("tab")) // focus → base_url
-	screen, _ = screen.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/abc")})
+	screen, _ = screen.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("https://parser.example.invalid/v1")})
 
 	screen = advanceWizard(screen) // provider_new → model (omni-parser default)
 	screen = advanceWizard(screen) // model → route (noca/parser, 30)
@@ -523,8 +523,8 @@ func TestSetupWizardParserBranchEndToEnd(t *testing.T) {
 	if rt.setupCalls != 1 {
 		t.Fatalf("expected one SetupRoute call, got %d", rt.setupCalls)
 	}
-	if rt.lastNew == nil || rt.lastNew.Type != "nvcf" {
-		t.Fatalf("expected a new nvcf provider, got %#v", rt.lastNew)
+	if rt.lastNew == nil || rt.lastNew.Type != "openai" {
+		t.Fatalf("expected a new openai parser provider, got %#v", rt.lastNew)
 	}
 	if strings.TrimSpace(rt.lastNew.BaseURL) == "" {
 		t.Fatalf("expected a non-empty base URL for the parser provider, got %#v", rt.lastNew)
@@ -547,12 +547,12 @@ func TestSetupWizardSubmitSubstitutesCustomModel(t *testing.T) {
 	rt := &capturingInferenceRuntime{}
 	screen := newInferenceScreen(rt)
 	screen.SetSnapshot(state.Snapshot{
-		Providers: []state.Provider{{Name: "nvidia-prod", Type: "nvidia"}},
+		Providers: []state.Provider{{Name: "openai-prod", Type: "openai"}},
 	})
 
 	screen.submitWizard(map[string]string{
 		"capability":      "chat",
-		"provider_source": "nvidia-prod",
+		"provider_source": "openai-prod",
 		"model":           customModelLabel,
 		"model_custom":    "my/custom-model",
 		"alias":           "noca/x",
@@ -574,12 +574,12 @@ func TestSetupWizardRouteStepBlocksDuplicateAlias(t *testing.T) {
 	rt := &capturingInferenceRuntime{}
 	screen := newInferenceScreen(rt)
 	screen.SetSnapshot(state.Snapshot{
-		Providers: []state.Provider{{Name: "nvidia-prod", Type: "nvidia"}},
+		Providers: []state.Provider{{Name: "openai-prod", Type: "openai"}},
 		Routes:    []state.Route{{Alias: "noca/general"}},
 	})
 
 	screen, _ = screen.Update(wkey("n")) // Capability (chat)
-	screen = advanceWizard(screen)       // → provider_source (existing nvidia-prod)
+	screen = advanceWizard(screen)       // → provider_source (existing openai-prod)
 	screen = advanceWizard(screen)       // → model
 	screen = advanceWizard(screen)       // → route (default alias noca/general)
 	// Attempting to advance past route must be blocked by the duplicate-alias Validate.
@@ -591,15 +591,15 @@ func TestSetupWizardRouteStepBlocksDuplicateAlias(t *testing.T) {
 	}
 }
 
-func TestNVIDIAWizardDefaults(t *testing.T) {
-	if got := defaultBaseURLHint("nvidia"); got != "optional · default https://integrate.api.nvidia.com" {
-		t.Fatalf("NVIDIA endpoint hint = %q", got)
+func TestOpenAIWizardDefaults(t *testing.T) {
+	if got := defaultBaseURLHint("openai"); got != "optional · default https://api.openai.com" {
+		t.Fatalf("OpenAI endpoint hint = %q", got)
 	}
-	presets := modelPresets("nvidia", "chat")
-	if len(presets) != 1 || presets[0] != "minimaxai/minimax-m3.1-flash" {
-		t.Fatalf("NVIDIA chat presets = %v", presets)
+	presets := modelPresets("openai", "chat")
+	if len(presets) != 2 || presets[0] != "gpt-4o" {
+		t.Fatalf("OpenAI chat presets = %v", presets)
 	}
-	if got := modelPresets("nvidia", "parser"); len(got) != 1 || got[0] != "omni-parser" {
+	if got := modelPresets("openai", "parser"); len(got) != 1 || got[0] != "omni-parser" {
 		t.Fatalf("parser presets = %v", got)
 	}
 }

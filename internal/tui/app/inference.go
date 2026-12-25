@@ -42,7 +42,7 @@ const (
 	focusProviders
 )
 
-var providerTypes = []string{"nvidia", "openai", "anthropic", "local"}
+var providerTypes = []string{"openai", "anthropic", "local"}
 
 const (
 	baseURLFieldLabel         = "Base URL"
@@ -681,26 +681,26 @@ func (m inferenceScreen) editRouteForm(r state.Route) ui.Form {
 
 func providerCreateFields() []ui.Field {
 	return []ui.Field{
-		{Label: "Name", Key: "name", Placeholder: "nvidia", Required: true, Initial: "nvidia"},
-		{Label: "Type", Key: "type", Placeholder: strings.Join(providerTypes, "|"), Required: true, Initial: "nvidia", Options: providerTypes},
+		{Label: "Name", Key: "name", Placeholder: "openai", Required: true, Initial: "openai"},
+		{Label: "Type", Key: "type", Placeholder: strings.Join(providerTypes, "|"), Required: true, Initial: "openai", Options: providerTypes},
 		{Label: baseURLFieldLabel, Key: "base_url", Placeholder: hostedProviderPlaceholder},
-		{Label: keyEnvVarFieldLabel, Key: "key", Placeholder: "NVIDIA_API_KEY", Initial: "NVIDIA_API_KEY"},
+		{Label: keyEnvVarFieldLabel, Key: "key", Placeholder: "OPENAI_API_KEY", Initial: "OPENAI_API_KEY"},
 	}
 }
 
 func providerUpdateFields() []ui.Field {
 	return []ui.Field{
 		{Label: "Name", Key: "name", Placeholder: providerNamePlaceholder, Required: true},
-		{Label: "Type", Key: "type", Placeholder: strings.Join(providerTypes, "|"), Required: true, Initial: "nvidia", Options: providerTypes},
+		{Label: "Type", Key: "type", Placeholder: strings.Join(providerTypes, "|"), Required: true, Initial: "openai", Options: providerTypes},
 		{Label: baseURLFieldLabel, Key: "base_url", Placeholder: hostedProviderPlaceholder},
-		{Label: keyEnvVarFieldLabel, Key: "key", Placeholder: "NVIDIA_API_KEY"},
+		{Label: keyEnvVarFieldLabel, Key: "key", Placeholder: "OPENAI_API_KEY"},
 	}
 }
 
 func (m inferenceScreen) editProviderForm(p state.Provider) ui.Form {
 	t := p.Type
 	if t == "" {
-		t = "nvidia"
+		t = "openai"
 	}
 	keyEnv := keyEnvName(p.KeyLabel)
 	if keyEnv == "provider key" {
@@ -709,7 +709,7 @@ func (m inferenceScreen) editProviderForm(p state.Provider) ui.Form {
 	return ui.NewForm("Edit Provider · "+p.Name, []ui.Field{
 		{Label: "Type", Key: "type", Placeholder: strings.Join(providerTypes, "|"), Required: true, Initial: t, Options: providerTypes},
 		{Label: baseURLFieldLabel, Key: "base_url", Placeholder: hostedProviderPlaceholder, Initial: p.Endpoint},
-		{Label: keyEnvVarFieldLabel, Key: "key", Placeholder: "NVIDIA_API_KEY", Initial: keyEnv},
+		{Label: keyEnvVarFieldLabel, Key: "key", Placeholder: "OPENAI_API_KEY", Initial: keyEnv},
 	})
 }
 

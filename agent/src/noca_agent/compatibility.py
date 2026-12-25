@@ -7,7 +7,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 from typing import TYPE_CHECKING
-from urllib.parse import urlsplit
 
 if TYPE_CHECKING:
     from .config import ModelSettings
@@ -63,7 +62,7 @@ def compatibility(model: ModelSettings | None) -> ModelCompatibility:
         return ModelCompatibility()
     upstream = (model.profile_model or model.model).lower()
     provider, separator, identifier = upstream.partition(":")
-    if model.profile_model and separator and provider in {"openai", "local", "nvidia", "nvcf", "anthropic"}:
+    if model.profile_model and separator and provider in {"openai", "local", "anthropic"}:
         # The managed router supplies provider_type:upstream_id.
         upstream = identifier
     # Only strip a namespace from plain model IDs. Keep URLs, unknown provider
@@ -82,7 +81,7 @@ def compatibility(model: ModelSettings | None) -> ModelCompatibility:
     managed_hub = (model.base_url == "http://host.openshell.internal:8090/v1"
                    and model.profile_model is not None and upstream == _HUB_NEMOTRON)
     if (force is None and nemotron and model.api == "chat"
-            and (managed_hub or urlsplit(model.base_url).hostname == "inference-api.nvidia.com")):
+            and managed_hub):
         force = False
     scale = model.coordinate_scale
     if scale is None and (nemotron or name in _GEMMA or qwen36 or name == "qwen3.5-35b-a3b"):

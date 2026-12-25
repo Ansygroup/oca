@@ -30,10 +30,6 @@ type routeSetupper interface {
 
 func defaultKeyEnv(providerType string) string {
 	switch providerType {
-	case "nvidia":
-		return "NVIDIA_API_KEY"
-	case "nvcf":
-		return "NVCF_API_KEY"
 	case "openai":
 		return "OPENAI_API_KEY"
 	case "anthropic":
@@ -45,7 +41,7 @@ func defaultKeyEnv(providerType string) string {
 
 func defaultBaseURLHint(providerType string) string {
 	switch providerType {
-	case "nvidia", "openai", "anthropic":
+	case "openai", "anthropic":
 		return "optional · default " + router.DefaultBaseURL(providerType)
 	default:
 		return "optional for hosted providers"
@@ -57,8 +53,6 @@ func modelPresets(providerType, capability string) []string {
 		return []string{"omni-parser"}
 	}
 	switch providerType {
-	case "nvidia":
-		return []string{"minimaxai/minimax-m3.1-flash"}
 	case "openai":
 		return []string{"gpt-4o", "gpt-4o-mini"}
 	case "anthropic":
@@ -83,12 +77,13 @@ func defaultTimeout(capability string) string {
 }
 
 // providerTypesForCapability lists which provider types are valid for a route
-// capability. chat may use any hosted/local type; parser uses nvcf.
+// capability. chat may use any hosted/local type; parser uses openai/local
+// with an explicit base URL.
 func providerTypesForCapability(capability string) map[string]bool {
 	if capability == "parser" {
-		return map[string]bool{"nvcf": true}
+		return map[string]bool{"openai": true, "local": true}
 	}
-	return map[string]bool{"nvidia": true, "openai": true, "anthropic": true, "local": true}
+	return map[string]bool{"openai": true, "anthropic": true, "local": true}
 }
 
 // existingProviderNames returns the names of snapshot providers compatible with
@@ -108,20 +103,17 @@ func existingProviderNames(snap state.Snapshot, capability string) []string {
 // new-provider type when creating, or the existing provider's type otherwise.
 func resolvedProviderType(snap state.Snapshot, vals map[string]string) string {
 	if vals["provider_source"] == createNewProviderLabel {
-		if vals["capability"] == "parser" {
-			return "nvcf"
-		}
 		if t := strings.TrimSpace(vals["provider_type"]); t != "" {
 			return t
 		}
-		return "nvidia"
+		return "openai"
 	}
 	for _, p := range snap.Providers {
 		if p.Name == vals["provider_source"] {
 			return p.Type
 		}
 	}
-	return "nvidia"
+	return "openai"
 }
 
 // buildRouterSetupWizard constructs the router setup wizard from a snapshot. It
@@ -164,19 +156,19 @@ func isCreatingNewProvider(values map[string]string) bool {
 func routerNewProviderFields(values map[string]string) []ui.Field {
 	if values["capability"] == "parser" {
 		return []ui.Field{
-			{Label: "Name", Key: "provider_name", Required: true, Initial: "nvcf-parser"},
-			{Label: "Type", Key: "provider_type", Required: true, Initial: "nvcf", Options: []string{"nvcf"}},
-			{Label: "Base URL (full NVCF function URL)", Key: "base_url", Required: true, Placeholder: "https://api.nvcf.nvidia.com/v2/nvcf/pexec/functions/…"},
-			{Label: "Key env var", Key: "key", Required: true, Initial: defaultKeyEnv("nvcf")},
+			{Label: "Name", Key: "provider_name", Required: true, Initial: "parser"},
+			{Label: "Type", Key: "provider_type", Required: true, Initial: "openai", Options: []string{"openai", "local"}},
+			{Label: "Base URL (explicit parser endpoint)", Key: "base_url", Required: true, Placeholder: "https://…/v1"},
+			{Label: "Key env var", Key: "key", Required: true, Initial: defaultKeyEnv("openai")},
 		}
 	}
 	providerType := strings.TrimSpace(values["provider_type"])
 	if providerType == "" {
-		providerType = "nvidia"
+		providerType = "openai"
 	}
 	return []ui.Field{
-		{Label: "Name", Key: "provider_name", Required: true, Initial: "nvidia-prod"},
-		{Label: "Type", Key: "provider_type", Required: true, Initial: providerType, Options: []string{"nvidia", "openai", "anthropic", "local"}},
+		{Label: "Name", Key: "provider_name", Required: true, Initial: "openai-prod"},
+		{Label: "Type", Key: "provider_type", Required: true, Initial: providerType, Options: []string{"openai", "anthropic", "local"}},
 		{Label: "Base URL", Key: "base_url", Placeholder: defaultBaseURLHint(providerType)},
 		{Label: "Key env var", Key: "key", Initial: defaultKeyEnv(providerType)},
 	}
@@ -184,7 +176,7 @@ func routerNewProviderFields(values map[string]string) []ui.Field {
 
 func validateRouterNewProvider(values map[string]string) error {
 	if values["capability"] == "parser" && strings.TrimSpace(values["base_url"]) == "" {
-		return fmt.Errorf("parser providers require the full NVCF function URL as Base URL")
+		return fmt.Errorf("parser providers require an explicit Base URL")
 	}
 	if values["provider_type"] == "local" && strings.TrimSpace(values["base_url"]) == "" {
 		return fmt.Errorf("local providers require a Base URL")

@@ -1161,7 +1161,7 @@ func TestRuntimeRouteTestRecordsLocalTelemetry(t *testing.T) {
 			return LifecycleSnapshot{
 				Routes: []Route{{
 					Alias:      alias,
-					ProviderID: ProviderKind("nvidia-prod"),
+					ProviderID: ProviderKind("openai-prod"),
 					Model:      "anthropic/bedrock-claude-opus-4-6",
 				}},
 			}, nil
@@ -1537,7 +1537,7 @@ func TestRuntimeSnapshotReturnsImmutableCopy(t *testing.T) {
 		Caps:           []string{"terminal_use"},
 		BoundSandboxes: []Binding{{SandboxID: "sbx-live", VMID: "vm-live", Role: RoleTerminal}},
 	}}
-	runtime.snap.Providers = []Provider{{Name: "nvidia", Models: []string{"model-a"}}}
+	runtime.snap.Providers = []Provider{{Name: "openai", Models: []string{"model-a"}}}
 	runtime.snap.RouteMetrics = map[string][]InferenceMetric{
 		"noca/cua": {{ReqS: 1}},
 	}
@@ -1717,7 +1717,7 @@ func TestRouterSnapshotParsesRouteCapability(t *testing.T) {
 			"--output json vm list":              []byte(`{"vms":[]}`),
 			"--output json router status":        []byte(`{"healthy":true,"listen":":8090","metrics":[],"provider_stats":{},"route_metrics":{},"recent":[]}`),
 			"--output json router provider list": []byte(`{"providers":[]}`),
-			"--output json router route list":    []byte(`{"routes":[{"alias":"noca/parser","provider":"nvcf-parser","model":"omni-parser","capability":"parser","timeout":30}]}`),
+			"--output json router route list":    []byte(`{"routes":[{"alias":"noca/parser","provider":"parser","model":"omni-parser","capability":"parser","timeout":30}]}`),
 			"version":                            []byte("noca 0.3.7\n"),
 		},
 	}
@@ -1736,7 +1736,7 @@ func TestRouterSnapshotParsesRouteCapability(t *testing.T) {
 }
 
 func TestRouterRouteAddOperationIncludesCapability(t *testing.T) {
-	op := routerRouteAddOperation("noca/parser", ProviderKind("nvcf-parser"), "omni-parser", "parser", 30)
+	op := routerRouteAddOperation("noca/parser", ProviderKind("parser"), "omni-parser", "parser", 30)
 	joined := strings.Join(op.Args, " ")
 	if !strings.Contains(joined, "--capability parser") {
 		t.Fatalf("args missing --capability parser: %v", op.Args)
@@ -1744,7 +1744,7 @@ func TestRouterRouteAddOperationIncludesCapability(t *testing.T) {
 }
 
 func TestRouterRouteAddOperationOmitsEmptyCapability(t *testing.T) {
-	op := routerRouteAddOperation("noca/general", ProviderKind("nvidia"), "m", "", 60)
+	op := routerRouteAddOperation("noca/general", ProviderKind("openai"), "m", "", 60)
 	for _, a := range op.Args {
 		if a == "--capability" {
 			t.Fatalf("did not expect --capability flag with empty capability: %v", op.Args)
@@ -1768,8 +1768,8 @@ func TestSetupRouteWithNewProviderCreatesProviderThenRoute(t *testing.T) {
 	defer cancel()
 	go runtime.Run(ctx)
 
-	runtime.SetupRoute(&NewProvider{Name: "nvidia-prod", Type: "nvidia", APIKeyEnv: "NVIDIA_API_KEY"},
-		"noca/general", ProviderKind("nvidia-prod"), "aws/anthropic/bedrock-claude-opus-4-6", "chat", 60)
+	runtime.SetupRoute(&NewProvider{Name: "openai-prod", Type: "openai", APIKeyEnv: "OPENAI_API_KEY"},
+		"noca/general", ProviderKind("openai-prod"), "aws/anthropic/bedrock-claude-opus-4-6", "chat", 60)
 
 	got := waitForRecordedCommands(t, &mu, &recorded, 2)
 	if !commandHasSequence(got[0], "router", "provider", "create") {
@@ -1796,7 +1796,7 @@ func TestSetupRouteWithoutProviderOnlyAddsRoute(t *testing.T) {
 	defer cancel()
 	go runtime.Run(ctx)
 
-	runtime.SetupRoute(nil, "noca/general", ProviderKind("nvidia-prod"), "model-x", "chat", 60)
+	runtime.SetupRoute(nil, "noca/general", ProviderKind("openai-prod"), "model-x", "chat", 60)
 
 	got := waitForRecordedCommands(t, &mu, &recorded, 1)
 	if !commandHasSequence(got[0], "router", "route", "add") {
@@ -1830,8 +1830,8 @@ func TestSetupRouteSkipsRouteWhenProviderCreateFails(t *testing.T) {
 	defer cancel()
 	go runtime.Run(ctx)
 
-	runtime.SetupRoute(&NewProvider{Name: "nvidia-prod", Type: "nvidia", APIKeyEnv: "NVIDIA_API_KEY"},
-		"noca/general", ProviderKind("nvidia-prod"), "model-x", "chat", 60)
+	runtime.SetupRoute(&NewProvider{Name: "openai-prod", Type: "openai", APIKeyEnv: "OPENAI_API_KEY"},
+		"noca/general", ProviderKind("openai-prod"), "model-x", "chat", 60)
 
 	got := waitForRecordedCommands(t, &mu, &recorded, 1)
 	if !commandHasSequence(got[0], "router", "provider", "create") {
@@ -1882,7 +1882,7 @@ func commandHasSequence(args []string, parts ...string) bool {
 }
 
 func TestRouterRouteUpdateOperationIncludesCapability(t *testing.T) {
-	op := routerRouteUpdateOperation("noca/old", "noca/general", ProviderKind("nvidia"), "m", "chat", 60)
+	op := routerRouteUpdateOperation("noca/old", "noca/general", ProviderKind("openai"), "m", "chat", 60)
 	joined := strings.Join(op.Args, " ")
 	if !strings.Contains(joined, "--capability chat") {
 		t.Fatalf("update args missing --capability chat: %v", op.Args)

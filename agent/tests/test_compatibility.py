@@ -181,8 +181,8 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_qwen_flash_next_keeps_default_planner_and_tool_schema(self):
         name = "nvidia/qwen/qwen3.8-flash-next"
-        direct = ModelSettings(model=name, base_url="https://inference-api.nvidia.com/v1")
-        for model in (direct, entry("nvidia:" + name)):
+        direct = ModelSettings(model=name, base_url="https://example.invalid/v1")
+        for model in (direct, entry("openai:" + name)):
             with self.subTest(model=model.model):
                 self.assertEqual(compatibility(model), ModelCompatibility())
                 _, tools = await self._request(model)
@@ -330,20 +330,20 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(request["tool_choice"], choice)
                     self.assertIs(request["parallel_tool_calls"], False)
         model.force_tool_calls = None
-        model.profile_model = "nvidia:nvidia/nemotron-3.5-super-vl"
+        model.profile_model = "custom:nvidia/nemotron-3.5-super-vl"
         self.assertIsNone(compatibility(model).force_tool_calls)
-        model.profile_model = "nvidia:openai/openai/gpt-6.2-astra"
+        model.profile_model = "custom:openai/openai/gpt-6.2-astra"
         self.assertEqual(compatibility(model), ModelCompatibility())
         self.assertEqual(model.model, "noca/general")
 
     async def test_nemotron_and_cloud_use_independent_settings(self):
-        hub = ModelSettings(model="nvidia/nvidia/nemotron-3.5-super-vl", base_url="https://inference-api.nvidia.com/v1")
+        hub = ModelSettings(model="nvidia/nvidia/nemotron-3.5-super-vl", base_url="https://example.invalid/v1")
         request, tools = await self._request(hub)
         self.assertEqual(request["tool_choice"], "auto")
         self.assertIs(request["parallel_tool_calls"], False)
         self.assertEqual(tools["zoom_screenshot"]["properties"]["x"]["type"], "number")
         for identity, choice in (("anthropic:claude-opus-5-5", "auto"), ("openai:gpt-6-luna", "required"),
-                                 ("nvidia:openai/openai/gpt-6.2-astra", "required"), ("local:opaque", "required")):
+                                 ("custom:openai/openai/gpt-6.2-astra", "required"), ("local:opaque", "required")):
             request, tools = await self._request(entry(identity))
             self.assertEqual(request["tool_choice"], choice)
             self.assertNotIn("parallel_tool_calls", request)

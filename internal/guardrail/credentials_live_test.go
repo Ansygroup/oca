@@ -34,8 +34,8 @@ func TestLiveGuardrailRuntimeCredential(t *testing.T) {
 	if container != nil {
 		t.Skip("existing Guardrails container must not be replaced")
 	}
-	key := "nvapi-synthetic-live-guardrail-credential"
-	t.Setenv("NVIDIA_API_KEY", key)
+	key := "synthetic-live-guardrail-credential"
+	t.Setenv("GUARDRAIL_API_KEY", key)
 	m := Manager{Root: filepath.Join(t.TempDir(), "guardrails")}
 	if err := m.installPolicy(); err != nil {
 		t.Fatal(err)

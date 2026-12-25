@@ -26,7 +26,7 @@ func readyTargetSnapshot() state.Snapshot {
 		Router:     "running",
 		Gateway:    "connected",
 		AuthStatus: "ok",
-		Providers:  []state.Provider{{Name: "nvidia-prod", Type: "nvidia", Status: "ok"}},
+		Providers:  []state.Provider{{Name: "openai-prod", Type: "openai", Status: "ok"}},
 		Routes:     []state.Route{{Alias: "noca/general"}},
 		Sandboxes:  []state.Sandbox{{ID: "sbx1", Name: "sbx1", State: state.SandboxReady}},
 		BYOVMs:     []state.BYOVM{{ID: "vm1", Name: "vm1", SSH: state.SSHUp, Agent: state.AgentInstalled}},
@@ -48,7 +48,7 @@ func stageByID(stages []setupStage, id string) setupStage {
 func configuredRouterSnapshot() state.Snapshot {
 	return state.Snapshot{
 		Router:    "running",
-		Providers: []state.Provider{{Name: "p", Type: "nvidia", Status: "ok"}},
+		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "ok"}},
 		Routes:    []state.Route{{Alias: "noca/general"}},
 	}
 }
@@ -128,7 +128,7 @@ func TestSetupStagesProviderMissingKeyIsError(t *testing.T) {
 	m := setupModel(t, state.Snapshot{
 		Router:    "running",
 		Gateway:   "connected",
-		Providers: []state.Provider{{Name: "p", Type: "nvidia", Status: "missing"}},
+		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "missing"}},
 	})
 	if got := stageByID(m.setupStages(), setupStageRouter).status; got != setupStatusError {
 		t.Errorf("router status = %q, want error (provider key missing)", got)
@@ -347,7 +347,7 @@ func TestRunAllAdvancesOnSnapshot(t *testing.T) {
 	model, _ = model.Update(SnapshotMsg(state.Snapshot{
 		Gateway:   "connected",
 		Router:    "running",
-		Providers: []state.Provider{{Name: "p", Type: "nvidia", Status: "ok"}},
+		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "ok"}},
 		Routes:    []state.Route{{Alias: "noca/general"}},
 	}))
 	got = model.(Model)
@@ -376,7 +376,7 @@ func TestRunAllStopsOnErrorStage(t *testing.T) {
 	m := setupModel(t, state.Snapshot{
 		Router:    "running",
 		Gateway:   "connected",
-		Providers: []state.Provider{{Name: "p", Type: "nvidia", Status: "missing"}},
+		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "missing"}},
 	})
 	m.simplePath = []string{"setup wizard"}
 	m, _ = m.startSetupRunAll()
@@ -423,7 +423,7 @@ func TestRunAllStopsWhenTargetFormCanceled(t *testing.T) {
 	m := setupModel(t, state.Snapshot{
 		Router:    "running",
 		Gateway:   "connected",
-		Providers: []state.Provider{{Name: "p", Type: "nvidia", Status: "ok"}},
+		Providers: []state.Provider{{Name: "p", Type: "openai", Status: "ok"}},
 		Routes:    []state.Route{{Alias: "noca/general"}},
 	})
 	m.simplePath = []string{"setup wizard"}

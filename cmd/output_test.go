@@ -263,10 +263,10 @@ func TestRouterStatusJSONPopulatesTelemetry(t *testing.T) {
 
 func TestRouteAndProviderListJSON(t *testing.T) {
 	cfg := router.Config{
-		Routes: map[string]router.Route{"noca/cua": {Provider: "nvidia", Model: "m1", Timeout: 60}},
+		Routes: map[string]router.Route{"noca/cua": {Provider: "openai", Model: "m1", Timeout: 60}},
 		Providers: map[string]router.Provider{
-			"nvidia":       {Type: "nvidia", BaseURL: "https://x", APIKeyEnv: "MISSING_API_KEY"},
-			"nvidia-empty": {Type: "nvidia"},
+			"openai":       {Type: "openai", BaseURL: "https://x", APIKeyEnv: "MISSING_API_KEY"},
+			"openai-empty": {Type: "openai"},
 		},
 	}
 	t.Setenv("MISSING_API_KEY", "")
@@ -280,7 +280,7 @@ func TestRouteAndProviderListJSON(t *testing.T) {
 		} `json:"routes"`
 	}
 	mustDecode(t, encode(t, newRouteListJSON(cfg)), &routes)
-	if len(routes.Routes) != 1 || routes.Routes[0].Alias != "noca/cua" || routes.Routes[0].Provider != "nvidia" {
+	if len(routes.Routes) != 1 || routes.Routes[0].Alias != "noca/cua" || routes.Routes[0].Provider != "openai" {
 		t.Fatalf("routes = %#v", routes)
 	}
 
@@ -310,8 +310,8 @@ func TestRouteAndProviderListJSON(t *testing.T) {
 	for _, provider := range providers.Providers {
 		byName[provider.Name] = provider
 	}
-	p := byName["nvidia"]
-	if p.Name != "nvidia" || p.Endpoint == nil || *p.Endpoint != "https://x" || p.KeyLabel != "MISSING_API_KEY" || p.Status != "missing" || p.Models == nil {
+	p := byName["openai"]
+	if p.Name != "openai" || p.Endpoint == nil || *p.Endpoint != "https://x" || p.KeyLabel != "MISSING_API_KEY" || p.Status != "missing" || p.Models == nil {
 		t.Fatalf("provider entry = %#v", p)
 	}
 	missingEndpoint := byName["nvidia-empty"]

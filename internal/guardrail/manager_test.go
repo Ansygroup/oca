@@ -21,7 +21,7 @@ import (
 )
 
 func TestManagedServerStartStatusStop(t *testing.T) {
-	t.Setenv("NVIDIA_API_KEY", "")
+	t.Setenv("GUARDRAIL_API_KEY", "")
 	installFakeDocker(t)
 	m := Manager{Root: filepath.Join(t.TempDir(), "guardrails")}
 	if err := m.Setup(context.Background(), "python3.12", io.Discard, io.Discard); err != nil {
@@ -71,7 +71,7 @@ func TestManagedServerStartStatusStop(t *testing.T) {
 }
 
 func TestFailedStartRetainsStoppedContainerForInspection(t *testing.T) {
-	t.Setenv("NVIDIA_API_KEY", "test-key")
+	t.Setenv("GUARDRAIL_API_KEY", "test-key")
 	t.Setenv("FAKE_GUARDRAIL_FAIL_CHECK", "1")
 	statePath := installFakeDocker(t)
 	m := Manager{Root: filepath.Join(t.TempDir(), "guardrails")}
@@ -196,16 +196,14 @@ func TestStartRejectsRootHostUser(t *testing.T) {
 	}
 }
 
-func TestConfigRejectsNVIDIAHostWithoutV1(t *testing.T) {
+func TestConfigDefaultsLocalAndRejectsInvalidEnvName(t *testing.T) {
 	cfg := DefaultConfig()
+	if cfg.Endpoint != "http://127.0.0.1:8000/v1" || cfg.APIKeyEnv != "GUARDRAIL_API_KEY" {
+		t.Fatalf("default config = %+v", cfg)
+	}
 	if err := cfg.Validate(); err != nil {
 		t.Fatalf("default config: %v", err)
 	}
-	cfg.Endpoint = "https://integrate.api.nvidia.com"
-	if err := cfg.Validate(); err == nil {
-		t.Fatal("expected missing /v1 to be rejected")
-	}
-	cfg.Endpoint = "https://integrate.api.nvidia.com/v1"
 	cfg.APIKeyEnv = "NOT-AN-ENV-NAME"
 	if err := cfg.Validate(); err == nil {
 		t.Fatal("expected invalid environment variable name to be rejected")
@@ -214,7 +212,7 @@ func TestConfigRejectsNVIDIAHostWithoutV1(t *testing.T) {
 
 func TestSetupFilesAndSavedKeyStayPrivate(t *testing.T) {
 	t.Cleanup(SetCredentialStorageForTesting(false))
-	t.Setenv("NVIDIA_API_KEY", "")
+	t.Setenv("GUARDRAIL_API_KEY", "")
 	m := Manager{Root: filepath.Join(t.TempDir(), "guardrails")}
 	if err := m.installPolicy(); err != nil {
 		t.Fatal(err)
@@ -234,7 +232,7 @@ func TestSetupFilesAndSavedKeyStayPrivate(t *testing.T) {
 	if key, err := m.apiKey(context.Background(), fileConfig); err != nil || key != "secret-key" {
 		t.Fatalf("stored key = %q, err = %v", key, err)
 	}
-	t.Setenv("NVIDIA_API_KEY", "environment-key")
+	t.Setenv("GUARDRAIL_API_KEY", "environment-key")
 	if key, err := m.apiKey(context.Background(), DefaultConfig()); err != nil || key != "environment-key" {
 		t.Fatalf("environment key = %q, err = %v", key, err)
 	}

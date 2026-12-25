@@ -59,7 +59,6 @@ const (
 type ProviderKind string
 
 const (
-	ProviderNVIDIA    ProviderKind = "nvidia"
 	ProviderAnthropic ProviderKind = "anthropic"
 	ProviderOpenAI    ProviderKind = "openai"
 	ProviderLocal     ProviderKind = "local"

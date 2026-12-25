@@ -140,12 +140,12 @@ class OpenRouterTests(unittest.TestCase):
             result = self.run_helper("aws() { " + stub + "; }\n" + """
                 if load_openrouter_key; then exit 1; fi
                 [[ -z ${OPENROUTER_API_KEY:-} ]]
-            """, OPENROUTER_API_KEY="stale", NVIDIA_API_KEY="unused")
+            """, OPENROUTER_API_KEY="stale", OTHER_API_KEY="unused")
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout + result.stderr, "")
 
     def test_analysis_requires_openrouter_key_and_uses_fixed_endpoint(self):
-        with mock.patch.dict(os.environ, {"NVIDIA_API_KEY": "unused", "REPORT_MODEL_BASE_URL": "https://invalid"},
+        with mock.patch.dict(os.environ, {"OTHER_API_KEY": "unused", "REPORT_MODEL_BASE_URL": "https://invalid"},
                              clear=True):
             self.assertIsNone(fa.gateway_from_env())
             os.environ["OPENROUTER_API_KEY"] = "test"

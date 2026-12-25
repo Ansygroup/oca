@@ -31,7 +31,7 @@ def main():
     (root / "credentials.json").chmod(0o600)
     guardrail = root / "guardrails"; guardrail.mkdir(mode=0o700)
     (guardrail / "api-key").write_bytes(b"guardrail-migration-secret"); (guardrail / "api-key").chmod(0o600)
-    (guardrail / "config.yaml").write_text("model: test\nendpoint: https://example.invalid/v1\napi_key_env: NVIDIA_API_KEY\ncredential_source: file\nport: 8000\ntimeout_seconds: 30\n")
+    (guardrail / "config.yaml").write_text("model: test\nendpoint: https://example.invalid/v1\napi_key_env: GUARDRAIL_API_KEY\ncredential_source: file\nport: 8000\ntimeout_seconds: 30\n")
     (guardrail / "config.yaml").chmod(0o600)
     mcp = root / "mcp"; mcp.mkdir(mode=0o700)
     (mcp / "servers.yaml").write_text("servers:\n  documents:\n    url: https://example.invalid/mcp\n    summary: synthetic\n    authorization: Bearer mcp-migration-secret\n")

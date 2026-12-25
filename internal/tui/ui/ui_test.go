@@ -240,11 +240,11 @@ func TestFormKeepsRequiredFieldOpen(t *testing.T) {
 }
 
 func TestFormCyclesAndValidatesOptions(t *testing.T) {
-	form := NewForm("Test", []Field{{Label: "Type", Key: "type", Required: true, Options: []string{"nvidia", "openai"}}})
+	form := NewForm("Test", []Field{{Label: "Type", Key: "type", Required: true, Options: []string{"openai", "anthropic"}}})
 
 	values := form.Values()
-	if values["type"] != "nvidia" {
-		t.Fatalf("default option = %q, want nvidia", values["type"])
+	if values["type"] != "openai" {
+		t.Fatalf("default option = %q, want openai", values["type"])
 	}
 
 	form, _ = form.Update(tea.KeyMsg{Type: tea.KeyRight})
@@ -477,7 +477,7 @@ func TestCheckboxListUpdatesSelectionAndTogglesEnabledItems(t *testing.T) {
 func TestSelectListMovesAndSelectsOptions(t *testing.T) {
 	list := SelectList{
 		Options: []Option{
-			{ID: "nvidia", Label: "NVIDIA", Detail: "hosted"},
+			{ID: "openai", Label: "OpenAI", Detail: "hosted"},
 			{ID: "local", Label: "Local", Detail: "custom"},
 		},
 		Selected: 0,

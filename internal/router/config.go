@@ -208,8 +208,6 @@ func (g GuardrailsConfig) validate() error {
 
 // validProviderTypes is the set of accepted provider type values.
 var validProviderTypes = map[string]bool{
-	"nvidia":    true,
-	"nvcf":      true,
 	"openai":    true,
 	"anthropic": true,
 	"local":     true,
@@ -221,7 +219,7 @@ var validRouteCapabilities = map[string]bool{
 }
 
 func validProviderTypesString() string {
-	return "nvidia, nvcf, openai, anthropic, local"
+	return "openai, anthropic, local"
 }
 
 func validRouteCapabilitiesString() string {
