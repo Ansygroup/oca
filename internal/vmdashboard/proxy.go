@@ -57,9 +57,20 @@ func proxyRecordForRequest(store *vm.Store, w http.ResponseWriter, r *http.Reque
 		http.Error(w, "websocket upgrade required", http.StatusBadRequest)
 		return vm.Record{}, false
 	}
+	found, err := vmRegistered(store, id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return vm.Record{}, false
+	}
+	if !found {
+		http.Error(w, "vm not found", http.StatusNotFound)
+		return vm.Record{}, false
+	}
 	record, err := store.Get(id)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusNotFound)
+		// Registered but credentials unresolved (migration pending):
+		// a conflict, not a missing VM.
+		http.Error(w, err.Error(), http.StatusConflict)
 		return vm.Record{}, false
 	}
 	if record.DesktopType == "" || record.DesktopHost == "" || record.DesktopPort <= 0 {

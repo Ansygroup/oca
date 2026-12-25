@@ -25,8 +25,11 @@
   renderClock();
   setInterval(renderClock, 30000);
 
-  function needsYou(vm) { return /wait|approval|blocked|error|fail/i.test(String(vm.status || "")); }
-  function isWorking(vm) { return /run|work|busy|active/i.test(String(vm.status || "")); }
+  // Word-boundary tokens only: "inactive" must not read as active, and
+  // an unreachable or degraded desktop needs the user, never "quiet".
+  function needsYou(vm) { return /\b(unreachable|degraded|offline|error|failed|failure|blocked|waiting|approval)\b/i.test(String(vm.status || "")); }
+  function isWorking(vm) { return /\b(running|working|busy|active)\b/i.test(String(vm.status || "")); }
+  function isUnreachable(vm) { return /\bunreachable\b/i.test(String(vm.status || "")); }
 
   function summaryText() {
     const total = state.vms.length;
@@ -64,6 +67,15 @@
     const dot = document.getElementById("status-dot");
     dot.className = `pulse${need > 0 ? " need" : working ? "" : " quiet"}`;
     document.getElementById("all-sub").textContent = summaryText();
+    // The hero line follows the same counts as the pill: it must never
+    // claim desktops are working while one is unreachable or none exist.
+    const heroSub = document.getElementById("hero-sub");
+    const first = total === 0 ? "No desktops yet."
+      : need > 0 ? `${need === 1 ? "A desktop needs" : `${need} desktops need`} you.`
+      : working ? "Your desktops are working."
+      : "All quiet.";
+    heroSub.innerHTML = "";
+    heroSub.append(first, document.createElement("br"), "Nothing here until you ask.");
   }
 
   function rowFor(vm) {
@@ -270,6 +282,12 @@
     const indicator = document.getElementById("live-indicator");
     indicator.dataset.state = stateName;
     document.getElementById("live-indicator-text").textContent = text;
+    // The subtitle makes the same claim as the badge, so it follows the
+    // same state: "Watching OCA work" only while actually connected.
+    document.getElementById("live-sub").textContent =
+      stateName === "live" ? "Watching OCA work · view only · its cursor appears when it acts"
+      : stateName === "connecting" ? "Connecting · view only"
+      : "Not connected · view only when live";
   }
 
   function disconnect() {
@@ -285,16 +303,22 @@
     const status = document.getElementById("live-status");
     surface.innerHTML = "";
     status.hidden = false;
-    setLiveState("connecting", "Connecting");
+    // Every unavailable state is decided before any request is made, so
+    // Show me on an unreachable or unsupported desktop stays silent in
+    // the console: no password fetch, no cursor stream, no socket.
+    if (isUnreachable(vm)) { status.textContent = "This desktop is unreachable."; setLiveState("idle", "Unavailable"); return; }
     if (!vm.desktopHost || !vm.desktopPort) { status.textContent = "Desktop endpoint unavailable"; setLiveState("idle", "Unavailable"); return; }
-    if (vm.desktopType !== "vnc") { status.textContent = `Desktop type ${vm.desktopType || "unknown"} is not supported yet`; setLiveState("idle", "Unavailable"); return; }
+    if (vm.desktopType !== "vnc") { status.textContent = `Desktop type ${vm.desktopType || "unknown"} is not supported yet. Only VNC desktops can be watched here.`; setLiveState("idle", "Unavailable"); return; }
     if (typeof globalThis.RFB !== "function") { status.textContent = "noVNC bundle failed to load"; setLiveState("idle", "Unavailable"); return; }
+    if (!vm.hasDesktopPassword) { status.textContent = "Desktop password unavailable"; setLiveState("idle", "Unavailable"); return; }
+    setLiveState("connecting", "Connecting");
     try {
       const res = await fetch(`/api/vm-desktop-password?id=${encodeURIComponent(vm.id)}`);
-      if (!res.ok) throw new Error("Failed to load desktop credentials");
+      if (!res.ok) throw new Error((await res.text()).trim() || "Failed to load desktop credentials");
       const payload = await res.json();
       if (!payload.desktopPassword) throw new Error("Desktop password unavailable");
       if (nonce !== state.nonce) return;
+      connectCursorEvents(vm.id);
       const scheme = globalThis.location.protocol === "https:" ? "wss" : "ws";
       const target = `${scheme}://${globalThis.location.host}/ws/vm?id=${encodeURIComponent(vm.id)}`;
       const connection = new globalThis.RFB(surface, target, { credentials: { password: payload.desktopPassword } });
@@ -345,7 +369,6 @@
     document.getElementById("live-title").textContent = target.displayName || target.id;
     document.getElementById("live-addr").textContent = `${target.desktopHost || ""}${target.desktopPort ? ":" + target.desktopPort : ""}`;
     state.liveId = target.id;
-    connectCursorEvents(target.id);
     void connectViewer(target, state.nonce);
   }
 

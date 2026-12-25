@@ -81,8 +81,17 @@ func (s *Server) handleVMCursorEvents(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "vm id is required", http.StatusBadRequest)
 		return
 	}
-	if _, err := s.store.Get(id); err != nil {
-		http.Error(w, err.Error(), http.StatusNotFound)
+	// Existence only, from the registry list: Get would also resolve
+	// credentials, and a record whose credentials still need migration
+	// is a registered VM, not a 404. The cursor stream carries no
+	// secret, so it must not fail on credential state.
+	found, err := vmRegistered(s.store, id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	if !found {
+		http.Error(w, "vm not found", http.StatusNotFound)
 		return
 	}
 	flusher, ok := w.(http.Flusher)

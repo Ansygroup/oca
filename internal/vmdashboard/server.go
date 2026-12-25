@@ -206,12 +206,13 @@ func (s *Server) handleVMs(w http.ResponseWriter, _ *http.Request) {
 	out := make([]VMView, 0, len(records))
 	for _, record := range records {
 		out = append(out, VMView{
-			ID:          record.ID,
-			DisplayName: record.DisplayName,
-			Status:      string(record.Status),
-			DesktopType: record.DesktopType,
-			DesktopHost: record.DesktopHost,
-			DesktopPort: record.DesktopPort,
+			ID:                 record.ID,
+			DisplayName:        record.DisplayName,
+			Status:             string(record.Status),
+			DesktopType:        record.DesktopType,
+			DesktopHost:        record.DesktopHost,
+			DesktopPort:        record.DesktopPort,
+			HasDesktopPassword: s.hasDesktopPassword(record),
 		})
 	}
 
@@ -231,19 +232,56 @@ func (s *Server) handleVMDesktopPassword(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	record, err := s.store.Get(id)
+	// Unknown VM is a 404. A registered VM whose credentials cannot be
+	// resolved yet (migration pending, corrupt entry) is a conflict the
+	// page can state honestly, and a registered VM with no desktop
+	// password is an expected empty state, answered 200 with an empty
+	// password so the page never logs a failed request for it.
+	found, err := vmRegistered(s.store, id)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusNotFound)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	if record.DesktopPassword == "" {
-		http.Error(w, "vm desktop password is unavailable", http.StatusNotFound)
+	if !found {
+		http.Error(w, "vm not found", http.StatusNotFound)
+		return
+	}
+	record, err := s.store.Get(id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusConflict)
 		return
 	}
 
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(DesktopCredentials{DesktopPassword: record.DesktopPassword})
+}
+
+// vmRegistered reports whether id is in the registry, without
+// resolving credentials: a registered VM whose credentials still need
+// migration exists, and must not be reported as not found.
+func vmRegistered(store *vm.Store, id string) (bool, error) {
+	records, err := store.List()
+	if err != nil {
+		return false, err
+	}
+	for _, record := range records {
+		if record.ID == id {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+// hasDesktopPassword resolves credentials best-effort: any failure
+// (migration pending, corrupt entry, no password stored) simply means
+// the page cannot fetch a password for this desktop right now.
+func (s *Server) hasDesktopPassword(record vm.Record) bool {
+	if record.DesktopPassword != "" {
+		return true
+	}
+	resolved, err := s.store.ResolveCredentials(record)
+	return err == nil && resolved.DesktopPassword != ""
 }
 
 func localListenAddr(addr string) (string, error) {

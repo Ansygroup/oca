@@ -11,6 +11,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <title>OCA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
     <main id="main">
       <section id="view-idle" class="hero" aria-labelledby="greeting">
         <h1 id="greeting" tabindex="-1">Good evening.</h1>
-        <p class="sub">Your desktops are working.<br>Nothing here until you ask.</p>
+        <p id="hero-sub" class="sub">Checking your desktops.<br>Nothing here until you ask.</p>
         <button id="status-pill" class="status" type="button" aria-label="Show all desktops">
           <span id="status-dot" class="pulse" aria-hidden="true"></span>
           <span id="status-text" aria-live="polite">Checking desktops…</span>
@@ -40,7 +41,7 @@
 
       <section id="view-live" class="panel wide" aria-labelledby="live-title" hidden>
         <h2 id="live-title" class="ptitle" tabindex="-1">Desktop</h2>
-        <p class="psub">Watching OCA work · view only · its cursor appears when it acts</p>
+        <p id="live-sub" class="psub">Not connected · view only when live</p>
         <div class="win">
           <div class="winbar">
             <span class="tl r" aria-hidden="true"></span><span class="tl y" aria-hidden="true"></span><span class="tl g" aria-hidden="true"></span>

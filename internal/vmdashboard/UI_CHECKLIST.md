@@ -42,6 +42,21 @@ THIRD_PARTY_NOTICES.md.
 7. Motion ran 450–550ms. Panel rise is 240ms, cursor travel 280ms, click
    ring 300ms, hover/active 150–180ms; `prefers-reduced-motion` disables
    all of it, not just the panel and cursor.
+8. An unreachable desktop read as "all quiet" under a hero claiming
+   "Your desktops are working." Unreachable/degraded/offline now count
+   as needs-you (word-boundary tokens, so "inactive" is not active),
+   and the hero line follows the same counts as the pill.
+9. The live subtitle statically said "Watching OCA work" while the
+   badge said Unavailable (unsupported desktop type). The subtitle now
+   follows the connection state; "Watching" appears only when live.
+10. Show me logged a console 404: the cursor endpoint resolved
+    credentials via `store.Get`, so a registered VM pending credential
+    migration answered 404 and EventSource retried it. Existence is
+    now checked against the registry list (unknown VM still 404);
+    the password endpoint answers 409 for unresolved credentials and
+    200-empty for none stored; the inventory carries
+    `hasDesktopPassword` so the page states unavailable states before
+    making any request. A data-URI favicon removes the icon request.
 
 ## Pre-delivery checklist
 

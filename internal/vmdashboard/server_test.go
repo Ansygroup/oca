@@ -13,6 +13,7 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/url"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -130,16 +131,16 @@ func assertDashboardVMList(t *testing.T, fixture authenticatedDashboardFixture) 
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("authenticated GET /api/vms status = %d, want 200", resp.StatusCode)
 	}
-	if strings.Contains(string(body), "desktopPassword") {
-		t.Fatalf("/api/vms payload leaked desktopPassword:\n%s", body)
+	if strings.Contains(string(body), `"desktopPassword":`) || strings.Contains(string(body), "vnc-secret") {
+		t.Fatalf("/api/vms payload leaked the desktop password:\n%s", body)
 	}
 
 	var payload []VMView
 	if err := json.Unmarshal(body, &payload); err != nil {
 		t.Fatalf("Unmarshal() error = %v", err)
 	}
-	if len(payload) != 1 || payload[0].ID != "vm-alpha" || payload[0].DesktopPort != 5901 {
-		t.Fatalf("payload = %#v, want one dashboard-ready VM", payload)
+	if len(payload) != 1 || payload[0].ID != "vm-alpha" || payload[0].DesktopPort != 5901 || !payload[0].HasDesktopPassword {
+		t.Fatalf("payload = %#v, want one dashboard-ready VM with a fetchable password", payload)
 	}
 }
 
@@ -374,6 +375,15 @@ func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 		`c.setAttribute("aria-pressed", String(active));`,
 		"function setLiveState(stateName, text)",
 		"function renderClock()",
+		// Honest state: unreachable needs the user, the hero and live
+		// subtitles follow real counts/connection, and unavailable
+		// desktops are decided before any request is made.
+		`/\b(unreachable|degraded|offline|error|failed|failure|blocked|waiting|approval)\b/i`,
+		`/\b(running|working|busy|active)\b/i`,
+		`document.getElementById("hero-sub")`,
+		`document.getElementById("live-sub")`,
+		`"This desktop is unreachable."`,
+		"if (!vm.hasDesktopPassword)",
 	} {
 		if !strings.Contains(js, fragment) {
 			t.Fatalf("app.js missing %q\n%s", fragment, js)
@@ -388,6 +398,12 @@ func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 	if strings.Contains(html, "Tell OCA what to do") {
 		t.Fatalf("index.html still carries the dead composer with no backend endpoint\n%s", html)
 	}
+	// Static claims the page cannot know before data/connection arrive.
+	for _, claim := range []string{"Your desktops are working.", "Watching OCA work", "● live"} {
+		if strings.Contains(html, claim) {
+			t.Fatalf("index.html statically claims %q before any state is known\n%s", claim, html)
+		}
+	}
 	for _, fragment := range []string{
 		`id="agent-cursor"`,
 		`class="agent-cursor-label">OCA</span>`,
@@ -396,6 +412,10 @@ func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 		`aria-label="Show all desktops"`,
 		`id="live-indicator"`,
 		`aria-live="polite"`,
+		`id="hero-sub"`,
+		`id="live-sub"`,
+		"Not connected · view only when live",
+		`rel="icon" href="data:image/svg+xml,`,
 	} {
 		if !strings.Contains(html, fragment) {
 			t.Fatalf("index.html missing %q\n%s", fragment, html)
@@ -476,4 +496,89 @@ func findCookie(cookies []*http.Cookie, name string) *http.Cookie {
 		}
 	}
 	return nil
+}
+
+// A registered VM whose credentials still need migration exists: the
+// cursor stream must open (it carries no secret), the password
+// endpoint must answer 409 with the reason, and the inventory must say
+// no password is fetchable. None of these is a 404; only an unknown VM
+// is. Regression: Show me logged a console 404 for such a VM.
+func TestDashboardLegacyRecordIsNot404(t *testing.T) {
+	dir := t.TempDir()
+	registry := "vms:\n" +
+		"  - id: vm-legacy\n" +
+		"    kind: byovm\n" +
+		"    display_name: \"Demo VM (synthetic)\"\n" +
+		"    address: 127.0.0.1\n" +
+		"    port: 22\n" +
+		"    username: synthetic\n" +
+		"    desktop_type: novnc\n" +
+		"    desktop_host: 127.0.0.1\n" +
+		"    desktop_port: 6080\n" +
+		"    os: synthetic\n" +
+		"    status: unreachable\n"
+	if err := os.WriteFile(filepath.Join(dir, "vms.yaml"), []byte(registry), 0o600); err != nil {
+		t.Fatalf("WriteFile() error = %v", err)
+	}
+	// NewStore (not NewFileStore) enables the credential store on
+	// Linux, so resolving this legacy record requires migration.
+	srv := New(vm.NewStore(filepath.Join(dir, "vms.yaml")), nil)
+	ts := httptest.NewServer(srv.Handler())
+	t.Cleanup(ts.Close)
+	jar, err := cookiejar.New(nil)
+	if err != nil {
+		t.Fatalf("cookiejar.New() error = %v", err)
+	}
+	client := &http.Client{Jar: jar}
+	resp, _ := dashboardGET(t, client, ts.URL+"/?bootstrap="+url.QueryEscape(srv.bootstrapToken), "bootstrap GET")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("bootstrap status = %d, want 200", resp.StatusCode)
+	}
+
+	resp, body := dashboardGET(t, client, ts.URL+"/api/vms", "GET /api/vms")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("/api/vms status = %d, want 200", resp.StatusCode)
+	}
+	var payload []VMView
+	if err := json.Unmarshal(body, &payload); err != nil {
+		t.Fatalf("Unmarshal() error = %v", err)
+	}
+	if len(payload) != 1 || payload[0].Status != "unreachable" || payload[0].HasDesktopPassword {
+		t.Fatalf("payload = %#v, want one unreachable VM with no fetchable password", payload)
+	}
+
+	resp, body = dashboardGET(t, client, ts.URL+"/api/vm-desktop-password?id=vm-legacy", "GET legacy password")
+	if resp.StatusCode == http.StatusNotFound {
+		t.Fatalf("legacy password status = 404, want a stated conflict, body %q", body)
+	}
+	if resp.StatusCode != http.StatusConflict && resp.StatusCode != http.StatusOK {
+		t.Fatalf("legacy password status = %d, want 409 (migration pending) or 200 empty, body %q", resp.StatusCode, body)
+	}
+
+	resp, body = dashboardGET(t, client, ts.URL+"/api/vm-desktop-password?id=vm-missing", "GET missing password")
+	if resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("missing password status = %d, want 404, body %q", resp.StatusCode, body)
+	}
+
+	// Cursor stream: read the first event, then close. A 404 here is
+	// the console error Show me used to log.
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, ts.URL+"/api/vm-cursor-events?id=vm-legacy", nil)
+	if err != nil {
+		t.Fatalf("NewRequest() error = %v", err)
+	}
+	stream, err := client.Do(req)
+	if err != nil {
+		t.Fatalf("GET cursor events error = %v", err)
+	}
+	defer func() { _ = stream.Body.Close() }()
+	if stream.StatusCode != http.StatusOK {
+		t.Fatalf("cursor events status = %d, want 200 stream for a registered VM", stream.StatusCode)
+	}
+	buf := make([]byte, 256)
+	n, _ := stream.Body.Read(buf)
+	if !strings.Contains(string(buf[:n]), `"state":"unavailable"`) {
+		t.Fatalf("cursor stream first event = %q, want unavailable status", buf[:n])
+	}
 }

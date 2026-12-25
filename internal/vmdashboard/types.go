@@ -29,6 +29,11 @@ type VMView struct {
 	DesktopType string `json:"desktopType"`
 	DesktopHost string `json:"desktopHost"`
 	DesktopPort int    `json:"desktopPort"`
+	// HasDesktopPassword tells the page a password can be fetched,
+	// without carrying the password itself in the inventory payload.
+	// The page checks it before requesting, so an unavailable password
+	// is a stated state, not a failed request in the console.
+	HasDesktopPassword bool `json:"hasDesktopPassword"`
 }
 
 type DesktopCredentials struct {
