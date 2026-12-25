@@ -20,7 +20,7 @@ var (
 )
 
 var rootCmd = &cobra.Command{
-	Use:          "noca",
+	Use:          "oca",
 	Short:        "Open Computer Agent (OCA) CLI",
 	Long:         "Open Computer Agent (OCA) manages agent sandboxes, inference routing, and task execution.",
 	SilenceUsage: true,

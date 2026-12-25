@@ -9,18 +9,33 @@ import (
 )
 
 // DirName is the default directory under the operator's home.
-const DirName = ".noca"
+const DirName = ".oca"
 
-// Dir returns the noca config directory (~/.noca).
+// LegacyDirName is the pre-detachment config directory, read as a fallback
+// so existing installs keep working after the rename.
+const LegacyDirName = ".noca"
+
+// Dir returns the OCA config directory (~/.oca), falling back to the
+// legacy ~/.noca when only that exists.
 func Dir() string {
+	if root := os.Getenv("OCA_CREDENTIAL_ROOT"); root != "" {
+		return root
+	}
 	if root := os.Getenv("NOCA_CREDENTIAL_ROOT"); root != "" {
 		return root
 	}
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, DirName)
+	dir := filepath.Join(home, DirName)
+	if _, err := os.Stat(dir); err != nil {
+		legacy := filepath.Join(home, LegacyDirName)
+		if _, err := os.Stat(legacy); err == nil {
+			return legacy
+		}
+	}
+	return dir
 }
 
-// FilePath returns the full path to a config file inside ~/.noca/.
+// FilePath returns the full path to a config file inside the OCA config directory.
 func FilePath(name string) string {
 	return filepath.Join(Dir(), name)
 }
@@ -33,7 +48,7 @@ func EnsureDir(path string) (string, error) {
 	return path, nil
 }
 
-// CacheDir returns the local NOCA cache root.
+// CacheDir returns the local OCA cache root.
 func CacheDir() string {
 	return FilePath("cache")
 }
