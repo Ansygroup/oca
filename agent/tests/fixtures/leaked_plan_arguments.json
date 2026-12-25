@@ -1,0 +1,215 @@
+[
+ {
+  "source": "OSWorld smoke runs 2026-09-29: chrome",
+  "leaked": {
+   "requirements": "\n<parameter name=\"0\">Remove all Amazon-related tracking data (cookies and site data for Amazon domains) saved by the browser(s) on this computer",
+   "1": "\n<parameter name=\"id\">s2",
+   "steps": "\n<parameter name=\"0\">\n<parameter name=\"id\">s1",
+   "description": "Verify the end state without restoring data: reopen the browser's all-site-data/cookies view, search \"amazon\" again and capture a screenshot showing zero remaining Amazon entries; also confirm a non-Amazon sample entry still exists (showing unrelated data was preserved). If any Amazon entry remains, remove it and re-check.",
+   "profile": "computer_use",
+   "dependencies": "\n<parameter name=\"0\">s2",
+   "2": "\n<parameter name=\"id\">s3"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: gimp",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Capture the full desktop with screenshots to identify the current state: which image editing application is open (e.g., GIMP), which photo file is loaded, its file path/name shown in the title bar, and the visible appearance of the image. Report the application, the image file, and any visible dialogs or tool state as evidence.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"In the identified image editor, increase the color vibrancy/saturation of the loaded photo using the application's color adjustment feature (e.g., GIMP: Colors > Saturation or Hue-Saturation, raising saturation noticeably above the default while keeping the image natural, then confirm with OK). Take before/after screenshots of the canvas showing that colors are visibly more vivid, and note the exact menu path and the saturation value applied.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Persist the enhanced photo so the change survives: save/overwrite the same photo file in place (e.g., GIMP: File > Overwrite <filename>, or File > Export As to the original path, accepting any export/flatten dialogs), or File > Save for the editor's native format if that is the loaded file type. Verify via screenshots that the title bar no longer shows unsaved-change markers and that no export dialog remains open, and confirm the canvas still shows the more vibrant colors.\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: libreoffice_calc",
+  "leaked": {
+   "requirements": "\n<parameter name=\"0\">Check the names in column \"Names with duplicates\" and put the unique ones in column \"Unique Names\"",
+   "1": {
+    "id": "s2",
+    "description": "In the \"Unique Names\" column of the same sheet, enter the deduplicated names from s1 starting in the first data row directly under that header, one per row, preserving the order of first occurrence, and make no edits to any other cells or regions. Save the document in its existing format (keep the current file format if a dialog appears).",
+    "profile": "computer_use",
+    "dependencies": [
+     "s1"
+    ]
+   },
+   "2": {
+    "id": "s3",
+    "description": "Verify visually by screenshot (scrolling/zooming as needed) that the \"Unique Names\" column contains exactly the first-occurrence unique names in the original order with no duplicates, blanks or extra entries, that the \"Names with duplicates\" column and all other cells are unchanged, and that the document shows no unsaved-changes indicator. If a discrepancy is found, correct only the affected Unique Names cells and re-save, then re-verify.",
+    "profile": "computer_use",
+    "dependencies": [
+     "s2"
+    ]
+   },
+   "steps": "\n<parameter name=\"0\">{\"id\": \"s1\", \"description\": \"Inspect the visible desktop with screenshots (zooming as needed) to locate the open spreadsheet document and identify the sheet, the exact cell range/header position of the \\\"Names with duplicates\\\" column and the \\\"Unique Names\\\" column, and read every name value in the duplicates column top-to-bottom, scrolling if the list extends beyond the visible area. Record the full ordered list of names and the first-occurrence deduplicated list as the observation.\", \"profile\": \"computer_use\"}"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: libreoffice_impress",
+  "leaked": {
+   "requirements": "\n<parameter name=\"$0\">Apply strike-through formatting to the first and second lines of the soccer club to-do list document that is open on the desktop",
+   "steps": "\n<parameter name=\"$0\">{\"id\": \"s1\", \"description\": \"Take a full-desktop screenshot to locate the open to-do list document (e.g. a LibreOffice Writer/Impress/Calc or text editor window), identify the application and the exact on-screen position of the first and second lines of the to-do list content, and note the available strike-through control (toolbar button, Format menu entry, or keyboard shortcut). Zoom into the captured screenshot as needed and map crop coordinates back to absolute pixels.\", \"profile\": \"computer_use\"}",
+   "$1": {
+    "id": "s2",
+    "description": "Using the window and coordinates found in s1, select the text of the first and second to-do list lines (click at the start of line 1 and shift-click at the end of line 2, or drag across both lines) and apply strike-through formatting via the application's strike-through control or shortcut. Then save the document in place with its existing format (Ctrl+S, keeping the current file format if prompted).",
+    "profile": "computer_use",
+    "dependencies": [
+     "s1"
+    ]
+   },
+   "$2": {
+    "id": "s3",
+    "description": "Verify visually: take a fresh screenshot (zooming in on the list area) and confirm that exactly the first and second lines now display a strike-through line through their text, that the remaining lines are unchanged, and that the document shows no unsaved-changes indicator. If a line is missing the formatting or extra lines were struck through, correct the selection and reapply/remove formatting, then re-save and re-verify.",
+    "profile": "computer_use",
+    "dependencies": [
+     "s2"
+    ]
+   }
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: multi_apps",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Survey the visible desktop to locate the user's restaurant form file (e.g., on the desktop, in the file manager, or already open). Open it in its associated application and capture screenshots showing the full list of Hong Kong restaurant names and the columns/fields that must be filled (address, website, phone). Note the file's exact name and location for later saving.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"Using the desktop web browser, search Google Maps (maps.google.com) for each restaurant name from the form, adding 'Hong Kong' to disambiguate when needed. For every restaurant, open its place listing and capture screenshots showing the address, website URL (if the listing provides one), and phone number. Record the collected values per restaurant, explicitly noting when a listing has no website or no phone so the corresponding field can be left blank.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Return to the open form file and type the collected address, website, and phone values into the correct field/cell for each restaurant, preserving the file's existing structure and any unrelated content. Save the file in place using its original name, format, and location. Verify by capturing screenshots of the saved document showing every restaurant row populated with the values gathered in the Google Maps step (blanks only where no data exists).\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\", \"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: chrome",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Inspect the visible desktop with screenshots to identify which browser(s) are installed/open (e.g., Chrome, Chromium, Firefox) and their current state. Record the browser name, window state, and any open profile, since Amazon tracking data (cookies/site data) lives in the browser's stored site data.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"Open the identified browser's settings/privacy area for cookies and site data (e.g., Settings > Privacy and security > Cookies and other site data > See all site data and permissions, or Firefox's Manage Cookies and Site Data), and search for 'amazon' to list all stored entries for Amazon-related domains (amazon.com, amazon.*, media-amazon, ssl-images-amazon, amazon-adsystem, etc.). Capture a screenshot showing the search results before deletion.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Delete all Amazon-related stored site data shown in the search results (cookies, local/session storage, cache entries for those domains), confirming any dialogs. Take screenshots of the deletion confirmation.\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}, {\"id\": \"s4\", \"description\": \"Verify the cleanup in the browser UI: re-run the 'amazon' search in the site data/cookies list and capture a screenshot showing no remaining Amazon entries. If any Amazon-related entries remain, remove them and re-check until the list is empty, leaving unrelated sites' data untouched.\", \"profile\": \"computer_use\", \"dependencies\": [\"s3\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3",
+   "s4"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: libreoffice_calc",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Take a screenshot of the desktop to identify the open spreadsheet application and document. Locate the columns headed \\\"Names with duplicates\\\" and \\\"Unique Names\\\", noting their column letters, header row, and the full extent of the data (scroll within the sheet if needed). Record the exact list of names in \\\"Names with duplicates\\\" in their original top-to-bottom order, zooming on captured screenshots as needed to read values accurately.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"In the \\\"Unique Names\\\" column, starting at the first data row aligned with the \\\"Names with duplicates\\\" data, enter the de-duplicated names: each distinct name once, in the order of its first occurrence, with no blank gaps. Leave all other cells and regions untouched.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Save the document in place using its existing format (keep current format if a format dialog appears). Then visually verify via screenshots that the \\\"Unique Names\\\" column contains exactly the distinct names in first-occurrence order, that no extra cells were modified, and that the title bar shows no unsaved-changes indicator.\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: libreoffice_impress",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Inspect the visible desktop with a screenshot to identify the open to-do list document (application, window, and the first and second lines of the list). Record the exact text and screen positions of those two lines.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"In the open to-do list document, select the first and second lines of the to-do items and apply strike-through formatting to them (e.g. via the app's strikethrough toolbar button or keyboard shortcut), leaving all other lines and formatting unchanged.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Save the document in place (keeping its existing file name and format, confirming any 'keep current format' dialog) and verify visually via screenshot that only the first and second lines show strike-through formatting while the remaining lines are unchanged.\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: multi_apps",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"On the visible desktop, locate and open the user's restaurant form file (e.g., a spreadsheet or document already present on the desktop/in an open window). Capture screenshots showing the file's full contents: the list of restaurant names and the columns/fields to be filled (address, website, phone). Report the file name, application used, and the exact list of restaurants and empty fields.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"Open a web browser on the desktop and go to Google Maps. For each restaurant listed in the form file from s1, search for the Hong Kong location, open its place listing, and capture screenshots showing the address, website, and phone number as displayed. Record the values verbatim for each restaurant; note explicitly when a field (e.g., website) is not provided by the listing.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Return to the form file and enter the collected address, website, and phone number for each restaurant into the corresponding fields, then save the file in its original location and format. Capture screenshots after saving showing every row populated with values matching those gathered in s2 and confirming the file has no unsaved-changes indicator.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\", \"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: chrome",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Inspect the visible desktop with screenshots to determine the current state: which browser(s) are installed/open (e.g. Chrome, Chromium, Firefox), whether any browser window is already showing Amazon-related pages, and how to reach the browser's privacy/cookie settings. Capture evidence of the browser in use and its version/settings entry point.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"In the browser's privacy settings, open the page that lists site data/cookies (e.g. chrome://settings/content/all or Firefox's Manage Cookies and Site Data), search for 'amazon', and delete every listed Amazon-related entry (amazon.com and any other amazon.* / amazon-adsystem / ssl-images-amazon style domains) including cookies, local/session storage and cached site data for those sites. Take screenshots showing the entries before removal and a post-removal search for 'amazon' returning no results.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Confirm the cleanup persists and no Amazon tracking data remains: reopen/refresh the site-data listing and search again for 'amazon' (including variants like 'amzn' and 'amazon-adsystem'), and check the cookie listing for any Amazon entry re-created during the session, removing any that reappear. Capture screenshots as evidence that no Amazon-related cookies or site data entries remain, and leave all non-Amazon site data untouched.\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: gimp",
+  "leaked": {
+   "requirements": "<parameter name=\"$0\">Could you assist me in enhancing the color vibrancy of my photo?",
+   "steps": "<parameter name=\"$0\">{\"id\": \"s1\", \"description\": \"Take a screenshot of the desktop to identify the open image-editing application (e.g. GIMP) and the photo currently loaded, noting the image window title/file path, visible menus and the current appearance/saturation of the photo.\", \"profile\": \"computer_use\"}",
+   "$1": {
+    "id": "s2",
+    "description": "Using the identified application, apply a color vibrancy/saturation enhancement to the open photo (e.g. GIMP: Colors > Saturation or Hue-Saturation, increasing saturation above the default), confirming the dialog with OK. Capture a screenshot showing the dialog settings used and the resulting more vibrant image on the canvas.",
+    "profile": "computer_use",
+    "dependencies": [
+     "s1"
+    ]
+   },
+   "$2": {
+    "id": "s3",
+    "description": "Persist the enhanced photo by saving/exporting it over the original file path identified in s1 (e.g. GIMP: File > Overwrite <file> or File > Export As with the same path, confirming any export/overwrite dialogs). Verify via screenshot that the title bar/status shows no unsaved-change indicator and that the canvas still shows the more vibrant image.",
+    "profile": "computer_use",
+    "dependencies": [
+     "s1",
+     "s2"
+    ]
+   }
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: libreoffice_calc",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Take a full-desktop screenshot to identify the open spreadsheet application/document, locate the columns headed \\\"Names with duplicates\\\" and \\\"Unique Names\\\", and record the exact cell ranges, the full list of names in the duplicates column (scrolling if needed) and any existing content in the \\\"Unique Names\\\" column. Zoom into captures as needed to read values reliably.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"In the \\\"Unique Names\\\" column, enter the de-duplicated names from \\\"Names with duplicates\\\", preserving the order of first occurrence, starting in the first data cell directly under the \\\"Unique Names\\\" header and filling consecutive cells with no gaps. Do not modify any other cells, columns, sheets or blank regions. Save the document in place (keep its current format if a format dialog appears).\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Verify visually from fresh screenshots that the \\\"Unique Names\\\" column contains exactly the unique names in first-occurrence order, that the count and spelling match the source column, that no other cells were altered, and that the document shows as saved (no unsaved-changes indicator).\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: libreoffice_impress",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Inspect the visible desktop: take a screenshot to identify the open to-do list document (e.g., a text/word processor window) and determine which application and content are present. Identify the first and second lines of the to-do list and note their on-screen positions, so the strike-through can be applied to exactly those two lines.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"In the open to-do list document, select the first and second lines of the list and apply strike-through formatting to them (using the application's strikethrough control or keyboard shortcut). Leave all other lines unchanged.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Verify visually via screenshot (zooming if needed) that the first and second lines now display strike-through formatting and no other lines were altered, then save the document in place, keeping its original format and location. Confirm after saving that the document shows no unsaved-change indicator and the strike-through is still visible.\", \"profile\": \"computer_use\", \"dependencies\": [\"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ },
+ {
+  "source": "OSWorld smoke runs 2026-09-29: multi_apps",
+  "leaked": {
+   "requirements": "\n<parameter name=\"steps\">[{\"id\": \"s1\", \"description\": \"Inspect the visible desktop to locate and open the user's restaurant form file (e.g., a spreadsheet or document already open or present on the desktop/file manager). Capture screenshots showing the file's full contents: the list of restaurant names and the columns/fields to fill (address, website, phone). Report the file name, application used, and the exact list of restaurants and empty fields.\", \"profile\": \"computer_use\"}, {\"id\": \"s2\", \"description\": \"Using the desktop web browser, search Google Maps for each restaurant from the list identified in s1 (searching in Hong Kong). For each restaurant, open its Google Maps place panel and capture screenshots showing the address, website (if listed), and phone number. Record the gathered values per restaurant; note explicitly when a website or phone is not available on the listing.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\"]}, {\"id\": \"s3\", \"description\": \"Return to the form file from s1 and enter the address, website and phone number collected in s2 into the corresponding fields for each restaurant, leaving unrelated cells/content untouched. Save the file in place (same path and format). Verify by capturing screenshots of the saved file showing every restaurant row populated with the values matching s2, and confirm no unsaved-changes indicator remains.\", \"profile\": \"computer_use\", \"dependencies\": [\"s1\", \"s2\"]}]"
+  },
+  "corrected_step_ids": [
+   "s1",
+   "s2",
+   "s3"
+  ]
+ }
+]

@@ -1,0 +1,6 @@
+# Generated contract fixtures are byte-compared on every CI platform.
+tests/fixtures/contracts/** text eol=lf
+tests/fixtures/legacy/** text eol=lf
+
+# Windows launchers must be checked out with cmd.exe-compatible endings.
+*.bat text eol=crlf

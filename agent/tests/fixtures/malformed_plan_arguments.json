@@ -1,0 +1,44 @@
+{
+  "requirements": "<parameter name=\"0\">Compute the sum of \"Revenue\" and \"Total Expenses\" and put the results under two columns named \"Total Revenue\" and \"Total Expenses\" of a new sheet (Sheet2)",
+  "1": {
+    "id": "s2",
+    "description": "In the data sheet, identify the exact columns headed \"Revenue\" and \"Total Expenses\": record their column letters, the header row, and the first and last data rows containing numeric values. Scroll as needed to see the full data range.",
+    "profile": "computer_use",
+    "dependencies": [
+      "s1"
+    ]
+  },
+  "steps": "\n<parameter name=\"0\">{\"id\": \"s1\", \"description\": \"Inspect the visible desktop: take a screenshot, locate and bring to the foreground the open spreadsheet application/document that contains the data. Identify the spreadsheet file name, the active sheet name, and capture the visible layout.\", \"profile\": \"computer_use\"}",
+  "2": {
+    "id": "s3",
+    "description": "Create a new sheet named exactly \"Sheet2\" in the same workbook (right-click the sheet tab area, choose Insert Sheet, position it after the existing sheet, name it Sheet2). Verify via screenshot that a tab labeled \"Sheet2\" exists.",
+    "profile": "computer_use",
+    "dependencies": [
+      "s2"
+    ]
+  },
+  "3": {
+    "id": "s4",
+    "description": "On Sheet2, enter header \"Total Revenue\" in A1 and \"Total Expenses\" in B1, then in A2 enter a SUM formula over the Revenue column range from the data sheet and in B2 a SUM formula over the Total Expenses column range (using the column letters and row ranges identified earlier). Press Enter and confirm numeric results appear.",
+    "profile": "computer_use",
+    "dependencies": [
+      "s3"
+    ]
+  },
+  "4": {
+    "id": "s5",
+    "description": "Save the workbook in place with Ctrl+S, keeping the current file format (choose \"Use <current format>!\" if a format dialog appears). Confirm via screenshot that the document is saved with no pending dialogs.",
+    "profile": "computer_use",
+    "dependencies": [
+      "s4"
+    ]
+  },
+  "5": {
+    "id": "s6",
+    "description": "Verify the outcome visually: click Sheet2, screenshot A1:B2 showing headers \"Total Revenue\" and \"Total Expenses\" with their computed sums, then click each result cell and compare the displayed value against an independent check (e.g., select the source Revenue and Total Expenses ranges on the data sheet and read the status-bar sum). Report any mismatch.",
+    "profile": "computer_use",
+    "dependencies": [
+      "s5"
+    ]
+  }
+}

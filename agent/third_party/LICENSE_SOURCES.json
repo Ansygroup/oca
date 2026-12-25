@@ -1,0 +1,24 @@
+[
+  {
+    "package": "fastmcp-slim",
+    "version": "4.1.6",
+    "repository": "https://github.com/PrefectHQ/fastmcp",
+    "tag": "v4.1.6",
+    "commit": "1302563111a0e72176174cdb5ac19838cb0687c3",
+    "source_url": "https://raw.githubusercontent.com/PrefectHQ/fastmcp/1302563111a0e72176174cdb5ac19838cb0687c3/LICENSE",
+    "filename": "LICENSE",
+    "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "path": "third_party/licenses/fastmcp-slim@4.1.6/LICENSE"
+  },
+  {
+    "package": "logfire-api",
+    "version": "5.4.0",
+    "repository": "https://github.com/pydantic/logfire",
+    "tag": "v5.4.0",
+    "commit": "723f5d6ba924f63ba44f403d4c9843d73e3e1151",
+    "source_url": "https://raw.githubusercontent.com/pydantic/logfire/723f5d6ba924f63ba44f403d4c9843d73e3e1151/LICENSE",
+    "filename": "LICENSE",
+    "sha256": "035507b8a1e787a16c7f138f092557a30a8ee9cc9cef6e84d11546ee3b9a45cd",
+    "path": "third_party/licenses/logfire-api@5.4.0/LICENSE"
+  }
+]

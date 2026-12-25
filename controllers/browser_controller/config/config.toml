@@ -1,0 +1,25 @@
+# Browser configuration
+[browser]
+# Whether to run browser in headless mode (default: false)
+headless = false
+# Disable browser security features (default: true)
+disable_security = true
+# Bypass Content-Security-Policy (default: true)
+bypass_csp = true
+# Extra arguments to pass to the browser
+extra_chromium_args = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--disable-features=NetworkServiceSandbox", "--password-store=basic", "--disable-crash-reporter", "--remote-allow-origins=*"]
+# Path to the Chrome/Chromium executable (overrides auto-detection on Linux)
+# e.g. '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+# On Linux, system Chromium is auto-detected; install with: sudo apt install chromium-browser
+# executable_path = "/usr/bin/chromium-browser"
+# Connect to a browser instance via WebSocket
+# wss_url = ""
+# Connect to a browser instance via CDP
+# cdp_url = ""
+# Path where downloaded files will be stored
+# downloads_path = ""
+
+# Application configuration
+[app]
+# Maximum number of concurrent sessions
+max_sessions = 5 

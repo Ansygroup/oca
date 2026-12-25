@@ -1,0 +1,807 @@
+{
+  "assessment_date": "2026-10-26",
+  "status": "remediation_prepared_and_tested",
+  "scanner_findings_closed": false,
+  "scan_report": "dt_nspect_container_scan_vulns (1).csv",
+  "scan_report_sha256": "95d7f777bef25eaa23f641e0396be51f0cf30d7bc3293fb3f80a4bf85bd3eab1",
+  "reported_image": "ghcr.io/nvidia/nemocua:v0.0.3",
+  "reported_package": "pillow",
+  "reported_version": "12.3.0",
+  "reported_finding_count": 54,
+  "unique_advisory_count": 27,
+  "reported_unique_advisories_by_severity": {
+    "High": 22,
+    "Critical": 5
+  },
+  "platforms": [
+    "linux/arm64",
+    "linux/amd64"
+  ],
+  "sla_days_remaining_as_reported": [
+    24,
+    26,
+    27
+  ],
+  "remediation": {
+    "file": "pyproject.toml",
+    "old_requirement": "Pillow>=10,<13",
+    "new_requirement": "Pillow>=13.0.0,<14",
+    "fixed_version_verified": "13.0.0",
+    "requires_python": ">=3.11",
+    "application_python_version": "3.12",
+    "upstream_review": "All 27 records are reviewed and active. Their affected ranges include 12.3.0 and end at fixed version 13.0.0.",
+    "published_linux_python_3_12_wheels": [
+      {
+        "platform": "linux/arm64",
+        "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "8bf295fe459343bc6093c8e5e0df60bfa189e0fcb775a22e2c2488fdeccc6c0d",
+        "published": "2026-10-16T22:15:48.140641Z",
+        "url": "https://files.pythonhosted.org/packages/3b/bb/9e30e8ed18c20800ee327a12107d5249ad8dc444867b3adfcc21654e3c71/pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+      },
+      {
+        "platform": "linux/amd64",
+        "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+        "published": "2026-10-16T22:15:50.093577Z",
+        "url": "https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+      }
+    ]
+  },
+  "application_usage": {
+    "file": "src/nemocua_agent/visual_tools.py",
+    "function": "visual_tools.zoom_screenshot",
+    "operations": [
+      "Image.open",
+      "Image.crop",
+      "Image.resize",
+      "Image.save"
+    ],
+    "reachability_limit": "Reachability varies by API and image format. The upgrade covers the affected package; no claim is made that every advisory is exploitable through an ordinary agent operation."
+  },
+  "tested_images": [
+    {
+      "local_image_tag": "nemocua-agent:pillow13-arm64",
+      "image_id": "sha256:1831ecb3f8c7154e528045555d5dd365131322720257a7d6ea95f9427ba2aad8",
+      "pip_check": "passed",
+      "platform": "linux/arm64",
+      "architecture": "aarch64",
+      "pillow_version": "13.0.0",
+      "application_pillow_requirement": [
+        "Pillow<14,>=13.0.0"
+      ],
+      "image_format_roundtrips": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "TIFF",
+        "WEBP",
+        "JPEG2000"
+      ],
+      "ghostscript_installed": false
+    },
+    {
+      "local_image_tag": "nemocua-agent:pillow13-amd64",
+      "image_id": "sha256:54f7e6f35ef05e4c554c96c4d71c98a3f7f3c7288a07808db803687237ad7f7a",
+      "pip_check": "passed",
+      "platform": "linux/amd64",
+      "architecture": "x86_64",
+      "pillow_version": "13.0.0",
+      "application_pillow_requirement": [
+        "Pillow<14,>=13.0.0"
+      ],
+      "image_format_roundtrips": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "TIFF",
+        "WEBP",
+        "JPEG2000"
+      ],
+      "ghostscript_installed": false
+    }
+  ],
+  "validation": {
+    "native_arm64_regression_suite": {
+      "tests_run": 644,
+      "skipped": 43,
+      "failures": 0,
+      "errors": 0
+    },
+    "amd64_emulated_screenshot_zoom_tests": {
+      "tests_run": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "native_arm64_container_checks": {
+      "tests_run": 5,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0,
+      "skip_reason": "Optional exported application wheel comparison was not enabled."
+    },
+    "advisory_metadata_verified": 27,
+    "nspect_rescan_performed": false
+  },
+  "release_followup": "Publish rebuilt images, verify Pillow is at least 13.0.0 on both architectures, and obtain a new scanner report before closing the 54 findings. The existing v0.0.3 image was not replaced.",
+  "separate_zlib_finding": "CVE-2026-85091 remains under investigation; see cve-2026-85091-assessment.json.",
+  "references": [
+    "https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html",
+    "https://pypi.org/project/pillow/13.0.0/"
+  ],
+  "advisories": [
+    {
+      "id": "GHSA-xvh5-g6gv-559v",
+      "cve_aliases": [
+        "CVE-2026-112902"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-xvh5-g6gv-559v"
+    },
+    {
+      "id": "GHSA-q45j-58j2-45rg",
+      "cve_aliases": [
+        "CVE-2026-112897"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "5.3.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-q45j-58j2-45rg"
+    },
+    {
+      "id": "GHSA-pchr-8j38-3x4p",
+      "cve_aliases": [
+        "CVE-2026-112896"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-pchr-8j38-3x4p"
+    },
+    {
+      "id": "GHSA-p4wg-p73j-c528",
+      "cve_aliases": [
+        "CVE-2026-112895"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "5.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-p4wg-p73j-c528"
+    },
+    {
+      "id": "GHSA-mrfp-p49p-3hf2",
+      "cve_aliases": [
+        "CVE-2026-96640"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "5.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-mrfp-p49p-3hf2"
+    },
+    {
+      "id": "GHSA-jg86-v3jv-hrpm",
+      "cve_aliases": [
+        "CVE-2026-112894"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "5.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-jg86-v3jv-hrpm"
+    },
+    {
+      "id": "GHSA-j4m9-6w36-pw47",
+      "cve_aliases": [
+        "CVE-2026-112893"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Invalid free in FreeType glyph rendering when a stroker is active",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "10.0.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-j4m9-6w36-pw47"
+    },
+    {
+      "id": "GHSA-gg2r-wvfm-q9rx",
+      "cve_aliases": [
+        "CVE-2026-112892"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: MSP RLE decoder expands a tiny file into unbounded memory",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "4.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-gg2r-wvfm-q9rx"
+    },
+    {
+      "id": "GHSA-g842-9rc4-69pw",
+      "cve_aliases": [
+        "CVE-2026-96637"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Decompression bomb check bypass in SpiderImagePlugin.seek() leads to unbounded allocation DoS",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-g842-9rc4-69pw"
+    },
+    {
+      "id": "GHSA-g7cr-3p24-7wf7",
+      "cve_aliases": [
+        "CVE-2026-96778"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "9.4.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-g7cr-3p24-7wf7"
+    },
+    {
+      "id": "GHSA-g4qv-2jxx-769h",
+      "cve_aliases": [
+        "CVE-2026-96643"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: PNG eXIf chunk makes EXIF parsing run in quadratic time",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-g4qv-2jxx-769h"
+    },
+    {
+      "id": "GHSA-f2g6-542v-9j58",
+      "cve_aliases": [
+        "CVE-2026-112406"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "5.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-f2g6-542v-9j58"
+    },
+    {
+      "id": "GHSA-cp9v-662q-vvx9",
+      "cve_aliases": [
+        "CVE-2026-112405"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: NULL pointer dereference in Image.merge via an unvalidated band 0",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "12.0.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-cp9v-662q-vvx9"
+    },
+    {
+      "id": "GHSA-c6hw-5grf-ff96",
+      "cve_aliases": [
+        "CVE-2026-112404"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "8.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-c6hw-5grf-ff96"
+    },
+    {
+      "id": "GHSA-7mwm-ghpf-9vrm",
+      "cve_aliases": [
+        "CVE-2026-112402"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-7mwm-ghpf-9vrm"
+    },
+    {
+      "id": "GHSA-78g4-xqwv-q3g8",
+      "cve_aliases": [],
+      "reported_severity": "High",
+      "summary": "Pillow: Bundled libopenjp2 2.5.4 in all wheels since 11.1.0 carries OSV-2025-219 heap-buffer-overflow write reachable from Image.open().load()",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "11.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-78g4-xqwv-q3g8"
+    },
+    {
+      "id": "GHSA-65qm-jvmh-6pqg",
+      "cve_aliases": [
+        "CVE-2026-112400"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "9.2.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-65qm-jvmh-6pqg"
+    },
+    {
+      "id": "GHSA-5xm2-6676-qcp9",
+      "cve_aliases": [
+        "CVE-2026-112399"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "8.1.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-5xm2-6676-qcp9"
+    },
+    {
+      "id": "GHSA-58r4-6rv3-gfh8",
+      "cve_aliases": [
+        "CVE-2026-112397"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Out-of-bounds access in _imagingmorph on a zero-width image",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-58r4-6rv3-gfh8"
+    },
+    {
+      "id": "GHSA-3j72-p6qg-6xp7",
+      "cve_aliases": [
+        "CVE-2026-96642"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: TarIO negative size field causes infinite CPU-spin loop",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-3j72-p6qg-6xp7"
+    },
+    {
+      "id": "GHSA-27h8-gf7j-v5hc",
+      "cve_aliases": [
+        "CVE-2026-112392"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-27h8-gf7j-v5hc"
+    },
+    {
+      "id": "GHSA-22hg-r758-rrw9",
+      "cve_aliases": [
+        "CVE-2026-112390"
+      ],
+      "reported_severity": "High",
+      "summary": "Pillow: Infinite loop in MIC n_frames when the embedded TIFF",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "7.2.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-22hg-r758-rrw9"
+    },
+    {
+      "id": "GHSA-w889-685w-c8fh",
+      "cve_aliases": [
+        "CVE-2026-112900"
+      ],
+      "reported_severity": "Critical",
+      "summary": "Pillow: Argument Injection in Ghostscript call, potentially leading into RCE",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.6.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-w889-685w-c8fh"
+    },
+    {
+      "id": "GHSA-v9pv-5gc8-w2m6",
+      "cve_aliases": [
+        "CVE-2026-96639"
+      ],
+      "reported_severity": "Critical",
+      "summary": "Pillow multi-frame loaders can reuse stale native image storage after mode transitions",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "11.0.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-v9pv-5gc8-w2m6"
+    },
+    {
+      "id": "GHSA-8g5g-8vmr-9782",
+      "cve_aliases": [
+        "CVE-2026-112403"
+      ],
+      "reported_severity": "Critical",
+      "summary": "Pillow: Heap buffer overflow in ImagingJpegDecode",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-8g5g-8vmr-9782"
+    },
+    {
+      "id": "GHSA-5x8w-8jj5-q52h",
+      "cve_aliases": [
+        "CVE-2026-112398"
+      ],
+      "reported_severity": "Critical",
+      "summary": "Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-5x8w-8jj5-q52h"
+    },
+    {
+      "id": "GHSA-332p-7hrc-92wf",
+      "cve_aliases": [
+        "CVE-2026-112393"
+      ],
+      "reported_severity": "Critical",
+      "summary": "Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO",
+      "affected_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.0.0"
+            },
+            {
+              "fixed": "13.0.0"
+            }
+          ]
+        }
+      ],
+      "fixed_version": "13.0.0",
+      "github_reviewed": true,
+      "withdrawn": false,
+      "reference": "https://github.com/advisories/GHSA-332p-7hrc-92wf"
+    }
+  ]
+}

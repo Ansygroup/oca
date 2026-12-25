@@ -1,0 +1,22 @@
+windows_setup.log
+linux_setup.log
+__pycache__/
+**/__pycache__/
+config.env
+venv/
+.venv/
+build/
+dist/
+logs/
+.worktrees
+
+# Local environments, test caches, and generated migration output
+.DS_Store
+.hypothesis/
+.pytest_cache/
+*.pyc
+*.egg-info/
+artifacts-*/
+coverage.xml
+report.xml
+postman/.session*

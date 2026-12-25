@@ -1,0 +1,8 @@
+<!doctype html>
+<title>NOCA live smoke</title>
+<h1>NOCA browser fixture</h1>
+<label>Smoke name <input id="name" aria-label="Smoke name"></label>
+<label>Smoke choice <select id="choice" aria-label="Smoke choice"><option>Alpha</option><option>Beta</option></select></label>
+<button onclick="document.getElementById('result').textContent='Confirmed: '+document.getElementById('name').value+' / '+document.getElementById('choice').value">Confirm smoke</button>
+<p id="result">Waiting</p>
+<a href="/second.html">Next page</a>

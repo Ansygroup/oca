@@ -1,0 +1,2 @@
+# Keep executable launchers compatible with cmd.exe.
+*.bat text eol=crlf
