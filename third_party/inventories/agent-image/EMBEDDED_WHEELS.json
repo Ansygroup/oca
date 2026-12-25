@@ -1,0 +1,40 @@
+[
+  {
+    "wheel": "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl",
+    "sha256": "fcfc63a09d24f6195a4c89e8e55323331857ff3711f9f0f574152e76b6f7d8ba",
+    "notices": [
+      "third_party/licenses/python/setuptools@68.1.2/LICENSE"
+    ],
+    "source_scope": "Covered by the matching added Ubuntu python-pip or setuptools source package; no separate inferred component list.",
+    "platform": "linux/arm64"
+  },
+  {
+    "wheel": "/usr/share/python-wheels/pip-24.0-py3-none-any.whl",
+    "sha256": "e995a37590643450898cfa5bd5113831a547506cd545c335a409339d0c1e87ab",
+    "notices": [
+      "third_party/licenses/python/pip@24.0/AUTHORS.txt",
+      "third_party/licenses/python/pip@24.0/LICENSE.txt"
+    ],
+    "source_scope": "Covered by the matching added Ubuntu python-pip or setuptools source package; no separate inferred component list.",
+    "platform": "linux/arm64"
+  },
+  {
+    "wheel": "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl",
+    "sha256": "fcfc63a09d24f6195a4c89e8e55323331857ff3711f9f0f574152e76b6f7d8ba",
+    "notices": [
+      "third_party/licenses/python/setuptools@68.1.2/LICENSE"
+    ],
+    "source_scope": "Covered by the matching added Ubuntu python-pip or setuptools source package; no separate inferred component list.",
+    "platform": "linux/amd64"
+  },
+  {
+    "wheel": "/usr/share/python-wheels/pip-24.0-py3-none-any.whl",
+    "sha256": "e995a37590643450898cfa5bd5113831a547506cd545c335a409339d0c1e87ab",
+    "notices": [
+      "third_party/licenses/python/pip@24.0/AUTHORS.txt",
+      "third_party/licenses/python/pip@24.0/LICENSE.txt"
+    ],
+    "source_scope": "Covered by the matching added Ubuntu python-pip or setuptools source package; no separate inferred component list.",
+    "platform": "linux/amd64"
+  }
+]

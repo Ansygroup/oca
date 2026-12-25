@@ -1,0 +1,19 @@
+# Shared native NOCA agent settings; the CLI resolves backend profiles from routes.
+[models.default]
+model = "live-test/file-writer"
+base_url = "http://host.openshell.internal:8090/v1"
+api_key = "dummy"
+max_output_tokens = 20000
+
+# Configuration validation requires service URLs, but this task uses only the
+# sandbox-local task_command tool; no target VM or service call is needed.
+[services]
+computer_use_url = "http://127.0.0.1:9"
+browser_url = "http://127.0.0.1:9"
+terminal_use_url = "http://127.0.0.1:9"
+
+[parser]
+enabled = false
+
+[limits]
+request_timeout_seconds = 180

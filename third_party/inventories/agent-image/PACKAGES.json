@@ -1,0 +1,3332 @@
+[
+  {
+    "kind": "ubuntu",
+    "name": "adduser",
+    "binary": "adduser",
+    "version": "3.137ubuntu1",
+    "source": "adduser",
+    "source_version": "3.137ubuntu1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-adduser-3.137ubuntu1",
+    "files": [
+      "third_party/licenses/ubuntu/adduser@3.137ubuntu1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/adduser-3.137ubuntu1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "ca-certificates",
+    "binary": "ca-certificates",
+    "version": "20261130ubuntu0.24.04.1",
+    "source": "ca-certificates",
+    "source_version": "20261130ubuntu0.24.04.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-ca-certificates-20261130ubuntu0.24.04.1",
+    "files": [
+      "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/copyright",
+      "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/examples/ca-certificates-local/debian/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+; MPL-2.0",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/ca-certificates-20261130ubuntu0.24.04.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libbsd0",
+    "binary": "libbsd0",
+    "version": "0.12.1-1build1.1",
+    "source": "libbsd",
+    "source_version": "0.12.1-1build1.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libbsd-0.12.1-1build1.1",
+    "files": [
+      "third_party/licenses/ubuntu/libbsd0@0.12.1-1build1.1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-2-clause; BSD-2-clause-NetBSD; BSD-2-clause-author; BSD-2-clause-verbatim; BSD-3-clause; BSD-3-clause-John-Birrell; BSD-3-clause-Regents; BSD-3-clause-Regents and BSD-2-clause-NetBSD; BSD-3-clause-author; BSD-5-clause-Peter-Wemm; Beerware; Expat; ISC; ISC-Original; public-domain",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libbsd-0.12.1-1build1.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libcbor0.10",
+    "binary": "libcbor0.10",
+    "version": "0.10.2-1.2ubuntu2",
+    "source": "libcbor",
+    "source_version": "0.10.2-1.2ubuntu2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libcbor-0.10.2-1.2ubuntu2",
+    "files": [
+      "third_party/licenses/ubuntu/libcbor0.10@0.10.2-1.2ubuntu2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Expat",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libcbor-0.10.2-1.2ubuntu2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libedit2",
+    "binary": "libedit2",
+    "version": "3.1-20230828-1build1",
+    "source": "libedit",
+    "source_version": "3.1-20230828-1build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libedit-3.1-20230828-1build1",
+    "files": [
+      "third_party/licenses/ubuntu/libedit2@3.1-20230828-1build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-3-clause",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libedit-3.1-20230828-1build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libexpat1",
+    "binary": "libexpat1",
+    "version": "2.6.1-2ubuntu0.9",
+    "source": "expat",
+    "source_version": "2.6.1-2ubuntu0.9",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-expat-2.6.1-2ubuntu0.9",
+    "files": [
+      "third_party/licenses/ubuntu/libexpat1@2.6.1-2ubuntu0.9/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: MIT",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/expat-2.6.1-2ubuntu0.9/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libfido2-1",
+    "binary": "libfido2-1",
+    "version": "1.14.0-1build3",
+    "source": "libfido2",
+    "source_version": "1.14.0-1build3",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libfido2-1.14.0-1build3",
+    "files": [
+      "third_party/licenses/ubuntu/libfido2-1@1.14.0-1build3/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-2-clause; ISC; ISC and BSD-2-clause; public-domain",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libfido2-1.14.0-1build3/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libgssapi-krb5-2",
+    "binary": "libgssapi-krb5-2",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libk5crypto3",
+    "binary": "libk5crypto3",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libkeyutils1",
+    "binary": "libkeyutils1",
+    "version": "1.6.3-3build1",
+    "source": "keyutils",
+    "source_version": "1.6.3-3build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-keyutils-1.6.3-3build1",
+    "files": [
+      "third_party/licenses/ubuntu/libkeyutils1@1.6.3-3build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+; LGPL-2+",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/keyutils-1.6.3-3build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libkrb5-3",
+    "binary": "libkrb5-3",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libkrb5support0",
+    "binary": "libkrb5support0",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libpython3-stdlib",
+    "binary": "libpython3-stdlib",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libpython3.12-minimal",
+    "binary": "libpython3.12-minimal",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libpython3.12-stdlib",
+    "binary": "libpython3.12-stdlib",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libreadline8t64",
+    "binary": "libreadline8t64",
+    "version": "8.2-4build1",
+    "source": "readline",
+    "source_version": "8.2-4build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-readline-8.2-4build1",
+    "files": [
+      "third_party/licenses/ubuntu/libreadline8t64@8.2-4build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GFDL-NIV-1.3+; GPL-2+; GPL-3; GPL-3+; ISC-no-attribution",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/readline-8.2-4build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libsqlite3-0",
+    "binary": "libsqlite3-0",
+    "version": "3.45.1-1ubuntu2.12",
+    "source": "sqlite3",
+    "source_version": "3.45.1-1ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-sqlite3-3.45.1-1ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+; public-domain",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/sqlite3-3.45.1-1ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libssl3t64",
+    "binary": "libssl3t64",
+    "version": "3.0.13-0ubuntu3.18",
+    "source": "openssl",
+    "source_version": "3.0.13-0ubuntu3.18",
+    "base_version": "3.0.13-0ubuntu3.16",
+    "change": "updated",
+    "licenses": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+    "files": [
+      "third_party/licenses/ubuntu/libssl3t64@3.0.13-0ubuntu3.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Artistic; Artistic or GPL-1+; GPL-1+",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/openssl-3.0.13-0ubuntu3.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "media-types",
+    "binary": "media-types",
+    "version": "10.1.0",
+    "source": "media-types",
+    "source_version": "10.1.0",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-media-types-10.1.0",
+    "files": [
+      "third_party/licenses/ubuntu/media-types@10.1.0/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: ad-hoc",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/media-types-10.1.0/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "netbase",
+    "binary": "netbase",
+    "version": "6.4",
+    "source": "netbase",
+    "source_version": "6.4",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-netbase-6.4",
+    "files": [
+      "third_party/licenses/ubuntu/netbase@6.4/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/netbase-6.4/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "openssh-client",
+    "binary": "openssh-client",
+    "version": "1:9.6p1-3ubuntu13.20",
+    "source": "openssh",
+    "source_version": "1:9.6p1-3ubuntu13.20",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-openssh-1-9.6p1-3ubuntu13.20",
+    "files": [
+      "third_party/licenses/ubuntu/openssh-client@1-9.6p1-3ubuntu13.20/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-2-clause; BSD-3-clause; Expat-with-advertising-restriction; Mazieres-BSD-style; OpenSSH; Powell-BSD-style; public-domain",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/openssh-1:9.6p1-3ubuntu13.20/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "openssl",
+    "binary": "openssl",
+    "version": "3.0.13-0ubuntu3.18",
+    "source": "openssl",
+    "source_version": "3.0.13-0ubuntu3.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+    "files": [
+      "third_party/licenses/ubuntu/openssl@3.0.13-0ubuntu3.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Artistic; Artistic or GPL-1+; GPL-1+",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/openssl-3.0.13-0ubuntu3.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3",
+    "binary": "python3",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/python3@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-minimal",
+    "binary": "python3-minimal",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/python3-minimal@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-pip",
+    "binary": "python3-pip",
+    "version": "24.0+dfsg-1ubuntu1.3",
+    "source": "python-pip",
+    "source_version": "24.0+dfsg-1ubuntu1.3",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+    "files": [
+      "third_party/licenses/ubuntu/python3-pip@24.0+dfsg-1ubuntu1.3/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 OR BSD-2; BSD-2; BSD-3; Expat; ISC; LGPL-2.1+; MPL-2; Python",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python-pip-24.0+dfsg-1ubuntu1.3/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-pip-whl",
+    "binary": "python3-pip-whl",
+    "version": "24.0+dfsg-1ubuntu1.3",
+    "source": "python-pip",
+    "source_version": "24.0+dfsg-1ubuntu1.3",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+    "files": [
+      "third_party/licenses/ubuntu/python3-pip-whl@24.0+dfsg-1ubuntu1.3/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 OR BSD-2; BSD-2; BSD-3; Expat; ISC; LGPL-2.1+; MPL-2; Python",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python-pip-24.0+dfsg-1ubuntu1.3/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-pkg-resources",
+    "binary": "python3-pkg-resources",
+    "version": "68.1.2-2ubuntu1.2",
+    "source": "setuptools",
+    "source_version": "68.1.2-2ubuntu1.2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-pkg-resources@68.1.2-2ubuntu1.2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/setuptools-68.1.2-2ubuntu1.2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-setuptools",
+    "binary": "python3-setuptools",
+    "version": "68.1.2-2ubuntu1.2",
+    "source": "setuptools",
+    "source_version": "68.1.2-2ubuntu1.2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-setuptools@68.1.2-2ubuntu1.2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/setuptools-68.1.2-2ubuntu1.2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-setuptools-whl",
+    "binary": "python3-setuptools-whl",
+    "version": "68.1.2-2ubuntu1.2",
+    "source": "setuptools",
+    "source_version": "68.1.2-2ubuntu1.2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-setuptools-whl@68.1.2-2ubuntu1.2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/setuptools-68.1.2-2ubuntu1.2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-venv",
+    "binary": "python3-venv",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/python3-venv@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-wheel",
+    "binary": "python3-wheel",
+    "version": "0.42.0-2",
+    "source": "wheel",
+    "source_version": "0.42.0-2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-wheel-0.42.0-2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-wheel@0.42.0-2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 or BSD-2-Clause; BSD-2-Clause; Expat; GPL-3",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/wheel-0.42.0-2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3.12",
+    "binary": "python3.12",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/python3.12@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3.12-minimal",
+    "binary": "python3.12-minimal",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3.12-venv",
+    "binary": "python3.12-venv",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/python3.12-venv@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "readline-common",
+    "binary": "readline-common",
+    "version": "8.2-4build1",
+    "source": "readline",
+    "source_version": "8.2-4build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-readline-8.2-4build1",
+    "files": [
+      "third_party/licenses/ubuntu/readline-common@8.2-4build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GFDL-NIV-1.3+; GPL-2+; GPL-3; GPL-3+; ISC-no-attribution",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/readline-8.2-4build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "sshpass",
+    "binary": "sshpass",
+    "version": "1.09-1",
+    "source": "sshpass",
+    "source_version": "1.09-1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-sshpass-1.09-1",
+    "files": [
+      "third_party/licenses/ubuntu/sshpass@1.09-1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/sshpass-1.09-1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "tzdata",
+    "binary": "tzdata",
+    "version": "2026f-0ubuntu0.24.04.1",
+    "source": "tzdata",
+    "source_version": "2026f-0ubuntu0.24.04.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-tzdata-2026f-0ubuntu0.24.04.1",
+    "files": [
+      "third_party/licenses/ubuntu/tzdata@2026f-0ubuntu0.24.04.1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: ICU; public-domain",
+    "platform": "linux/arm64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/tzdata-2026f-0ubuntu0.24.04.1/"
+  },
+  {
+    "kind": "python",
+    "name": "aiofile",
+    "version": "3.12.3",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE",
+      "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/aiofile-3.12.3.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "aiofile",
+    "source_version": "3.12.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/aiofile-3.12.3/"
+  },
+  {
+    "kind": "python",
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/annotated-types@0.8.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/annotated_types-0.8.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "annotated-types",
+    "source_version": "0.8.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/annotated-types-0.8.0/"
+  },
+  {
+    "kind": "python",
+    "name": "anyio",
+    "version": "4.16.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/anyio@4.16.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/anyio-4.16.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "anyio",
+    "source_version": "4.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/anyio-4.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "attrs",
+    "version": "26.1.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/attrs@26.1.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/attrs-26.1.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "attrs",
+    "source_version": "26.1.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/attrs-26.1.0/"
+  },
+  {
+    "kind": "python",
+    "name": "Authlib",
+    "version": "1.9.3",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/authlib@1.9.3/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/authlib-1.9.3.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "Authlib",
+    "source_version": "1.9.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/Authlib-1.9.3/"
+  },
+  {
+    "kind": "python",
+    "name": "beartype",
+    "version": "0.23.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/beartype@0.23.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/beartype-0.23.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "beartype",
+    "source_version": "0.23.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/beartype-0.23.1/"
+  },
+  {
+    "kind": "python",
+    "name": "cachetools",
+    "version": "7.2.8",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/cachetools@7.2.8/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/cachetools-7.2.8.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "cachetools",
+    "source_version": "7.2.8",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/cachetools-7.2.8/"
+  },
+  {
+    "kind": "python",
+    "name": "caio",
+    "version": "0.12.10",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/caio@0.12.10/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/caio-0.12.10.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "caio",
+    "source_version": "0.12.10",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/caio-0.12.10/"
+  },
+  {
+    "kind": "python",
+    "name": "certifi",
+    "version": "2026.10.23",
+    "change": "added",
+    "licenses": "MPL-2.0",
+    "files": [
+      "third_party/licenses/python/certifi@2026.10.23/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/certifi-2026.10.23.dist-info",
+    "upstream_license_declaration": "MPL-2.0",
+    "platform": "linux/arm64",
+    "source": "certifi",
+    "source_version": "2026.10.23",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/certifi-2026.10.23/"
+  },
+  {
+    "kind": "python",
+    "name": "cffi",
+    "version": "2.1.1",
+    "change": "added",
+    "licenses": "MIT-0",
+    "files": [
+      "third_party/licenses/python/cffi@2.1.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/cffi-2.1.1.dist-info",
+    "upstream_license_declaration": "MIT-0",
+    "platform": "linux/arm64",
+    "source": "cffi",
+    "source_version": "2.1.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/cffi-2.1.1/"
+  },
+  {
+    "kind": "python",
+    "name": "charset-normalizer",
+    "version": "3.5.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/charset-normalizer@3.5.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/charset_normalizer-3.5.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "charset-normalizer",
+    "source_version": "3.5.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/charset-normalizer-3.5.2/"
+  },
+  {
+    "kind": "python",
+    "name": "click",
+    "version": "8.5.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/click@8.5.0/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/click-8.5.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "click",
+    "source_version": "8.5.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/click-8.5.0/"
+  },
+  {
+    "kind": "python",
+    "name": "cryptography",
+    "version": "50.0.2",
+    "change": "added",
+    "licenses": "Apache-2.0 OR BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE",
+      "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.APACHE",
+      "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.BSD"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info",
+    "upstream_license_declaration": "Apache-2.0 OR BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "cryptography",
+    "source_version": "50.0.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/cryptography-50.0.2/"
+  },
+  {
+    "kind": "python",
+    "name": "dnspython",
+    "version": "2.9.1",
+    "change": "added",
+    "licenses": "ISC",
+    "files": [
+      "third_party/licenses/python/dnspython@2.9.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/dnspython-2.9.1.dist-info",
+    "upstream_license_declaration": "ISC",
+    "platform": "linux/arm64",
+    "source": "dnspython",
+    "source_version": "2.9.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/dnspython-2.9.1/"
+  },
+  {
+    "kind": "python",
+    "name": "email-validator",
+    "version": "2.3.0",
+    "change": "added",
+    "licenses": "Unlicense",
+    "files": [
+      "third_party/licenses/python/email-validator@2.3.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/email_validator-2.3.0.dist-info",
+    "upstream_license_declaration": "Unlicense",
+    "platform": "linux/arm64",
+    "source": "email-validator",
+    "source_version": "2.3.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/email-validator-2.3.0/"
+  },
+  {
+    "kind": "python",
+    "name": "exceptiongroup",
+    "version": "1.3.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/exceptiongroup@1.3.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/exceptiongroup-1.3.1.dist-info",
+    "upstream_license_declaration": "OSI Approved :: MIT License",
+    "platform": "linux/arm64",
+    "source": "exceptiongroup",
+    "source_version": "1.3.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/exceptiongroup-1.3.1/"
+  },
+  {
+    "kind": "python",
+    "name": "fastmcp-slim",
+    "version": "4.1.6",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/fastmcp-slim@4.1.6/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/fastmcp_slim-4.1.6.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "fastmcp-slim",
+    "source_version": "4.1.6",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/fastmcp-slim-4.1.6/"
+  },
+  {
+    "kind": "python",
+    "name": "genai-prices",
+    "version": "0.2.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/genai-prices@0.2.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/genai_prices-0.2.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "genai-prices",
+    "source_version": "0.2.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/genai-prices-0.2.1/"
+  },
+  {
+    "kind": "python",
+    "name": "griffelib",
+    "version": "2.4.1",
+    "change": "added",
+    "licenses": "ISC",
+    "files": [
+      "third_party/licenses/python/griffelib@2.4.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/griffelib-2.4.1.dist-info",
+    "upstream_license_declaration": "ISC",
+    "platform": "linux/arm64",
+    "source": "griffelib",
+    "source_version": "2.4.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/griffelib-2.4.1/"
+  },
+  {
+    "kind": "python",
+    "name": "h11",
+    "version": "0.16.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/h11@0.16.0/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/h11-0.16.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "h11",
+    "source_version": "0.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/h11-0.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "httpcore",
+    "version": "1.0.9",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpcore@1.0.9/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpcore-1.0.9.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "httpcore",
+    "source_version": "1.0.9",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpcore-1.0.9/"
+  },
+  {
+    "kind": "python",
+    "name": "httpcore2",
+    "version": "2.16.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpcore2@2.16.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpcore2-2.16.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "httpcore2",
+    "source_version": "2.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpcore2-2.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "httpx",
+    "version": "0.28.1",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpx@0.28.1/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpx-0.28.1.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "httpx",
+    "source_version": "0.28.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpx-0.28.1/"
+  },
+  {
+    "kind": "python",
+    "name": "httpx2",
+    "version": "2.16.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpx2@2.16.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpx2-2.16.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "httpx2",
+    "source_version": "2.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpx2-2.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "idna",
+    "version": "3.20",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/idna@3.20/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/idna-3.20.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "idna",
+    "source_version": "3.20",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/idna-3.20/"
+  },
+  {
+    "kind": "python",
+    "name": "jiter",
+    "version": "0.18.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/jiter@0.18.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/jiter-0.18.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "jiter",
+    "source_version": "0.18.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/jiter-0.18.0/"
+  },
+  {
+    "kind": "python",
+    "name": "joserfc",
+    "version": "1.8.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/joserfc@1.8.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/joserfc-1.8.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "joserfc",
+    "source_version": "1.8.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/joserfc-1.8.0/"
+  },
+  {
+    "kind": "python",
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/jsonschema@4.26.0/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/jsonschema-4.26.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "jsonschema",
+    "source_version": "4.26.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/jsonschema-4.26.0/"
+  },
+  {
+    "kind": "python",
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/jsonschema-specifications@2025.9.1/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications-2025.9.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "jsonschema-specifications",
+    "source_version": "2025.9.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/jsonschema-specifications-2025.9.1/"
+  },
+  {
+    "kind": "python",
+    "name": "logfire-api",
+    "version": "5.4.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/logfire-api@5.4.0/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/logfire_api-5.4.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "logfire-api",
+    "source_version": "5.4.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/logfire-api-5.4.0/"
+  },
+  {
+    "kind": "python",
+    "name": "markdown-it-py",
+    "version": "4.2.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE",
+      "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE.markdown-it"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/markdown_it_py-4.2.0.dist-info",
+    "upstream_license_declaration": "OSI Approved :: MIT License",
+    "platform": "linux/arm64",
+    "source": "markdown-it-py",
+    "source_version": "4.2.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/markdown-it-py-4.2.0/"
+  },
+  {
+    "kind": "python",
+    "name": "mcp",
+    "version": "2.3.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/mcp@2.3.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/mcp-2.3.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "mcp",
+    "source_version": "2.3.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/mcp-2.3.0/"
+  },
+  {
+    "kind": "python",
+    "name": "mcp-types",
+    "version": "2.3.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/mcp-types@2.3.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/mcp_types-2.3.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "mcp-types",
+    "source_version": "2.3.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/mcp-types-2.3.0/"
+  },
+  {
+    "kind": "python",
+    "name": "mdurl",
+    "version": "0.1.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/mdurl@0.1.2/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/mdurl-0.1.2.dist-info",
+    "upstream_license_declaration": "OSI Approved :: MIT License",
+    "platform": "linux/arm64",
+    "source": "mdurl",
+    "source_version": "0.1.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/mdurl-0.1.2/"
+  },
+  {
+    "kind": "python",
+    "name": "openai",
+    "version": "3.44.0",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/openai@3.44.0/licenses/LICENSE",
+      "third_party/licenses/python/openai@3.44.0/openai/_vendor/httpx_aiohttp/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/openai-3.44.0.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "openai",
+    "source_version": "3.44.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/openai-3.44.0/"
+  },
+  {
+    "kind": "python",
+    "name": "opentelemetry-api",
+    "version": "1.45.2",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/opentelemetry-api@1.45.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/opentelemetry_api-1.45.2.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "opentelemetry-api",
+    "source_version": "1.45.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/opentelemetry-api-1.45.2/"
+  },
+  {
+    "kind": "python",
+    "name": "pillow",
+    "version": "13.0.0",
+    "change": "added",
+    "licenses": "MIT-CMU",
+    "files": [
+      "third_party/licenses/python/pillow@13.0.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pillow-13.0.0.dist-info",
+    "upstream_license_declaration": "MIT-CMU",
+    "platform": "linux/arm64",
+    "source": "pillow",
+    "source_version": "13.0.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pillow-13.0.0/"
+  },
+  {
+    "kind": "python",
+    "name": "platformdirs",
+    "version": "4.14.3",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/platformdirs@4.14.3/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/platformdirs-4.14.3.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "platformdirs",
+    "source_version": "4.14.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/platformdirs-4.14.3/"
+  },
+  {
+    "kind": "python",
+    "name": "py-key-value-aio",
+    "version": "0.4.6",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/py-key-value-aio@0.4.6/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/py_key_value_aio-0.4.6.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "py-key-value-aio",
+    "source_version": "0.4.6",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/py-key-value-aio-0.4.6/"
+  },
+  {
+    "kind": "python",
+    "name": "pycparser",
+    "version": "3.12",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/pycparser@3.12/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pycparser-3.12.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "pycparser",
+    "source_version": "3.12",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pycparser-3.12/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic",
+    "version": "2.14.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic@2.14.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic-2.14.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "pydantic",
+    "source_version": "2.14.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-2.14.2/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic-ai-slim",
+    "version": "2.54.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-ai-slim@2.54.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_ai_slim-2.54.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "pydantic-ai-slim",
+    "source_version": "2.54.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-ai-slim-2.54.0/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic-graph",
+    "version": "2.54.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-graph@2.54.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_graph-2.54.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "pydantic-graph",
+    "source_version": "2.54.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-graph-2.54.0/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic-settings",
+    "version": "2.16.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-settings@2.16.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_settings-2.16.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "pydantic-settings",
+    "source_version": "2.16.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-settings-2.16.2/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic_core",
+    "version": "2.50.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-core@2.50.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_core-2.50.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "pydantic_core",
+    "source_version": "2.50.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic_core-2.50.2/"
+  },
+  {
+    "kind": "python",
+    "name": "Pygments",
+    "version": "2.21.0",
+    "change": "added",
+    "licenses": "BSD-2-Clause",
+    "files": [
+      "third_party/licenses/python/pygments@2.21.0/licenses/AUTHORS",
+      "third_party/licenses/python/pygments@2.21.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pygments-2.21.0.dist-info",
+    "upstream_license_declaration": "BSD-2-Clause",
+    "platform": "linux/arm64",
+    "source": "Pygments",
+    "source_version": "2.21.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/Pygments-2.21.0/"
+  },
+  {
+    "kind": "python",
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pyjwt@2.15.1/licenses/AUTHORS.rst",
+      "third_party/licenses/python/pyjwt@2.15.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pyjwt-2.15.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "PyJWT",
+    "source_version": "2.15.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/PyJWT-2.15.1/"
+  },
+  {
+    "kind": "python",
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/python-dotenv@1.2.4/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/python_dotenv-1.2.4.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "python-dotenv",
+    "source_version": "1.2.4",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/python-dotenv-1.2.4/"
+  },
+  {
+    "kind": "python",
+    "name": "python-multipart",
+    "version": "0.0.33",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/python-multipart@0.0.33/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/python_multipart-0.0.33.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "python-multipart",
+    "source_version": "0.0.33",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/python-multipart-0.0.33/"
+  },
+  {
+    "kind": "python",
+    "name": "PyYAML",
+    "version": "6.0.3",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pyyaml@6.0.3/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pyyaml-6.0.3.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "PyYAML",
+    "source_version": "6.0.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/PyYAML-6.0.3/"
+  },
+  {
+    "kind": "python",
+    "name": "referencing",
+    "version": "0.37.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/referencing@0.37.0/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/referencing-0.37.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "referencing",
+    "source_version": "0.37.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/referencing-0.37.0/"
+  },
+  {
+    "kind": "python",
+    "name": "regex",
+    "version": "2026.9.29",
+    "change": "added",
+    "licenses": "Apache-2.0 AND CNRI-Python",
+    "files": [
+      "third_party/licenses/python/regex@2026.9.29/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/regex-2026.9.29.dist-info",
+    "upstream_license_declaration": "Apache-2.0 AND CNRI-Python",
+    "platform": "linux/arm64",
+    "source": "regex",
+    "source_version": "2026.9.29",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/regex-2026.9.29/"
+  },
+  {
+    "kind": "python",
+    "name": "requests",
+    "version": "2.34.2",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/requests@2.34.2/licenses/LICENSE",
+      "third_party/licenses/python/requests@2.34.2/licenses/NOTICE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/requests-2.34.2.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "requests",
+    "source_version": "2.34.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/requests-2.34.2/"
+  },
+  {
+    "kind": "python",
+    "name": "rich",
+    "version": "15.0.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/rich@15.0.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/rich-15.0.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "rich",
+    "source_version": "15.0.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/rich-15.0.0/"
+  },
+  {
+    "kind": "python",
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/rpds-py@2026.9.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/rpds_py-2026.9.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "rpds-py",
+    "source_version": "2026.9.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/rpds-py-2026.9.1/"
+  },
+  {
+    "kind": "python",
+    "name": "sniffio",
+    "version": "1.3.1",
+    "change": "added",
+    "licenses": "MIT OR Apache-2.0",
+    "files": [
+      "third_party/licenses/python/sniffio@1.3.1/LICENSE",
+      "third_party/licenses/python/sniffio@1.3.1/LICENSE.APACHE2",
+      "third_party/licenses/python/sniffio@1.3.1/LICENSE.MIT"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info",
+    "upstream_license_declaration": "MIT OR Apache-2.0",
+    "platform": "linux/arm64",
+    "source": "sniffio",
+    "source_version": "1.3.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/sniffio-1.3.1/"
+  },
+  {
+    "kind": "python",
+    "name": "sse-starlette",
+    "version": "3.6.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/sse-starlette@3.6.0/licenses/AUTHORS",
+      "third_party/licenses/python/sse-starlette@3.6.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/sse_starlette-3.6.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "sse-starlette",
+    "source_version": "3.6.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/sse-starlette-3.6.0/"
+  },
+  {
+    "kind": "python",
+    "name": "starlette",
+    "version": "1.10.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/starlette@1.10.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/starlette-1.10.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "starlette",
+    "source_version": "1.10.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/starlette-1.10.0/"
+  },
+  {
+    "kind": "python",
+    "name": "tiktoken",
+    "version": "0.14.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/tiktoken@0.14.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/tiktoken-0.14.0.dist-info",
+    "upstream_license_declaration": "See installed metadata and retained notices",
+    "platform": "linux/arm64",
+    "source": "tiktoken",
+    "source_version": "0.14.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/tiktoken-0.14.0/"
+  },
+  {
+    "kind": "python",
+    "name": "truststore",
+    "version": "0.10.5",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/truststore@0.10.5/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/truststore-0.10.5.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "truststore",
+    "source_version": "0.10.5",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/truststore-0.10.5/"
+  },
+  {
+    "kind": "python",
+    "name": "typing-inspection",
+    "version": "0.4.4",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/typing-inspection@0.4.4/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/typing_inspection-0.4.4.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "typing-inspection",
+    "source_version": "0.4.4",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/typing-inspection-0.4.4/"
+  },
+  {
+    "kind": "python",
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "change": "added",
+    "licenses": "PSF-2.0",
+    "files": [
+      "third_party/licenses/python/typing-extensions@4.16.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/typing_extensions-4.16.0.dist-info",
+    "upstream_license_declaration": "PSF-2.0",
+    "platform": "linux/arm64",
+    "source": "typing_extensions",
+    "source_version": "4.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/typing_extensions-4.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "urllib3",
+    "version": "2.8.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/urllib3@2.8.0/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/urllib3-2.8.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/arm64",
+    "source": "urllib3",
+    "source_version": "2.8.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/urllib3-2.8.0/"
+  },
+  {
+    "kind": "python",
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/uvicorn@0.54.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/uvicorn-0.54.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/arm64",
+    "source": "uvicorn",
+    "source_version": "0.54.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/uvicorn-0.54.0/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "adduser",
+    "binary": "adduser",
+    "version": "3.137ubuntu1",
+    "source": "adduser",
+    "source_version": "3.137ubuntu1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-adduser-3.137ubuntu1",
+    "files": [
+      "third_party/licenses/ubuntu/adduser@3.137ubuntu1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/adduser-3.137ubuntu1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "ca-certificates",
+    "binary": "ca-certificates",
+    "version": "20261130ubuntu0.24.04.1",
+    "source": "ca-certificates",
+    "source_version": "20261130ubuntu0.24.04.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-ca-certificates-20261130ubuntu0.24.04.1",
+    "files": [
+      "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/copyright",
+      "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/examples/ca-certificates-local/debian/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+; MPL-2.0",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/ca-certificates-20261130ubuntu0.24.04.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libbsd0",
+    "binary": "libbsd0",
+    "version": "0.12.1-1build1.1",
+    "source": "libbsd",
+    "source_version": "0.12.1-1build1.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libbsd-0.12.1-1build1.1",
+    "files": [
+      "third_party/licenses/ubuntu/libbsd0@0.12.1-1build1.1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-2-clause; BSD-2-clause-NetBSD; BSD-2-clause-author; BSD-2-clause-verbatim; BSD-3-clause; BSD-3-clause-John-Birrell; BSD-3-clause-Regents; BSD-3-clause-Regents and BSD-2-clause-NetBSD; BSD-3-clause-author; BSD-5-clause-Peter-Wemm; Beerware; Expat; ISC; ISC-Original; public-domain",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libbsd-0.12.1-1build1.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libcbor0.10",
+    "binary": "libcbor0.10",
+    "version": "0.10.2-1.2ubuntu2",
+    "source": "libcbor",
+    "source_version": "0.10.2-1.2ubuntu2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libcbor-0.10.2-1.2ubuntu2",
+    "files": [
+      "third_party/licenses/ubuntu/libcbor0.10@0.10.2-1.2ubuntu2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Expat",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libcbor-0.10.2-1.2ubuntu2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libedit2",
+    "binary": "libedit2",
+    "version": "3.1-20230828-1build1",
+    "source": "libedit",
+    "source_version": "3.1-20230828-1build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libedit-3.1-20230828-1build1",
+    "files": [
+      "third_party/licenses/ubuntu/libedit2@3.1-20230828-1build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-3-clause",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libedit-3.1-20230828-1build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libexpat1",
+    "binary": "libexpat1",
+    "version": "2.6.1-2ubuntu0.9",
+    "source": "expat",
+    "source_version": "2.6.1-2ubuntu0.9",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-expat-2.6.1-2ubuntu0.9",
+    "files": [
+      "third_party/licenses/ubuntu/libexpat1@2.6.1-2ubuntu0.9/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: MIT",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/expat-2.6.1-2ubuntu0.9/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libfido2-1",
+    "binary": "libfido2-1",
+    "version": "1.14.0-1build3",
+    "source": "libfido2",
+    "source_version": "1.14.0-1build3",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-libfido2-1.14.0-1build3",
+    "files": [
+      "third_party/licenses/ubuntu/libfido2-1@1.14.0-1build3/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-2-clause; ISC; ISC and BSD-2-clause; public-domain",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/libfido2-1.14.0-1build3/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libgssapi-krb5-2",
+    "binary": "libgssapi-krb5-2",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libk5crypto3",
+    "binary": "libk5crypto3",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libkeyutils1",
+    "binary": "libkeyutils1",
+    "version": "1.6.3-3build1",
+    "source": "keyutils",
+    "source_version": "1.6.3-3build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-keyutils-1.6.3-3build1",
+    "files": [
+      "third_party/licenses/ubuntu/libkeyutils1@1.6.3-3build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+; LGPL-2+",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/keyutils-1.6.3-3build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libkrb5-3",
+    "binary": "libkrb5-3",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libkrb5support0",
+    "binary": "libkrb5support0",
+    "version": "1.20.1-6ubuntu2.12",
+    "source": "krb5",
+    "source_version": "1.20.1-6ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/krb5-1.20.1-6ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libpython3-stdlib",
+    "binary": "libpython3-stdlib",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libpython3.12-minimal",
+    "binary": "libpython3.12-minimal",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libpython3.12-stdlib",
+    "binary": "libpython3.12-stdlib",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libreadline8t64",
+    "binary": "libreadline8t64",
+    "version": "8.2-4build1",
+    "source": "readline",
+    "source_version": "8.2-4build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-readline-8.2-4build1",
+    "files": [
+      "third_party/licenses/ubuntu/libreadline8t64@8.2-4build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GFDL-NIV-1.3+; GPL-2+; GPL-3; GPL-3+; ISC-no-attribution",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/readline-8.2-4build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libsqlite3-0",
+    "binary": "libsqlite3-0",
+    "version": "3.45.1-1ubuntu2.12",
+    "source": "sqlite3",
+    "source_version": "3.45.1-1ubuntu2.12",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-sqlite3-3.45.1-1ubuntu2.12",
+    "files": [
+      "third_party/licenses/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+; public-domain",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/sqlite3-3.45.1-1ubuntu2.12/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "libssl3t64",
+    "binary": "libssl3t64",
+    "version": "3.0.13-0ubuntu3.18",
+    "source": "openssl",
+    "source_version": "3.0.13-0ubuntu3.18",
+    "base_version": "3.0.13-0ubuntu3.16",
+    "change": "updated",
+    "licenses": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+    "files": [
+      "third_party/licenses/ubuntu/libssl3t64@3.0.13-0ubuntu3.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Artistic; Artistic or GPL-1+; GPL-1+",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/openssl-3.0.13-0ubuntu3.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "media-types",
+    "binary": "media-types",
+    "version": "10.1.0",
+    "source": "media-types",
+    "source_version": "10.1.0",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-media-types-10.1.0",
+    "files": [
+      "third_party/licenses/ubuntu/media-types@10.1.0/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: ad-hoc",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/media-types-10.1.0/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "netbase",
+    "binary": "netbase",
+    "version": "6.4",
+    "source": "netbase",
+    "source_version": "6.4",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-netbase-6.4",
+    "files": [
+      "third_party/licenses/ubuntu/netbase@6.4/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/netbase-6.4/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "openssh-client",
+    "binary": "openssh-client",
+    "version": "1:9.6p1-3ubuntu13.20",
+    "source": "openssh",
+    "source_version": "1:9.6p1-3ubuntu13.20",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-openssh-1-9.6p1-3ubuntu13.20",
+    "files": [
+      "third_party/licenses/ubuntu/openssh-client@1-9.6p1-3ubuntu13.20/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: BSD-2-clause; BSD-3-clause; Expat-with-advertising-restriction; Mazieres-BSD-style; OpenSSH; Powell-BSD-style; public-domain",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/openssh-1:9.6p1-3ubuntu13.20/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "openssl",
+    "binary": "openssl",
+    "version": "3.0.13-0ubuntu3.18",
+    "source": "openssl",
+    "source_version": "3.0.13-0ubuntu3.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+    "files": [
+      "third_party/licenses/ubuntu/openssl@3.0.13-0ubuntu3.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Artistic; Artistic or GPL-1+; GPL-1+",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/openssl-3.0.13-0ubuntu3.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3",
+    "binary": "python3",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/python3@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-minimal",
+    "binary": "python3-minimal",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/python3-minimal@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-pip",
+    "binary": "python3-pip",
+    "version": "24.0+dfsg-1ubuntu1.3",
+    "source": "python-pip",
+    "source_version": "24.0+dfsg-1ubuntu1.3",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+    "files": [
+      "third_party/licenses/ubuntu/python3-pip@24.0+dfsg-1ubuntu1.3/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 OR BSD-2; BSD-2; BSD-3; Expat; ISC; LGPL-2.1+; MPL-2; Python",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python-pip-24.0+dfsg-1ubuntu1.3/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-pip-whl",
+    "binary": "python3-pip-whl",
+    "version": "24.0+dfsg-1ubuntu1.3",
+    "source": "python-pip",
+    "source_version": "24.0+dfsg-1ubuntu1.3",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+    "files": [
+      "third_party/licenses/ubuntu/python3-pip-whl@24.0+dfsg-1ubuntu1.3/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 OR BSD-2; BSD-2; BSD-3; Expat; ISC; LGPL-2.1+; MPL-2; Python",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python-pip-24.0+dfsg-1ubuntu1.3/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-pkg-resources",
+    "binary": "python3-pkg-resources",
+    "version": "68.1.2-2ubuntu1.2",
+    "source": "setuptools",
+    "source_version": "68.1.2-2ubuntu1.2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-pkg-resources@68.1.2-2ubuntu1.2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/setuptools-68.1.2-2ubuntu1.2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-setuptools",
+    "binary": "python3-setuptools",
+    "version": "68.1.2-2ubuntu1.2",
+    "source": "setuptools",
+    "source_version": "68.1.2-2ubuntu1.2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-setuptools@68.1.2-2ubuntu1.2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/setuptools-68.1.2-2ubuntu1.2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-setuptools-whl",
+    "binary": "python3-setuptools-whl",
+    "version": "68.1.2-2ubuntu1.2",
+    "source": "setuptools",
+    "source_version": "68.1.2-2ubuntu1.2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-setuptools-whl@68.1.2-2ubuntu1.2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/setuptools-68.1.2-2ubuntu1.2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-venv",
+    "binary": "python3-venv",
+    "version": "3.12.3-0ubuntu2.1",
+    "source": "python3-defaults",
+    "source_version": "3.12.3-0ubuntu2.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+    "files": [
+      "third_party/licenses/ubuntu/python3-venv@3.12.3-0ubuntu2.1/copyright"
+    ],
+    "upstream_license_declaration": "See retained Ubuntu copyright",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3-defaults-3.12.3-0ubuntu2.1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3-wheel",
+    "binary": "python3-wheel",
+    "version": "0.42.0-2",
+    "source": "wheel",
+    "source_version": "0.42.0-2",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-wheel-0.42.0-2",
+    "files": [
+      "third_party/licenses/ubuntu/python3-wheel@0.42.0-2/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 or BSD-2-Clause; BSD-2-Clause; Expat; GPL-3",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/wheel-0.42.0-2/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3.12",
+    "binary": "python3.12",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/python3.12@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3.12-minimal",
+    "binary": "python3.12-minimal",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "python3.12-venv",
+    "binary": "python3.12-venv",
+    "version": "3.12.3-1ubuntu0.18",
+    "source": "python3.12",
+    "source_version": "3.12.3-1ubuntu0.18",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.18",
+    "files": [
+      "third_party/licenses/ubuntu/python3.12-venv@3.12.3-1ubuntu0.18/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/python3.12-3.12.3-1ubuntu0.18/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "readline-common",
+    "binary": "readline-common",
+    "version": "8.2-4build1",
+    "source": "readline",
+    "source_version": "8.2-4build1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-readline-8.2-4build1",
+    "files": [
+      "third_party/licenses/ubuntu/readline-common@8.2-4build1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GFDL-NIV-1.3+; GPL-2+; GPL-3; GPL-3+; ISC-no-attribution",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/readline-8.2-4build1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "sshpass",
+    "binary": "sshpass",
+    "version": "1.09-1",
+    "source": "sshpass",
+    "source_version": "1.09-1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-sshpass-1.09-1",
+    "files": [
+      "third_party/licenses/ubuntu/sshpass@1.09-1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: GPL-2+",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/sshpass-1.09-1/"
+  },
+  {
+    "kind": "ubuntu",
+    "name": "tzdata",
+    "binary": "tzdata",
+    "version": "2026f-0ubuntu0.24.04.1",
+    "source": "tzdata",
+    "source_version": "2026f-0ubuntu0.24.04.1",
+    "base_version": "",
+    "change": "added",
+    "licenses": "LicenseRef-Ubuntu-tzdata-2026f-0ubuntu0.24.04.1",
+    "files": [
+      "third_party/licenses/ubuntu/tzdata@2026f-0ubuntu0.24.04.1/copyright"
+    ],
+    "upstream_license_declaration": "Per-file declarations: ICU; public-domain",
+    "platform": "linux/amd64",
+    "source_delivery": "/opt/nemocua/open-source/sources/ubuntu/tzdata-2026f-0ubuntu0.24.04.1/"
+  },
+  {
+    "kind": "python",
+    "name": "aiofile",
+    "version": "3.12.3",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE",
+      "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/aiofile-3.12.3.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "aiofile",
+    "source_version": "3.12.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/aiofile-3.12.3/"
+  },
+  {
+    "kind": "python",
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/annotated-types@0.8.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/annotated_types-0.8.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "annotated-types",
+    "source_version": "0.8.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/annotated-types-0.8.0/"
+  },
+  {
+    "kind": "python",
+    "name": "anyio",
+    "version": "4.16.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/anyio@4.16.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/anyio-4.16.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "anyio",
+    "source_version": "4.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/anyio-4.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "attrs",
+    "version": "26.1.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/attrs@26.1.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/attrs-26.1.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "attrs",
+    "source_version": "26.1.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/attrs-26.1.0/"
+  },
+  {
+    "kind": "python",
+    "name": "Authlib",
+    "version": "1.9.3",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/authlib@1.9.3/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/authlib-1.9.3.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "Authlib",
+    "source_version": "1.9.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/Authlib-1.9.3/"
+  },
+  {
+    "kind": "python",
+    "name": "beartype",
+    "version": "0.23.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/beartype@0.23.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/beartype-0.23.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "beartype",
+    "source_version": "0.23.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/beartype-0.23.1/"
+  },
+  {
+    "kind": "python",
+    "name": "cachetools",
+    "version": "7.2.8",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/cachetools@7.2.8/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/cachetools-7.2.8.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "cachetools",
+    "source_version": "7.2.8",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/cachetools-7.2.8/"
+  },
+  {
+    "kind": "python",
+    "name": "caio",
+    "version": "0.12.10",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/caio@0.12.10/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/caio-0.12.10.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "caio",
+    "source_version": "0.12.10",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/caio-0.12.10/"
+  },
+  {
+    "kind": "python",
+    "name": "certifi",
+    "version": "2026.10.23",
+    "change": "added",
+    "licenses": "MPL-2.0",
+    "files": [
+      "third_party/licenses/python/certifi@2026.10.23/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/certifi-2026.10.23.dist-info",
+    "upstream_license_declaration": "MPL-2.0",
+    "platform": "linux/amd64",
+    "source": "certifi",
+    "source_version": "2026.10.23",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/certifi-2026.10.23/"
+  },
+  {
+    "kind": "python",
+    "name": "cffi",
+    "version": "2.1.1",
+    "change": "added",
+    "licenses": "MIT-0",
+    "files": [
+      "third_party/licenses/python/cffi@2.1.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/cffi-2.1.1.dist-info",
+    "upstream_license_declaration": "MIT-0",
+    "platform": "linux/amd64",
+    "source": "cffi",
+    "source_version": "2.1.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/cffi-2.1.1/"
+  },
+  {
+    "kind": "python",
+    "name": "charset-normalizer",
+    "version": "3.5.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/charset-normalizer@3.5.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/charset_normalizer-3.5.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "charset-normalizer",
+    "source_version": "3.5.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/charset-normalizer-3.5.2/"
+  },
+  {
+    "kind": "python",
+    "name": "click",
+    "version": "8.5.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/click@8.5.0/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/click-8.5.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "click",
+    "source_version": "8.5.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/click-8.5.0/"
+  },
+  {
+    "kind": "python",
+    "name": "cryptography",
+    "version": "50.0.2",
+    "change": "added",
+    "licenses": "Apache-2.0 OR BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE",
+      "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.APACHE",
+      "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.BSD"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info",
+    "upstream_license_declaration": "Apache-2.0 OR BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "cryptography",
+    "source_version": "50.0.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/cryptography-50.0.2/"
+  },
+  {
+    "kind": "python",
+    "name": "dnspython",
+    "version": "2.9.1",
+    "change": "added",
+    "licenses": "ISC",
+    "files": [
+      "third_party/licenses/python/dnspython@2.9.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/dnspython-2.9.1.dist-info",
+    "upstream_license_declaration": "ISC",
+    "platform": "linux/amd64",
+    "source": "dnspython",
+    "source_version": "2.9.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/dnspython-2.9.1/"
+  },
+  {
+    "kind": "python",
+    "name": "email-validator",
+    "version": "2.3.0",
+    "change": "added",
+    "licenses": "Unlicense",
+    "files": [
+      "third_party/licenses/python/email-validator@2.3.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/email_validator-2.3.0.dist-info",
+    "upstream_license_declaration": "Unlicense",
+    "platform": "linux/amd64",
+    "source": "email-validator",
+    "source_version": "2.3.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/email-validator-2.3.0/"
+  },
+  {
+    "kind": "python",
+    "name": "exceptiongroup",
+    "version": "1.3.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/exceptiongroup@1.3.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/exceptiongroup-1.3.1.dist-info",
+    "upstream_license_declaration": "OSI Approved :: MIT License",
+    "platform": "linux/amd64",
+    "source": "exceptiongroup",
+    "source_version": "1.3.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/exceptiongroup-1.3.1/"
+  },
+  {
+    "kind": "python",
+    "name": "fastmcp-slim",
+    "version": "4.1.6",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/fastmcp-slim@4.1.6/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/fastmcp_slim-4.1.6.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "fastmcp-slim",
+    "source_version": "4.1.6",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/fastmcp-slim-4.1.6/"
+  },
+  {
+    "kind": "python",
+    "name": "genai-prices",
+    "version": "0.2.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/genai-prices@0.2.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/genai_prices-0.2.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "genai-prices",
+    "source_version": "0.2.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/genai-prices-0.2.1/"
+  },
+  {
+    "kind": "python",
+    "name": "griffelib",
+    "version": "2.4.1",
+    "change": "added",
+    "licenses": "ISC",
+    "files": [
+      "third_party/licenses/python/griffelib@2.4.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/griffelib-2.4.1.dist-info",
+    "upstream_license_declaration": "ISC",
+    "platform": "linux/amd64",
+    "source": "griffelib",
+    "source_version": "2.4.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/griffelib-2.4.1/"
+  },
+  {
+    "kind": "python",
+    "name": "h11",
+    "version": "0.16.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/h11@0.16.0/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/h11-0.16.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "h11",
+    "source_version": "0.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/h11-0.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "httpcore",
+    "version": "1.0.9",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpcore@1.0.9/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpcore-1.0.9.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "httpcore",
+    "source_version": "1.0.9",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpcore-1.0.9/"
+  },
+  {
+    "kind": "python",
+    "name": "httpcore2",
+    "version": "2.16.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpcore2@2.16.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpcore2-2.16.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "httpcore2",
+    "source_version": "2.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpcore2-2.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "httpx",
+    "version": "0.28.1",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpx@0.28.1/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpx-0.28.1.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "httpx",
+    "source_version": "0.28.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpx-0.28.1/"
+  },
+  {
+    "kind": "python",
+    "name": "httpx2",
+    "version": "2.16.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/httpx2@2.16.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/httpx2-2.16.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "httpx2",
+    "source_version": "2.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/httpx2-2.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "idna",
+    "version": "3.20",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/idna@3.20/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/idna-3.20.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "idna",
+    "source_version": "3.20",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/idna-3.20/"
+  },
+  {
+    "kind": "python",
+    "name": "jiter",
+    "version": "0.18.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/jiter@0.18.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/jiter-0.18.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "jiter",
+    "source_version": "0.18.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/jiter-0.18.0/"
+  },
+  {
+    "kind": "python",
+    "name": "joserfc",
+    "version": "1.8.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/joserfc@1.8.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/joserfc-1.8.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "joserfc",
+    "source_version": "1.8.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/joserfc-1.8.0/"
+  },
+  {
+    "kind": "python",
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/jsonschema@4.26.0/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/jsonschema-4.26.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "jsonschema",
+    "source_version": "4.26.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/jsonschema-4.26.0/"
+  },
+  {
+    "kind": "python",
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/jsonschema-specifications@2025.9.1/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications-2025.9.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "jsonschema-specifications",
+    "source_version": "2025.9.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/jsonschema-specifications-2025.9.1/"
+  },
+  {
+    "kind": "python",
+    "name": "logfire-api",
+    "version": "5.4.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/logfire-api@5.4.0/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/logfire_api-5.4.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "logfire-api",
+    "source_version": "5.4.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/logfire-api-5.4.0/"
+  },
+  {
+    "kind": "python",
+    "name": "markdown-it-py",
+    "version": "4.2.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE",
+      "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE.markdown-it"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/markdown_it_py-4.2.0.dist-info",
+    "upstream_license_declaration": "OSI Approved :: MIT License",
+    "platform": "linux/amd64",
+    "source": "markdown-it-py",
+    "source_version": "4.2.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/markdown-it-py-4.2.0/"
+  },
+  {
+    "kind": "python",
+    "name": "mcp",
+    "version": "2.3.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/mcp@2.3.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/mcp-2.3.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "mcp",
+    "source_version": "2.3.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/mcp-2.3.0/"
+  },
+  {
+    "kind": "python",
+    "name": "mcp-types",
+    "version": "2.3.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/mcp-types@2.3.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/mcp_types-2.3.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "mcp-types",
+    "source_version": "2.3.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/mcp-types-2.3.0/"
+  },
+  {
+    "kind": "python",
+    "name": "mdurl",
+    "version": "0.1.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/mdurl@0.1.2/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/mdurl-0.1.2.dist-info",
+    "upstream_license_declaration": "OSI Approved :: MIT License",
+    "platform": "linux/amd64",
+    "source": "mdurl",
+    "source_version": "0.1.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/mdurl-0.1.2/"
+  },
+  {
+    "kind": "python",
+    "name": "openai",
+    "version": "3.44.0",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/openai@3.44.0/licenses/LICENSE",
+      "third_party/licenses/python/openai@3.44.0/openai/_vendor/httpx_aiohttp/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/openai-3.44.0.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "openai",
+    "source_version": "3.44.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/openai-3.44.0/"
+  },
+  {
+    "kind": "python",
+    "name": "opentelemetry-api",
+    "version": "1.45.2",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/opentelemetry-api@1.45.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/opentelemetry_api-1.45.2.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "opentelemetry-api",
+    "source_version": "1.45.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/opentelemetry-api-1.45.2/"
+  },
+  {
+    "kind": "python",
+    "name": "pillow",
+    "version": "13.0.0",
+    "change": "added",
+    "licenses": "MIT-CMU",
+    "files": [
+      "third_party/licenses/python/pillow@13.0.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pillow-13.0.0.dist-info",
+    "upstream_license_declaration": "MIT-CMU",
+    "platform": "linux/amd64",
+    "source": "pillow",
+    "source_version": "13.0.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pillow-13.0.0/"
+  },
+  {
+    "kind": "python",
+    "name": "platformdirs",
+    "version": "4.14.3",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/platformdirs@4.14.3/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/platformdirs-4.14.3.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "platformdirs",
+    "source_version": "4.14.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/platformdirs-4.14.3/"
+  },
+  {
+    "kind": "python",
+    "name": "py-key-value-aio",
+    "version": "0.4.6",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/py-key-value-aio@0.4.6/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/py_key_value_aio-0.4.6.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "py-key-value-aio",
+    "source_version": "0.4.6",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/py-key-value-aio-0.4.6/"
+  },
+  {
+    "kind": "python",
+    "name": "pycparser",
+    "version": "3.12",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/pycparser@3.12/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pycparser-3.12.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "pycparser",
+    "source_version": "3.12",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pycparser-3.12/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic",
+    "version": "2.14.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic@2.14.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic-2.14.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "pydantic",
+    "source_version": "2.14.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-2.14.2/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic-ai-slim",
+    "version": "2.54.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-ai-slim@2.54.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_ai_slim-2.54.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "pydantic-ai-slim",
+    "source_version": "2.54.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-ai-slim-2.54.0/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic-graph",
+    "version": "2.54.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-graph@2.54.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_graph-2.54.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "pydantic-graph",
+    "source_version": "2.54.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-graph-2.54.0/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic-settings",
+    "version": "2.16.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-settings@2.16.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_settings-2.16.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "pydantic-settings",
+    "source_version": "2.16.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic-settings-2.16.2/"
+  },
+  {
+    "kind": "python",
+    "name": "pydantic_core",
+    "version": "2.50.2",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pydantic-core@2.50.2/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pydantic_core-2.50.2.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "pydantic_core",
+    "source_version": "2.50.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/pydantic_core-2.50.2/"
+  },
+  {
+    "kind": "python",
+    "name": "Pygments",
+    "version": "2.21.0",
+    "change": "added",
+    "licenses": "BSD-2-Clause",
+    "files": [
+      "third_party/licenses/python/pygments@2.21.0/licenses/AUTHORS",
+      "third_party/licenses/python/pygments@2.21.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pygments-2.21.0.dist-info",
+    "upstream_license_declaration": "BSD-2-Clause",
+    "platform": "linux/amd64",
+    "source": "Pygments",
+    "source_version": "2.21.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/Pygments-2.21.0/"
+  },
+  {
+    "kind": "python",
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pyjwt@2.15.1/licenses/AUTHORS.rst",
+      "third_party/licenses/python/pyjwt@2.15.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pyjwt-2.15.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "PyJWT",
+    "source_version": "2.15.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/PyJWT-2.15.1/"
+  },
+  {
+    "kind": "python",
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/python-dotenv@1.2.4/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/python_dotenv-1.2.4.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "python-dotenv",
+    "source_version": "1.2.4",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/python-dotenv-1.2.4/"
+  },
+  {
+    "kind": "python",
+    "name": "python-multipart",
+    "version": "0.0.33",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/python-multipart@0.0.33/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/python_multipart-0.0.33.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "python-multipart",
+    "source_version": "0.0.33",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/python-multipart-0.0.33/"
+  },
+  {
+    "kind": "python",
+    "name": "PyYAML",
+    "version": "6.0.3",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/pyyaml@6.0.3/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/pyyaml-6.0.3.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "PyYAML",
+    "source_version": "6.0.3",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/PyYAML-6.0.3/"
+  },
+  {
+    "kind": "python",
+    "name": "referencing",
+    "version": "0.37.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/referencing@0.37.0/licenses/COPYING"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/referencing-0.37.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "referencing",
+    "source_version": "0.37.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/referencing-0.37.0/"
+  },
+  {
+    "kind": "python",
+    "name": "regex",
+    "version": "2026.9.29",
+    "change": "added",
+    "licenses": "Apache-2.0 AND CNRI-Python",
+    "files": [
+      "third_party/licenses/python/regex@2026.9.29/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/regex-2026.9.29.dist-info",
+    "upstream_license_declaration": "Apache-2.0 AND CNRI-Python",
+    "platform": "linux/amd64",
+    "source": "regex",
+    "source_version": "2026.9.29",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/regex-2026.9.29/"
+  },
+  {
+    "kind": "python",
+    "name": "requests",
+    "version": "2.34.2",
+    "change": "added",
+    "licenses": "Apache-2.0",
+    "files": [
+      "third_party/licenses/python/requests@2.34.2/licenses/LICENSE",
+      "third_party/licenses/python/requests@2.34.2/licenses/NOTICE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/requests-2.34.2.dist-info",
+    "upstream_license_declaration": "Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "requests",
+    "source_version": "2.34.2",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/requests-2.34.2/"
+  },
+  {
+    "kind": "python",
+    "name": "rich",
+    "version": "15.0.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/rich@15.0.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/rich-15.0.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "rich",
+    "source_version": "15.0.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/rich-15.0.0/"
+  },
+  {
+    "kind": "python",
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/rpds-py@2026.9.1/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/rpds_py-2026.9.1.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "rpds-py",
+    "source_version": "2026.9.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/rpds-py-2026.9.1/"
+  },
+  {
+    "kind": "python",
+    "name": "sniffio",
+    "version": "1.3.1",
+    "change": "added",
+    "licenses": "MIT OR Apache-2.0",
+    "files": [
+      "third_party/licenses/python/sniffio@1.3.1/LICENSE",
+      "third_party/licenses/python/sniffio@1.3.1/LICENSE.APACHE2",
+      "third_party/licenses/python/sniffio@1.3.1/LICENSE.MIT"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info",
+    "upstream_license_declaration": "MIT OR Apache-2.0",
+    "platform": "linux/amd64",
+    "source": "sniffio",
+    "source_version": "1.3.1",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/sniffio-1.3.1/"
+  },
+  {
+    "kind": "python",
+    "name": "sse-starlette",
+    "version": "3.6.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/sse-starlette@3.6.0/licenses/AUTHORS",
+      "third_party/licenses/python/sse-starlette@3.6.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/sse_starlette-3.6.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "sse-starlette",
+    "source_version": "3.6.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/sse-starlette-3.6.0/"
+  },
+  {
+    "kind": "python",
+    "name": "starlette",
+    "version": "1.10.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/starlette@1.10.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/starlette-1.10.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "starlette",
+    "source_version": "1.10.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/starlette-1.10.0/"
+  },
+  {
+    "kind": "python",
+    "name": "tiktoken",
+    "version": "0.14.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/tiktoken@0.14.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/tiktoken-0.14.0.dist-info",
+    "upstream_license_declaration": "See installed metadata and retained notices",
+    "platform": "linux/amd64",
+    "source": "tiktoken",
+    "source_version": "0.14.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/tiktoken-0.14.0/"
+  },
+  {
+    "kind": "python",
+    "name": "truststore",
+    "version": "0.10.5",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/truststore@0.10.5/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/truststore-0.10.5.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "truststore",
+    "source_version": "0.10.5",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/truststore-0.10.5/"
+  },
+  {
+    "kind": "python",
+    "name": "typing-inspection",
+    "version": "0.4.4",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/typing-inspection@0.4.4/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/typing_inspection-0.4.4.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "typing-inspection",
+    "source_version": "0.4.4",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/typing-inspection-0.4.4/"
+  },
+  {
+    "kind": "python",
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "change": "added",
+    "licenses": "PSF-2.0",
+    "files": [
+      "third_party/licenses/python/typing-extensions@4.16.0/licenses/LICENSE"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/typing_extensions-4.16.0.dist-info",
+    "upstream_license_declaration": "PSF-2.0",
+    "platform": "linux/amd64",
+    "source": "typing_extensions",
+    "source_version": "4.16.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/typing_extensions-4.16.0/"
+  },
+  {
+    "kind": "python",
+    "name": "urllib3",
+    "version": "2.8.0",
+    "change": "added",
+    "licenses": "MIT",
+    "files": [
+      "third_party/licenses/python/urllib3@2.8.0/licenses/LICENSE.txt"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/urllib3-2.8.0.dist-info",
+    "upstream_license_declaration": "MIT",
+    "platform": "linux/amd64",
+    "source": "urllib3",
+    "source_version": "2.8.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/urllib3-2.8.0/"
+  },
+  {
+    "kind": "python",
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "change": "added",
+    "licenses": "BSD-3-Clause",
+    "files": [
+      "third_party/licenses/python/uvicorn@0.54.0/licenses/LICENSE.md"
+    ],
+    "metadata_path": "/usr/local/lib/python3.12/dist-packages/uvicorn-0.54.0.dist-info",
+    "upstream_license_declaration": "BSD-3-Clause",
+    "platform": "linux/amd64",
+    "source": "uvicorn",
+    "source_version": "0.54.0",
+    "source_delivery": "/opt/nemocua/open-source/sources/python/uvicorn-0.54.0/"
+  }
+]

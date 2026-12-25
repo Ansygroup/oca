@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "release": "services-v0.1.0",
+  "inspection": "Static PyInstaller archive inspection; executables were not run. Member hashes refer to decompressed payloads. This is evidence for the requested findings, not a full SBOM.",
+  "artifacts": [
+    {
+      "archive": "nemocua-services-linux-arm64-v0.1.0.tar.gz",
+      "sha256": "8788718663a46201f12990dc86616ea8b4764c18ccfed094788bfef9eeffd4c9",
+      "binaries": [
+        {
+          "path": "./browser-use-service",
+          "sha256": "7c01b65fb80b4dd2f5c987c5a752fe6539f106dca1a92b38d0edec875f94d62b",
+          "size": 71407336
+        },
+        {
+          "path": "./terminal-use-service",
+          "sha256": "434f8df584ed412e8215ee5f575a3527b8a9ae3ea36b4c3624c90acb4a2106f6",
+          "size": 33335904
+        },
+        {
+          "path": "./computer-interaction-service",
+          "sha256": "c68b8ec9bd30ab7122a53d66c397af535fa5f63ab32dcc1bb04846512fedd041",
+          "size": 44081520
+        }
+      ],
+      "native_members": [
+        {
+          "binary": "./browser-use-service",
+          "member": "libbz2.so.1",
+          "size": 71856,
+          "sha256": "03b8ca3cd46f9f1aa37440a1be45687903997c91ee814e2081d2c4b182ff37b1"
+        },
+        {
+          "binary": "./browser-use-service",
+          "member": "liblzma.so.5",
+          "size": 1022072,
+          "sha256": "a9e703b6cc3f95e14c3b483879aa9af796a29ab36d63ff972d84ebe900bbff82"
+        },
+        {
+          "binary": "./browser-use-service",
+          "member": "libstdc++.so.6",
+          "size": 2294384,
+          "sha256": "2ca5d6e79db200c83d27f6b77459d7d65f046a502a8aa5ef15360b65725df88e"
+        },
+        {
+          "binary": "./browser-use-service",
+          "member": "libtinfo.so.6",
+          "size": 203096,
+          "sha256": "d66330a3b75c5a0a1594e7e6f6fbae66a1ded7c3cd81d6ea464148f8db6f5819"
+        },
+        {
+          "binary": "./terminal-use-service",
+          "member": "libbz2.so.1",
+          "size": 71856,
+          "sha256": "03b8ca3cd46f9f1aa37440a1be45687903997c91ee814e2081d2c4b182ff37b1"
+        },
+        {
+          "binary": "./terminal-use-service",
+          "member": "liblzma.so.5",
+          "size": 1022072,
+          "sha256": "a9e703b6cc3f95e14c3b483879aa9af796a29ab36d63ff972d84ebe900bbff82"
+        },
+        {
+          "binary": "./terminal-use-service",
+          "member": "libtinfo.so.6",
+          "size": 203096,
+          "sha256": "d66330a3b75c5a0a1594e7e6f6fbae66a1ded7c3cd81d6ea464148f8db6f5819"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libblkid.so.1",
+          "size": 1751368,
+          "sha256": "7dd0522741dfc6aac45c1e75c28fb8da2fa485eceac96b6be230dc50f3fad135"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libbz2.so.1",
+          "size": 71856,
+          "sha256": "03b8ca3cd46f9f1aa37440a1be45687903997c91ee814e2081d2c4b182ff37b1"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libdbus-1.so.3",
+          "size": 339416,
+          "sha256": "78a7a2e9012b18afad76eb17f8269e56a072960e3d5464fee76ef20fc1978d32"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libgcrypt.so.20",
+          "size": 946568,
+          "sha256": "e0f5d7bf7f82f44408548b56673998d0bb63509386127748a71e31be2186b59b"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libgpg-error.so.0",
+          "size": 202480,
+          "sha256": "a11e8ee50db3b81552f48633c99ac988ccf04e247fad8d2eb78fd83615db90ea"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "liblz4.so.1",
+          "size": 135840,
+          "sha256": "b74059c7a9075310e528db8a78bd42a8f738b5ff1764c05bc6b65bf2bba0a840"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "liblzma.so.5",
+          "size": 1022072,
+          "sha256": "a9e703b6cc3f95e14c3b483879aa9af796a29ab36d63ff972d84ebe900bbff82"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libmount.so.1",
+          "size": 336232,
+          "sha256": "e2bf5c7da21f27ab0eceb377f31f0cd02b9b4cdbbcec861a24c4580495d407bc"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libstdc++.so.6",
+          "size": 2294384,
+          "sha256": "2ca5d6e79db200c83d27f6b77459d7d65f046a502a8aa5ef15360b65725df88e"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libtinfo.so.6",
+          "size": 203096,
+          "sha256": "d66330a3b75c5a0a1594e7e6f6fbae66a1ded7c3cd81d6ea464148f8db6f5819"
+        }
+      ],
+      "google_api_core": {
+        "version": "2.43.2",
+        "binary": "./browser-use-service",
+        "evidence": "google_api_core-2.43.2.dist-info/METADATA and licenses/LICENSE",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "archive": "nemocua-services-linux-x86_64-v0.1.0.tar.gz",
+      "sha256": "811a7c9767d33d1531a613b5f1ed314b8581cfd4767487c87d0ef46d9f77b456",
+      "binaries": [
+        {
+          "path": "./browser-use-service",
+          "sha256": "2b6f39a6f20d6e00a1bb784032f2e233572acbc3221930ed7c0ca493d0dfed49",
+          "size": 72255976
+        },
+        {
+          "path": "./terminal-use-service",
+          "sha256": "fcc295dc0e7b1f257510af7c76a6017ca819e2daa372f9da655f0b9fb86959e2",
+          "size": 33802152
+        },
+        {
+          "path": "./computer-interaction-service",
+          "sha256": "a94227b4e9f0e7f08e0ccda76ff4a11e99684077bfd749dfefeecb1784b3aa4a",
+          "size": 44789168
+        }
+      ],
+      "native_members": [
+        {
+          "binary": "./browser-use-service",
+          "member": "libbz2.so.1",
+          "size": 76168,
+          "sha256": "2b6e2c055a33f71883a66a454b1e0ef4e8cd523e3952e2e9e42620e63a07560c"
+        },
+        {
+          "binary": "./browser-use-service",
+          "member": "liblzma.so.5",
+          "size": 965336,
+          "sha256": "991fbb2446c78827acc1af48bfddbf7a4ce27f76e096e8237bd61348c6b2eb31"
+        },
+        {
+          "binary": "./browser-use-service",
+          "member": "libstdc++.so.6",
+          "size": 2314624,
+          "sha256": "95d70798b44b492fb46402ab43aed570558480a21cbc04449da1a15467daf603"
+        },
+        {
+          "binary": "./browser-use-service",
+          "member": "libtinfo.so.6",
+          "size": 195088,
+          "sha256": "894d4809e46d2ece1be6b399ba2f8dbdc0dfa16cfb54b2b51a4919a5d2d71233"
+        },
+        {
+          "binary": "./terminal-use-service",
+          "member": "libbz2.so.1",
+          "size": 76168,
+          "sha256": "2b6e2c055a33f71883a66a454b1e0ef4e8cd523e3952e2e9e42620e63a07560c"
+        },
+        {
+          "binary": "./terminal-use-service",
+          "member": "liblzma.so.5",
+          "size": 965336,
+          "sha256": "991fbb2446c78827acc1af48bfddbf7a4ce27f76e096e8237bd61348c6b2eb31"
+        },
+        {
+          "binary": "./terminal-use-service",
+          "member": "libtinfo.so.6",
+          "size": 195088,
+          "sha256": "894d4809e46d2ece1be6b399ba2f8dbdc0dfa16cfb54b2b51a4919a5d2d71233"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libblkid.so.1",
+          "size": 1624552,
+          "sha256": "42ba72510dc378070c836f4bb4ada36f7932c08408da8d50b116ca69d2746cba"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libbz2.so.1",
+          "size": 76168,
+          "sha256": "2b6e2c055a33f71883a66a454b1e0ef4e8cd523e3952e2e9e42620e63a07560c"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libdbus-1.so.3",
+          "size": 343760,
+          "sha256": "43555f9559074e1c8586f7f1846d2144c80a48ccae6963b7482d89ee316e7ca8"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libgcrypt.so.20",
+          "size": 1304864,
+          "sha256": "48e345c3702875e0c0e41d77ea66e20611b4241a11431dd0f0e61a0cc41added"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libgpg-error.so.0",
+          "size": 153600,
+          "sha256": "df6ee6858806a95e801e004eaab3717159b773faa7e442dacfb91dd80707bf5d"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "liblz4.so.1",
+          "size": 144152,
+          "sha256": "9ba322f507d8a158ff98695eff72da5cf62df8c8a396a4de7029a7d0d4331dc0"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "liblzma.so.5",
+          "size": 965336,
+          "sha256": "991fbb2446c78827acc1af48bfddbf7a4ce27f76e096e8237bd61348c6b2eb31"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libmount.so.1",
+          "size": 291392,
+          "sha256": "8cb4f4e5ea190bd4232cc76d66bde80dba612eb1d550eda33b2aad6c0f6f5643"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libstdc++.so.6",
+          "size": 2314624,
+          "sha256": "95d70798b44b492fb46402ab43aed570558480a21cbc04449da1a15467daf603"
+        },
+        {
+          "binary": "./computer-interaction-service",
+          "member": "libtinfo.so.6",
+          "size": 195088,
+          "sha256": "894d4809e46d2ece1be6b399ba2f8dbdc0dfa16cfb54b2b51a4919a5d2d71233"
+        }
+      ],
+      "google_api_core": {
+        "version": "2.43.2",
+        "binary": "./browser-use-service",
+        "evidence": "google_api_core-2.43.2.dist-info/METADATA and licenses/LICENSE",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "archive": "nemocua-services-windows-v0.1.0.zip",
+      "sha256": "1e8dba55f0024aada630edfb11a0a6e3897fbce8645bb3105f187dd828e8ff92",
+      "binaries": [
+        {
+          "path": "computer-interaction-service.exe",
+          "sha256": "65d7f2a47ef7ef598c3a4a6ef615a32d1aca23f68a598109c4070ba6b2f47e96",
+          "size": 22926889
+        },
+        {
+          "path": "terminal-use-service.exe",
+          "sha256": "c53e69dc47f83e51f3ce55746fb918f907330ca3f794d143b83b019fb8a8f111",
+          "size": 16910063
+        },
+        {
+          "path": "browser-use-service.exe",
+          "sha256": "1904670cb969854067d88fa69baebb59ad5e3ec1ad47ea7aff92d2597a2f2bec",
+          "size": 38578732
+        }
+      ],
+      "native_members": [],
+      "google_api_core": {
+        "version": "2.43.2",
+        "binary": "browser-use-service.exe",
+        "evidence": "PYZ.pyz:google.api_core.version version constant",
+        "license": "Apache-2.0"
+      }
+    }
+  ]
+}

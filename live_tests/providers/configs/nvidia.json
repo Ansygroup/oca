@@ -1,0 +1,17 @@
+{
+  "routes": {
+    "live-test/file-writer": {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "capability": "chat",
+      "timeout": 180
+    }
+  },
+  "providers": {
+    "nvidia": {
+      "type": "nvidia",
+      "base_url": "https://integrate.api.nvidia.com",
+      "api_key_env": "NVIDIA_API_KEY"
+    }
+  }
+}

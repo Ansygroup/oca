@@ -1,0 +1,1848 @@
+[
+  {
+    "path": "third_party/licenses/ubuntu/adduser@3.137ubuntu1/copyright",
+    "sha256": "92e5c09d4194cf3474b617d493613717c82c7f067c017bc6f1b6469124c5c731",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/adduser/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/copyright",
+    "sha256": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/ca-certificates/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/examples/ca-certificates-local/debian/copyright",
+    "sha256": "ccfe62f0f73541f1c76a6d33aed26290391685c43f914a5e24c6b1f72cddcdff",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libbsd0@0.12.1-1build1.1/copyright",
+    "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libbsd0/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libcbor0.10@0.10.2-1.2ubuntu2/copyright",
+    "sha256": "1745c3131e3594b3dab29db61e65b9efa0d654cbf2e4bad9f6b446caeb454b8f",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libcbor0.10/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libedit2@3.1-20230828-1build1/copyright",
+    "sha256": "2b53671050f6319be6fcdcafa434e8ccb8af629359b4afc83185867204f3927d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libedit2/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libexpat1@2.6.1-2ubuntu0.9/copyright",
+    "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libexpat1/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libfido2-1@1.14.0-1build3/copyright",
+    "sha256": "c05201a77c4ac0cab4b8abd8daded4dbaeb460b393d44fed45da7fd4e5ad8652",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libfido2-1/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libgssapi-krb5-2/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libk5crypto3/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libkeyutils1@1.6.3-3build1/copyright",
+    "sha256": "c62fe37d22203046611112bc10a9e03a39a7f73bec1b061e7c615326166d9ff5",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libkeyutils1/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libkrb5-3/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libkrb5support0/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libpython3-stdlib/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libpython3.12-minimal/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libpython3.12-stdlib/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libreadline8t64@8.2-4build1/copyright",
+    "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libreadline8t64/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12/copyright",
+    "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libsqlite3-0/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/media-types@10.1.0/copyright",
+    "sha256": "5ded7c53199b6a1d089b0b7e231d77e5c84081c7156b372b3f11ad9c1c2c5cc7",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/media-types/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/netbase@6.4/copyright",
+    "sha256": "795b66147ea5ad692991caa7008ece551fb0fa88b9c53656223bd1518dc58ab2",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/netbase/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/openssh-client@1-9.6p1-3ubuntu13.20/copyright",
+    "sha256": "b6be93136b065505bf4fa315914a8c31c2a07865e7b5152dc1cbca324d86c860",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/openssh-client/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/openssl@3.0.13-0ubuntu3.18/copyright",
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/openssl/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-minimal@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-minimal/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-pip@24.0+dfsg-1ubuntu1.3/copyright",
+    "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-pip/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-pip-whl@24.0+dfsg-1ubuntu1.3/copyright",
+    "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-pip-whl/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-pkg-resources@68.1.2-2ubuntu1.2/copyright",
+    "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-pkg-resources/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-setuptools@68.1.2-2ubuntu1.2/copyright",
+    "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-setuptools/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-setuptools-whl@68.1.2-2ubuntu1.2/copyright",
+    "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-setuptools-whl/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-venv@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-venv/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-wheel@0.42.0-2/copyright",
+    "sha256": "9526299f624f2de05ccad5d74e9e1841671206f8dbe2d9a8b6b11c57edf3cea5",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3-wheel/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3.12@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3.12/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3.12-minimal/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3.12-venv@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/python3.12-venv/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/readline-common@8.2-4build1/copyright",
+    "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/readline-common/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/sshpass@1.09-1/copyright",
+    "sha256": "ed32b2f065266f201fcd577f0cea1d10b4299ed9bac5e878e01661468d40537b",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/sshpass/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/tzdata@2026f-0ubuntu0.24.04.1/copyright",
+    "sha256": "97fad960bf4aea7cb5faf6dc8a536bf91bf85a69a7869cfa8254a0162134c1d8",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/tzdata/copyright"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/MPL-1.1",
+    "sha256": "f849fc26a7a99981611a3a370e83078deb617d12a45776d6c4cada4d338be469",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/MPL-1.1"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL-2",
+    "sha256": "681e386e44a19d7d0674b4320272c90e66b6610b741e7e6305f8219c42e85366",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/LGPL-2"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GFDL-1.3",
+    "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GFDL-1.3"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/CC0-1.0",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/CC0-1.0"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/BSD",
+    "sha256": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/BSD"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GFDL",
+    "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GFDL"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GPL"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL-2",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GPL-2"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/Artistic",
+    "sha256": "b7fd9b73ea99602016a326e0b62e6646060d18febdd065ceca8bb482208c3d88",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/Artistic"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL",
+    "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/LGPL"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL-3",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GPL-3"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/MPL-2.0",
+    "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/MPL-2.0"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/Apache-2.0"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL-2.1",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/LGPL-2.1"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GFDL-1.2",
+    "sha256": "d8e94ae5fdb5433fcae2961aeb1a8cf17174d6f4a0465d24bf37dd8a038bd439",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GFDL-1.2"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL-1",
+    "sha256": "d77d235e41d54594865151f4751e835c5a82322b0e87ace266567c3391a4b912",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/GPL-1"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL-3",
+    "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/common-licenses/LGPL-3"
+  },
+  {
+    "path": "third_party/licenses/python/uvicorn@0.54.0/licenses/LICENSE.md",
+    "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/griffelib@2.4.1/licenses/LICENSE",
+    "sha256": "d746d07b994c49910d0212f098ec5981658f95cadb82d725ad52d72afb99ad88",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/griffelib-2.4.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/python-multipart@0.0.33/licenses/LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/python_multipart-0.0.33.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/platformdirs@4.14.3/licenses/LICENSE",
+    "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/platformdirs-4.14.3.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/tiktoken@0.14.0/licenses/LICENSE",
+    "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/tiktoken-0.14.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/opentelemetry-api@1.45.2/licenses/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/jiter@0.18.0/licenses/LICENSE",
+    "sha256": "7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/jiter-0.18.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/beartype@0.23.1/licenses/LICENSE",
+    "sha256": "c7d3148ab7a1e87f643e7a79b15e933b6d41fe50d723341226c5188f2e227938",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/beartype-0.23.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/h11@0.16.0/licenses/LICENSE.txt",
+    "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/click@8.5.0/licenses/LICENSE.txt",
+    "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/click-8.5.0.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/email-validator@2.3.0/licenses/LICENSE",
+    "sha256": "672179752e109134a3fb2bdd0780b29fdb7a03974f0f586a13aead5129562d4c",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/email_validator-2.3.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/typing-inspection@0.4.4/licenses/LICENSE",
+    "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/typing_inspection-0.4.4.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/attrs@26.1.0/licenses/LICENSE",
+    "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/attrs-26.1.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE",
+    "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/markdown_it_py-4.2.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE.markdown-it",
+    "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/markdown_it_py-4.2.0.dist-info/licenses/LICENSE.markdown-it"
+  },
+  {
+    "path": "third_party/licenses/python/jsonschema-specifications@2025.9.1/licenses/COPYING",
+    "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/pyyaml@6.0.3/licenses/LICENSE",
+    "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pyyaml-6.0.3.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/mcp-types@2.3.0/licenses/LICENSE",
+    "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/mcp_types-2.3.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/regex@2026.9.29/licenses/LICENSE.txt",
+    "sha256": "bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/regex-2026.9.29.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-ai-slim@2.54.0/licenses/LICENSE",
+    "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_ai_slim-2.54.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/py-key-value-aio@0.4.6/licenses/LICENSE",
+    "sha256": "d09dfd49388d9bff8ecf258700abebbd77d25da2903cd21f362e074f242a1601",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/py_key_value_aio-0.4.6.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-settings@2.16.2/licenses/LICENSE",
+    "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_settings-2.16.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic@2.14.2/licenses/LICENSE",
+    "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic-2.14.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/mdurl@0.1.2/LICENSE",
+    "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/mdurl-0.1.2.dist-info/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/truststore@0.10.5/licenses/LICENSE",
+    "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/truststore-0.10.5.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/anyio@4.16.0/licenses/LICENSE",
+    "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/anyio-4.16.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pyjwt@2.15.1/licenses/AUTHORS.rst",
+    "sha256": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst"
+  },
+  {
+    "path": "third_party/licenses/python/pyjwt@2.15.1/licenses/LICENSE",
+    "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pyjwt-2.15.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/openai@3.44.0/licenses/LICENSE",
+    "sha256": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/openai-3.44.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/openai@3.44.0/openai/_vendor/httpx_aiohttp/LICENSE",
+    "sha256": "154759c1e9eb58e42643ee43ec59d556def4d1d702d911a484c469e02f85dd5d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/openai/_vendor/httpx_aiohttp/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/urllib3@2.8.0/licenses/LICENSE.txt",
+    "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/httpx2@2.16.0/licenses/LICENSE.md",
+    "sha256": "7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpx2-2.16.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE",
+    "sha256": "ec640150e03774d1b5264fb268f3829dc36745551109131ebf6dd0a59d5ec3eb",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/aiofile-3.12.3.dist-info/licenses/LICENCE"
+  },
+  {
+    "path": "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE.md",
+    "sha256": "ec640150e03774d1b5264fb268f3829dc36745551109131ebf6dd0a59d5ec3eb",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/aiofile-3.12.3.dist-info/licenses/LICENCE.md"
+  },
+  {
+    "path": "third_party/licenses/python/sse-starlette@3.6.0/licenses/AUTHORS",
+    "sha256": "c2ff63d2ecf128bbda8ab1b2016830a5da124202fbb97168685bb9946aed3f1a",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sse_starlette-3.6.0.dist-info/licenses/AUTHORS"
+  },
+  {
+    "path": "third_party/licenses/python/sse-starlette@3.6.0/licenses/LICENSE",
+    "sha256": "80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sse_starlette-3.6.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/referencing@0.37.0/licenses/COPYING",
+    "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/referencing-0.37.0.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/cffi@2.1.1/licenses/LICENSE",
+    "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cffi-2.1.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/sniffio@1.3.1/LICENSE",
+    "sha256": "652c878488d1456361e08c3f8607fd7ba59892a14103d15cce4ff93c85b5cc8b",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/sniffio@1.3.1/LICENSE.APACHE2",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info/LICENSE.APACHE2"
+  },
+  {
+    "path": "third_party/licenses/python/sniffio@1.3.1/LICENSE.MIT",
+    "sha256": "3e6dae555eb92787fc82d1d48355677f454c7f65aeb38d3f9e72bf9a3daf034b",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info/LICENSE.MIT"
+  },
+  {
+    "path": "third_party/licenses/python/httpx@0.28.1/licenses/LICENSE.md",
+    "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/python-dotenv@1.2.4/licenses/LICENSE",
+    "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pillow@13.0.0/licenses/LICENSE",
+    "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pillow-13.0.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/annotated-types@0.8.0/licenses/LICENSE",
+    "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/starlette@1.10.0/licenses/LICENSE.md",
+    "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/starlette-1.10.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/pycparser@3.12/licenses/LICENSE",
+    "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pycparser-3.12.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/typing-extensions@4.16.0/licenses/LICENSE",
+    "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/httpcore2@2.16.0/licenses/LICENSE.md",
+    "sha256": "c4df125c807b0613501e943a5c92496dd11d2c16604ce396097a8dde396304d9",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpcore2-2.16.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/rich@15.0.0/licenses/LICENSE",
+    "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/rich-15.0.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-core@2.50.2/licenses/LICENSE",
+    "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_core-2.50.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/idna@3.20/licenses/LICENSE.md",
+    "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/idna-3.20.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/rpds-py@2026.9.1/licenses/LICENSE",
+    "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE",
+    "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.APACHE",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE"
+  },
+  {
+    "path": "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.BSD",
+    "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD"
+  },
+  {
+    "path": "third_party/licenses/python/pygments@2.21.0/licenses/AUTHORS",
+    "sha256": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pygments-2.21.0.dist-info/licenses/AUTHORS"
+  },
+  {
+    "path": "third_party/licenses/python/pygments@2.21.0/licenses/LICENSE",
+    "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pygments-2.21.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/httpcore@1.0.9/licenses/LICENSE.md",
+    "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/exceptiongroup@1.3.1/licenses/LICENSE",
+    "sha256": "6e5070d765031e0ad403a1cbf90ae6d19a0228f802e320b7acff460aa72ed47c",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/exceptiongroup-1.3.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/authlib@1.9.3/licenses/LICENSE",
+    "sha256": "8e1b48518de9c6cd00cb48c7fe5b8023fd90d5552ca12ebe7362a0df30ddbe45",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/authlib-1.9.3.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/joserfc@1.8.0/licenses/LICENSE",
+    "sha256": "19ee1fafcc9ec4217fc32b8a651d820538c789cf4041cb4e46b4b176a5f2a9c8",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/joserfc-1.8.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/requests@2.34.2/licenses/LICENSE",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/requests-2.34.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/requests@2.34.2/licenses/NOTICE",
+    "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/requests-2.34.2.dist-info/licenses/NOTICE"
+  },
+  {
+    "path": "third_party/licenses/python/genai-prices@0.2.1/licenses/LICENSE",
+    "sha256": "ab47bf0bbd619cd73e16fd7873c7e0798e7aa62bcc9ae2fc79cbcb9799e609f6",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/genai_prices-0.2.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/caio@0.12.10/licenses/COPYING",
+    "sha256": "c79de288bfd6d645a0c668a9e64672ad15f4f0279af216d8dcf20b9699603329",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/caio-0.12.10.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/jsonschema@4.26.0/licenses/COPYING",
+    "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/jsonschema-4.26.0.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/mcp@2.3.0/licenses/LICENSE",
+    "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/mcp-2.3.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/dnspython@2.9.1/licenses/LICENSE",
+    "sha256": "c3ea3ff5654b329c19d3bc5f7481af623c3dded4a6145585499f843ad3d741cd",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/dnspython-2.9.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/certifi@2026.10.23/licenses/LICENSE",
+    "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/certifi-2026.10.23.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-graph@2.54.0/licenses/LICENSE",
+    "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_graph-2.54.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/cachetools@7.2.8/licenses/LICENSE",
+    "sha256": "28c000b52b0ee27138a68ef778227e4057046e86b65f62f1cacb99b0cc49e0d2",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cachetools-7.2.8.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/charset-normalizer@3.5.2/licenses/LICENSE",
+    "sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/charset_normalizer-3.5.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/setuptools@68.1.2/LICENSE",
+    "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "embedded_wheels/setuptools-68.1.2-py3-none-any.whl/setuptools-68.1.2.dist-info/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pip@24.0/AUTHORS.txt",
+    "sha256": "4b05e6e279304649ad9ced5963e74bcbb10f7a840d5cc34b6f2e423771a53616",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "embedded_wheels/pip-24.0-py3-none-any.whl/pip-24.0.dist-info/AUTHORS.txt"
+  },
+  {
+    "path": "third_party/licenses/python/pip@24.0/LICENSE.txt",
+    "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "embedded_wheels/pip-24.0-py3-none-any.whl/pip-24.0.dist-info/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/adduser@3.137ubuntu1/copyright",
+    "sha256": "92e5c09d4194cf3474b617d493613717c82c7f067c017bc6f1b6469124c5c731",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/adduser/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/copyright",
+    "sha256": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/ca-certificates/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/examples/ca-certificates-local/debian/copyright",
+    "sha256": "ccfe62f0f73541f1c76a6d33aed26290391685c43f914a5e24c6b1f72cddcdff",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libbsd0@0.12.1-1build1.1/copyright",
+    "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libbsd0/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libcbor0.10@0.10.2-1.2ubuntu2/copyright",
+    "sha256": "1745c3131e3594b3dab29db61e65b9efa0d654cbf2e4bad9f6b446caeb454b8f",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libcbor0.10/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libedit2@3.1-20230828-1build1/copyright",
+    "sha256": "2b53671050f6319be6fcdcafa434e8ccb8af629359b4afc83185867204f3927d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libedit2/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libexpat1@2.6.1-2ubuntu0.9/copyright",
+    "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libexpat1/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libfido2-1@1.14.0-1build3/copyright",
+    "sha256": "c05201a77c4ac0cab4b8abd8daded4dbaeb460b393d44fed45da7fd4e5ad8652",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libfido2-1/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libgssapi-krb5-2@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libgssapi-krb5-2/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libk5crypto3@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libk5crypto3/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libkeyutils1@1.6.3-3build1/copyright",
+    "sha256": "c62fe37d22203046611112bc10a9e03a39a7f73bec1b061e7c615326166d9ff5",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libkeyutils1/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libkrb5-3@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libkrb5-3/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libkrb5support0@1.20.1-6ubuntu2.12/copyright",
+    "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libkrb5support0/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libpython3-stdlib/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libpython3.12-minimal/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libpython3.12-stdlib/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libreadline8t64@8.2-4build1/copyright",
+    "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libreadline8t64/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12/copyright",
+    "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libsqlite3-0/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/media-types@10.1.0/copyright",
+    "sha256": "5ded7c53199b6a1d089b0b7e231d77e5c84081c7156b372b3f11ad9c1c2c5cc7",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/media-types/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/netbase@6.4/copyright",
+    "sha256": "795b66147ea5ad692991caa7008ece551fb0fa88b9c53656223bd1518dc58ab2",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/netbase/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/openssh-client@1-9.6p1-3ubuntu13.20/copyright",
+    "sha256": "b6be93136b065505bf4fa315914a8c31c2a07865e7b5152dc1cbca324d86c860",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/openssh-client/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/openssl@3.0.13-0ubuntu3.18/copyright",
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/openssl/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-minimal@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-minimal/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-pip@24.0+dfsg-1ubuntu1.3/copyright",
+    "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-pip/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-pip-whl@24.0+dfsg-1ubuntu1.3/copyright",
+    "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-pip-whl/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-pkg-resources@68.1.2-2ubuntu1.2/copyright",
+    "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-pkg-resources/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-setuptools@68.1.2-2ubuntu1.2/copyright",
+    "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-setuptools/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-setuptools-whl@68.1.2-2ubuntu1.2/copyright",
+    "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-setuptools-whl/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-venv@3.12.3-0ubuntu2.1/copyright",
+    "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-venv/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3-wheel@0.42.0-2/copyright",
+    "sha256": "9526299f624f2de05ccad5d74e9e1841671206f8dbe2d9a8b6b11c57edf3cea5",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3-wheel/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3.12@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3.12/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3.12-minimal/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/python3.12-venv@3.12.3-1ubuntu0.18/copyright",
+    "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/python3.12-venv/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/readline-common@8.2-4build1/copyright",
+    "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/readline-common/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/sshpass@1.09-1/copyright",
+    "sha256": "ed32b2f065266f201fcd577f0cea1d10b4299ed9bac5e878e01661468d40537b",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/sshpass/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/tzdata@2026f-0ubuntu0.24.04.1/copyright",
+    "sha256": "97fad960bf4aea7cb5faf6dc8a536bf91bf85a69a7869cfa8254a0162134c1d8",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/tzdata/copyright"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/MPL-1.1",
+    "sha256": "f849fc26a7a99981611a3a370e83078deb617d12a45776d6c4cada4d338be469",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/MPL-1.1"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL-2",
+    "sha256": "681e386e44a19d7d0674b4320272c90e66b6610b741e7e6305f8219c42e85366",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/LGPL-2"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GFDL-1.3",
+    "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GFDL-1.3"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/CC0-1.0",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/CC0-1.0"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/BSD",
+    "sha256": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/BSD"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GFDL",
+    "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GFDL"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GPL"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL-2",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GPL-2"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/Artistic",
+    "sha256": "b7fd9b73ea99602016a326e0b62e6646060d18febdd065ceca8bb482208c3d88",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/Artistic"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL",
+    "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/LGPL"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL-3",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GPL-3"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/MPL-2.0",
+    "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/MPL-2.0"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/Apache-2.0"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL-2.1",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/LGPL-2.1"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GFDL-1.2",
+    "sha256": "d8e94ae5fdb5433fcae2961aeb1a8cf17174d6f4a0465d24bf37dd8a038bd439",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GFDL-1.2"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/GPL-1",
+    "sha256": "d77d235e41d54594865151f4751e835c5a82322b0e87ace266567c3391a4b912",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/GPL-1"
+  },
+  {
+    "path": "third_party/licenses/common/ubuntu/LGPL-3",
+    "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/common-licenses/LGPL-3"
+  },
+  {
+    "path": "third_party/licenses/python/uvicorn@0.54.0/licenses/LICENSE.md",
+    "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/uvicorn-0.54.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/griffelib@2.4.1/licenses/LICENSE",
+    "sha256": "d746d07b994c49910d0212f098ec5981658f95cadb82d725ad52d72afb99ad88",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/griffelib-2.4.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/python-multipart@0.0.33/licenses/LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/python_multipart-0.0.33.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/platformdirs@4.14.3/licenses/LICENSE",
+    "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/platformdirs-4.14.3.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/tiktoken@0.14.0/licenses/LICENSE",
+    "sha256": "418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/tiktoken-0.14.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/opentelemetry-api@1.45.2/licenses/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/jiter@0.18.0/licenses/LICENSE",
+    "sha256": "7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/jiter-0.18.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/beartype@0.23.1/licenses/LICENSE",
+    "sha256": "c7d3148ab7a1e87f643e7a79b15e933b6d41fe50d723341226c5188f2e227938",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/beartype-0.23.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/h11@0.16.0/licenses/LICENSE.txt",
+    "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/click@8.5.0/licenses/LICENSE.txt",
+    "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/click-8.5.0.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/email-validator@2.3.0/licenses/LICENSE",
+    "sha256": "672179752e109134a3fb2bdd0780b29fdb7a03974f0f586a13aead5129562d4c",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/email_validator-2.3.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/typing-inspection@0.4.4/licenses/LICENSE",
+    "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/typing_inspection-0.4.4.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/attrs@26.1.0/licenses/LICENSE",
+    "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/attrs-26.1.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE",
+    "sha256": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/markdown_it_py-4.2.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE.markdown-it",
+    "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/markdown_it_py-4.2.0.dist-info/licenses/LICENSE.markdown-it"
+  },
+  {
+    "path": "third_party/licenses/python/jsonschema-specifications@2025.9.1/licenses/COPYING",
+    "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/pyyaml@6.0.3/licenses/LICENSE",
+    "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pyyaml-6.0.3.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/mcp-types@2.3.0/licenses/LICENSE",
+    "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/mcp_types-2.3.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/regex@2026.9.29/licenses/LICENSE.txt",
+    "sha256": "bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/regex-2026.9.29.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-ai-slim@2.54.0/licenses/LICENSE",
+    "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_ai_slim-2.54.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/py-key-value-aio@0.4.6/licenses/LICENSE",
+    "sha256": "d09dfd49388d9bff8ecf258700abebbd77d25da2903cd21f362e074f242a1601",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/py_key_value_aio-0.4.6.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-settings@2.16.2/licenses/LICENSE",
+    "sha256": "eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_settings-2.16.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic@2.14.2/licenses/LICENSE",
+    "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic-2.14.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/mdurl@0.1.2/LICENSE",
+    "sha256": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/mdurl-0.1.2.dist-info/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/truststore@0.10.5/licenses/LICENSE",
+    "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/truststore-0.10.5.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/anyio@4.16.0/licenses/LICENSE",
+    "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/anyio-4.16.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pyjwt@2.15.1/licenses/AUTHORS.rst",
+    "sha256": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst"
+  },
+  {
+    "path": "third_party/licenses/python/pyjwt@2.15.1/licenses/LICENSE",
+    "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pyjwt-2.15.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/openai@3.44.0/licenses/LICENSE",
+    "sha256": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/openai-3.44.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/openai@3.44.0/openai/_vendor/httpx_aiohttp/LICENSE",
+    "sha256": "154759c1e9eb58e42643ee43ec59d556def4d1d702d911a484c469e02f85dd5d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/openai/_vendor/httpx_aiohttp/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/urllib3@2.8.0/licenses/LICENSE.txt",
+    "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/httpx2@2.16.0/licenses/LICENSE.md",
+    "sha256": "7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpx2-2.16.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE",
+    "sha256": "ec640150e03774d1b5264fb268f3829dc36745551109131ebf6dd0a59d5ec3eb",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/aiofile-3.12.3.dist-info/licenses/LICENCE"
+  },
+  {
+    "path": "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE.md",
+    "sha256": "ec640150e03774d1b5264fb268f3829dc36745551109131ebf6dd0a59d5ec3eb",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/aiofile-3.12.3.dist-info/licenses/LICENCE.md"
+  },
+  {
+    "path": "third_party/licenses/python/sse-starlette@3.6.0/licenses/AUTHORS",
+    "sha256": "c2ff63d2ecf128bbda8ab1b2016830a5da124202fbb97168685bb9946aed3f1a",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sse_starlette-3.6.0.dist-info/licenses/AUTHORS"
+  },
+  {
+    "path": "third_party/licenses/python/sse-starlette@3.6.0/licenses/LICENSE",
+    "sha256": "80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sse_starlette-3.6.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/referencing@0.37.0/licenses/COPYING",
+    "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/referencing-0.37.0.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/cffi@2.1.1/licenses/LICENSE",
+    "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cffi-2.1.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/sniffio@1.3.1/LICENSE",
+    "sha256": "652c878488d1456361e08c3f8607fd7ba59892a14103d15cce4ff93c85b5cc8b",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/sniffio@1.3.1/LICENSE.APACHE2",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info/LICENSE.APACHE2"
+  },
+  {
+    "path": "third_party/licenses/python/sniffio@1.3.1/LICENSE.MIT",
+    "sha256": "3e6dae555eb92787fc82d1d48355677f454c7f65aeb38d3f9e72bf9a3daf034b",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/sniffio-1.3.1.dist-info/LICENSE.MIT"
+  },
+  {
+    "path": "third_party/licenses/python/httpx@0.28.1/licenses/LICENSE.md",
+    "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpx-0.28.1.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/python-dotenv@1.2.4/licenses/LICENSE",
+    "sha256": "80619b7049f08c81683ad0e01f08f257a840652dd71ee83146d36658c7d2c2b9",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pillow@13.0.0/licenses/LICENSE",
+    "sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pillow-13.0.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/annotated-types@0.8.0/licenses/LICENSE",
+    "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/starlette@1.10.0/licenses/LICENSE.md",
+    "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/starlette-1.10.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/pycparser@3.12/licenses/LICENSE",
+    "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pycparser-3.12.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/typing-extensions@4.16.0/licenses/LICENSE",
+    "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/httpcore2@2.16.0/licenses/LICENSE.md",
+    "sha256": "c4df125c807b0613501e943a5c92496dd11d2c16604ce396097a8dde396304d9",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpcore2-2.16.0.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/rich@15.0.0/licenses/LICENSE",
+    "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/rich-15.0.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-core@2.50.2/licenses/LICENSE",
+    "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_core-2.50.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/idna@3.20/licenses/LICENSE.md",
+    "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/idna-3.20.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/rpds-py@2026.9.1/licenses/LICENSE",
+    "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE",
+    "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.APACHE",
+    "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE"
+  },
+  {
+    "path": "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.BSD",
+    "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD"
+  },
+  {
+    "path": "third_party/licenses/python/pygments@2.21.0/licenses/AUTHORS",
+    "sha256": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pygments-2.21.0.dist-info/licenses/AUTHORS"
+  },
+  {
+    "path": "third_party/licenses/python/pygments@2.21.0/licenses/LICENSE",
+    "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pygments-2.21.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/httpcore@1.0.9/licenses/LICENSE.md",
+    "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+  },
+  {
+    "path": "third_party/licenses/python/exceptiongroup@1.3.1/licenses/LICENSE",
+    "sha256": "6e5070d765031e0ad403a1cbf90ae6d19a0228f802e320b7acff460aa72ed47c",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/exceptiongroup-1.3.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/authlib@1.9.3/licenses/LICENSE",
+    "sha256": "8e1b48518de9c6cd00cb48c7fe5b8023fd90d5552ca12ebe7362a0df30ddbe45",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/authlib-1.9.3.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/joserfc@1.8.0/licenses/LICENSE",
+    "sha256": "19ee1fafcc9ec4217fc32b8a651d820538c789cf4041cb4e46b4b176a5f2a9c8",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/joserfc-1.8.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/requests@2.34.2/licenses/LICENSE",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/requests-2.34.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/requests@2.34.2/licenses/NOTICE",
+    "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/requests-2.34.2.dist-info/licenses/NOTICE"
+  },
+  {
+    "path": "third_party/licenses/python/genai-prices@0.2.1/licenses/LICENSE",
+    "sha256": "ab47bf0bbd619cd73e16fd7873c7e0798e7aa62bcc9ae2fc79cbcb9799e609f6",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/genai_prices-0.2.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/caio@0.12.10/licenses/COPYING",
+    "sha256": "c79de288bfd6d645a0c668a9e64672ad15f4f0279af216d8dcf20b9699603329",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/caio-0.12.10.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/jsonschema@4.26.0/licenses/COPYING",
+    "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/jsonschema-4.26.0.dist-info/licenses/COPYING"
+  },
+  {
+    "path": "third_party/licenses/python/mcp@2.3.0/licenses/LICENSE",
+    "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/mcp-2.3.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/dnspython@2.9.1/licenses/LICENSE",
+    "sha256": "c3ea3ff5654b329c19d3bc5f7481af623c3dded4a6145585499f843ad3d741cd",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/dnspython-2.9.1.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/certifi@2026.10.23/licenses/LICENSE",
+    "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/certifi-2026.10.23.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pydantic-graph@2.54.0/licenses/LICENSE",
+    "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/pydantic_graph-2.54.0.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/cachetools@7.2.8/licenses/LICENSE",
+    "sha256": "28c000b52b0ee27138a68ef778227e4057046e86b65f62f1cacb99b0cc49e0d2",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/cachetools-7.2.8.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/charset-normalizer@3.5.2/licenses/LICENSE",
+    "sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/local/lib/python3.12/dist-packages/charset_normalizer-3.5.2.dist-info/licenses/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/setuptools@68.1.2/LICENSE",
+    "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "embedded_wheels/setuptools-68.1.2-py3-none-any.whl/setuptools-68.1.2.dist-info/LICENSE"
+  },
+  {
+    "path": "third_party/licenses/python/pip@24.0/AUTHORS.txt",
+    "sha256": "4b05e6e279304649ad9ced5963e74bcbb10f7a840d5cc34b6f2e423771a53616",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "embedded_wheels/pip-24.0-py3-none-any.whl/pip-24.0.dist-info/AUTHORS.txt"
+  },
+  {
+    "path": "third_party/licenses/python/pip@24.0/LICENSE.txt",
+    "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "embedded_wheels/pip-24.0-py3-none-any.whl/pip-24.0.dist-info/LICENSE.txt"
+  },
+  {
+    "path": "third_party/licenses/python/fastmcp-slim@4.1.6/LICENSE",
+    "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+    "source_url": "https://raw.githubusercontent.com/PrefectHQ/fastmcp/1302563111a0e72176174cdb5ac19838cb0687c3/LICENSE",
+    "commit": "1302563111a0e72176174cdb5ac19838cb0687c3"
+  },
+  {
+    "path": "third_party/licenses/python/logfire-api@5.4.0/LICENSE",
+    "sha256": "035507b8a1e787a16c7f138f092557a30a8ee9cc9cef6e84d11546ee3b9a45cd",
+    "source_url": "https://raw.githubusercontent.com/pydantic/logfire/723f5d6ba924f63ba44f403d4c9843d73e3e1151/LICENSE",
+    "commit": "723f5d6ba924f63ba44f403d4c9843d73e3e1151"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libssl3t64@3.0.13-0ubuntu3.18/copyright",
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+    "image_id": "sha256:24b9d58c461080ddcb053e9efc56e6331ef662a4d3cca0bef6ce304ae99ebb81",
+    "platform": "linux/arm64",
+    "image_path": "/usr/share/doc/libssl3t64/copyright"
+  },
+  {
+    "path": "third_party/licenses/ubuntu/libssl3t64@3.0.13-0ubuntu3.18/copyright",
+    "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+    "image_id": "sha256:414c89678448acea334014642ad069d3ce848d57dd5abf88ca2e5e512724aadf",
+    "platform": "linux/amd64",
+    "image_path": "/usr/share/doc/libssl3t64/copyright"
+  }
+]

@@ -1,0 +1,37 @@
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+     SPDX-License-Identifier: Apache-2.0 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOCA VM Dashboard</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>NOCA VM Dashboard</h1>
+      </div>
+      <div class="toolbar">
+        <label for="grid-selector">Grid</label>
+        <select id="grid-selector" aria-label="Choose dashboard grid density">
+          <option value="1x1">1x1</option>
+          <option value="2x2">2x2</option>
+          <option value="3x3">3x3</option>
+        </select>
+      </div>
+    </header>
+    <main id="dashboard-grid" class="grid grid-1x1" aria-live="polite"></main>
+    <footer class="pagination">
+      <button id="prev-page" type="button">Previous</button>
+      <span id="page-indicator" class="pill"></span>
+      <button id="next-page" type="button">Next</button>
+    </footer>
+  </div>
+  <script src="/vendor/novnc/core/rfb.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
