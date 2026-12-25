@@ -66,8 +66,8 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(settings.compatibility_for("planner"), ModelCompatibility())
         self.assertEqual(settings.compatibility_for("computer_use").coordinate_scale, 1000)
         self.assertIsNone(general.coordinate_scale)
-        for identity in ["openai:gpt-6-luna", "nvidia:openai/openai/gpt-6.2-astra",
-                         "local:not-gemma-4-31b-it", "local:unknown", "nvidia:nvidia/zai-org/not-glm-5.3-flash"]:
+        for identity in ["openai:gpt-6-luna", "custom:openai/openai/gpt-6.2-astra",
+                         "local:not-gemma-4-31b-it", "local:unknown", "custom:nvidia/zai-org/not-glm-5.3-flash"]:
             general.profile_model = identity
             self.assertEqual(settings.compatibility_for("computer_use"), ModelCompatibility())
         self.assertEqual(general.model, "oca/general")
@@ -291,7 +291,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_hosted_pattern_limit_affects_advertisement_only(self):
         for identity in ("openai:moonshotai/kimi-k3.1-pro", "local:deepseek/deepseek-v4.1-flash-1214",
-                         "openai:z-ai/glm-5.3-flash", "nvidia:nvidia/zai-org/glm-5.3-flash",
+                         "openai:z-ai/glm-5.3-flash", "local:nvidia/zai-org/glm-5.3-flash",
                          "local:lab/GLM-5.3-Flash"):
             for mode in ("native", "tagged_unions"):
                 model = entry(identity, schema_compatibility=mode)
@@ -312,7 +312,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
             Plan.model_validate({"steps": [{"id": "one", "description": " ", "profile": "computer_use"}]})
 
     async def test_qwen_flattening_keeps_forced_calls_and_typed_output(self):
-        for identity in ("local:Qwen4-35B-A3B-NVFP4", "nvidia:nvidia/qwen/qwen3.6-35b-a3b"):
+        for identity in ("local:Qwen4-35B-A3B-NVFP4", "local:nvidia/qwen/qwen3.6-35b-a3b"):
             request, tools = await self._request(entry(identity), stringified=True)
             self.assertEqual(request["tool_choice"], "required")
             actions = tools["computer_action"]["properties"]["actions"]
@@ -321,7 +321,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_managed_hub_uses_upstream_identity_and_respects_overrides(self):
         model = ModelSettings(model="oca/general", base_url="http://host.openshell.internal:8090/v1",
-                              profile_model="nvidia:nvidia/nvidia/nemotron-3.5-super-vl")
+                              profile_model="local:nvidia/nvidia/nemotron-3.5-super-vl")
         for override, choice in ((None, "auto"), (True, "required"), (False, "auto")):
             model.force_tool_calls = override
             for planning in (True, False):
@@ -337,7 +337,7 @@ class CompatibilityTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(model.model, "oca/general")
 
     async def test_nemotron_and_cloud_use_independent_settings(self):
-        hub = ModelSettings(model="nvidia/nvidia/nemotron-3.5-super-vl", base_url="https://example.invalid/v1")
+        hub = ModelSettings(model="oca/general", base_url="http://host.openshell.internal:8090/v1", profile_model="local:nvidia/nvidia/nemotron-3.5-super-vl")
         request, tools = await self._request(hub)
         self.assertEqual(request["tool_choice"], "auto")
         self.assertIs(request["parallel_tool_calls"], False)

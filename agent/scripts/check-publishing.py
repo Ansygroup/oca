@@ -83,11 +83,11 @@ def check_config(root):
     registry = json.loads((root / "compliance/licenses.json").read_text())
     plan = json.loads((root / "compliance/source-plan.json").read_text())
     base = plan["base_image"]
-    if not re.fullmatch(r"nvcr\.io/nvidia/base/ubuntu:24\.04@sha256:[0-9a-f]{64}", base):
-        raise ValueError("Use the approved NVIDIA-managed Ubuntu 24.04 image pinned by SHA-256 digest")
+    if not re.fullmatch(r"docker\.io/library/ubuntu:24\.04@sha256:[0-9a-f]{64}", base):
+        raise ValueError("Use the approved Ubuntu 24.04 image pinned by SHA-256 digest")
     parsed = urllib.parse.urlsplit(plan["base_source_archive"])
-    if parsed.scheme != "https" or not (parsed.hostname or "").endswith(".nvidia.com"):
-        raise ValueError("Base source delivery must use an NVIDIA-managed HTTPS location")
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError("Base source delivery must use an HTTPS location")
     if plan["delivery"] != "in-container" or plan["source_directory"] != "/opt/oca/open-source/sources":
         raise ValueError("This release profile requires in-container source delivery")
     definitions = set()

@@ -481,9 +481,9 @@ class ControlTests(unittest.IsolatedAsyncioTestCase):
     async def test_model_api_change_rejects_resume_and_chat_keeps_old_fingerprint(self):
         self.planner_question = True
         current = await self.invoke()
-        # Frozen from VALID on ccf20b8, before model compatibility options were added.
+        # Frozen after the OCA rename/provider removal changed configuration defaults.
         self.assertEqual(current["checkpoint"]["configuration"],
-                         "b53429b851e3720af06a989ab44a0d33b437d5fa7630f4afe1fb9947ad271852")
+                         "3276344df3b46f5d038c0f9f2cc2e55db263dfb59ae37314f7653e6a4e36ba4d")
         self.settings.models["default"].api = "responses"
         with self.assertRaisesRegex(StoreError, "configuration_changed"):
             await self.invoke(resume=True)
