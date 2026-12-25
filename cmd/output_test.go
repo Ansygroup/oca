@@ -314,8 +314,8 @@ func TestRouteAndProviderListJSON(t *testing.T) {
 	if p.Name != "openai" || p.Endpoint == nil || *p.Endpoint != "https://x" || p.KeyLabel != "MISSING_API_KEY" || p.Status != "missing" || p.Models == nil {
 		t.Fatalf("provider entry = %#v", p)
 	}
-	missingEndpoint := byName["nvidia-empty"]
-	if missingEndpoint.Name != "nvidia-empty" || missingEndpoint.Endpoint != nil {
+	missingEndpoint := byName["openai-empty"]
+	if missingEndpoint.Name != "openai-empty" || missingEndpoint.Endpoint != nil {
 		t.Fatalf("empty endpoint provider = %#v, want endpoint omitted", missingEndpoint)
 	}
 }
