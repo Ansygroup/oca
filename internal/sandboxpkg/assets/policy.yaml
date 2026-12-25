@@ -1,0 +1,60 @@
+version: 1
+
+network_policies:
+  noca_router:
+    name: noca-router
+    endpoints:
+      - host: ROUTER_HOST
+        port: ROUTER_PORT
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: {method: POST, path: /v1/chat/completions}
+          - allow: {method: POST, path: /v1/responses}
+          - allow: {method: POST, path: /v1/completions}
+          - allow: {method: POST, path: /v1/embeddings}
+          - allow: {method: GET, path: /health}
+    binaries:
+      - path: /usr/local/bin/python*
+      - path: /usr/bin/python3*
+      - path: /usr/local/bin/codex*
+      - path: /usr/local/lib/node_modules/@openai/codex/**
+      - path: /usr/bin/curl
+  allow_noca_services_downloads:
+    name: noca-services-downloads
+    endpoints:
+      - host: github.com
+        port: 443
+      - host: release-assets.githubusercontent.com
+        port: 443
+    binaries:
+      - path: /usr/local/bin/codex*
+      - path: /usr/local/lib/node_modules/@openai/codex/bin/codex.js
+      - path: /usr/bin/curl
+  allow_tiktoken_downloads:
+    name: tiktoken-downloads
+    endpoints:
+      - host: openaipublic.blob.core.windows.net
+        port: 443
+    binaries:
+      - path: /usr/local/bin/codex*
+      - path: /usr/local/lib/node_modules/@openai/codex/bin/codex.js
+      - path: /usr/local/bin/uvicorn*
+      - path: /usr/local/bin/python*
+      - path: /usr/bin/bash*
+      - path: /usr/bin/curl
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /
+  read_write:
+    - /tmp
+    - /sandbox
+    - /app
+    - /app/workspace
+    - /dev/null
+landlock:
+  compatibility: best_effort
+process:
+  run_as_user: sandbox
+  run_as_group: sandbox

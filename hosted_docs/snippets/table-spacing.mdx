@@ -1,0 +1,22 @@
+<style>{`
+/* Keep documentation tables readable inside Fern's horizontal scroll area. */
+.fern-prose .fern-table {
+  width: 100%;
+  min-width: 40rem;
+  table-layout: auto;
+}
+
+.fern-prose .fern-table th,
+.fern-prose .fern-table td {
+  padding: 0.875rem 1.25rem;
+  vertical-align: top;
+  line-height: 1.65;
+}
+
+/* Endpoints, fields, and command names should remain readable as a unit. */
+.fern-prose .fern-table :is(th, td) code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+`}</style>

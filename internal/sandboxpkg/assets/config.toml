@@ -1,0 +1,30 @@
+state_dir = "/app/.noca_runs"
+
+[mcp]
+registry_file = "/sandbox/.noca/mcp/servers.yaml"
+
+[models.default]
+model = "noca/general"
+base_url = "http://host.openshell.internal:8090/v1"
+api_key = "dummy"
+
+[models.planner]
+model = "noca/planning"
+base_url = "http://host.openshell.internal:8090/v1"
+api_key = "dummy"
+
+[services]
+base_host = "services-vm"
+computer_use_port = 8000
+browser_port = 8001
+terminal_use_port = 8002
+
+[parser]
+enabled = false
+model = "noca/parser"
+base_url = "http://host.openshell.internal:8090/v1/completions"
+api_key = "dummy"
+timeout_seconds = 30
+
+[limits]
+request_timeout_seconds = 180
