@@ -16,42 +16,79 @@
   const hour = new Date().getHours();
   document.getElementById("greeting").textContent = hour < 12 ? "Good morning." : hour < 18 ? "Good afternoon." : "Good evening.";
 
+  function renderClock() {
+    const now = new Date();
+    const clock = document.getElementById("clock");
+    clock.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    clock.dateTime = now.toISOString();
+  }
+  renderClock();
+  setInterval(renderClock, 30000);
+
   function needsYou(vm) { return /wait|approval|blocked|error|fail/i.test(String(vm.status || "")); }
   function isWorking(vm) { return /run|work|busy|active/i.test(String(vm.status || "")); }
 
-  function renderStatus() {
+  function summaryText() {
     const total = state.vms.length;
     const need = state.vms.filter(needsYou).length;
+    const working = state.vms.filter((vm) => !needsYou(vm) && isWorking(vm)).length;
+    if (total === 0) return "No desktops yet";
+    const parts = [`${total} desktop${total === 1 ? "" : "s"}`];
+    if (working > 0) parts.push(`${working} working`);
+    if (need > 0) parts.push(`${need} needs you`);
+    if (working === 0 && need === 0) parts.push("all quiet");
+    return parts.join(" · ");
+  }
+
+  function renderStatus() {
+    const need = state.vms.filter(needsYou).length;
+    const working = state.vms.some((vm) => !needsYou(vm) && isWorking(vm));
     const el = document.getElementById("status-text");
-    if (total === 0) { el.textContent = "No desktops yet"; return; }
     el.innerHTML = "";
-    el.append(`${total} desktop${total === 1 ? "" : "s"} working`);
-    if (need > 0) {
+    // The pill stays one line on a phone: total plus the one state that
+    // matters most. The full breakdown lives in the Everything subtitle.
+    const total = state.vms.length;
+    const workingCount = state.vms.filter((vm) => !needsYou(vm) && isWorking(vm)).length;
+    const summary = total === 0 ? "No desktops yet"
+      : `${total} desktop${total === 1 ? "" : "s"} · ${need > 0 ? `${need} needs you` : workingCount > 0 ? `${workingCount} working` : "all quiet"}`;
+    const marker = need > 0 ? ` · ${need} needs you` : "";
+    if (marker && summary.endsWith(marker)) {
+      el.append(summary.slice(0, -marker.length));
       const s = document.createElement("span");
       s.className = "need";
-      s.textContent = ` · ${need} needs you`;
+      s.textContent = marker;
       el.appendChild(s);
+    } else {
+      el.textContent = summary;
     }
-    document.getElementById("all-sub").textContent = `${total} desktops${need ? ` · ${need} needs you` : ""}`;
+    const dot = document.getElementById("status-dot");
+    dot.className = `pulse${need > 0 ? " need" : working ? "" : " quiet"}`;
+    document.getElementById("all-sub").textContent = summaryText();
   }
 
   function rowFor(vm) {
     const row = document.createElement("button");
     row.className = "row";
     row.type = "button";
+    const name = vm.displayName || vm.id;
+    const detail = [vm.status, vm.desktopType].filter(Boolean).join(" · ");
+    row.setAttribute("aria-label", detail ? `${name}, ${detail}. Show desktop` : `${name}. Show desktop`);
     const dot = document.createElement("span");
     dot.className = "sdot";
-    dot.style.background = needsYou(vm) ? "#ff9f0a" : isWorking(vm) ? "#30d158" : "#aeaeb2";
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.background = needsYou(vm) ? "#c93400" : isWorking(vm) ? "#248a3d" : "#8e8e93";
     const t = document.createElement("span");
     t.className = "t";
     const b = document.createElement("b");
-    b.textContent = vm.displayName || vm.id;
+    b.textContent = name;
     const s = document.createElement("span");
-    s.textContent = [vm.status, vm.desktopType].filter(Boolean).join(" · ");
+    s.className = "s";
+    s.textContent = detail;
     t.append(b, s);
     const chev = document.createElement("span");
     chev.className = "chev";
-    chev.textContent = "›";
+    chev.setAttribute("aria-hidden", "true");
+    chev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m9 5 7 7-7 7"/></svg>';
     row.append(dot, t, chev);
     row.addEventListener("click", () => showLive(vm));
     return row;
@@ -76,10 +113,12 @@
       root.append(gl, group);
     }
     if (state.vms.length === 0) {
-      const gl = document.createElement("div");
-      gl.className = "glabel";
-      gl.textContent = "No desktops registered yet.";
-      root.appendChild(gl);
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      const title = document.createElement("b");
+      title.textContent = "No desktops registered yet.";
+      empty.append(title, "This page refreshes on its own when one appears.");
+      root.appendChild(empty);
     }
   }
 
@@ -227,6 +266,12 @@
     source.onerror = () => {};
   }
 
+  function setLiveState(stateName, text) {
+    const indicator = document.getElementById("live-indicator");
+    indicator.dataset.state = stateName;
+    document.getElementById("live-indicator-text").textContent = text;
+  }
+
   function disconnect() {
     hideAgentCursor();
     disconnectCursorEvents();
@@ -240,9 +285,10 @@
     const status = document.getElementById("live-status");
     surface.innerHTML = "";
     status.hidden = false;
-    if (!vm.desktopHost || !vm.desktopPort) { status.textContent = "Desktop endpoint unavailable"; return; }
-    if (vm.desktopType !== "vnc") { status.textContent = `Desktop type ${vm.desktopType || "unknown"} is not supported yet`; return; }
-    if (typeof globalThis.RFB !== "function") { status.textContent = "noVNC bundle failed to load"; return; }
+    setLiveState("connecting", "Connecting");
+    if (!vm.desktopHost || !vm.desktopPort) { status.textContent = "Desktop endpoint unavailable"; setLiveState("idle", "Unavailable"); return; }
+    if (vm.desktopType !== "vnc") { status.textContent = `Desktop type ${vm.desktopType || "unknown"} is not supported yet`; setLiveState("idle", "Unavailable"); return; }
+    if (typeof globalThis.RFB !== "function") { status.textContent = "noVNC bundle failed to load"; setLiveState("idle", "Unavailable"); return; }
     try {
       const res = await fetch(`/api/vm-desktop-password?id=${encodeURIComponent(vm.id)}`);
       if (!res.ok) throw new Error("Failed to load desktop credentials");
@@ -255,9 +301,9 @@
       connection.viewOnly = true;
       connection.scaleViewport = true;
       connection.resizeSession = true;
-      connection.addEventListener("connect", () => { status.hidden = true; });
+      connection.addEventListener("connect", () => { status.hidden = true; setLiveState("live", "Live"); });
       connection.addEventListener("disconnect", () => {
-        if (state.connection === connection) { state.connection = null; hideAgentCursor(); status.hidden = false; status.textContent = "Disconnected"; }
+        if (state.connection === connection) { state.connection = null; hideAgentCursor(); status.hidden = false; status.textContent = "Disconnected"; setLiveState("idle", "Disconnected"); }
       });
       state.connection = connection;
       state.liveId = vm.id;
@@ -265,24 +311,35 @@
     } catch (err) {
       status.hidden = false;
       status.textContent = err instanceof Error ? err.message : String(err);
+      setLiveState("idle", "Unavailable");
     }
   }
 
-  function setView(view) {
+  const headings = { idle: "greeting", all: "all-title", live: "live-title" };
+
+  function setView(view, moveFocus) {
     state.view = view;
     state.nonce += 1;
-    if (view !== "live") disconnect();
+    if (view !== "live") { disconnect(); setLiveState("idle", "Not connected"); }
     for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
-    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c.dataset.view === view));
+    document.querySelectorAll(".chip").forEach((c) => {
+      const active = c.dataset.view === view;
+      c.classList.toggle("on", active);
+      c.setAttribute("aria-pressed", String(active));
+    });
+    if (moveFocus) document.getElementById(headings[view]).focus({ preventScroll: true });
   }
 
   function showLive(vm) {
     const target = vm || state.vms.find(needsYou) || state.vms[0];
-    setView("live");
+    setView("live", true);
     if (!target) {
       disconnect();
       document.getElementById("live-title").textContent = "Desktop";
+      document.getElementById("live-addr").textContent = "";
+      document.getElementById("live-status").hidden = false;
       document.getElementById("live-status").textContent = "No desktops registered yet.";
+      setLiveState("idle", "No desktop");
       return;
     }
     document.getElementById("live-title").textContent = target.displayName || target.id;
@@ -303,15 +360,21 @@
   document.querySelectorAll(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       if (chip.dataset.view === "live") showLive();
-      else setView(chip.dataset.view);
+      else setView(chip.dataset.view, true);
     });
   });
-  document.getElementById("status-pill").addEventListener("click", () => setView("all"));
+  document.getElementById("status-pill").addEventListener("click", () => setView("all", true));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && state.view !== "idle") setView("idle", true);
+  });
 
   stripBootstrapTokenFromAddressBar();
   setView("idle");
   loadVMs().catch((err) => {
-    document.getElementById("status-text").textContent = err instanceof Error ? err.message : String(err);
+    const message = err instanceof Error ? err.message : String(err);
+    document.getElementById("status-text").textContent = message;
+    document.getElementById("all-sub").textContent = message;
+    document.getElementById("status-dot").className = "pulse need";
   });
   setInterval(() => { loadVMs().catch(() => {}); }, 15000);
 })();

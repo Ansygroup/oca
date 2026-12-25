@@ -349,8 +349,11 @@ func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 		".hero{flex:1;",
 		".screen{position:relative;min-height:420px;background:#000;overflow:hidden}",
 		".agent-cursor{position:absolute;left:0;top:0;z-index:3;pointer-events:none;",
-		".agent-cursor.clicking .agent-cursor-ring{animation:cursor-click .55s ease-out}",
-		"@media (prefers-reduced-motion:reduce){.agent-cursor{transition:none}",
+		".agent-cursor.clicking .agent-cursor-ring{animation:cursor-click .3s ease-out}",
+		".chip{\n  min-height:44px;",
+		"--faint:#6e6e73;",
+		"@media (prefers-reduced-motion:reduce){",
+		"*,*::before,*::after{animation:none!important;transition:none!important}",
 	} {
 		if !strings.Contains(css, fragment) {
 			t.Fatalf("app.css missing %q\n%s", fragment, css)
@@ -368,6 +371,9 @@ func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 		"function normalizeCursorPoint(detail)",
 		"cursorState.timer = globalThis.setTimeout(hideAgentCursor, 4000);",
 		"connection.viewOnly = true;",
+		`c.setAttribute("aria-pressed", String(active));`,
+		"function setLiveState(stateName, text)",
+		"function renderClock()",
 	} {
 		if !strings.Contains(js, fragment) {
 			t.Fatalf("app.js missing %q\n%s", fragment, js)
@@ -379,11 +385,17 @@ func TestDashboardAssetsAppleUIAndAgentCursor(t *testing.T) {
 		t.Fatalf("ReadFile(index.html) error = %v", err)
 	}
 	html := string(htmlBody)
+	if strings.Contains(html, "Tell OCA what to do") {
+		t.Fatalf("index.html still carries the dead composer with no backend endpoint\n%s", html)
+	}
 	for _, fragment := range []string{
 		`id="agent-cursor"`,
 		`class="agent-cursor-label">OCA</span>`,
 		"Show everything",
 		"Nothing here until you ask.",
+		`aria-label="Show all desktops"`,
+		`id="live-indicator"`,
+		`aria-live="polite"`,
 	} {
 		if !strings.Contains(html, fragment) {
 			t.Fatalf("index.html missing %q\n%s", fragment, html)

@@ -26,6 +26,14 @@ The VM dashboard embeds noVNC 1.6.0, based on upstream commit `a8dfd6a3ea3c74244
 
 OCA modifies `lib/util/browser.js` to replace top-level `await` with asynchronous promise handling and generates `core/rfb.js` from the vendored `lib/` tree. Binary recipients can obtain the corresponding Source Code Form from the source archive for the matching OCA tag on [Ansygroup/oca Releases](https://github.com/NVIDIA/OCA/releases), at the same vendored source path. Preserve this source availability and the upstream copyright headers when publishing.
 
+## Design process
+
+The dashboard UI pass of 2026-12-25 followed the unslop design process by
+Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, licensed
+CC BY 4.0. No unslop code or text is included in OCA; the process and its
+checklist are recorded in internal/vmdashboard/UI_CHECKLIST.md with this
+attribution.
+
 ## Documentation and separately installed components
 
 [THIRD_PARTY_NPM_DEPENDENCIES.csv](THIRD_PARTY_NPM_DEPENDENCIES.csv) records the 11 non-root package paths and resolved versions in [hosted_docs/package-lock.json](hosted_docs/package-lock.json), including optional platform binaries. The `License` column records package license declarations, supplemented by the shipped license where metadata is absent; `NOASSERTION` identifies an unresolved conflict. It does not establish license coverage for every component embedded in a package.

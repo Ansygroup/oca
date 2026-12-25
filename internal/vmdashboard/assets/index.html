@@ -6,54 +6,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OCA desktops: quiet until you ask, one tap to watch.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
   <title>OCA</title>
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to desktops</a>
   <div class="wrap">
     <header class="top">
-      <div class="mark"><span class="logo"><i></i></span>OCA</div>
-      <div id="clock" class="muted"></div>
+      <div class="mark"><span class="logo" aria-hidden="true"><i></i></span>OCA</div>
+      <time id="clock" class="muted"></time>
     </header>
 
-    <section id="view-idle" class="hero">
-      <h1 id="greeting">Good evening.</h1>
-      <p class="sub">Your desktops are working.<br>Nothing here until you ask.</p>
-      <button id="status-pill" class="status" type="button"><span class="pulse"></span><span id="status-text">Checking desktops…</span></button>
-    </section>
+    <main id="main">
+      <section id="view-idle" class="hero" aria-labelledby="greeting">
+        <h1 id="greeting" tabindex="-1">Good evening.</h1>
+        <p class="sub">Your desktops are working.<br>Nothing here until you ask.</p>
+        <button id="status-pill" class="status" type="button" aria-label="Show all desktops">
+          <span id="status-dot" class="pulse" aria-hidden="true"></span>
+          <span id="status-text" aria-live="polite">Checking desktops…</span>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </section>
 
-    <section id="view-all" class="panel" hidden>
-      <h2 class="ptitle">Everything</h2>
-      <p id="all-sub" class="psub"></p>
-      <div id="groups"></div>
-    </section>
+      <section id="view-all" class="panel" aria-labelledby="all-title" hidden>
+        <h2 id="all-title" class="ptitle" tabindex="-1">Everything</h2>
+        <p id="all-sub" class="psub"></p>
+        <div id="groups"></div>
+      </section>
 
-    <section id="view-live" class="panel wide" hidden>
-      <h2 id="live-title" class="ptitle">Desktop</h2>
-      <p class="psub">Watching OCA work · view only · its cursor appears when it acts</p>
-      <div class="win">
-        <div class="winbar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span id="live-addr" class="addr"></span><span class="live-dot">● live</span></div>
-        <div class="screen">
-          <div id="live-surface"></div>
-          <div id="live-status" class="screen-status">Connecting…</div>
-          <div id="agent-cursor" class="agent-cursor" aria-hidden="true" hidden>
-            <span class="agent-cursor-ring"></span>
-            <svg class="agent-cursor-arrow" width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M5 3l14 7-6.2 1.8L9.5 18z" fill="#0071e3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            <span class="agent-cursor-label">OCA</span>
+      <section id="view-live" class="panel wide" aria-labelledby="live-title" hidden>
+        <h2 id="live-title" class="ptitle" tabindex="-1">Desktop</h2>
+        <p class="psub">Watching OCA work · view only · its cursor appears when it acts</p>
+        <div class="win">
+          <div class="winbar">
+            <span class="tl r" aria-hidden="true"></span><span class="tl y" aria-hidden="true"></span><span class="tl g" aria-hidden="true"></span>
+            <span id="live-addr" class="addr"></span>
+            <span id="live-indicator" class="live" data-state="idle"><span class="live-dot" aria-hidden="true"></span><span id="live-indicator-text">Not connected</span></span>
+          </div>
+          <div class="screen">
+            <div id="live-surface"></div>
+            <div id="live-status" class="screen-status" role="status" aria-live="polite">Connecting…</div>
+            <div id="agent-cursor" class="agent-cursor" aria-hidden="true" hidden>
+              <span class="agent-cursor-ring"></span>
+              <svg class="agent-cursor-arrow" width="22" height="22" viewBox="0 0 24 24" focusable="false"><path d="M5 3l14 7-6.2 1.8L9.5 18z" fill="#0071e3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span class="agent-cursor-label">OCA</span>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer>
-      <div class="pill"><span class="ph">Tell OCA what to do…</span><span class="btn">Start</span></div>
       <nav class="chips" aria-label="Views">
-        <button class="chip" data-view="live" type="button">Show me</button>
-        <button class="chip" data-view="all" type="button">Show everything</button>
-        <button class="chip" data-view="idle" type="button">Hide</button>
+        <button class="chip" data-view="live" type="button" aria-pressed="false">Show me</button>
+        <button class="chip" data-view="all" type="button" aria-pressed="false">Show everything</button>
+        <button class="chip" data-view="idle" type="button" aria-pressed="true">Hide</button>
       </nav>
     </footer>
   </div>
+  <noscript><p class="noscript">OCA needs JavaScript to list and show your desktops.</p></noscript>
   <script src="/vendor/novnc/core/rfb.js"></script>
   <script src="/app.js"></script>
 </body>
