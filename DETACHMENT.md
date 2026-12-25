@@ -28,13 +28,15 @@ Origin: https://github.com/NVIDIA/NOCA at commit
   the container, plus tests asserting the secret is not leaked.
 - Internal identifiers renamed: `oca_agent` package, `oca-agent`,
   `oca-cli` skill, `OCA_*` environment variables (legacy `NOCA_*`
-  copied at startup), `oca/…` route names, sandbox paths. Old file
-  paths remain only as tombstone stubs. See `docs/oca-migration.md`.
+  copied at startup), `oca/…` route names, sandbox paths. The 61
+  tombstone stubs at the old file paths have been removed from the
+  source tree. See `docs/oca-migration.md`.
 - OpenShell runtime contact cut: OCA never downloads OpenShell
   binaries and never pulls the supervisor image from NVIDIA.
   Operators supply OpenShell v0.1.4 binaries and a digest-pinned
   supervisor image from their own registry; see
-  `docs/oca-migration.md`. The openshell package has no network code.
+  `docs/openshell-operator.md` and the offline tooling in
+  `scripts/openshell/`. The openshell package has no network code.
 
 ## Remaining coupling, honestly
 
@@ -52,7 +54,9 @@ Origin: https://github.com/NVIDIA/NOCA at commit
    the paper citation still describe the NVIDIA project; they are
    kept as history. Hosted docs were updated for the provider and
    OpenShell changes but have not had a full rewrite.
-4. **Binary assets.** Snapshot pushes cannot carry binary files, so
-   renamed PNG/MP4 assets exist locally but are not on the public
-   repository; old paths there are tombstone stubs scheduled for a
-   later deletion cleanup.
+4. **Binary assets and stub cleanup on GitHub.** Snapshot pushes
+   cannot carry binary files or deletions, so renamed PNG/MP4 assets
+   exist locally but are not on the public repository, and the 61
+   removed tombstone stubs still exist there until they are deleted
+   through a deletion-capable route (the GitHub `delete_file` tool,
+   one file per call, or a direct `git rm` push by the owner).

@@ -22,10 +22,10 @@ upgrading an existing install.
 | Guardrails container label `com.noca.component` | `com.oca.component` |
 | Model provider types `nvidia`, `nvcf` | removed; use `openai`, `anthropic`, or `local` with an explicit base URL. The `parser` capability now runs on `openai`/`local` with an explicit complete function POST URL |
 
-Old file paths (for example `agent/src/noca_agent/…`) remain in the
-repository only as tombstone stubs that point at the new location and
-fail loudly if imported or executed. They are scheduled for deletion
-in a later cleanup; nothing in OCA references them.
+Old file paths (for example `agent/src/noca_agent/…`) have been
+removed from the source tree; nothing in OCA references them. Code
+that still imports `noca_agent` or calls the old helper paths must
+switch to the `oca` names — there is no compatibility shim.
 
 ## What still works without changes
 
@@ -62,7 +62,7 @@ in a later cleanup; nothing in OCA references them.
   version field simply reads as empty until rewritten.
 - **Scripts and wrappers** that call `noca`, `noca-agent`, or the
   `3p_agents/codex/bin/noca-*` helpers must switch to the `oca`
-  names; the old helper paths are stubs that exit with an error.
+  names; the old helper paths no longer exist.
 
 ## OpenShell is operator-supplied
 
@@ -89,6 +89,11 @@ are rejected) and tell OCA where it is:
 The pre-detachment `NEMOCLAW_OPENSHELL_*_BIN` spellings are still read
 as a fallback. An explicitly set variable that points at a missing or
 wrong-version binary is a hard error, never a silent fallthrough.
+
+Step-by-step operator instructions, including building the supervisor
+image from your own OpenShell source checkout and verifying every
+component offline before the first start, are in
+`docs/openshell-operator.md` (tooling in `scripts/openshell/`).
 
 Upgrading an existing install:
 
