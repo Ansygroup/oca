@@ -1,0 +1,35 @@
+[
+  {
+    "package": "httpx",
+    "version": "0.28.1",
+    "license": "BSD-3-Clause",
+    "repository_path": "third_party/licenses/python/httpx@0.28.1/licenses/LICENSE.md",
+    "source_url": "https://raw.githubusercontent.com/encode/httpx/26d48e0634e6ee9cdc0533996db289ce4b430177/LICENSE.md",
+    "tag": "0.28.1",
+    "commit": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "installed_license_suffix": ".dist-info/licenses/LICENSE.md",
+    "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+  },
+  {
+    "package": "pydantic",
+    "version": "2.14.2",
+    "license": "MIT",
+    "repository_path": "third_party/licenses/python/pydantic@2.14.2/licenses/LICENSE",
+    "source_url": "https://raw.githubusercontent.com/pydantic/pydantic/aa540acc29960fb394312cf97d888c99f9686814/LICENSE",
+    "tag": "v2.14.2",
+    "commit": "aa540acc29960fb394312cf97d888c99f9686814",
+    "installed_license_suffix": ".dist-info/licenses/LICENSE",
+    "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+  },
+  {
+    "package": "psutil",
+    "version": "7.2.2",
+    "license": "BSD-3-Clause",
+    "repository_path": "third_party/licenses/python/psutil@7.2.2/psutil-7.2.2.tar.gz/psutil-7.2.2/LICENSE",
+    "source_url": "https://raw.githubusercontent.com/giampaolo/psutil/9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1/LICENSE",
+    "tag": "release-7.2.2",
+    "commit": "9eea97dd6f1d16ea33f5144c8925f1ce7a0688e1",
+    "installed_license_suffix": ".dist-info/LICENSE",
+    "sha256": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10"
+  }
+]

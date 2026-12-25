@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "base_image": "docker.io/library/ubuntu:24.04",
+  "base_approval": "Ubuntu 24.04 \u2014 Bug 4960044",
+  "base_source_archive": "https://developer.download.nvidia.com/assets/dlfw/cuda_dl_base-26.10-cuda13.4-devel-ubuntu24.04.tar",
+  "base_source_manifest_sha256": "8ffe8acc5f6834b4c01424786a1cdc60f1c05f3c42f2b553258966505c1f149f",
+  "base_source_supplements": [
+    {
+      "source_package": "apt",
+      "source_version": "2.8.4ubuntu0.1",
+      "kind": "ubuntu"
+    },
+    {
+      "source_package": "pcre2",
+      "source_version": "10.42-4ubuntu2.2",
+      "kind": "ubuntu"
+    },
+    {
+      "source_package": "audit",
+      "source_version": "1:3.1.2-2.1ubuntu0.1",
+      "kind": "ubuntu"
+    },
+    {
+      "source_package": "xz-utils",
+      "source_version": "5.6.1+really5.4.5-1ubuntu0.4",
+      "kind": "ubuntu"
+    },
+    {
+      "source_package": "systemd",
+      "source_version": "255.4-1ubuntu8.18",
+      "kind": "ubuntu"
+    },
+    {
+      "source_package": "zlib",
+      "source_version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "kind": "ubuntu"
+    }
+  ],
+  "delivery": "in-container",
+  "source_directory": "/opt/noca/open-source/sources",
+  "source_repository": "https://example.invalid/oca-private/tree/main/agent",
+  "primary_sources": [
+    {
+      "kind": "ubuntu",
+      "source_package": "adduser",
+      "source_version": "3.137ubuntu1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/adduser/3.137ubuntu1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "ca-certificates",
+      "source_version": "20261130ubuntu0.24.04.1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/ca-certificates/20261130ubuntu0.24.04.1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "libbsd",
+      "source_version": "0.12.1-1build1.1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/libbsd/0.12.1-1build1.1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "libcbor",
+      "source_version": "0.10.2-1.2ubuntu2",
+      "source_reference": "https://launchpad.net/ubuntu/+source/libcbor/0.10.2-1.2ubuntu2",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "libedit",
+      "source_version": "3.1-20230828-1build1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/libedit/3.1-20230828-1build1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "expat",
+      "source_version": "2.6.1-2ubuntu0.9",
+      "source_reference": "https://launchpad.net/ubuntu/+source/expat/2.6.1-2ubuntu0.9",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "libfido2",
+      "source_version": "1.14.0-1build3",
+      "source_reference": "https://launchpad.net/ubuntu/+source/libfido2/1.14.0-1build3",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "krb5",
+      "source_version": "1.20.1-6ubuntu2.13",
+      "source_reference": "https://launchpad.net/ubuntu/+source/krb5/1.20.1-6ubuntu2.13",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "keyutils",
+      "source_version": "1.6.3-3build1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/keyutils/1.6.3-3build1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "python3-defaults",
+      "source_version": "3.12.3-0ubuntu2.1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/python3-defaults/3.12.3-0ubuntu2.1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "python3.12",
+      "source_version": "3.12.3-1ubuntu0.19",
+      "source_reference": "https://launchpad.net/ubuntu/+source/python3.12/3.12.3-1ubuntu0.19",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "readline",
+      "source_version": "8.2-4build1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/readline/8.2-4build1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "sqlite3",
+      "source_version": "3.45.1-1ubuntu2.12",
+      "source_reference": "https://launchpad.net/ubuntu/+source/sqlite3/3.45.1-1ubuntu2.12",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "media-types",
+      "source_version": "10.1.0",
+      "source_reference": "https://launchpad.net/ubuntu/+source/media-types/10.1.0",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "netbase",
+      "source_version": "6.4",
+      "source_reference": "https://launchpad.net/ubuntu/+source/netbase/6.4",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "openssh",
+      "source_version": "1:9.6p1-3ubuntu13.20",
+      "source_reference": "https://launchpad.net/ubuntu/+source/openssh/1%3A9.6p1-3ubuntu13.20",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "openssl",
+      "source_version": "3.0.13-0ubuntu3.18",
+      "source_reference": "https://launchpad.net/ubuntu/+source/openssl/3.0.13-0ubuntu3.18",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "python-pip",
+      "source_version": "24.0+dfsg-1ubuntu1.3",
+      "source_reference": "https://launchpad.net/ubuntu/+source/python-pip/24.0%2Bdfsg-1ubuntu1.3",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "setuptools",
+      "source_version": "68.1.2-2ubuntu1.3",
+      "source_reference": "https://launchpad.net/ubuntu/+source/setuptools/68.1.2-2ubuntu1.3",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "wheel",
+      "source_version": "0.42.0-2",
+      "source_reference": "https://launchpad.net/ubuntu/+source/wheel/0.42.0-2",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "sshpass",
+      "source_version": "1.09-1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/sshpass/1.09-1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "ubuntu",
+      "source_package": "tzdata",
+      "source_version": "2026f-0ubuntu0.24.04.1",
+      "source_reference": "https://launchpad.net/ubuntu/+source/tzdata/2026f-0ubuntu0.24.04.1",
+      "source_sha256": "",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "aiofile",
+      "source_version": "3.12.3",
+      "source_reference": "https://files.pythonhosted.org/packages/14/31/edb06aabd8f8f0b56d659f30800795f40b93cba96be946ce179f6931e3a5/aiofile-3.12.3.tar.gz",
+      "source_sha256": "sha256:caa6aa746b5e47e2165f7abd741b6415e49cf4d44fddc0f61844612cc3924d41",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "annotated-types",
+      "source_version": "0.8.0",
+      "source_reference": "https://files.pythonhosted.org/packages/5f/56/a8120250d128bed162cd73c76d45f6ef9991f3e068f62a8ee060afa3104a/annotated_types-0.8.0.tar.gz",
+      "source_sha256": "sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "anyio",
+      "source_version": "4.16.0",
+      "source_reference": "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz",
+      "source_sha256": "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "attrs",
+      "source_version": "26.1.0",
+      "source_reference": "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c03148528be8cac2408564a6c9a0cc7e9171802bc1d26985/attrs-26.1.0.tar.gz",
+      "source_sha256": "sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "Authlib",
+      "source_version": "1.9.3",
+      "source_reference": "https://files.pythonhosted.org/packages/5f/0a/3c43b904329cea782f4266b256e308529b9162e1cb96e96a46bb3e547d4b/authlib-1.9.3.tar.gz",
+      "source_sha256": "sha256:2f834630f452d2e01d787b5477cf37341b73577073bfab38f10d988782da018b",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "beartype",
+      "source_version": "0.23.1",
+      "source_reference": "https://files.pythonhosted.org/packages/79/34/c0cfdaee9c796c8381439fed0fcab62810753b8b0adb1ec88fa7f41eaa5d/beartype-0.23.1.tar.gz",
+      "source_sha256": "sha256:8b805f246b32931c74f2b321ea0939fe5bb2ff43c12a3eff19cc4c854b832e1d",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "cachetools",
+      "source_version": "7.2.8",
+      "source_reference": "https://files.pythonhosted.org/packages/93/6f/faa5e0606769105e70e0478031a8f9a6b729e329f42ce2462585c6d9aa52/cachetools-7.2.8.tar.gz",
+      "source_sha256": "sha256:3f9b146b2160975da273e7c23ec882f3996b65df608150d52083c07de0682075",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "caio",
+      "source_version": "0.12.10",
+      "source_reference": "https://files.pythonhosted.org/packages/66/66/a36d1367bd5ef70b6b97b2fb502f682106555e9e49e229f35c0a49d154d5/caio-0.12.10.tar.gz",
+      "source_sha256": "sha256:5cecc44c04d5c6291d98b61bdba999f49a7e58dff2d782b4bb0642dc6f7ecf58",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "certifi",
+      "source_version": "2026.10.23",
+      "source_reference": "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz",
+      "source_sha256": "sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "cffi",
+      "source_version": "2.1.1",
+      "source_reference": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz",
+      "source_sha256": "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "charset-normalizer",
+      "source_version": "3.5.2",
+      "source_reference": "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz",
+      "source_sha256": "sha256:39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "click",
+      "source_version": "8.5.0",
+      "source_reference": "https://files.pythonhosted.org/packages/c7/0e/7fa0ef50764b67090eca4114772a2abf8b6148198475e54c660b97caeee6/click-8.5.0.tar.gz",
+      "source_sha256": "sha256:ba0d2089de75ea0310e2dde03160e6ca10009947fb95a182f9b54021bb272e34",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "cryptography",
+      "source_version": "50.0.2",
+      "source_reference": "https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz",
+      "source_sha256": "sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "dnspython",
+      "source_version": "2.9.1",
+      "source_reference": "https://files.pythonhosted.org/packages/91/21/7fcd6780f61e9756aafaea760560509bb4111375daa2e23c1be7a89f33f1/dnspython-2.9.1.tar.gz",
+      "source_sha256": "sha256:9a6d30e55f8dc63e6052597666112bff0586b95a2474a9deda03afbbf820d37a",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "email-validator",
+      "source_version": "2.3.0",
+      "source_reference": "https://files.pythonhosted.org/packages/f5/22/900cb125c76b7aaa450ce02fd727f452243f2e91a61af068b40adba60ea9/email_validator-2.3.0.tar.gz",
+      "source_sha256": "sha256:9fc05c37f2f6cf439ff414f8fc46d917929974a82244c20eb10231ba60c54426",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "exceptiongroup",
+      "source_version": "1.3.1",
+      "source_reference": "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz",
+      "source_sha256": "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "fastmcp-slim",
+      "source_version": "4.1.6",
+      "source_reference": "https://files.pythonhosted.org/packages/7c/fb/b74c65952db7d60809bbc655afe00a76c41961c44fec82d4d2b65c0745fd/fastmcp_slim-4.1.6.tar.gz",
+      "source_sha256": "sha256:cd181b9b780161bbfdfc16ca6e417aaa8efd75d0a9ae961fdd20fa992d3d789f",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "genai-prices",
+      "source_version": "0.2.1",
+      "source_reference": "https://files.pythonhosted.org/packages/48/1f/f5748da2ef5ce0a3d7735cbfc499cc76d8333876fd4d5942bf72e03e01f7/genai_prices-0.2.1.tar.gz",
+      "source_sha256": "sha256:d3c19682e63ae3827e7d166fc92c0f69943f446aa58725f38090301ca1cae36d",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "griffelib",
+      "source_version": "2.4.1",
+      "source_reference": "https://files.pythonhosted.org/packages/36/e2/0f5d8ed08766bc6dcd3eebf5a6623d83cbca33a6e4c90aef57156ce745ad/griffelib-2.4.1.tar.gz",
+      "source_sha256": "sha256:40c028dd2e623f464423f0e11e3c553158f1cf4f1368239a370534d73e1407ff",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "h11",
+      "source_version": "0.16.0",
+      "source_reference": "https://files.pythonhosted.org/packages/01/ee/02a2c011bdab74c6fb3c75474d40b3052059d95df7e73351460c8588d963/h11-0.16.0.tar.gz",
+      "source_sha256": "sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "httpcore",
+      "source_version": "1.0.9",
+      "source_reference": "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz",
+      "source_sha256": "sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "httpcore2",
+      "source_version": "2.16.0",
+      "source_reference": "https://files.pythonhosted.org/packages/c0/61/afa9d6b7452f9eca73f73d45324eb0bb52f098fd5e6049bf6b8263be9b4e/httpcore2-2.16.0.tar.gz",
+      "source_sha256": "sha256:c72cd0413563b17e1cd8354677dff887466f8ec2551679759e93126534428643",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "httpx",
+      "source_version": "0.28.1",
+      "source_reference": "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz",
+      "source_sha256": "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "httpx2",
+      "source_version": "2.16.0",
+      "source_reference": "https://files.pythonhosted.org/packages/43/73/5ca2cedf5e4e50423d1c258877865a6b62793633b561c58499f8aeb33b7e/httpx2-2.16.0.tar.gz",
+      "source_sha256": "sha256:0d54c98128e8f2ff7fbbde0fca8c359e5f032edeaaaac443cdb7f31f685bcd7f",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "idna",
+      "source_version": "3.20",
+      "source_reference": "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz",
+      "source_sha256": "sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "jiter",
+      "source_version": "0.18.0",
+      "source_reference": "https://files.pythonhosted.org/packages/63/5b/f68319f4fe624311a744a33d10fdbcac4c971991e348223cba60d31780b2/jiter-0.18.0.tar.gz",
+      "source_sha256": "sha256:a0ca63fd9450a212e4e658d4cfe0ab4977c4f9b0003c68828b843c65e27662ff",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "joserfc",
+      "source_version": "1.8.0",
+      "source_reference": "https://files.pythonhosted.org/packages/74/31/5c3f27e82c92a7bbe1f028033ff19e0251540395c9be244c01a50de42bdb/joserfc-1.8.0.tar.gz",
+      "source_sha256": "sha256:cbf03cb2c6db8cc5289f1ef8718842e53dba244b4c0de5fefa0c0eaee4bde8db",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "jsonschema",
+      "source_version": "4.26.0",
+      "source_reference": "https://files.pythonhosted.org/packages/b3/fc/e067678238fa451312d4c62bf6e6cf5ec56375422aee02f9cb5f909b3047/jsonschema-4.26.0.tar.gz",
+      "source_sha256": "sha256:0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "jsonschema-specifications",
+      "source_version": "2025.9.1",
+      "source_reference": "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz",
+      "source_sha256": "sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "logfire-api",
+      "source_version": "5.4.0",
+      "source_reference": "https://files.pythonhosted.org/packages/10/3e/065cbc78fbfdbf96194833522c6a9a3677c67c6e66987b226eccbf0e0d0b/logfire_api-5.4.0.tar.gz",
+      "source_sha256": "sha256:328b3fae6eaced55875339cf58521ebf13a9117bdb8be40f717f056aa62c43d3",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "markdown-it-py",
+      "source_version": "4.2.0",
+      "source_reference": "https://files.pythonhosted.org/packages/06/ff/7841249c247aa650a76b9ee4bbaeae59370dc8bfd2f6c01f3630c35eb134/markdown_it_py-4.2.0.tar.gz",
+      "source_sha256": "sha256:04a21681d6fbb623de53f6f364d352309d4094dd4194040a10fd51833e418d49",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "mcp",
+      "source_version": "2.3.0",
+      "source_reference": "https://files.pythonhosted.org/packages/9d/8d/e0d339616f4810e9051d4aba6887afab289ab1f81875fe908b606cdfd0e3/mcp-2.3.0.tar.gz",
+      "source_sha256": "sha256:8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "mcp-types",
+      "source_version": "2.3.0",
+      "source_reference": "https://files.pythonhosted.org/packages/9e/2d/7c251e34207f6c51000312fc8839111ac45cfe02023f90b44e7f1051dd8e/mcp_types-2.3.0.tar.gz",
+      "source_sha256": "sha256:d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "mdurl",
+      "source_version": "0.1.2",
+      "source_reference": "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz",
+      "source_sha256": "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "openai",
+      "source_version": "3.44.0",
+      "source_reference": "https://files.pythonhosted.org/packages/12/82/f179e77c5d1893ab58dae694ac45784510b7c9465375735be361fcd7a065/openai-3.44.0.tar.gz",
+      "source_sha256": "sha256:32e5981c3790ba0bc321f9a72ae88ee540166cc8696c774440932e51c309e0e5",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "opentelemetry-api",
+      "source_version": "1.45.2",
+      "source_reference": "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz",
+      "source_sha256": "sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pillow",
+      "source_version": "13.0.0",
+      "source_reference": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+      "source_sha256": "sha256:cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "platformdirs",
+      "source_version": "4.14.3",
+      "source_reference": "https://files.pythonhosted.org/packages/9a/6e/886dc7c9d21e2d95aceb696f1e31271742033aeef3661f6e9c8921493592/platformdirs-4.14.3.tar.gz",
+      "source_sha256": "sha256:021add1ab113483edbcd4694f5fbb2d688b893ea30d35e1155bb371cf4be0be8",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "py-key-value-aio",
+      "source_version": "0.4.6",
+      "source_reference": "https://files.pythonhosted.org/packages/ca/99/c346e3474853801ec5ecf4c3ee60cfc6060327ebc31424df4e346620dde4/py_key_value_aio-0.4.6.tar.gz",
+      "source_sha256": "sha256:267c03c3e24cb99d3097612f8a5cfd8e11785c6a2975e272db0e303ea1850bfd",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pycparser",
+      "source_version": "3.12",
+      "source_reference": "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz",
+      "source_sha256": "sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pydantic",
+      "source_version": "2.14.2",
+      "source_reference": "https://files.pythonhosted.org/packages/9f/d5/b4867fa7c7f04c34997d7d8aad744f64d210bb99d67cf18bf3fb1eea1aed/pydantic-2.14.2.tar.gz",
+      "source_sha256": "sha256:fb7b2db6cefe8414dd612edeede49c4c433acb0432b0f92b95024e45f66c505d",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pydantic-ai-slim",
+      "source_version": "2.54.0",
+      "source_reference": "https://files.pythonhosted.org/packages/54/c0/b5e33b82b05c87a03e2c18089e89671da5c8fb0ba0da143011917d102745/pydantic_ai_slim-2.54.0.tar.gz",
+      "source_sha256": "sha256:e39fd5ded83c5f2f1b271f42707de04fba420c4fd2c3bbc809d8d57614b904df",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pydantic-graph",
+      "source_version": "2.54.0",
+      "source_reference": "https://files.pythonhosted.org/packages/ef/6f/b5cb10c937c8d00a219eb5a07aeb991d0c44d09d5ac31a087cd1ad40dbcd/pydantic_graph-2.54.0.tar.gz",
+      "source_sha256": "sha256:948ff7249c28643ff028b47fab22b8a5b36912c59bb947c2a9b9bc18de1d5fa5",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pydantic-settings",
+      "source_version": "2.16.2",
+      "source_reference": "https://files.pythonhosted.org/packages/d0/31/21d21e0e38a8f5f7a7f0cde22820117b6d17d6bc36f348129527f915d7f4/pydantic_settings-2.16.2.tar.gz",
+      "source_sha256": "sha256:3dc08ffabed2bbd5dc2dd55ead7b78b4e4c5cd776aecd04310db5f1224caaf46",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "pydantic_core",
+      "source_version": "2.50.2",
+      "source_reference": "https://files.pythonhosted.org/packages/af/8e/23ec1021834e35041fbb2f10946141e6acdfd39379c45cc4d65a4e8a1d98/pydantic_core-2.50.2.tar.gz",
+      "source_sha256": "sha256:1b0e8dc3932cf4e9ed5727570325cacc716b9409ffc794a221c0ccc72e8eb775",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "Pygments",
+      "source_version": "2.21.0",
+      "source_reference": "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz",
+      "source_sha256": "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "PyJWT",
+      "source_version": "2.15.1",
+      "source_reference": "https://files.pythonhosted.org/packages/43/ea/5194e52748b0da83d71e082d75496eaec6e58f419f5e184786ded517e6a9/pyjwt-2.15.1.tar.gz",
+      "source_sha256": "sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "python-dotenv",
+      "source_version": "1.2.4",
+      "source_reference": "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz",
+      "source_sha256": "sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "python-multipart",
+      "source_version": "0.0.33",
+      "source_reference": "https://files.pythonhosted.org/packages/9f/b7/15b905f6142a9a8a68f66900788da1a32e4d4254452783b37ad1eccb0506/python_multipart-0.0.33.tar.gz",
+      "source_sha256": "sha256:b8112424a6abd162ec08d390565dd113ad699f2fe6fef3c987b8bbcbfe9e390d",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "PyYAML",
+      "source_version": "6.0.3",
+      "source_reference": "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz",
+      "source_sha256": "sha256:d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "referencing",
+      "source_version": "0.37.0",
+      "source_reference": "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz",
+      "source_sha256": "sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "regex",
+      "source_version": "2026.9.29",
+      "source_reference": "https://files.pythonhosted.org/packages/fc/f2/af1da9d3ceed77bfcdce40427d49ba0be94e4fe84245e3bfef68c10e75b6/regex-2026.9.29.tar.gz",
+      "source_sha256": "sha256:8b5fcc4771732191b2b7d1dd68d8f0353f47f8d90b6150f6dce58bf1112442cb",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "requests",
+      "source_version": "2.34.2",
+      "source_reference": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz",
+      "source_sha256": "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "rich",
+      "source_version": "15.0.0",
+      "source_reference": "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz",
+      "source_sha256": "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "rpds-py",
+      "source_version": "2026.9.1",
+      "source_reference": "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz",
+      "source_sha256": "sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "sniffio",
+      "source_version": "1.3.1",
+      "source_reference": "https://files.pythonhosted.org/packages/a2/87/a6771e1546d97e7e041b6ae58d80074f81b7d5121207425c964ddf5cfdbd/sniffio-1.3.1.tar.gz",
+      "source_sha256": "sha256:f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "sse-starlette",
+      "source_version": "3.6.0",
+      "source_reference": "https://files.pythonhosted.org/packages/71/7f/3b8ec4f27833f7b8c270a3ef960b6d435e1065439847bc0fcd1e58ae898b/sse_starlette-3.6.0.tar.gz",
+      "source_sha256": "sha256:623151d6c20dc0eebf1b3379c27faae91fff883bac7ab6665f16f46440a88b3a",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "starlette",
+      "source_version": "1.10.0",
+      "source_reference": "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz",
+      "source_sha256": "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "tiktoken",
+      "source_version": "0.14.0",
+      "source_reference": "https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz",
+      "source_sha256": "sha256:231dec90efcdccf1b565a1416107736f1e09b1a08fe736ef9d6363e626d03874",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "truststore",
+      "source_version": "0.10.5",
+      "source_reference": "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz",
+      "source_sha256": "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "typing-inspection",
+      "source_version": "0.4.4",
+      "source_reference": "https://files.pythonhosted.org/packages/a3/26/b09b8010994eccc3c09092e6b34058f36a460eea2d4c3e8b910c695975a0/typing_inspection-0.4.4.tar.gz",
+      "source_sha256": "sha256:547274fa6b0a561ccf549cc9524b999a578e737d015d8709d021f9d0d13bea47",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "typing_extensions",
+      "source_version": "4.16.0",
+      "source_reference": "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz",
+      "source_sha256": "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "urllib3",
+      "source_version": "2.8.0",
+      "source_reference": "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz",
+      "source_sha256": "sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    },
+    {
+      "kind": "python",
+      "source_package": "uvicorn",
+      "source_version": "0.54.0",
+      "source_reference": "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz",
+      "source_sha256": "sha256:a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620",
+      "source_delivery": "not verified; source archives are not included in this notice collection"
+    }
+  ],
+  "native_sources": [
+    {
+      "name": "freetype",
+      "version": "2.14.3",
+      "license": "FTL",
+      "url": "https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz",
+      "evidence": "Pillow freetype2 feature and bundled libfreetype"
+    },
+    {
+      "name": "harfbuzz",
+      "version": "14.5.0",
+      "license": "MIT",
+      "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.5.0/harfbuzz-14.5.0.tar.xz",
+      "evidence": "Bundled libharfbuzz and publisher SBOM"
+    },
+    {
+      "name": "libavif",
+      "version": "1.4.2",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/AOMediaCodec/libavif/archive/refs/tags/v1.4.2.tar.gz",
+      "evidence": "Pillow avif feature and bundled libavif"
+    },
+    {
+      "name": "dav1d",
+      "version": "1.5.3",
+      "license": "BSD-2-Clause",
+      "url": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.3/dav1d-1.5.3.tar.gz",
+      "evidence": "avifCodecVersions: dav1d 1.5.3-0-gb546257"
+    },
+    {
+      "name": "aom",
+      "version": "3.14.1",
+      "license": "BSD-3-Clause",
+      "url": "https://aomedia.googlesource.com/aom/+archive/refs/tags/v3.14.1.tar.gz",
+      "evidence": "avifCodecVersions: aom 3.14.1"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "3.2.0",
+      "license": "IJG AND BSD-3-Clause",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.0/libjpeg-turbo-3.2.0.tar.gz",
+      "evidence": "Pillow libjpeg_turbo feature"
+    },
+    {
+      "name": "libtiff",
+      "version": "4.7.2",
+      "license": "libtiff",
+      "url": "https://sources.buildroot.net/tiff/tiff-4.7.2.tar.xz",
+      "source_sha256": "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88",
+      "evidence": "Pillow libtiff feature"
+    },
+    {
+      "name": "libwebp",
+      "version": "1.6.0",
+      "license": "BSD-3-Clause",
+      "url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+      "evidence": "Pillow webp feature; includes mux, demux and sharpyuv"
+    },
+    {
+      "name": "libxcb",
+      "version": "1.17.0",
+      "license": "X11",
+      "url": "https://xcb.freedesktop.org/dist/libxcb-1.17.0.tar.xz",
+      "evidence": "Bundled libxcb and publisher SBOM"
+    },
+    {
+      "name": "libXau",
+      "version": "1.0.9-3.el8",
+      "license": "MIT",
+      "url": "https://repo.almalinux.org/vault/8.10/AppStream/Source/Packages/libXau-1.0.9-3.el8.src.rpm",
+      "evidence": "auditwheel SBOM identifies exact AlmaLinux source RPM"
+    },
+    {
+      "name": "lcms2",
+      "version": "2.19.1",
+      "license": "MIT",
+      "url": "https://github.com/mm2/Little-CMS/releases/download/lcms2.19.1/lcms2-2.19.1.tar.gz",
+      "evidence": "Bundled liblcms2; publisher SBOM patch version"
+    },
+    {
+      "name": "openjpeg",
+      "version": "2.5.4",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/uclouvain/openjpeg/archive/refs/tags/v2.5.4.tar.gz",
+      "evidence": "Pillow jpg_2000 feature"
+    },
+    {
+      "name": "zlib-ng",
+      "version": "2.3.3",
+      "license": "Zlib",
+      "url": "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz",
+      "evidence": "Pillow zlib_ng feature"
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.58",
+      "license": "Libpng",
+      "url": "https://download.sourceforge.net/libpng/libpng-1.6.58.tar.xz",
+      "evidence": "Bundled libpng16 SONAME 16.58.0"
+    },
+    {
+      "name": "brotli",
+      "version": "1.2.0",
+      "license": "MIT",
+      "url": "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz",
+      "evidence": "Bundled libbrotlidec and libbrotlicommon SONAME 1.2.0"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "evidence": "Bundled libzstd SONAME 1.5.7",
+      "declared_license": "BSD-3-Clause OR GPL-2.0-only",
+      "selection": "BSD option selected for the bundled library"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.4",
+      "license": "0BSD",
+      "url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz",
+      "evidence": "Bundled liblzma SONAME 5.8.4; liblzma uses 0BSD"
+    },
+    {
+      "name": "openssl",
+      "version": "4.0.3",
+      "license": "Apache-2.0",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-4.0.3/openssl-4.0.3.tar.gz",
+      "evidence": "cryptography publisher SBOM identifies statically linked OpenSSL"
+    },
+    {
+      "name": "libffi",
+      "version": "3.4.6",
+      "license": "MIT",
+      "url": "https://github.com/libffi/libffi/archive/v3.4.6.tar.gz",
+      "evidence": "cffi v2.1.1 Linux wheel workflow explicitly builds libffi 3.4.6 with --enable-shared=no; _cffi_backend ELF has no dynamic libffi dependency",
+      "build_recipe": "https://github.com/python-cffi/cffi/blob/fd33e7700f0ebafe6f30bd5053f13327221b77a2/.github/workflows/ci.yaml"
+    }
+  ],
+  "base_manifest_range": [
+    1536,
+    71182
+  ],
+  "rust_submodules": {
+    "48a229ceaefd4985c50990b14116b6d856af0985": [
+      {
+        "path": "library/backtrace",
+        "commit": "d902726a1dcdc1e1c66f73d1162181b5423c645b",
+        "repository": "https://github.com/rust-lang/backtrace-rs"
+      }
+    ],
+    "58cf8f9c35b355199727627d07ae34a4e2846d67": [
+      {
+        "path": "library/backtrace",
+        "commit": "d902726a1dcdc1e1c66f73d1162181b5423c645b",
+        "repository": "https://github.com/rust-lang/backtrace-rs"
+      }
+    ],
+    "8bab26f4f68e0e26f0bb7960be334d5b520ea452": [
+      {
+        "path": "library/backtrace",
+        "commit": "28ec93b503bf0410745bc3d571bf3dc1caac3019",
+        "repository": "https://github.com/rust-lang/backtrace-rs"
+      }
+    ],
+    "b940084d7eb6a299eb4bfeb8e34901bc051e7ac4": [
+      {
+        "path": "library/backtrace",
+        "commit": "d902726a1dcdc1e1c66f73d1162181b5423c645b",
+        "repository": "https://github.com/rust-lang/backtrace-rs"
+      }
+    ]
+  },
+  "notice_supplements": {
+    "fortanix-sgx-abi-0.6.1": [
+      {
+        "url": "https://raw.githubusercontent.com/fortanix/rust-sgx/adcc6cdb981bcf2101437edbd3ef6144246621d3/LICENSE",
+        "filename": "LICENSE",
+        "commit": "adcc6cdb981bcf2101437edbd3ef6144246621d3"
+      }
+    ],
+    "wasip1-1.0.0": [
+      {
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/e55b3b02fcda2a016f5df14573ff05c5b1e313d6/LICENSE-APACHE",
+        "filename": "LICENSE-APACHE",
+        "commit": "e55b3b02fcda2a016f5df14573ff05c5b1e313d6"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/e55b3b02fcda2a016f5df14573ff05c5b1e313d6/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "filename": "LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "commit": "e55b3b02fcda2a016f5df14573ff05c5b1e313d6"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wasi/e55b3b02fcda2a016f5df14573ff05c5b1e313d6/LICENSE-MIT",
+        "filename": "LICENSE-MIT",
+        "commit": "e55b3b02fcda2a016f5df14573ff05c5b1e313d6"
+      }
+    ],
+    "vex-sdk-0.27.1": [
+      {
+        "url": "https://raw.githubusercontent.com/vexide/vex-sdk/6c0b83d35b6fc31a7607efe456e387df45476314/LICENSE.md",
+        "filename": "LICENSE.md",
+        "commit": "6c0b83d35b6fc31a7607efe456e387df45476314"
+      }
+    ],
+    "codspeed-criterion-compat-5.0.1": [
+      {
+        "url": "https://raw.githubusercontent.com/CodSpeedHQ/codspeed-rust/69f74b65cb10ddf68e381ccafdaa300c2e8969da/LICENSE-APACHE",
+        "filename": "LICENSE-APACHE",
+        "commit": "69f74b65cb10ddf68e381ccafdaa300c2e8969da"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/CodSpeedHQ/codspeed-rust/69f74b65cb10ddf68e381ccafdaa300c2e8969da/LICENSE-MIT",
+        "filename": "LICENSE-MIT",
+        "commit": "69f74b65cb10ddf68e381ccafdaa300c2e8969da"
+      }
+    ],
+    "anes-0.1.6": [
+      {
+        "url": "https://raw.githubusercontent.com/zrzka/anes-rs/378ac7461ecac29fde9e10df7b08359d1315a9ad/LICENSE-APACHE",
+        "filename": "LICENSE-APACHE",
+        "commit": "378ac7461ecac29fde9e10df7b08359d1315a9ad"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/zrzka/anes-rs/378ac7461ecac29fde9e10df7b08359d1315a9ad/LICENSE-MIT",
+        "filename": "LICENSE-MIT",
+        "commit": "378ac7461ecac29fde9e10df7b08359d1315a9ad"
+      }
+    ],
+    "wit-bindgen-rt-0.39.0": [
+      {
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wit-bindgen/f2393e6e98fa5f9236cac580db8a3fc9de6a4b70/LICENSE-APACHE",
+        "filename": "LICENSE-APACHE",
+        "commit": "f2393e6e98fa5f9236cac580db8a3fc9de6a4b70"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wit-bindgen/f2393e6e98fa5f9236cac580db8a3fc9de6a4b70/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "filename": "LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "commit": "f2393e6e98fa5f9236cac580db8a3fc9de6a4b70"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/bytecodealliance/wit-bindgen/f2393e6e98fa5f9236cac580db8a3fc9de6a4b70/LICENSE-MIT",
+        "filename": "LICENSE-MIT",
+        "commit": "f2393e6e98fa5f9236cac580db8a3fc9de6a4b70"
+      }
+    ]
+  }
+}

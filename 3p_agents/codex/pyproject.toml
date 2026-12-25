@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noca-agent-harnesses"
+version = "0.1.0"
+description = "Codex-based harness preserving the NOCA run contract"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "third_party/*.json", "third_party/licenses/*/*"]
+requires-python = ">=3.12"
+dependencies = [
+  "noca-agent==0.1.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.7.0",
+  "psutil==7.2.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.2.0"]
+
+[project.scripts]
+noca-service = "app.commands.service:main"
+run-with-harness = "run_with_harness:main"
+noca-browser = "app.commands.browser:main"
+noca-terminal = "app.commands.terminal:main"
+noca-computer = "app.commands.computer:main"
+noca-feedback = "app.commands.feedback:main"
+noca-progress = "app.commands.progress:main"
+noca-task = "app.commands.task:main"
+
+[tool.setuptools]
+py-modules = ["run_with_harness"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["app*", "skills*"]

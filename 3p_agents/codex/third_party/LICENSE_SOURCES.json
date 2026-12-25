@@ -1,0 +1,32 @@
+[
+  {
+    "package": "@openai/codex",
+    "version": "0.162.1",
+    "repository": "https://github.com/openai/codex",
+    "tag": "rust-v0.162.1",
+    "commit": "092d3acd6bec3e3a14bdc7e7a2810ab628ab759d",
+    "source_url": "https://raw.githubusercontent.com/openai/codex/092d3acd6bec3e3a14bdc7e7a2810ab628ab759d/LICENSE",
+    "path": "third_party/licenses/codex-cli@0.162.1/LICENSE",
+    "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+  },
+  {
+    "package": "@openai/codex",
+    "version": "0.162.1",
+    "repository": "https://github.com/openai/codex",
+    "tag": "rust-v0.162.1",
+    "commit": "092d3acd6bec3e3a14bdc7e7a2810ab628ab759d",
+    "source_url": "https://raw.githubusercontent.com/openai/codex/092d3acd6bec3e3a14bdc7e7a2810ab628ab759d/NOTICE",
+    "path": "third_party/licenses/codex-cli@0.162.1/NOTICE",
+    "sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915"
+  },
+  {
+    "package": "ratatui",
+    "version": "0.30.2",
+    "repository": "https://github.com/ratatui/ratatui",
+    "tag": "ratatui-v0.30.2",
+    "commit": "e665c36cb14752a61cd777fbd06dbef8474f2add",
+    "source_url": "https://raw.githubusercontent.com/ratatui/ratatui/e665c36cb14752a61cd777fbd06dbef8474f2add/LICENSE",
+    "path": "third_party/licenses/ratatui@0.30.2/LICENSE",
+    "sha256": "50eb43e8d742c9c61a9391e42b2184fce54dbd1893a1bb1c85b8c9ee217ab1f5"
+  }
+]

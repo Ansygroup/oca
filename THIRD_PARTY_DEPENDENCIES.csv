@@ -1,0 +1,186 @@
+Name,Version,License
+Go runtime and standard library,1.26.12,BSD-3-Clause AND additional permissive notices
+charm.land/bubbles/v2,2.1.0,MIT
+charm.land/bubbletea/v2,2.0.6,MIT
+charm.land/lipgloss/v2,2.0.3,MIT
+github.com/NimbleMarkets/ntcharts/v2,2.0.3,MIT
+github.com/atotto/clipboard,0.1.4,BSD-3-Clause
+github.com/aymanbagabas/go-osc52/v2,2.0.1,MIT
+github.com/charmbracelet/bubbles,1.0.0,MIT
+github.com/charmbracelet/bubbletea,1.3.10,MIT
+github.com/charmbracelet/colorprofile,0.4.3,MIT
+github.com/charmbracelet/harmonica,0.2.0,MIT
+github.com/charmbracelet/lipgloss,1.1.0,MIT
+github.com/charmbracelet/ultraviolet,v0.0.0-20260428153724-66037269d7be,MIT
+github.com/charmbracelet/x/ansi,0.11.7,MIT
+github.com/charmbracelet/x/cellbuf,0.0.15,MIT
+github.com/charmbracelet/x/term,0.2.2,MIT
+github.com/charmbracelet/x/termios,0.1.1,MIT
+github.com/charmbracelet/x/windows,0.2.2,MIT
+github.com/clipperhouse/displaywidth,0.11.0,MIT
+github.com/clipperhouse/uax29/v2,2.7.0,MIT
+github.com/dustin/go-humanize,1.1.0,MIT
+github.com/erikgeiser/coninput,v0.0.0-20211004153227-1c3628e74d0f,MIT
+github.com/fsnotify/fsnotify,1.9.0,BSD-3-Clause
+github.com/godbus/dbus/v5,5.1.0,BSD-2-Clause
+github.com/go-viper/mapstructure/v2,2.4.0,MIT
+github.com/gofrs/flock,0.13.0,BSD-3-Clause
+github.com/google/jsonschema-go,0.4.3,MIT
+github.com/google/uuid,1.6.0,BSD-3-Clause
+github.com/gorilla/websocket,v1.5.4-0.20250319132907-e064f32e3674,BSD-2-Clause
+github.com/inconshreveable/mousetrap,1.1.0,Apache-2.0
+github.com/kr/fs,0.1.0,BSD-3-Clause
+github.com/lrstanley/bubblezone/v2,2.0.0,MIT
+github.com/lucasb-eyer/go-colorful,1.4.0,MIT
+github.com/mattn/go-isatty,0.0.24,MIT
+github.com/mattn/go-localereader,0.0.1,MIT
+github.com/mattn/go-runewidth,0.0.23,MIT
+github.com/modelcontextprotocol/go-sdk,1.8.0,Apache-2.0 AND MIT (code); CC-BY-4.0 (documentation)
+github.com/muesli/ansi,v0.0.0-20230316100256-276c6243b2f6,MIT
+github.com/muesli/cancelreader,0.2.2,MIT
+github.com/muesli/termenv,0.16.0,MIT
+github.com/ncruces/go-strftime,1.1.0,MIT
+github.com/pelletier/go-toml/v2,2.2.4,MIT
+github.com/pkg/sftp,1.13.7,BSD-2-Clause
+github.com/remyoudompheng/bigfft,v0.0.0-20230129092748-24d4a6f8daec,BSD-3-Clause
+github.com/rivo/uniseg,0.4.7,MIT
+github.com/sagikazarmark/locafero,0.11.0,MIT
+github.com/sahilm/fuzzy,0.1.1,MIT
+github.com/santhosh-tekuri/jsonschema/v6,6.0.3,Apache-2.0
+github.com/segmentio/asm,1.1.3,MIT
+github.com/segmentio/encoding,0.5.4,MIT
+github.com/sourcegraph/conc,0.3.1-0.20240121214520-5f936abd7ae8,MIT
+github.com/spf13/afero,1.15.0,Apache-2.0
+github.com/spf13/cast,1.10.0,MIT
+github.com/spf13/cobra,1.10.2,Apache-2.0
+github.com/spf13/pflag,1.0.10,BSD-3-Clause
+github.com/spf13/viper,1.21.0,MIT
+github.com/subosito/gotenv,1.6.0,MIT
+github.com/xo/terminfo,v0.0.0-20220910002029-abceb7e1c41e,MIT
+github.com/yosida95/uritemplate/v3,3.0.2,BSD-3-Clause
+go.yaml.in/yaml/v3,3.0.4,MIT AND Apache-2.0
+golang.org/x/crypto,0.60.0,BSD-3-Clause
+golang.org/x/net,0.64.0,BSD-3-Clause
+golang.org/x/oauth2,0.35.0,BSD-3-Clause
+golang.org/x/sync,0.25.0,BSD-3-Clause
+golang.org/x/sys,0.50.0,BSD-3-Clause
+golang.org/x/term,0.48.0,BSD-3-Clause
+golang.org/x/text,0.44.0,BSD-3-Clause
+golang.org/x/time,0.15.0,BSD-3-Clause
+modernc.org/libc,1.79.0,BSD-3-Clause AND MIT; incorporated permissive notices
+modernc.org/mathutil,1.7.1,BSD-3-Clause
+modernc.org/memory,1.12.1,BSD-3-Clause; upstream attribution reference
+modernc.org/sqlite,1.61.0,BSD-3-Clause AND public-domain SQLite; incorporated permissive notices
+noVNC,1.6.0 (upstream commit a8dfd6a3ea3c74244f5ebdaa5a7f1023007a7820; locally modified),MPL-2.0 AND BSD-2-Clause AND BSD-3-Clause
+pako,Vendored with noVNC,MIT
+regenerator-runtime,Vendored with generated noVNC bundles,MIT
+@babel/helpers,Vendored with generated noVNC bundles,MIT
+bash,Unpinned,GPL-3.0-or-later
+ca-certificates,Unpinned,MPL-2.0 AND GPL-2.0-or-later
+curl,Unpinned,curl License
+git,Unpinned,GPL-2.0-only
+gnupg,Unpinned,GPL-3.0-or-later
+iproute2,Unpinned,GPL-2.0-or-later
+iptables,Unpinned,GPL-2.0-only
+netcat-openbsd,Unpinned,BSD-3-Clause
+openssh-client,Unpinned,Mixed BSD-style licenses
+procps,Unpinned,GPL-2.0-or-later AND LGPL-2.1-or-later
+python3-pip,Unpinned,MIT
+rsync,Unpinned,GPL-3.0-or-later
+util-linux,Unpinned,Mixed GPL-2.0-or-later LGPL-2.1-or-later BSD variants and public-domain components
+vim,Unpinned,Vim License
+wget,Unpinned,GPL-3.0-or-later
+httpx,Unpinned,BSD-3-Clause
+websockets,Unpinned,BSD-3-Clause
+NVIDIA OpenShell,0.1.4,Apache-2.0
+Docker CLI/Engine or compatible implementation,Unpinned,Apache-2.0 for OSS Docker CLI/Moby engine
+Canonical Multipass,Unpinned,GPL-3.0
+lsof,Unpinned,lsof License
+Microsoft Dev Containers Go image,2.2.2-1.26-bookworm,MIT and included Debian component licenses
+Dev Containers Node.js feature,1.7.1,MIT
+Dev Containers Docker-outside-of-Docker feature,1.10.0,MIT
+Dev Containers GitHub CLI feature,1.1.2,MIT
+NeMo Guardrails (nemoguardrails[server]),0.24.1,Apache-2.0
+CPython (Guardrails container),3.12 (patch version unpinned),Python-2.0 AND incorporated software licenses
+CPython (VM and sandbox runtime),Unpinned,Python-2.0 AND incorporated software licenses
+AWS CLI,Unpinned,Apache-2.0
+Sigstore Cosign,Unpinned,Apache-2.0
+Node.js,22 (CI and Dev Container),MIT AND included third-party licenses
+GitHub CLI,Unpinned,MIT
+golangci-lint,2.11.3,GPL-3.0
+gocognit,1.2.1,MIT
+govulncheck (golang.org/x/vuln),1.8.0,BSD-3-Clause
+actions/checkout,v5,MIT
+actions/setup-go,v6,MIT
+actions/setup-node,v4,MIT
+actions/upload-artifact,v4,MIT
+actions/download-artifact,v5,MIT
+golangci/golangci-lint-action,v8,MIT
+GoReleaser,Unpinned,MIT
+ImageMagick,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+base-devel,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+build-essential,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+chromium-browser,Unpinned (distribution-managed),BSD-3-Clause AND included third-party licenses
+dbus-x11,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+desktop-file-utils,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+epiphany,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+epiphany-browser,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+exo,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+exo-utils,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+gcc,Unpinned (distribution-managed),GPL-3.0-or-later WITH GCC-exception-3.1
+gcc-c++,Unpinned (distribution-managed),GPL-3.0-or-later WITH GCC-exception-3.1
+glib2,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+glib2-tools,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+imagemagick,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+libglib2.0-bin,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+maim,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+make,Unpinned (distribution-managed),GPL-3.0-or-later
+net-tools,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+novnc,Unpinned (distribution-managed),MPL-2.0 AND BSD-2-Clause AND BSD-3-Clause
+patterns-xfce-xfce,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+python,Unpinned (distribution-managed),Python-2.0 AND incorporated software licenses
+python-pip,Unpinned (distribution-managed),MIT
+python-virtualenv,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+python3,Unpinned (distribution-managed),Python-2.0 AND incorporated software licenses
+python3-tk,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+python3-tkinter,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+python3-venv,Unpinned (distribution-managed),Python-2.0 AND incorporated software licenses
+python3-virtualenv,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+python3-websockify,Unpinned (distribution-managed),LGPL-3.0-only
+scrot,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+shared-mime-info,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+tigervnc,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+tigervnc-server,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+tigervnc-standalone-server,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+tigervnc-tools,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+tk,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+websockify,Unpinned (distribution-managed),LGPL-3.0-only
+x11-xserver-utils,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xauth,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xdg-utils,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xdotool,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfce4,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfce4-goodies,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfce4-screenshooter,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfce4-session,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfce4-settings,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfce4-terminal,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xfwm4,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xorg-xauth,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+xterm,Unpinned (distribution-managed),Distribution-specific; see THIRD_PARTY_NOTICES.md
+BusyBox (Docker host DNS probe),1.38.0-glibc,GPL-2.0-only
+Bzip2 (services v0.1.0 libbz2),1.0.8,bzip2-1.0.6
+D-Bus (services v0.1.0 libdbus-1),1.12.20,AFL-2.1 OR GPL-2.0-or-later
+GCC runtime (services v0.1.0 libstdc++),11.5.0,GPL-3.0-or-later WITH GCC-exception-3.1
+google-api-core (services v0.1.0 browser service),2.43.2,Apache-2.0
+libgcrypt (services v0.1.0 library),1.10.0,LGPL-2.1-or-later; additional upstream LICENSES notices
+libgpg-error (services v0.1.0 library),1.42,LGPL-2.1-or-later
+lz4 (services v0.1.0 library),1.9.3,BSD-2-Clause
+ncurses (services v0.1.0 libtinfo),6.2.20210508,X11-distribute-modifications-variant
+util-linux (services v0.1.0 libblkid),2.41.6,LGPL-2.1-or-later
+util-linux (services v0.1.0 libmount),2.37.4,LGPL-2.1-or-later
+XZ Utils (services v0.1.0 liblzma),5.8.4,0BSD
+Services embedded components (separate release inventory),0.1.0,Per-component terms; see third_party/inventories/controllers/RELEASE_DEPENDENCIES.csv
+Agent image layer additions (separate image inventory),Ubuntu 24.04,Per-component terms; see third_party/inventories/agent-image/SUMMARY.csv
+Fern CLI (documentation preview),5.168.0,Apache-2.0; bundled and optional dependency notices in third_party/licenses/npm/FERN_NOTICES.md
+@openai/codex,0.162.1,Apache-2.0

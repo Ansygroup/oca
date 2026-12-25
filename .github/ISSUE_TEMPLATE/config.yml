@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://www.nvidia.com/en-us/security/report-vulnerability/
+    about: Report potential security vulnerabilities privately to NVIDIA PSIRT.
+  - name: Usage and support guidance
+    url: https://example.invalid/oca-private/blob/main/SUPPORT.md
+    about: Read the support policy before opening an issue.

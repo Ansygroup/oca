@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+--workflows=.github/workflows/ci.yml
+--platform=ubuntu-latest=catthehacker/ubuntu:act-latest
+--pull=false

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+  "name": "NOCA",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "ACT_VERSION": "v0.2.89"
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": true,
+      "installDockerBuildx": true,
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "GOTOOLCHAIN": "auto",
+    "GOPATH": "/home/vscode/go",
+    "GOCACHE": "/home/vscode/.cache/go-build"
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/go/bin:${containerEnv:PATH}"
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "4gb"
+  },
+  "postCreateCommand": "go mod download && npm --prefix hosted_docs ci && npm install -g pnpm@10.11.0",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "NOCA documentation",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "redhat.vscode-yaml",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "go.toolsManagement.autoUpdate": false,
+        "go.testFlags": [
+          "-count=1"
+        ],
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

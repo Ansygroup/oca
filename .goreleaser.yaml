@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+version: 2
+
+release:
+  name_template: "Open Computer Agent (OCA) {{ .Tag }}"
+
+builds:
+  - id: noca
+    main: .
+    binary: noca
+    ldflags:
+      - -s -w
+      - -X ansy/oca/internal/buildinfo.Version={{.Version}}
+      - -X ansy/oca/internal/buildinfo.Commit={{.Commit}}
+      - -X ansy/oca/internal/buildinfo.Date={{.Date}}
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    format: tar.gz
+    name_template: "noca_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - NOTICE
+      - THIRD-PARTY.txt
+      - THIRD_PARTY_NOTICES.md
+      - THIRD_PARTY_DEPENDENCIES.csv
+      - THIRD_PARTY_DEPENDENCIES.csv.license
+      - THIRD_PARTY_NPM_DEPENDENCIES.csv
+      - THIRD_PARTY_NPM_DEPENDENCIES.csv.license
+      - third_party/licenses/**/*
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc

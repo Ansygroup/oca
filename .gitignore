@@ -1,0 +1,46 @@
+# Binaries
+/noca
+/noca-cli
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Build output
+dist/
+build/
+
+# Test
+*.test
+*.out
+coverage.txt
+
+# Go
+/vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.tmp/
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+.gocache/
+.cache/
+test-results/
+executables/
+.worktrees/
+*.env
+**/__pycache__
+
+# Local GitHub Actions
+.act.secrets
+.act.vars
+.act.event.json
+.artifacts/

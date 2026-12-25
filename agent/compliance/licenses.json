@@ -1,0 +1,2173 @@
+{
+  "schema_version": 1,
+  "standard_ids": [
+    "0BSD",
+    "3D-Slicer-1.0",
+    "AAL",
+    "ADSL",
+    "AFL-1.1",
+    "AFL-1.2",
+    "AFL-2.0",
+    "AFL-2.1",
+    "AFL-3.0",
+    "AGPL-1.0",
+    "AGPL-1.0-only",
+    "AGPL-1.0-or-later",
+    "AGPL-3.0",
+    "AGPL-3.0-only",
+    "AGPL-3.0-or-later",
+    "AMD-newlib",
+    "AMDPLPA",
+    "AML",
+    "AML-glslang",
+    "AMPAS",
+    "ANTLR-PD",
+    "ANTLR-PD-fallback",
+    "APAFML",
+    "APL-1.0",
+    "APSL-1.0",
+    "APSL-1.1",
+    "APSL-1.2",
+    "APSL-2.0",
+    "ASWF-Digital-Assets-1.0",
+    "ASWF-Digital-Assets-1.1",
+    "Abstyles",
+    "AdaCore-doc",
+    "Adobe-2006",
+    "Adobe-Display-PostScript",
+    "Adobe-Glyph",
+    "Adobe-Utopia",
+    "Afmparse",
+    "Aladdin",
+    "Apache-1.0",
+    "Apache-1.1",
+    "Apache-2.0",
+    "App-s2p",
+    "Arphic-1999",
+    "Artistic-1.0",
+    "Artistic-1.0-Perl",
+    "Artistic-1.0-cl8",
+    "Artistic-2.0",
+    "Artistic-dist",
+    "Aspell-RU",
+    "BSD-1-Clause",
+    "BSD-2-Clause",
+    "BSD-2-Clause-Darwin",
+    "BSD-2-Clause-FreeBSD",
+    "BSD-2-Clause-NetBSD",
+    "BSD-2-Clause-Patent",
+    "BSD-2-Clause-Views",
+    "BSD-2-Clause-first-lines",
+    "BSD-2-Clause-pkgconf-disclaimer",
+    "BSD-3-Clause",
+    "BSD-3-Clause-Attribution",
+    "BSD-3-Clause-Clear",
+    "BSD-3-Clause-HP",
+    "BSD-3-Clause-LBNL",
+    "BSD-3-Clause-Modification",
+    "BSD-3-Clause-No-Military-License",
+    "BSD-3-Clause-No-Nuclear-License",
+    "BSD-3-Clause-No-Nuclear-License-2014",
+    "BSD-3-Clause-No-Nuclear-Warranty",
+    "BSD-3-Clause-Open-MPI",
+    "BSD-3-Clause-Sun",
+    "BSD-3-Clause-acpica",
+    "BSD-3-Clause-flex",
+    "BSD-4-Clause",
+    "BSD-4-Clause-Shortened",
+    "BSD-4-Clause-UC",
+    "BSD-4.3RENO",
+    "BSD-4.3TAHOE",
+    "BSD-Advertising-Acknowledgement",
+    "BSD-Attribution-HPND-disclaimer",
+    "BSD-Inferno-Nettverk",
+    "BSD-Protection",
+    "BSD-Source-Code",
+    "BSD-Source-beginning-file",
+    "BSD-Systemics",
+    "BSD-Systemics-W3Works",
+    "BSL-1.0",
+    "BUSL-1.1",
+    "Baekmuk",
+    "Bahyph",
+    "Barr",
+    "Beerware",
+    "BitTorrent-1.0",
+    "BitTorrent-1.1",
+    "Bitstream-Charter",
+    "Bitstream-Vera",
+    "BlueOak-1.0.0",
+    "Boehm-GC",
+    "Boehm-GC-without-fee",
+    "Borceux",
+    "Brian-Gladman-2-Clause",
+    "Brian-Gladman-3-Clause",
+    "C-UDA-1.0",
+    "CAL-1.0",
+    "CAL-1.0-Combined-Work-Exception",
+    "CATOSL-1.1",
+    "CC-BY-1.0",
+    "CC-BY-2.0",
+    "CC-BY-2.5",
+    "CC-BY-2.5-AU",
+    "CC-BY-3.0",
+    "CC-BY-3.0-AT",
+    "CC-BY-3.0-AU",
+    "CC-BY-3.0-DE",
+    "CC-BY-3.0-IGO",
+    "CC-BY-3.0-NL",
+    "CC-BY-3.0-US",
+    "CC-BY-4.0",
+    "CC-BY-NC-1.0",
+    "CC-BY-NC-2.0",
+    "CC-BY-NC-2.5",
+    "CC-BY-NC-3.0",
+    "CC-BY-NC-3.0-DE",
+    "CC-BY-NC-4.0",
+    "CC-BY-NC-ND-1.0",
+    "CC-BY-NC-ND-2.0",
+    "CC-BY-NC-ND-2.5",
+    "CC-BY-NC-ND-3.0",
+    "CC-BY-NC-ND-3.0-DE",
+    "CC-BY-NC-ND-3.0-IGO",
+    "CC-BY-NC-ND-4.0",
+    "CC-BY-NC-SA-1.0",
+    "CC-BY-NC-SA-2.0",
+    "CC-BY-NC-SA-2.0-DE",
+    "CC-BY-NC-SA-2.0-FR",
+    "CC-BY-NC-SA-2.0-UK",
+    "CC-BY-NC-SA-2.5",
+    "CC-BY-NC-SA-3.0",
+    "CC-BY-NC-SA-3.0-DE",
+    "CC-BY-NC-SA-3.0-IGO",
+    "CC-BY-NC-SA-4.0",
+    "CC-BY-ND-1.0",
+    "CC-BY-ND-2.0",
+    "CC-BY-ND-2.5",
+    "CC-BY-ND-3.0",
+    "CC-BY-ND-3.0-DE",
+    "CC-BY-ND-4.0",
+    "CC-BY-SA-1.0",
+    "CC-BY-SA-2.0",
+    "CC-BY-SA-2.0-UK",
+    "CC-BY-SA-2.1-JP",
+    "CC-BY-SA-2.5",
+    "CC-BY-SA-3.0",
+    "CC-BY-SA-3.0-AT",
+    "CC-BY-SA-3.0-DE",
+    "CC-BY-SA-3.0-IGO",
+    "CC-BY-SA-4.0",
+    "CC-PDDC",
+    "CC-PDM-1.0",
+    "CC-SA-1.0",
+    "CC0-1.0",
+    "CDDL-1.0",
+    "CDDL-1.1",
+    "CDL-1.0",
+    "CDLA-Permissive-1.0",
+    "CDLA-Permissive-2.0",
+    "CDLA-Sharing-1.0",
+    "CECILL-1.0",
+    "CECILL-1.1",
+    "CECILL-2.0",
+    "CECILL-2.1",
+    "CECILL-B",
+    "CECILL-C",
+    "CERN-OHL-1.1",
+    "CERN-OHL-1.2",
+    "CERN-OHL-P-2.0",
+    "CERN-OHL-S-2.0",
+    "CERN-OHL-W-2.0",
+    "CFITSIO",
+    "CMU-Mach",
+    "CMU-Mach-nodoc",
+    "CNRI-Jython",
+    "CNRI-Python",
+    "CNRI-Python-GPL-Compatible",
+    "COIL-1.0",
+    "CPAL-1.0",
+    "CPL-1.0",
+    "CPOL-1.02",
+    "CUA-OPL-1.0",
+    "Caldera",
+    "Caldera-no-preamble",
+    "Catharon",
+    "ClArtistic",
+    "Clips",
+    "Community-Spec-1.0",
+    "Condor-1.1",
+    "Cornell-Lossless-JPEG",
+    "Cronyx",
+    "Crossword",
+    "CryptoSwift",
+    "CrystalStacker",
+    "Cube",
+    "D-FSL-1.0",
+    "DEC-3-Clause",
+    "DL-DE-BY-2.0",
+    "DL-DE-ZERO-2.0",
+    "DOC",
+    "DRL-1.0",
+    "DRL-1.1",
+    "DSDP",
+    "DocBook-DTD",
+    "DocBook-Schema",
+    "DocBook-Stylesheet",
+    "DocBook-XML",
+    "Dotseqn",
+    "ECL-1.0",
+    "ECL-2.0",
+    "EFL-1.0",
+    "EFL-2.0",
+    "EPICS",
+    "EPL-1.0",
+    "EPL-2.0",
+    "EUDatagrid",
+    "EUPL-1.0",
+    "EUPL-1.1",
+    "EUPL-1.2",
+    "Elastic-2.0",
+    "Entessa",
+    "ErlPL-1.1",
+    "Eurosym",
+    "FBM",
+    "FDK-AAC",
+    "FSFAP",
+    "FSFAP-no-warranty-disclaimer",
+    "FSFUL",
+    "FSFULLR",
+    "FSFULLRSD",
+    "FSFULLRWD",
+    "FSL-1.1-ALv2",
+    "FSL-1.1-MIT",
+    "FTL",
+    "Fair",
+    "Ferguson-Twofish",
+    "Frameworx-1.0",
+    "FreeBSD-DOC",
+    "FreeImage",
+    "Furuseth",
+    "GCR-docs",
+    "GD",
+    "GFDL-1.1",
+    "GFDL-1.1-invariants-only",
+    "GFDL-1.1-invariants-or-later",
+    "GFDL-1.1-no-invariants-only",
+    "GFDL-1.1-no-invariants-or-later",
+    "GFDL-1.1-only",
+    "GFDL-1.1-or-later",
+    "GFDL-1.2",
+    "GFDL-1.2-invariants-only",
+    "GFDL-1.2-invariants-or-later",
+    "GFDL-1.2-no-invariants-only",
+    "GFDL-1.2-no-invariants-or-later",
+    "GFDL-1.2-only",
+    "GFDL-1.2-or-later",
+    "GFDL-1.3",
+    "GFDL-1.3-invariants-only",
+    "GFDL-1.3-invariants-or-later",
+    "GFDL-1.3-no-invariants-only",
+    "GFDL-1.3-no-invariants-or-later",
+    "GFDL-1.3-only",
+    "GFDL-1.3-or-later",
+    "GL2PS",
+    "GLWTPL",
+    "GPL-1.0",
+    "GPL-1.0+",
+    "GPL-1.0-only",
+    "GPL-1.0-or-later",
+    "GPL-2.0",
+    "GPL-2.0+",
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-2.0-with-GCC-exception",
+    "GPL-2.0-with-autoconf-exception",
+    "GPL-2.0-with-bison-exception",
+    "GPL-2.0-with-classpath-exception",
+    "GPL-2.0-with-font-exception",
+    "GPL-3.0",
+    "GPL-3.0+",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "GPL-3.0-with-GCC-exception",
+    "GPL-3.0-with-autoconf-exception",
+    "Game-Programming-Gems",
+    "Giftware",
+    "Glide",
+    "Glulxe",
+    "Graphics-Gems",
+    "Gutmann",
+    "HDF5",
+    "HIDAPI",
+    "HP-1986",
+    "HP-1989",
+    "HPND",
+    "HPND-DEC",
+    "HPND-Fenneberg-Livingston",
+    "HPND-INRIA-IMAG",
+    "HPND-Intel",
+    "HPND-Kevlin-Henney",
+    "HPND-MIT-disclaimer",
+    "HPND-Markus-Kuhn",
+    "HPND-Netrek",
+    "HPND-Pbmplus",
+    "HPND-UC",
+    "HPND-UC-export-US",
+    "HPND-doc",
+    "HPND-doc-sell",
+    "HPND-export-US",
+    "HPND-export-US-acknowledgement",
+    "HPND-export-US-modify",
+    "HPND-export2-US",
+    "HPND-merchantability-variant",
+    "HPND-sell-MIT-disclaimer-xserver",
+    "HPND-sell-regexpr",
+    "HPND-sell-variant",
+    "HPND-sell-variant-MIT-disclaimer",
+    "HPND-sell-variant-MIT-disclaimer-rev",
+    "HTMLTIDY",
+    "HaskellReport",
+    "Hippocratic-2.1",
+    "IBM-pibs",
+    "ICU",
+    "IEC-Code-Components-EULA",
+    "IJG",
+    "IJG-short",
+    "IPA",
+    "IPL-1.0",
+    "ISC",
+    "ISC-Veillard",
+    "ImageMagick",
+    "Imlib2",
+    "Info-ZIP",
+    "Inner-Net-2.0",
+    "InnoSetup",
+    "Intel",
+    "Intel-ACPI",
+    "Interbase-1.0",
+    "JPL-image",
+    "JPNIC",
+    "JSON",
+    "Jam",
+    "JasPer-2.0",
+    "Kastrup",
+    "Kazlib",
+    "Knuth-CTAN",
+    "LAL-1.2",
+    "LAL-1.3",
+    "LGPL-2.0",
+    "LGPL-2.0+",
+    "LGPL-2.0-only",
+    "LGPL-2.0-or-later",
+    "LGPL-2.1",
+    "LGPL-2.1+",
+    "LGPL-2.1-only",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0",
+    "LGPL-3.0+",
+    "LGPL-3.0-only",
+    "LGPL-3.0-or-later",
+    "LGPLLR",
+    "LOOP",
+    "LPD-document",
+    "LPL-1.0",
+    "LPL-1.02",
+    "LPPL-1.0",
+    "LPPL-1.1",
+    "LPPL-1.2",
+    "LPPL-1.3a",
+    "LPPL-1.3c",
+    "LZMA-SDK-9.11-to-9.20",
+    "LZMA-SDK-9.22",
+    "Latex2e",
+    "Latex2e-translated-notice",
+    "Leptonica",
+    "LiLiQ-P-1.1",
+    "LiLiQ-R-1.1",
+    "LiLiQ-Rplus-1.1",
+    "Libpng",
+    "Linux-OpenIB",
+    "Linux-man-pages-1-para",
+    "Linux-man-pages-copyleft",
+    "Linux-man-pages-copyleft-2-para",
+    "Linux-man-pages-copyleft-var",
+    "Lucida-Bitmap-Fonts",
+    "MIPS",
+    "MIT",
+    "MIT-0",
+    "MIT-CMU",
+    "MIT-Click",
+    "MIT-Festival",
+    "MIT-Khronos-old",
+    "MIT-Modern-Variant",
+    "MIT-Wu",
+    "MIT-advertising",
+    "MIT-enna",
+    "MIT-feh",
+    "MIT-open-group",
+    "MIT-testregex",
+    "MITNFA",
+    "MMIXware",
+    "MPEG-SSG",
+    "MPL-1.0",
+    "MPL-1.1",
+    "MPL-2.0",
+    "MPL-2.0-no-copyleft-exception",
+    "MS-LPL",
+    "MS-PL",
+    "MS-RL",
+    "MTLL",
+    "Mackerras-3-Clause",
+    "Mackerras-3-Clause-acknowledgment",
+    "MakeIndex",
+    "Martin-Birgmeier",
+    "McPhee-slideshow",
+    "Minpack",
+    "MirOS",
+    "Motosoto",
+    "MulanPSL-1.0",
+    "MulanPSL-2.0",
+    "Multics",
+    "Mup",
+    "NAIST-2003",
+    "NASA-1.3",
+    "NBPL-1.0",
+    "NCBI-PD",
+    "NCGL-UK-2.0",
+    "NCL",
+    "NCSA",
+    "NGPL",
+    "NICTA-1.0",
+    "NIST-PD",
+    "NIST-PD-fallback",
+    "NIST-Software",
+    "NLOD-1.0",
+    "NLOD-2.0",
+    "NLPL",
+    "NOSL",
+    "NPL-1.0",
+    "NPL-1.1",
+    "NPOSL-3.0",
+    "NRL",
+    "NTIA-PD",
+    "NTP",
+    "NTP-0",
+    "Naumen",
+    "Net-SNMP",
+    "NetCDF",
+    "Newsletr",
+    "Nokia",
+    "Noweb",
+    "Nunit",
+    "O-UDA-1.0",
+    "OAR",
+    "OCCT-PL",
+    "OCLC-2.0",
+    "ODC-By-1.0",
+    "ODbL-1.0",
+    "OFFIS",
+    "OFL-1.0",
+    "OFL-1.0-RFN",
+    "OFL-1.0-no-RFN",
+    "OFL-1.1",
+    "OFL-1.1-RFN",
+    "OFL-1.1-no-RFN",
+    "OGC-1.0",
+    "OGDL-Taiwan-1.0",
+    "OGL-Canada-2.0",
+    "OGL-UK-1.0",
+    "OGL-UK-2.0",
+    "OGL-UK-3.0",
+    "OGTSL",
+    "OLDAP-1.1",
+    "OLDAP-1.2",
+    "OLDAP-1.3",
+    "OLDAP-1.4",
+    "OLDAP-2.0",
+    "OLDAP-2.0.1",
+    "OLDAP-2.1",
+    "OLDAP-2.2",
+    "OLDAP-2.2.1",
+    "OLDAP-2.2.2",
+    "OLDAP-2.3",
+    "OLDAP-2.4",
+    "OLDAP-2.5",
+    "OLDAP-2.6",
+    "OLDAP-2.7",
+    "OLDAP-2.8",
+    "OLFL-1.3",
+    "OML",
+    "OPL-1.0",
+    "OPL-UK-3.0",
+    "OPUBL-1.0",
+    "OSET-PL-2.1",
+    "OSL-1.0",
+    "OSL-1.1",
+    "OSL-2.0",
+    "OSL-2.1",
+    "OSL-3.0",
+    "OpenPBS-2.3",
+    "OpenSSL",
+    "OpenSSL-standalone",
+    "OpenVision",
+    "PADL",
+    "PDDL-1.0",
+    "PHP-3.0",
+    "PHP-3.01",
+    "PPL",
+    "PSF-2.0",
+    "Parity-6.0.0",
+    "Parity-7.0.0",
+    "Pixar",
+    "Plexus",
+    "PolyForm-Noncommercial-1.0.0",
+    "PolyForm-Small-Business-1.0.0",
+    "PostgreSQL",
+    "Python-2.0",
+    "Python-2.0.1",
+    "QPL-1.0",
+    "QPL-1.0-INRIA-2004",
+    "Qhull",
+    "RHeCos-1.1",
+    "RPL-1.1",
+    "RPL-1.5",
+    "RPSL-1.0",
+    "RSA-MD",
+    "RSCPL",
+    "Rdisc",
+    "Ruby",
+    "Ruby-pty",
+    "SAX-PD",
+    "SAX-PD-2.0",
+    "SCEA",
+    "SGI-B-1.0",
+    "SGI-B-1.1",
+    "SGI-B-2.0",
+    "SGI-OpenGL",
+    "SGP4",
+    "SHL-0.5",
+    "SHL-0.51",
+    "SISSL",
+    "SISSL-1.2",
+    "SL",
+    "SMAIL-GPL",
+    "SMLNJ",
+    "SMPPL",
+    "SNIA",
+    "SOFA",
+    "SPL-1.0",
+    "SSH-OpenSSH",
+    "SSH-short",
+    "SSLeay-standalone",
+    "SSPL-1.0",
+    "SUL-1.0",
+    "SWL",
+    "Saxpath",
+    "SchemeReport",
+    "Sendmail",
+    "Sendmail-8.23",
+    "Sendmail-Open-Source-1.1",
+    "SimPL-2.0",
+    "Sleepycat",
+    "Soundex",
+    "Spencer-86",
+    "Spencer-94",
+    "Spencer-99",
+    "StandardML-NJ",
+    "SugarCRM-1.1.3",
+    "Sun-PPP",
+    "Sun-PPP-2000",
+    "SunPro",
+    "Symlinks",
+    "TAPR-OHL-1.0",
+    "TCL",
+    "TCP-wrappers",
+    "TGPPL-1.0",
+    "TMate",
+    "TORQUE-1.1",
+    "TOSL",
+    "TPDL",
+    "TPL-1.0",
+    "TTWL",
+    "TTYP0",
+    "TU-Berlin-1.0",
+    "TU-Berlin-2.0",
+    "TermReadKey",
+    "ThirdEye",
+    "TrustedQSL",
+    "UCAR",
+    "UCL-1.0",
+    "UMich-Merit",
+    "UPL-1.0",
+    "URT-RLE",
+    "Ubuntu-font-1.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2015",
+    "Unicode-DFS-2016",
+    "Unicode-TOU",
+    "UnixCrypt",
+    "Unlicense",
+    "Unlicense-libtelnet",
+    "Unlicense-libwhirlpool",
+    "VOSTROM",
+    "VSL-1.0",
+    "Vim",
+    "W3C",
+    "W3C-19980720",
+    "W3C-20150513",
+    "WTFPL",
+    "Watcom-1.0",
+    "Widget-Workshop",
+    "Wsuipa",
+    "X11",
+    "X11-distribute-modifications-variant",
+    "X11-swapped",
+    "XFree86-1.1",
+    "XSkat",
+    "Xdebug-1.03",
+    "Xerox",
+    "Xfig",
+    "Xnet",
+    "YPL-1.0",
+    "YPL-1.1",
+    "ZPL-1.1",
+    "ZPL-2.0",
+    "ZPL-2.1",
+    "Zed",
+    "Zeeff",
+    "Zend-2.0",
+    "Zimbra-1.3",
+    "Zimbra-1.4",
+    "Zlib",
+    "any-OSI",
+    "any-OSI-perl-modules",
+    "bcrypt-Solar-Designer",
+    "blessing",
+    "bzip2-1.0.5",
+    "bzip2-1.0.6",
+    "check-cvs",
+    "checkmk",
+    "copyleft-next-0.3.0",
+    "copyleft-next-0.3.1",
+    "curl",
+    "cve-tou",
+    "diffmark",
+    "dtoa",
+    "dvipdfm",
+    "eCos-2.0",
+    "eGenix",
+    "etalab-2.0",
+    "fwlw",
+    "gSOAP-1.3b",
+    "generic-xts",
+    "gnuplot",
+    "gtkbook",
+    "hdparm",
+    "iMatix",
+    "jove",
+    "libpng-1.6.35",
+    "libpng-2.0",
+    "libselinux-1.0",
+    "libtiff",
+    "libutil-David-Nugent",
+    "lsof",
+    "magaz",
+    "mailprio",
+    "man2html",
+    "metamail",
+    "mpi-permissive",
+    "mpich2",
+    "mplus",
+    "ngrep",
+    "pkgconf",
+    "pnmstitch",
+    "psfrag",
+    "psutils",
+    "python-ldap",
+    "radvd",
+    "snprintf",
+    "softSurfer",
+    "ssh-keyscan",
+    "swrule",
+    "threeparttable",
+    "ulem",
+    "w3m",
+    "wwl",
+    "wxWindows",
+    "xinetd",
+    "xkeyboard-config-Zinoviev",
+    "xlock",
+    "xpp",
+    "xzoom",
+    "zlib-acknowledgement"
+  ],
+  "definitions": [
+    {
+      "id": "LicenseRef-Ubuntu-adduser-3.137ubuntu1",
+      "name": "Ubuntu adduser 3.137ubuntu1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-adduser-3.137ubuntu1.txt",
+      "sha256": "92e5c09d4194cf3474b617d493613717c82c7f067c017bc6f1b6469124c5c731",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-ca-certificates-20261130ubuntu0.24.04.1",
+      "name": "Ubuntu ca-certificates 20261130ubuntu0.24.04.1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-ca-certificates-20261130ubuntu0.24.04.1.txt",
+      "sha256": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-libbsd-0.12.1-1build1.1",
+      "name": "Ubuntu libbsd 0.12.1-1build1.1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-libbsd-0.12.1-1build1.1.txt",
+      "sha256": "978426553ab7b9cfb4503d98e578a77b8c3142c099100aa9791fd21be5a95f97",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-libcbor-0.10.2-1.2ubuntu2",
+      "name": "Ubuntu libcbor 0.10.2-1.2ubuntu2 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-libcbor-0.10.2-1.2ubuntu2.txt",
+      "sha256": "1745c3131e3594b3dab29db61e65b9efa0d654cbf2e4bad9f6b446caeb454b8f",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-libedit-3.1-20230828-1build1",
+      "name": "Ubuntu libedit 3.1-20230828-1build1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-libedit-3.1-20230828-1build1.txt",
+      "sha256": "2b53671050f6319be6fcdcafa434e8ccb8af629359b4afc83185867204f3927d",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-expat-2.6.1-2ubuntu0.9",
+      "name": "Ubuntu expat 2.6.1-2ubuntu0.9 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-expat-2.6.1-2ubuntu0.9.txt",
+      "sha256": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-libfido2-1.14.0-1build3",
+      "name": "Ubuntu libfido2 1.14.0-1build3 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-libfido2-1.14.0-1build3.txt",
+      "sha256": "c05201a77c4ac0cab4b8abd8daded4dbaeb460b393d44fed45da7fd4e5ad8652",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13",
+      "name": "Ubuntu krb5 1.20.1-6ubuntu2.13 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13.txt",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-keyutils-1.6.3-3build1",
+      "name": "Ubuntu keyutils 1.6.3-3build1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-keyutils-1.6.3-3build1.txt",
+      "sha256": "c62fe37d22203046611112bc10a9e03a39a7f73bec1b061e7c615326166d9ff5",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19",
+      "name": "Ubuntu python3.12 3.12.3-1ubuntu0.19 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19.txt",
+      "sha256": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+      "name": "Ubuntu python3-defaults 3.12.3-0ubuntu2.1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1.txt",
+      "sha256": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-readline-8.2-4build1",
+      "name": "Ubuntu readline 8.2-4build1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-readline-8.2-4build1.txt",
+      "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-sqlite3-3.45.1-1ubuntu2.12",
+      "name": "Ubuntu sqlite3 3.45.1-1ubuntu2.12 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-sqlite3-3.45.1-1ubuntu2.12.txt",
+      "sha256": "78e9df8f8153c91c762ec970b82d224ac4d30f05aa7773e7e17e268141e53873",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-media-types-10.1.0",
+      "name": "Ubuntu media-types 10.1.0 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-media-types-10.1.0.txt",
+      "sha256": "5ded7c53199b6a1d089b0b7e231d77e5c84081c7156b372b3f11ad9c1c2c5cc7",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-netbase-6.4",
+      "name": "Ubuntu netbase 6.4 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-netbase-6.4.txt",
+      "sha256": "795b66147ea5ad692991caa7008ece551fb0fa88b9c53656223bd1518dc58ab2",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-openssh-1-9.6p1-3ubuntu13.20",
+      "name": "Ubuntu openssh 1:9.6p1-3ubuntu13.20 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-openssh-1-9.6p1-3ubuntu13.20.txt",
+      "sha256": "b6be93136b065505bf4fa315914a8c31c2a07865e7b5152dc1cbca324d86c860",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+      "name": "Ubuntu openssl 3.0.13-0ubuntu3.18 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18.txt",
+      "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+      "name": "Ubuntu python-pip 24.0+dfsg-1ubuntu1.3 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3.txt",
+      "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.3",
+      "name": "Ubuntu setuptools 68.1.2-2ubuntu1.3 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.3.txt",
+      "sha256": "b667d4e1f17b94a30d1398150ee53cfbe65e2c71b9fc12509d641612233abe97",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-wheel-0.42.0-2",
+      "name": "Ubuntu wheel 0.42.0-2 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-wheel-0.42.0-2.txt",
+      "sha256": "9526299f624f2de05ccad5d74e9e1841671206f8dbe2d9a8b6b11c57edf3cea5",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-sshpass-1.09-1",
+      "name": "Ubuntu sshpass 1.09-1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-sshpass-1.09-1.txt",
+      "sha256": "ed32b2f065266f201fcd577f0cea1d10b4299ed9bac5e878e01661468d40537b",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    },
+    {
+      "id": "LicenseRef-Ubuntu-tzdata-2026f-0ubuntu0.24.04.1",
+      "name": "Ubuntu tzdata 2026f-0ubuntu0.24.04.1 per-file license terms",
+      "text": "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-tzdata-2026f-0ubuntu0.24.04.1.txt",
+      "sha256": "97fad960bf4aea7cb5faf6dc8a536bf91bf85a69a7869cfa8254a0162134c1d8",
+      "scope": "Exact distribution copyright file; preserve its per-file license applicability. This is a defined license-text reference, not an unknown-license fallback."
+    }
+  ],
+  "packages": [
+    {
+      "kind": "ubuntu",
+      "name": "adduser",
+      "version": "3.137ubuntu1",
+      "expression": "LicenseRef-Ubuntu-adduser-3.137ubuntu1",
+      "upstream_declaration": "Per-file declarations: GPL-2+",
+      "source_package": "adduser",
+      "source_version": "3.137ubuntu1",
+      "evidence": [
+        "third_party/licenses/ubuntu/adduser@3.137ubuntu1/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "aiofile",
+      "version": "3.12.3",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "aiofile",
+      "source_version": "3.12.3",
+      "evidence": [
+        "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE",
+        "third_party/licenses/python/aiofile@3.12.3/licenses/LICENCE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "annotated-types",
+      "source_version": "0.8.0",
+      "evidence": [
+        "third_party/licenses/python/annotated-types@0.8.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "anyio",
+      "version": "4.16.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "anyio",
+      "source_version": "4.16.0",
+      "evidence": [
+        "third_party/licenses/python/anyio@4.16.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "attrs",
+      "version": "26.1.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "attrs",
+      "source_version": "26.1.0",
+      "evidence": [
+        "third_party/licenses/python/attrs@26.1.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "Authlib",
+      "version": "1.9.3",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "Authlib",
+      "source_version": "1.9.3",
+      "evidence": [
+        "third_party/licenses/python/authlib@1.9.3/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "beartype",
+      "version": "0.23.1",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "beartype",
+      "source_version": "0.23.1",
+      "evidence": [
+        "third_party/licenses/python/beartype@0.23.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "ca-certificates",
+      "version": "20261130ubuntu0.24.04.1",
+      "expression": "LicenseRef-Ubuntu-ca-certificates-20261130ubuntu0.24.04.1",
+      "upstream_declaration": "Per-file declarations: GPL-2+; MPL-2.0",
+      "source_package": "ca-certificates",
+      "source_version": "20261130ubuntu0.24.04.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/copyright",
+        "third_party/licenses/ubuntu/ca-certificates@20261130ubuntu0.24.04.1/examples/ca-certificates-local/debian/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "cachetools",
+      "version": "7.2.8",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "cachetools",
+      "source_version": "7.2.8",
+      "evidence": [
+        "third_party/licenses/python/cachetools@7.2.8/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "caio",
+      "version": "0.12.10",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "caio",
+      "source_version": "0.12.10",
+      "evidence": [
+        "third_party/licenses/python/caio@0.12.10/licenses/COPYING"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "certifi",
+      "version": "2026.10.23",
+      "expression": "MPL-2.0",
+      "upstream_declaration": "MPL-2.0",
+      "source_package": "certifi",
+      "source_version": "2026.10.23",
+      "evidence": [
+        "third_party/licenses/python/certifi@2026.10.23/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "cffi",
+      "version": "2.1.1",
+      "expression": "MIT-0",
+      "upstream_declaration": "MIT-0",
+      "source_package": "cffi",
+      "source_version": "2.1.1",
+      "evidence": [
+        "third_party/licenses/python/cffi@2.1.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "charset-normalizer",
+      "source_version": "3.5.2",
+      "evidence": [
+        "third_party/licenses/python/charset-normalizer@3.5.2/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "click",
+      "version": "8.5.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "click",
+      "source_version": "8.5.0",
+      "evidence": [
+        "third_party/licenses/python/click@8.5.0/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "expression": "Apache-2.0 OR BSD-3-Clause",
+      "upstream_declaration": "Apache-2.0 OR BSD-3-Clause",
+      "source_package": "cryptography",
+      "source_version": "50.0.2",
+      "evidence": [
+        "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE",
+        "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.APACHE",
+        "third_party/licenses/python/cryptography@50.0.2/licenses/LICENSE.BSD"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "dnspython",
+      "version": "2.9.1",
+      "expression": "ISC",
+      "upstream_declaration": "ISC",
+      "source_package": "dnspython",
+      "source_version": "2.9.1",
+      "evidence": [
+        "third_party/licenses/python/dnspython@2.9.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "email-validator",
+      "version": "2.3.0",
+      "expression": "Unlicense",
+      "upstream_declaration": "Unlicense",
+      "source_package": "email-validator",
+      "source_version": "2.3.0",
+      "evidence": [
+        "third_party/licenses/python/email-validator@2.3.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "exceptiongroup",
+      "version": "1.3.1",
+      "expression": "MIT",
+      "upstream_declaration": "OSI Approved :: MIT License",
+      "source_package": "exceptiongroup",
+      "source_version": "1.3.1",
+      "evidence": [
+        "third_party/licenses/python/exceptiongroup@1.3.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "fastmcp-slim",
+      "version": "4.1.6",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "fastmcp-slim",
+      "source_version": "4.1.6",
+      "evidence": [
+        "third_party/licenses/python/fastmcp-slim@4.1.6/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "genai-prices",
+      "version": "0.2.1",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "genai-prices",
+      "source_version": "0.2.1",
+      "evidence": [
+        "third_party/licenses/python/genai-prices@0.2.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "griffelib",
+      "version": "2.4.1",
+      "expression": "ISC",
+      "upstream_declaration": "ISC",
+      "source_package": "griffelib",
+      "source_version": "2.4.1",
+      "evidence": [
+        "third_party/licenses/python/griffelib@2.4.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "h11",
+      "version": "0.16.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "h11",
+      "source_version": "0.16.0",
+      "evidence": [
+        "third_party/licenses/python/h11@0.16.0/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "httpcore",
+      "source_version": "1.0.9",
+      "evidence": [
+        "third_party/licenses/python/httpcore@1.0.9/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "httpcore2",
+      "version": "2.16.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "httpcore2",
+      "source_version": "2.16.0",
+      "evidence": [
+        "third_party/licenses/python/httpcore2@2.16.0/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "httpx",
+      "version": "0.28.1",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "httpx",
+      "source_version": "0.28.1",
+      "evidence": [
+        "third_party/licenses/python/httpx@0.28.1/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "httpx2",
+      "version": "2.16.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "httpx2",
+      "source_version": "2.16.0",
+      "evidence": [
+        "third_party/licenses/python/httpx2@2.16.0/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "idna",
+      "version": "3.20",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "idna",
+      "source_version": "3.20",
+      "evidence": [
+        "third_party/licenses/python/idna@3.20/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "jiter",
+      "version": "0.18.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "jiter",
+      "source_version": "0.18.0",
+      "evidence": [
+        "third_party/licenses/python/jiter@0.18.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "joserfc",
+      "version": "1.8.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "joserfc",
+      "source_version": "1.8.0",
+      "evidence": [
+        "third_party/licenses/python/joserfc@1.8.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "jsonschema",
+      "source_version": "4.26.0",
+      "evidence": [
+        "third_party/licenses/python/jsonschema@4.26.0/licenses/COPYING"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "jsonschema-specifications",
+      "source_version": "2025.9.1",
+      "evidence": [
+        "third_party/licenses/python/jsonschema-specifications@2025.9.1/licenses/COPYING"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libbsd0",
+      "version": "0.12.1-1build1.1",
+      "expression": "LicenseRef-Ubuntu-libbsd-0.12.1-1build1.1",
+      "upstream_declaration": "Per-file declarations: BSD-2-clause; BSD-2-clause-NetBSD; BSD-2-clause-author; BSD-2-clause-verbatim; BSD-3-clause; BSD-3-clause-John-Birrell; BSD-3-clause-Regents; BSD-3-clause-Regents and BSD-2-clause-NetBSD; BSD-3-clause-author; BSD-5-clause-Peter-Wemm; Beerware; Expat; ISC; ISC-Original; public-domain",
+      "source_package": "libbsd",
+      "source_version": "0.12.1-1build1.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/libbsd0@0.12.1-1build1.1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libcbor0.10",
+      "version": "0.10.2-1.2ubuntu2",
+      "expression": "LicenseRef-Ubuntu-libcbor-0.10.2-1.2ubuntu2",
+      "upstream_declaration": "Per-file declarations: Expat",
+      "source_package": "libcbor",
+      "source_version": "0.10.2-1.2ubuntu2",
+      "evidence": [
+        "third_party/licenses/ubuntu/libcbor0.10@0.10.2-1.2ubuntu2/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libedit2",
+      "version": "3.1-20230828-1build1",
+      "expression": "LicenseRef-Ubuntu-libedit-3.1-20230828-1build1",
+      "upstream_declaration": "Per-file declarations: BSD-3-clause",
+      "source_package": "libedit",
+      "source_version": "3.1-20230828-1build1",
+      "evidence": [
+        "third_party/licenses/ubuntu/libedit2@3.1-20230828-1build1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libexpat1",
+      "version": "2.6.1-2ubuntu0.9",
+      "expression": "LicenseRef-Ubuntu-expat-2.6.1-2ubuntu0.9",
+      "upstream_declaration": "Per-file declarations: MIT",
+      "source_package": "expat",
+      "source_version": "2.6.1-2ubuntu0.9",
+      "evidence": [
+        "third_party/licenses/ubuntu/libexpat1@2.6.1-2ubuntu0.9/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libfido2-1",
+      "version": "1.14.0-1build3",
+      "expression": "LicenseRef-Ubuntu-libfido2-1.14.0-1build3",
+      "upstream_declaration": "Per-file declarations: BSD-2-clause; ISC; ISC and BSD-2-clause; public-domain",
+      "source_package": "libfido2",
+      "source_version": "1.14.0-1build3",
+      "evidence": [
+        "third_party/licenses/ubuntu/libfido2-1@1.14.0-1build3/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libgssapi-krb5-2",
+      "version": "1.20.1-6ubuntu2.13",
+      "expression": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "krb5",
+      "source_version": "1.20.1-6ubuntu2.13",
+      "evidence": [
+        "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13.txt"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libk5crypto3",
+      "version": "1.20.1-6ubuntu2.13",
+      "expression": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "krb5",
+      "source_version": "1.20.1-6ubuntu2.13",
+      "evidence": [
+        "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13.txt"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libkeyutils1",
+      "version": "1.6.3-3build1",
+      "expression": "LicenseRef-Ubuntu-keyutils-1.6.3-3build1",
+      "upstream_declaration": "Per-file declarations: GPL-2+; LGPL-2+",
+      "source_package": "keyutils",
+      "source_version": "1.6.3-3build1",
+      "evidence": [
+        "third_party/licenses/ubuntu/libkeyutils1@1.6.3-3build1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libkrb5-3",
+      "version": "1.20.1-6ubuntu2.13",
+      "expression": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "krb5",
+      "source_version": "1.20.1-6ubuntu2.13",
+      "evidence": [
+        "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13.txt"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libkrb5support0",
+      "version": "1.20.1-6ubuntu2.13",
+      "expression": "LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "krb5",
+      "source_version": "1.20.1-6ubuntu2.13",
+      "evidence": [
+        "third_party/licenses/ubuntu-sources/LicenseRef-Ubuntu-krb5-1.20.1-6ubuntu2.13.txt"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libpython3.12-minimal",
+      "version": "3.12.3-1ubuntu0.19",
+      "expression": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19",
+      "upstream_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+      "source_package": "python3.12",
+      "source_version": "3.12.3-1ubuntu0.19",
+      "evidence": [
+        "third_party/licenses/ubuntu/libpython3.12-minimal@3.12.3-1ubuntu0.19/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libpython3.12-stdlib",
+      "version": "3.12.3-1ubuntu0.19",
+      "expression": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19",
+      "upstream_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+      "source_package": "python3.12",
+      "source_version": "3.12.3-1ubuntu0.19",
+      "evidence": [
+        "third_party/licenses/ubuntu/libpython3.12-stdlib@3.12.3-1ubuntu0.19/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libpython3-stdlib",
+      "version": "3.12.3-0ubuntu2.1",
+      "expression": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "python3-defaults",
+      "source_version": "3.12.3-0ubuntu2.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/libpython3-stdlib@3.12.3-0ubuntu2.1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libreadline8t64",
+      "version": "8.2-4build1",
+      "expression": "LicenseRef-Ubuntu-readline-8.2-4build1",
+      "upstream_declaration": "Per-file declarations: GFDL-NIV-1.3+; GPL-2+; GPL-3; GPL-3+; ISC-no-attribution",
+      "source_package": "readline",
+      "source_version": "8.2-4build1",
+      "evidence": [
+        "third_party/licenses/ubuntu/libreadline8t64@8.2-4build1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libsqlite3-0",
+      "version": "3.45.1-1ubuntu2.12",
+      "expression": "LicenseRef-Ubuntu-sqlite3-3.45.1-1ubuntu2.12",
+      "upstream_declaration": "Per-file declarations: GPL-2+; public-domain",
+      "source_package": "sqlite3",
+      "source_version": "3.45.1-1ubuntu2.12",
+      "evidence": [
+        "third_party/licenses/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.12/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "libssl3t64",
+      "version": "3.0.13-0ubuntu3.18",
+      "expression": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; Artistic; Artistic or GPL-1+; GPL-1+",
+      "source_package": "openssl",
+      "source_version": "3.0.13-0ubuntu3.18",
+      "evidence": [
+        "third_party/licenses/ubuntu/libssl3t64@3.0.13-0ubuntu3.18/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "logfire-api",
+      "version": "5.4.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "logfire-api",
+      "source_version": "5.4.0",
+      "evidence": [
+        "third_party/licenses/python/logfire-api@5.4.0/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "markdown-it-py",
+      "version": "4.2.0",
+      "expression": "MIT",
+      "upstream_declaration": "OSI Approved :: MIT License",
+      "source_package": "markdown-it-py",
+      "source_version": "4.2.0",
+      "evidence": [
+        "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE",
+        "third_party/licenses/python/markdown-it-py@4.2.0/licenses/LICENSE.markdown-it"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "mcp",
+      "version": "2.3.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "mcp",
+      "source_version": "2.3.0",
+      "evidence": [
+        "third_party/licenses/python/mcp@2.3.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "mcp-types",
+      "source_version": "2.3.0",
+      "evidence": [
+        "third_party/licenses/python/mcp-types@2.3.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "expression": "MIT",
+      "upstream_declaration": "OSI Approved :: MIT License",
+      "source_package": "mdurl",
+      "source_version": "0.1.2",
+      "evidence": [
+        "third_party/licenses/python/mdurl@0.1.2/LICENSE"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "media-types",
+      "version": "10.1.0",
+      "expression": "LicenseRef-Ubuntu-media-types-10.1.0",
+      "upstream_declaration": "Per-file declarations: ad-hoc",
+      "source_package": "media-types",
+      "source_version": "10.1.0",
+      "evidence": [
+        "third_party/licenses/ubuntu/media-types@10.1.0/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "netbase",
+      "version": "6.4",
+      "expression": "LicenseRef-Ubuntu-netbase-6.4",
+      "upstream_declaration": "Per-file declarations: GPL-2",
+      "source_package": "netbase",
+      "source_version": "6.4",
+      "evidence": [
+        "third_party/licenses/ubuntu/netbase@6.4/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "openai",
+      "version": "3.44.0",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "openai",
+      "source_version": "3.44.0",
+      "evidence": [
+        "third_party/licenses/python/openai@3.44.0/licenses/LICENSE",
+        "third_party/licenses/python/openai@3.44.0/openai/_vendor/httpx_aiohttp/LICENSE"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "openssh-client",
+      "version": "1:9.6p1-3ubuntu13.20",
+      "expression": "LicenseRef-Ubuntu-openssh-1-9.6p1-3ubuntu13.20",
+      "upstream_declaration": "Per-file declarations: BSD-2-clause; BSD-3-clause; Expat-with-advertising-restriction; Mazieres-BSD-style; OpenSSH; Powell-BSD-style; public-domain",
+      "source_package": "openssh",
+      "source_version": "1:9.6p1-3ubuntu13.20",
+      "evidence": [
+        "third_party/licenses/ubuntu/openssh-client@1-9.6p1-3ubuntu13.20/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "openssl",
+      "version": "3.0.13-0ubuntu3.18",
+      "expression": "LicenseRef-Ubuntu-openssl-3.0.13-0ubuntu3.18",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; Artistic; Artistic or GPL-1+; GPL-1+",
+      "source_package": "openssl",
+      "source_version": "3.0.13-0ubuntu3.18",
+      "evidence": [
+        "third_party/licenses/ubuntu/openssl@3.0.13-0ubuntu3.18/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "opentelemetry-api",
+      "source_version": "1.45.2",
+      "evidence": [
+        "third_party/licenses/python/opentelemetry-api@1.45.2/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pillow",
+      "version": "13.0.0",
+      "expression": "MIT-CMU",
+      "upstream_declaration": "MIT-CMU",
+      "source_package": "pillow",
+      "source_version": "13.0.0",
+      "evidence": [
+        "third_party/licenses/python/pillow@13.0.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "platformdirs",
+      "version": "4.14.3",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "platformdirs",
+      "source_version": "4.14.3",
+      "evidence": [
+        "third_party/licenses/python/platformdirs@4.14.3/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "py-key-value-aio",
+      "version": "0.4.6",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "py-key-value-aio",
+      "source_version": "0.4.6",
+      "evidence": [
+        "third_party/licenses/python/py-key-value-aio@0.4.6/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pycparser",
+      "version": "3.12",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "pycparser",
+      "source_version": "3.12",
+      "evidence": [
+        "third_party/licenses/python/pycparser@3.12/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pydantic",
+      "version": "2.14.2",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "pydantic",
+      "source_version": "2.14.2",
+      "evidence": [
+        "third_party/licenses/python/pydantic@2.14.2/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pydantic-ai-slim",
+      "version": "2.54.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "pydantic-ai-slim",
+      "source_version": "2.54.0",
+      "evidence": [
+        "third_party/licenses/python/pydantic-ai-slim@2.54.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pydantic_core",
+      "version": "2.50.2",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "pydantic_core",
+      "source_version": "2.50.2",
+      "evidence": [
+        "third_party/licenses/python/pydantic-core@2.50.2/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pydantic-graph",
+      "version": "2.54.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "pydantic-graph",
+      "source_version": "2.54.0",
+      "evidence": [
+        "third_party/licenses/python/pydantic-graph@2.54.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "pydantic-settings",
+      "version": "2.16.2",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "pydantic-settings",
+      "source_version": "2.16.2",
+      "evidence": [
+        "third_party/licenses/python/pydantic-settings@2.16.2/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "expression": "BSD-2-Clause",
+      "upstream_declaration": "BSD-2-Clause",
+      "source_package": "Pygments",
+      "source_version": "2.21.0",
+      "evidence": [
+        "third_party/licenses/python/pygments@2.21.0/licenses/AUTHORS",
+        "third_party/licenses/python/pygments@2.21.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "PyJWT",
+      "source_version": "2.15.1",
+      "evidence": [
+        "third_party/licenses/python/pyjwt@2.15.1/licenses/AUTHORS.rst",
+        "third_party/licenses/python/pyjwt@2.15.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "python-dotenv",
+      "source_version": "1.2.4",
+      "evidence": [
+        "third_party/licenses/python/python-dotenv@1.2.4/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "python-multipart",
+      "version": "0.0.33",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "python-multipart",
+      "source_version": "0.0.33",
+      "evidence": [
+        "third_party/licenses/python/python-multipart@0.0.33/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3",
+      "version": "3.12.3-0ubuntu2.1",
+      "expression": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "python3-defaults",
+      "source_version": "3.12.3-0ubuntu2.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3@3.12.3-0ubuntu2.1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3.12",
+      "version": "3.12.3-1ubuntu0.19",
+      "expression": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19",
+      "upstream_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+      "source_package": "python3.12",
+      "source_version": "3.12.3-1ubuntu0.19",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3.12@3.12.3-1ubuntu0.19/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3.12-minimal",
+      "version": "3.12.3-1ubuntu0.19",
+      "expression": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19",
+      "upstream_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+      "source_package": "python3.12",
+      "source_version": "3.12.3-1ubuntu0.19",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3.12-minimal@3.12.3-1ubuntu0.19/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3.12-venv",
+      "version": "3.12.3-1ubuntu0.19",
+      "expression": "LicenseRef-Ubuntu-python3.12-3.12.3-1ubuntu0.19",
+      "upstream_declaration": "Per-file declarations: * Permission to use this software in any way is granted without; * Permission to use, copy, modify, and distribute this software and; By obtaining, using, and/or copying this software and/or its; Permission  is  hereby granted,  free  of charge,  to  any person; Permission is hereby granted, free of charge, to any person obtaining; Permission to use, copy, modify, and distribute this software and; Permission to use, copy, modify, and distribute this software and its; Permission to use, copy, modify, and distribute this software for any; Redistribution and use in source and binary forms, with or without; The following text includes the Python license and licenses and; This software is provided 'as-is', without any express or implied; This software is provided as-is, without express or implied",
+      "source_package": "python3.12",
+      "source_version": "3.12.3-1ubuntu0.19",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3.12-venv@3.12.3-1ubuntu0.19/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-minimal",
+      "version": "3.12.3-0ubuntu2.1",
+      "expression": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "python3-defaults",
+      "source_version": "3.12.3-0ubuntu2.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-minimal@3.12.3-0ubuntu2.1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-pip",
+      "version": "24.0+dfsg-1ubuntu1.3",
+      "expression": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 OR BSD-2; BSD-2; BSD-3; Expat; ISC; LGPL-2.1+; MPL-2; Python",
+      "source_package": "python-pip",
+      "source_version": "24.0+dfsg-1ubuntu1.3",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-pip@24.0+dfsg-1ubuntu1.3/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-pip-whl",
+      "version": "24.0+dfsg-1ubuntu1.3",
+      "expression": "LicenseRef-Ubuntu-python-pip-24.0-dfsg-1ubuntu1.3",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 OR BSD-2; BSD-2; BSD-3; Expat; ISC; LGPL-2.1+; MPL-2; Python",
+      "source_package": "python-pip",
+      "source_version": "24.0+dfsg-1ubuntu1.3",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-pip-whl@24.0+dfsg-1ubuntu1.3/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-pkg-resources",
+      "version": "68.1.2-2ubuntu1.3",
+      "expression": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.3",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+      "source_package": "setuptools",
+      "source_version": "68.1.2-2ubuntu1.3",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-pkg-resources@68.1.2-2ubuntu1.3/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-setuptools",
+      "version": "68.1.2-2ubuntu1.3",
+      "expression": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.3",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+      "source_package": "setuptools",
+      "source_version": "68.1.2-2ubuntu1.3",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-setuptools@68.1.2-2ubuntu1.3/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-setuptools-whl",
+      "version": "68.1.2-2ubuntu1.3",
+      "expression": "LicenseRef-Ubuntu-setuptools-68.1.2-2ubuntu1.3",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; BSD-3-clause; Formerly, PSF or ZPL (both appended in this file). re-licensed in 19.5",
+      "source_package": "setuptools",
+      "source_version": "68.1.2-2ubuntu1.3",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-setuptools-whl@68.1.2-2ubuntu1.3/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-venv",
+      "version": "3.12.3-0ubuntu2.1",
+      "expression": "LicenseRef-Ubuntu-python3-defaults-3.12.3-0ubuntu2.1",
+      "upstream_declaration": "See retained Ubuntu copyright",
+      "source_package": "python3-defaults",
+      "source_version": "3.12.3-0ubuntu2.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-venv@3.12.3-0ubuntu2.1/copyright"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "python3-wheel",
+      "version": "0.42.0-2",
+      "expression": "LicenseRef-Ubuntu-wheel-0.42.0-2",
+      "upstream_declaration": "Per-file declarations: Apache-2.0; Apache-2.0 or BSD-2-Clause; BSD-2-Clause; Expat; GPL-3",
+      "source_package": "wheel",
+      "source_version": "0.42.0-2",
+      "evidence": [
+        "third_party/licenses/ubuntu/python3-wheel@0.42.0-2/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "PyYAML",
+      "source_version": "6.0.3",
+      "evidence": [
+        "third_party/licenses/python/pyyaml@6.0.3/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "readline-common",
+      "version": "8.2-4build1",
+      "expression": "LicenseRef-Ubuntu-readline-8.2-4build1",
+      "upstream_declaration": "Per-file declarations: GFDL-NIV-1.3+; GPL-2+; GPL-3; GPL-3+; ISC-no-attribution",
+      "source_package": "readline",
+      "source_version": "8.2-4build1",
+      "evidence": [
+        "third_party/licenses/ubuntu/readline-common@8.2-4build1/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "referencing",
+      "version": "0.37.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "referencing",
+      "source_version": "0.37.0",
+      "evidence": [
+        "third_party/licenses/python/referencing@0.37.0/licenses/COPYING"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "regex",
+      "version": "2026.9.29",
+      "expression": "Apache-2.0 AND CNRI-Python",
+      "upstream_declaration": "Apache-2.0 AND CNRI-Python",
+      "source_package": "regex",
+      "source_version": "2026.9.29",
+      "evidence": [
+        "third_party/licenses/python/regex@2026.9.29/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "requests",
+      "version": "2.34.2",
+      "expression": "Apache-2.0",
+      "upstream_declaration": "Apache-2.0",
+      "source_package": "requests",
+      "source_version": "2.34.2",
+      "evidence": [
+        "third_party/licenses/python/requests@2.34.2/licenses/LICENSE",
+        "third_party/licenses/python/requests@2.34.2/licenses/NOTICE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "rich",
+      "version": "15.0.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "rich",
+      "source_version": "15.0.0",
+      "evidence": [
+        "third_party/licenses/python/rich@15.0.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "rpds-py",
+      "source_version": "2026.9.1",
+      "evidence": [
+        "third_party/licenses/python/rpds-py@2026.9.1/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "expression": "MIT OR Apache-2.0",
+      "upstream_declaration": "MIT OR Apache-2.0",
+      "source_package": "sniffio",
+      "source_version": "1.3.1",
+      "evidence": [
+        "third_party/licenses/python/sniffio@1.3.1/LICENSE",
+        "third_party/licenses/python/sniffio@1.3.1/LICENSE.APACHE2",
+        "third_party/licenses/python/sniffio@1.3.1/LICENSE.MIT"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "sse-starlette",
+      "version": "3.6.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "sse-starlette",
+      "source_version": "3.6.0",
+      "evidence": [
+        "third_party/licenses/python/sse-starlette@3.6.0/licenses/AUTHORS",
+        "third_party/licenses/python/sse-starlette@3.6.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "sshpass",
+      "version": "1.09-1",
+      "expression": "LicenseRef-Ubuntu-sshpass-1.09-1",
+      "upstream_declaration": "Per-file declarations: GPL-2+",
+      "source_package": "sshpass",
+      "source_version": "1.09-1",
+      "evidence": [
+        "third_party/licenses/ubuntu/sshpass@1.09-1/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "starlette",
+      "version": "1.10.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "starlette",
+      "source_version": "1.10.0",
+      "evidence": [
+        "third_party/licenses/python/starlette@1.10.0/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "tiktoken",
+      "version": "0.14.0",
+      "expression": "MIT",
+      "upstream_declaration": "See installed metadata and retained notices",
+      "source_package": "tiktoken",
+      "source_version": "0.14.0",
+      "evidence": [
+        "third_party/licenses/python/tiktoken@0.14.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "truststore",
+      "version": "0.10.5",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "truststore",
+      "source_version": "0.10.5",
+      "evidence": [
+        "third_party/licenses/python/truststore@0.10.5/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "expression": "PSF-2.0",
+      "upstream_declaration": "PSF-2.0",
+      "source_package": "typing_extensions",
+      "source_version": "4.16.0",
+      "evidence": [
+        "third_party/licenses/python/typing-extensions@4.16.0/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "typing-inspection",
+      "source_version": "0.4.4",
+      "evidence": [
+        "third_party/licenses/python/typing-inspection@0.4.4/licenses/LICENSE"
+      ]
+    },
+    {
+      "kind": "ubuntu",
+      "name": "tzdata",
+      "version": "2026f-0ubuntu0.24.04.1",
+      "expression": "LicenseRef-Ubuntu-tzdata-2026f-0ubuntu0.24.04.1",
+      "upstream_declaration": "Per-file declarations: ICU; public-domain",
+      "source_package": "tzdata",
+      "source_version": "2026f-0ubuntu0.24.04.1",
+      "evidence": [
+        "third_party/licenses/ubuntu/tzdata@2026f-0ubuntu0.24.04.1/copyright"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "expression": "MIT",
+      "upstream_declaration": "MIT",
+      "source_package": "urllib3",
+      "source_version": "2.8.0",
+      "evidence": [
+        "third_party/licenses/python/urllib3@2.8.0/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "kind": "python",
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "expression": "BSD-3-Clause",
+      "upstream_declaration": "BSD-3-Clause",
+      "source_package": "uvicorn",
+      "source_version": "0.54.0",
+      "evidence": [
+        "third_party/licenses/python/uvicorn@0.54.0/licenses/LICENSE.md"
+      ]
+    }
+  ],
+  "standard_identifier_source": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/json/licenses.json",
+    "version": "3.27.0",
+    "license": "CC0-1.0",
+    "purpose": "Identifier facts used to validate SPDX expressions; no license terms are inferred from an identifier alone."
+  },
+  "exception_ids": [
+    "389-exception",
+    "Asterisk-exception",
+    "Asterisk-linking-protocols-exception",
+    "Autoconf-exception-2.0",
+    "Autoconf-exception-3.0",
+    "Autoconf-exception-generic",
+    "Autoconf-exception-generic-3.0",
+    "Autoconf-exception-macro",
+    "Bison-exception-1.24",
+    "Bison-exception-2.2",
+    "Bootloader-exception",
+    "CGAL-linking-exception",
+    "CLISP-exception-2.0",
+    "Classpath-exception-2.0",
+    "DigiRule-FOSS-exception",
+    "Digia-Qt-LGPL-exception-1.1",
+    "FLTK-exception",
+    "Fawkes-Runtime-exception",
+    "Font-exception-2.0",
+    "GCC-exception-2.0",
+    "GCC-exception-2.0-note",
+    "GCC-exception-3.1",
+    "GNAT-exception",
+    "GNOME-examples-exception",
+    "GNU-compiler-exception",
+    "GPL-3.0-389-ds-base-exception",
+    "GPL-3.0-interface-exception",
+    "GPL-3.0-linking-exception",
+    "GPL-3.0-linking-source-exception",
+    "GPL-CC-1.0",
+    "GStreamer-exception-2005",
+    "GStreamer-exception-2008",
+    "Gmsh-exception",
+    "Independent-modules-exception",
+    "KiCad-libraries-exception",
+    "LGPL-3.0-linking-exception",
+    "LLGPL",
+    "LLVM-exception",
+    "LZMA-exception",
+    "Libtool-exception",
+    "Linux-syscall-note",
+    "Nokia-Qt-exception-1.1",
+    "OCCT-exception-1.0",
+    "OCaml-LGPL-linking-exception",
+    "OpenJDK-assembly-exception-1.0",
+    "PCRE2-exception",
+    "PS-or-PDF-font-exception-20170817",
+    "QPL-1.0-INRIA-2004-exception",
+    "Qt-GPL-exception-1.0",
+    "Qt-LGPL-exception-1.1",
+    "Qwt-exception-1.0",
+    "RRDtool-FLOSS-exception-2.0",
+    "SANE-exception",
+    "SHL-2.0",
+    "SHL-2.1",
+    "SWI-exception",
+    "Swift-exception",
+    "Texinfo-exception",
+    "UBDL-exception",
+    "Universal-FOSS-exception-1.0",
+    "WxWindows-exception-3.1",
+    "cryptsetup-OpenSSL-exception",
+    "eCos-exception-2.0",
+    "erlang-otp-linking-exception",
+    "fmt-exception",
+    "freertos-exception-2.0",
+    "gnu-javamail-exception",
+    "harbour-exception",
+    "i2p-gpl-java-exception",
+    "libpri-OpenH323-exception",
+    "mif-exception",
+    "mxml-exception",
+    "openvpn-openssl-exception",
+    "polyparse-exception",
+    "romic-exception",
+    "stunnel-exception",
+    "u-boot-exception-2.0",
+    "vsftpd-openssl-exception",
+    "x11vnc-openssl-exception"
+  ]
+}
