@@ -251,13 +251,13 @@ def generate(archive, dist, work, output, tag):
     if len(actual) != len(expected) or dict(actual) != expected:
         raise ValueError(f"{archive.name}: packaged executables differ from the build output")
     entry = package(archive.name, "SPDXRef-Archive", "ARCHIVE", location=(
-        f"https://example.invalid/oca-private/releases/download/{tag}/{archive.name}"
+        f"https://github.com/Ansygroup/oca/releases/download/{tag}/{archive.name}"
     ))
     entry["checksums"] = [checksum("SHA256", digest(archive))]
     document = {
         "spdxVersion": "SPDX-2.3", "dataLicense": "CC0-1.0", "SPDXID": "SPDXRef-DOCUMENT",
         "name": f"{archive.name} runtime SBOM",
-        "documentNamespace": f"https://example.invalid/oca-private/spdx/controllers/{uuid4()}",
+        "documentNamespace": f"https://github.com/Ansygroup/oca/spdx/controllers/{uuid4()}",
         "creationInfo": {
             "created": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "creators": ["Tool: OCA-Controller-SBOM"],

@@ -11,7 +11,7 @@ Run these commands on the operator host after checking [platform requirements](/
 
 ### Install a specific release
 
-Choose a [release](https://example.invalid/oca-private/releases) with `install.sh`, `checksums.txt` and a `oca_<version>_<os>_<arch>.tar.gz` archive for your host. The latest release may contain only controllers or an agent. Set the full tag, including the leading `v`. Development releases use the form `vX.Y.Z-dev-vN`.
+Choose a [release](https://github.com/Ansygroup/oca/releases) with `install.sh`, `checksums.txt` and a `oca_<version>_<os>_<arch>.tar.gz` archive for your host. The latest release may contain only controllers or an agent. Set the full tag, including the leading `v`. Development releases use the form `vX.Y.Z-dev-vN`.
 
 ```bash
 OCA_TAG=v0.0.1
@@ -20,7 +20,7 @@ OCA_TAG=v0.0.1
 For private assets, use the [authenticated download](#private-releases). For public assets, run the following commands in the same terminal. `OCA_INSTALL_VERSION` tells the installer to download the CLI archive from the selected release.
 
 ```bash
-curl -fsSL "https://example.invalid/oca-private/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
+curl -fsSL "https://github.com/Ansygroup/oca/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
 export PATH="$HOME/.local/bin:$PATH"
 oca version
 ```
@@ -63,14 +63,14 @@ This installs the `oca-cli` skill bundled with your CLI into the Codex, Claude, 
 To install only the skill, use this shortcut when the latest public release contains `install-agent-skill.sh`, `oca-cli.tar.gz` and `checksums.txt`.
 
 ```bash
-curl -fsSL https://example.invalid/oca-private/releases/latest/download/install-agent-skill.sh | sh
+curl -fsSL https://github.com/Ansygroup/oca/releases/latest/download/install-agent-skill.sh | sh
 ```
 
 The skill installer downloads `oca-cli.tar.gz`, verifies its release checksum, and installs to the same three directories. It does not install the CLI. See [skill installation](/docs/docs/artifacts-and-skills#release-installer) for selecting an agent or pinning the skill release.
 
 ## Build from source
 
-Alternatively, build from the [NVIDIA/OCA repository](https://example.invalid/oca-private) root using the Go toolchain required by that revision's [`go.mod`](https://example.invalid/oca-private/blob/main/go.mod) (currently Go 1.26.12):
+Alternatively, build from the [NVIDIA/OCA repository](https://github.com/Ansygroup/oca) root using the Go toolchain required by that revision's [`go.mod`](https://github.com/Ansygroup/oca/blob/main/go.mod) (currently Go 1.26.12):
 
 ```bash
 go build -o oca .

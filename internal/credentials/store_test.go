@@ -145,6 +145,10 @@ func TestPrivateReadRejectsSymlinkWithoutChmoddingTarget(t *testing.T) {
 	if err := os.WriteFile(target, []byte("private"), 0o644); err != nil {
 		t.Fatal(err)
 	}
+	// WriteFile is subject to umask; set the exact mode the test asserts on.
+	if err := os.Chmod(target, 0o644); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.Symlink(target, link); err != nil {
 		t.Fatal(err)
 	}

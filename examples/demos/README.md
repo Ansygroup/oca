@@ -23,11 +23,11 @@ The first two are the quickest. The photo demo is the only one that needs no dow
    Both CLI installation options need a checkout containing `examples/demos/`. The CLI archive only supplies the executable and its notices. If you already have the demo files, start at the repository root and skip the clone.
 
    ```bash
-   git clone https://example.invalid/oca-private.git
+   git clone https://github.com/Ansygroup/oca.git
    cd OCA
    ```
 
-   Choose a [release](https://example.invalid/oca-private/releases) with CLI archives, signed controller packages and `agent-image.json`. Enter the full tag including the leading `v`. Use it for the CLI, VM and sandbox.
+   Choose a [release](https://github.com/Ansygroup/oca/releases) with CLI archives, signed controller packages and `agent-image.json`. Enter the full tag including the leading `v`. Use it for the CLI, VM and sandbox.
 
    ```bash
    read -r -p 'OCA release tag: ' OCA_TAG
@@ -38,7 +38,7 @@ The first two are the quickest. The photo demo is the only one that needs no dow
 
      ```bash
      cli_dir="$(mktemp -d)"
-     git clone --branch "$OCA_TAG" --single-branch https://example.invalid/oca-private.git "$cli_dir"
+     git clone --branch "$OCA_TAG" --single-branch https://github.com/Ansygroup/oca.git "$cli_dir"
      (cd "$cli_dir" && go build -o oca .)
      export PATH="$cli_dir:$PATH"
      ```

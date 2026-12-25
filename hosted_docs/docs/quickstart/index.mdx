@@ -162,7 +162,7 @@ Run the Linux CLI inside Ubuntu on WSL2 and use a separate, existing Ubuntu desk
 
    Use an SSH-accessible Ubuntu desktop with an active X11 session, password authentication and sudo access for controller installation. Both the WSL2 host and the agent sandbox must be able to reach the target's controller ports: 8000, 8001 and 8002.
 
-   Registration installs the controllers, but does not install a desktop environment or a VNC viewer. Keep the desktop accessible through its physical display or an existing remote-desktop connection. See the [existing-target requirements](https://example.invalid/oca-private/blob/main/hosted_docs/docs/docs/vm-byovm.mdx#desktop-requirements).
+   Registration installs the controllers, but does not install a desktop environment or a VNC viewer. Keep the desktop accessible through its physical display or an existing remote-desktop connection. See the [existing-target requirements](https://github.com/Ansygroup/oca/blob/main/hosted_docs/docs/docs/vm-byovm.mdx#desktop-requirements).
 
 6. **Run each check and compare its output.**
 
@@ -191,7 +191,7 @@ Use `oca` to manage agents from your terminal. The OpenShell gateway starts and 
 
 1. **Install the CLI for a complete release.**
 
-   This example uses [v0.0.1](https://example.invalid/oca-private/releases/tag/v0.0.1). If you choose another [release](https://example.invalid/oca-private/releases), check that it includes the CLI, signed controllers and `agent-image.json`. Keep the same terminal open so all three use the same tag.
+   This example uses [v0.0.1](https://github.com/Ansygroup/oca/releases/tag/v0.0.1). If you choose another [release](https://github.com/Ansygroup/oca/releases), check that it includes the CLI, signed controllers and `agent-image.json`. Keep the same terminal open so all three use the same tag.
 
    ```bash
    OCA_TAG=v0.0.1
@@ -200,7 +200,7 @@ Use `oca` to manage agents from your terminal. The OpenShell gateway starts and 
    For a private release, follow the [authenticated download instructions](/docs/quickstart/installation#private-releases). For a public release, run the installer below. If you already have this version, skip to the version check.
 
    ```bash
-   curl -fsSL "https://example.invalid/oca-private/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
+   curl -fsSL "https://github.com/Ansygroup/oca/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
    ```
 
 2. **Check the installed version.**
@@ -221,7 +221,7 @@ Use `oca` to manage agents from your terminal. The OpenShell gateway starts and 
    oca credentials doctor
    ```
 
-   A headless Linux host can instead use the systemd backend when `systemd-creds --user` encryption and decryption are available. See [credential backend setup](https://example.invalid/oca-private/blob/main/docs/credential-storage.md) before selecting that alternative. Resolve any credential check failures before continuing.
+   A headless Linux host can instead use the systemd backend when `systemd-creds --user` encryption and decryption are available. See [credential backend setup](https://github.com/Ansygroup/oca/blob/main/docs/credential-storage.md) before selecting that alternative. Resolve any credential check failures before continuing.
 
    For headless Linux systems, follow the [package upgrade and systemd backend setup](/docs/docs/credentials#headless-linux-systems).
 
@@ -501,7 +501,7 @@ Use this setup to study agent behavior and compare outcomes with the requested t
 
 ## Choose another example
 
-Explore the [repeatable examples](https://example.invalid/oca-private/blob/main/examples/demos/README.md) to choose your next task. Each example includes its prompt, input files, setup, and output checks.
+Explore the [repeatable examples](https://github.com/Ansygroup/oca/blob/main/examples/demos/README.md) to choose your next task. Each example includes its prompt, input files, setup, and output checks.
 
 ## Optional cleanup
 

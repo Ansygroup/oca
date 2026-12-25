@@ -101,7 +101,7 @@ Use Python 3.12 to match source CI; controller dependencies require Python 3.11 
 ## Install from source
 
 ```bash
-git clone https://example.invalid/oca-private.git
+git clone https://github.com/Ansygroup/oca.git
 cd OCA/controllers
 python3.12 -m venv .venv
 source .venv/bin/activate

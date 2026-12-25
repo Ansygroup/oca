@@ -14,7 +14,7 @@ The handbook includes a [generated CLI reference](../../hosted_docs/docs/docs/cl
 
 ## GitHub migration status
 
-The GitHub destination is [NVIDIA/OCA](https://example.invalid/oca-private). The source, CLI releases, service releases, and agent images have separate delivery paths:
+The GitHub destination is [Ansygroup/oca](https://github.com/Ansygroup/oca). The source, CLI releases, service releases, and agent images have separate delivery paths:
 
 | Component | Distribution | Current status |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Repository visibility does not change package visibility or grant model-provider
 
 ### Install
 
-Use the CLI archives from [NVIDIA/OCA Releases](https://example.invalid/oca-private/releases), or [build from source](#build-from-source). CLI archives are named `oca_<version>_<os>_<arch>.tar.gz`, where `os` is `linux` or `darwin` and `arch` is `amd64` or `arm64`. Check the selected archive against the release's `checksums.txt` before extracting it. Keep the included legal notices and third-party licenses.
+Use the CLI archives from [Ansygroup/oca Releases](https://github.com/Ansygroup/oca/releases), or [build from source](#build-from-source). CLI archives are named `oca_<version>_<os>_<arch>.tar.gz`, where `os` is `linux` or `darwin` and `arch` is `amd64` or `arm64`. Check the selected archive against the release's `checksums.txt` before extracting it. Keep the included legal notices and third-party licenses.
 
 Choose a release containing OCA archives. In Bash, enter its full tag, including the leading `v`. Keep the same shell open for the following steps.
 
@@ -45,7 +45,7 @@ read -r -p 'OCA release tag: ' OCA_TAG
 **Public release.** The installer checks the archive against the checksums for the selected tag.
 
 ```bash
-curl -fsSL "https://example.invalid/oca-private/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
+curl -fsSL "https://github.com/Ansygroup/oca/releases/download/$OCA_TAG/install.sh" | OCA_INSTALL_VERSION="$OCA_TAG" sh
 export PATH="$HOME/.local/bin:$PATH"
 oca version
 ```
@@ -73,7 +73,7 @@ oca agent-skill install
 To install the skill without the CLI, use the same public release tag as above:
 
 ```bash
-curl -fsSL "https://example.invalid/oca-private/releases/download/$OCA_TAG/install-agent-skill.sh" | OCA_AGENT_SKILL_VERSION="$OCA_TAG" sh
+curl -fsSL "https://github.com/Ansygroup/oca/releases/download/$OCA_TAG/install-agent-skill.sh" | OCA_AGENT_SKILL_VERSION="$OCA_TAG" sh
 ```
 
 The packaged skill source lives in `agent_skills/oca-cli/`. Use `oca agent-skill install` from the installed CLI. The release workflow also publishes a checksummed `oca-cli.tar.gz` skill archive and `install-agent-skill.sh`.
@@ -354,9 +354,9 @@ oca sandbox unlink <sandbox-name>
 ```
 ## Architecture
 
-[![OCA architecture explorer: operator host, agent sandbox and target services](../architecture.svg)](https://example.invalid/oca-private/deployments)
+[![OCA architecture explorer: operator host, agent sandbox and target services](../architecture.svg)](https://github.com/Ansygroup/oca/deployments)
 
-**[Open documentation deployments →](https://example.invalid/oca-private/deployments)** Drill into components, trace requests, and explore Full/Lite paths, simulated failures, and proposed extensions.
+**[Open documentation deployments →](https://github.com/Ansygroup/oca/deployments)** Drill into components, trace requests, and explore Full/Lite paths, simulated failures, and proposed extensions.
 
 Open the latest successful `github-pages` deployment, then choose **Explorer** in the documentation navbar. No local server is needed.
 
@@ -867,7 +867,7 @@ Service packages require an Ed25519-signed `<archive-name>.manifest.json` sideca
 
 GitHub Releases and S3 must both contain the archive and its manifest. Missing or invalid signatures stop deployment; unsigned releases are not supported. Cache entries without valid manifests are removed and downloaded again as signed pairs. No flag disables verification. This check covers new package installations, not an attestation of binaries already installed in a VM or a previously provisioned `oca-vm-base`; reprovision those targets from a signed package to establish that baseline.
 
-Controller packages come from [NVIDIA/OCA GitHub Releases](https://example.invalid/oca-private/releases). Releases can use `services-v<version>` or CLI `v<version>` tags; assets are named `oca-controllers-<platform>-v<version>.tar.gz` (Linux/macOS) or `.zip` (Windows), plus the matching `.manifest.json`. Both `--service-tag 0.0.66-dev-v29` and `--service-tag v0.0.66-dev-v29` try `services-v0.0.66-dev-v29` first, then `v0.0.66-dev-v29` if the first tag returns HTTP 404. Explicit versions with valid cached pairs skip GitHub entirely.
+Controller packages come from [Ansygroup/oca GitHub Releases](https://github.com/Ansygroup/oca/releases). Releases can use `services-v<version>` or CLI `v<version>` tags; assets are named `oca-controllers-<platform>-v<version>.tar.gz` (Linux/macOS) or `.zip` (Windows), plus the matching `.manifest.json`. Both `--service-tag 0.0.66-dev-v29` and `--service-tag v0.0.66-dev-v29` try `services-v0.0.66-dev-v29` first, then `v0.0.66-dev-v29` if the first tag returns HTTP 404. Explicit versions with valid cached pairs skip GitHub entirely.
 
 Public requests start anonymously. A GitHub `401`, `403`, or `404` triggers one retry with `GH_TOKEN`, then `GITHUB_TOKEN`, or the active `gh auth` credential. For private releases, run `gh auth login --hostname github.com` or supply a token through the environment. GitHub CLI lookup uses known installation paths, not the inherited `PATH`. Tokens are sent only to HTTPS `api.github.com` or `github.com` on the default HTTPS port and are removed on redirects to other destinations. Asset API downloads use `Accept: application/octet-stream`. Any advertised GitHub SHA-256 digest is checked in addition to the mandatory signed-manifest verification.
 
@@ -965,7 +965,7 @@ For dashboard-capable VMs, OCA provisions a per-VM VNC password and stores it in
 ### Build from source
 
 ```bash
-git clone https://example.invalid/oca-private.git
+git clone https://github.com/Ansygroup/oca.git
 cd OCA
 go build -o oca .
 ```

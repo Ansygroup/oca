@@ -188,7 +188,7 @@ If you use OCA in your research, please cite [our paper](https://arxiv.org/abs/2
 
 ## Community
 
-- **Bugs and feature requests:** [GitHub Issues](https://example.invalid/oca-private/issues). See [SUPPORT.md](SUPPORT.md) for what we can help with.
+- **Bugs and feature requests:** [GitHub Issues](https://github.com/Ansygroup/oca/issues). See [SUPPORT.md](SUPPORT.md) for what we can help with.
 - **Security vulnerabilities:** follow [SECURITY.md](SECURITY.md). Do not open a public issue.
 - **Contributing, conduct and governance:** [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [MAINTAINERS.md](MAINTAINERS.md).
 

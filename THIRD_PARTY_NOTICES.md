@@ -24,7 +24,7 @@ The native host MCP relay adds the official Go MCP SDK and a CGO-free SQLite dri
 
 The VM dashboard embeds noVNC 1.6.0, based on upstream commit `a8dfd6a3ea3c74244f5ebdaa5a7f1023007a7820`, under `internal/vmdashboard/assets/vendor/novnc/`. noVNC uses MPL-2.0 and applicable BSD-2-Clause/BSD-3-Clause terms for incorporated code. Its pako library, regenerator-runtime, and Babel helpers use MIT. The corresponding license and attribution files are retained beside the vendored source and under [third_party/licenses/vendor](third_party/licenses/vendor/).
 
-OCA modifies `lib/util/browser.js` to replace top-level `await` with asynchronous promise handling and generates `core/rfb.js` from the vendored `lib/` tree. Binary recipients can obtain the corresponding Source Code Form from the source archive for the matching OCA tag on [NVIDIA/OCA Releases](https://github.com/NVIDIA/OCA/releases), at the same vendored source path. Preserve this source availability and the upstream copyright headers when publishing.
+OCA modifies `lib/util/browser.js` to replace top-level `await` with asynchronous promise handling and generates `core/rfb.js` from the vendored `lib/` tree. Binary recipients can obtain the corresponding Source Code Form from the source archive for the matching OCA tag on [Ansygroup/oca Releases](https://github.com/NVIDIA/OCA/releases), at the same vendored source path. Preserve this source availability and the upstream copyright headers when publishing.
 
 ## Documentation and separately installed components
 

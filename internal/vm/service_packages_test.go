@@ -262,7 +262,7 @@ func privateGitHubServiceTransport(t *testing.T, version, fileName string, archi
 				Assets: []githubReleaseAsset{{
 					Name: fileName, State: "uploaded", Digest: sha256Digest(archive),
 					URL:                "https://api.github.com/repos/NVIDIA/OCA/releases/assets/1234",
-					BrowserDownloadURL: "https://example.invalid/oca-private/releases/download/services-v0.0.66-dev-v35/" + fileName,
+					BrowserDownloadURL: "https://github.com/Ansygroup/oca/releases/download/services-v0.0.66-dev-v35/" + fileName,
 				}},
 			}), nil
 		case "/repos/NVIDIA/OCA/releases/assets/1234":

@@ -94,7 +94,7 @@ Browser settings belong to the target controller environment. Setting them only 
 
 The CLI first requests release assets anonymously. If a private release returns HTTP 401, 403, or 404, it retries with `GH_TOKEN`, then `GITHUB_TOKEN`, then an available `gh auth` credential. Supply a token through your credential source when needed; installing GitHub CLI is optional. [Image registry authentication](/docs/docs/managed#image-registry-access) is separate.
 
-The CLI resolves signed controller packages from [NVIDIA/OCA Releases](https://example.invalid/oca-private/releases), not from a package registry. Controller packages can use `services-v<version>` or CLI `v<version>` release tags. Archives are named `oca-controllers-<platform>-v<version>.tar.gz` for Linux/macOS or `.zip` for Windows, with a matching signed `.manifest.json`.
+The CLI resolves signed controller packages from [Ansygroup/oca Releases](https://github.com/Ansygroup/oca/releases), not from a package registry. Controller packages can use `services-v<version>` or CLI `v<version>` release tags. Archives are named `oca-controllers-<platform>-v<version>.tar.gz` for Linux/macOS or `.zip` for Windows, with a matching signed `.manifest.json`.
 
 Published package platforms are Linux amd64/arm64, Windows amd64, and macOS arm64. A release must contain the archive and manifest for the detected target platform. The CLI performs controller-package signature verification itself; this path does not require the Cosign executable used for native/Lite agent images.
 

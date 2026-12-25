@@ -59,7 +59,9 @@ type releaseTarget struct {
 	Runner string `yaml:"runner"`
 }
 
-const repositoryURL = "https://example.invalid/oca-private"
+const repositoryURL = "https://github.com/Ansygroup/oca"
+
+const goModule = "ansy/oca"
 
 func TestGitHubCIRunsGoAndDocumentationChecks(t *testing.T) {
 	workflow := readActionsWorkflow(t, "ci.yml")
@@ -141,7 +143,7 @@ func TestGitHubReleaseBuildsAllCLIArchitectures(t *testing.T) {
 }
 
 func TestReleaseLinkerFlagsMatchGoModule(t *testing.T) {
-	module := strings.TrimPrefix(repositoryURL, "https://")
+	module := goModule
 	directive := regexp.MustCompile(`(?m)^module\s+` + regexp.QuoteMeta(module) + `\s*$`)
 	if !directive.MatchString(readRepositoryFile(t, "go.mod")) {
 		t.Errorf("go.mod must declare module %s", module)
@@ -536,7 +538,7 @@ func TestGitHubMigrationDocsExplainDistribution(t *testing.T) {
 		},
 		"hosted_docs/docs/docs/vm-byovm.mdx":  {"GitHub", "GH_TOKEN", "GITHUB_TOKEN", ".manifest.json"},
 		"hosted_docs/docs/docs/managed.mdx":   {"ghcr.io/ansygroup/oca:latest", "Cosign", "signature"},
-		"hosted_docs/docs/docs/inference.mdx": {"--type nvidia --from-existing", "NVIDIA providers default to the public API endpoint"},
+		"hosted_docs/docs/docs/inference.mdx": {"--type openai --from-existing"},
 	} {
 		t.Run(path, func(t *testing.T) {
 			content, err := os.ReadFile(filepath.Join("..", "..", filepath.FromSlash(path)))

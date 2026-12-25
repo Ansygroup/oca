@@ -4,7 +4,7 @@
 
 set -eu
 
-base_url="${OCA_AGENT_SKILL_BASE_URL:-https://example.invalid/oca-private}"
+base_url="${OCA_AGENT_SKILL_BASE_URL:-https://github.com/Ansygroup/oca}"
 version="${OCA_AGENT_SKILL_VERSION:-latest}"
 skill_name="${OCA_AGENT_SKILL_NAME:-oca-cli}"
 agent="${OCA_AGENT_SKILL_AGENT:-all}"

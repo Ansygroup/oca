@@ -10,7 +10,7 @@ goal into steps, runs each step with the right tools on a target machine, checks
 own work against what you asked for, and saves everything it does so a task can be
 paused, inspected and resumed.
 
-The agent lives in [`agent/`](.) of the [OCA repository](https://example.invalid/oca-private).
+The agent lives in [`agent/`](.) of the [OCA repository](https://github.com/Ansygroup/oca).
 It is usually launched for you by the [OCA CLI](../docs/cli/README.md), which provisions the
 sandbox, target machine and model routing, but it also runs on its own.
 
@@ -155,7 +155,7 @@ supported sandbox path.
 
 ## Community
 
-- **Bugs and feature requests:** [GitHub Issues](https://example.invalid/oca-private/issues)
+- **Bugs and feature requests:** [GitHub Issues](https://github.com/Ansygroup/oca/issues)
 - **Security vulnerabilities:** follow [SECURITY.md](../SECURITY.md). Do not open a public issue.
 - **Contributing:** see [CONTRIBUTING.md](../CONTRIBUTING.md).
 

@@ -138,7 +138,7 @@ Add `--dry-run` to preview changes. Reinstallation replaces the selected `oca-cl
 To install the skill before installing the CLI:
 
 ```bash
-curl -fsSL https://example.invalid/oca-private/releases/latest/download/install-agent-skill.sh | sh
+curl -fsSL https://github.com/Ansygroup/oca/releases/latest/download/install-agent-skill.sh | sh
 ```
 
 The script downloads `oca-cli.tar.gz` and `checksums.txt`, verifies SHA-256, and replaces the skill in all three directories. It requires `curl`, `tar`, a SHA-256 utility (`sha256sum` or `shasum`), and standard shell tools. It installs instructions only; executing the workflows still requires `oca`.
@@ -146,7 +146,7 @@ The script downloads `oca-cli.tar.gz` and `checksums.txt`, verifies SHA-256, and
 To select one agent:
 
 ```bash
-curl -fsSL https://example.invalid/oca-private/releases/latest/download/install-agent-skill.sh | sh -s -- --agent codex
+curl -fsSL https://github.com/Ansygroup/oca/releases/latest/download/install-agent-skill.sh | sh -s -- --agent codex
 ```
 
 The script accepts `all`, `codex`, `claude`, or `agents`. Use `oca agent-skill install --dry-run` to preview a bundled-skill installation.
@@ -157,7 +157,7 @@ The latest repository release may not include CLI skill assets. Replace `X.Y.Z` 
 
 ```bash
 OCA_TAG='vX.Y.Z'
-curl -fsSL "https://example.invalid/oca-private/releases/download/v${OCA_TAG#v}/install-agent-skill.sh" | OCA_AGENT_SKILL_VERSION="$OCA_TAG" sh -s -- --agent codex
+curl -fsSL "https://github.com/Ansygroup/oca/releases/download/v${OCA_TAG#v}/install-agent-skill.sh" | OCA_AGENT_SKILL_VERSION="$OCA_TAG" sh -s -- --agent codex
 ```
 
 An optional leading `v` is accepted; development versions use `X.Y.Z-dev-vN`. `OCA_INSTALL_VERSION` controls the CLI installer separately. Release scripts use anonymous downloads; private assets require a separate authenticated download.

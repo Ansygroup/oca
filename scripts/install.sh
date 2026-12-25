@@ -4,7 +4,7 @@
 
 set -eu
 
-base_url="${OCA_INSTALL_BASE_URL:-https://example.invalid/oca-private}"
+base_url="${OCA_INSTALL_BASE_URL:-https://github.com/Ansygroup/oca}"
 version="${OCA_INSTALL_VERSION:-latest}"
 install_dir="${OCA_INSTALL_DIR:-"$HOME/.local/bin"}"
 

@@ -27,7 +27,7 @@ logo:
   right-text: OCA
 navbar-links:
   - type: github
-    value: https://example.invalid/oca-private
+    value: https://github.com/Ansygroup/oca
 
 check:
   rules:

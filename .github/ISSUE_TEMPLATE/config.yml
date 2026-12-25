@@ -7,5 +7,5 @@ contact_links:
     url: https://www.nvidia.com/en-us/security/report-vulnerability/
     about: Report potential security vulnerabilities privately to NVIDIA PSIRT.
   - name: Usage and support guidance
-    url: https://example.invalid/oca-private/blob/main/SUPPORT.md
+    url: https://github.com/Ansygroup/oca/blob/main/SUPPORT.md
     about: Read the support policy before opening an issue.

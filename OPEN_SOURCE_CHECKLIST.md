@@ -9,7 +9,7 @@ This checklist applies to the current GitHub migration branch. Completed items d
 - [x] Include first-party notices and available dependency attribution in staged controller packages.
 - [x] Verify checksums and signed manifests and inspect the four published v0.0.1 controller archives. See the [v0.0.1 controller release evidence](third_party/inventories/controllers/V0.0.1_RELEASE_REVIEW.md).
 - [x] Record the v0.0.1 OSRB approval dated 2026-11-13 in the [controller release evidence](third_party/inventories/controllers/V0.0.1_RELEASE_REVIEW.md#release-approval-and-artifact-scope).
-- [x] Review and publish the four v0.0.1 controller runtime SBOMs. The maintainer accepted the documented attribution gaps on 2026-12-22. See the [controller SBOM index](https://example.invalid/oca-private/releases/download/v0.0.1/controller-sboms.json).
+- [x] Review and publish the four v0.0.1 controller runtime SBOMs. The maintainer accepted the documented attribution gaps on 2026-12-22. See the [controller SBOM index](https://github.com/Ansygroup/oca/releases/download/v0.0.1/controller-sboms.json).
 - [ ] Before publishing a controller release, link the candidate's runtime SBOMs, corrected notices, corresponding-source delivery evidence, verified replacement or relinking procedures where applicable, and NVIDIA release approval.
 
 ## Ownership and governance
@@ -31,7 +31,7 @@ This checklist applies to the current GitHub migration branch. Completed items d
 - [x] Inspect all three services v0.1.0 archives; retain notices under `third_party/licenses/` and artifact coverage and Rust source-reference records under `third_party/inventories/controllers/`.
 - [x] Collect defined licenses and attribution under `third_party/licenses/`, with agent image additions and source-delivery evidence under `third_party/inventories/agent-image/`.
 - [x] Deliver added-software sources and base source supplements inside the agent image; document NVIDIA-hosted base sources and GPL/LGPL use in `agent/docs/container-publishing.md`.
-- [x] Publish and verify digest-matched SPDX SBOMs for the v0.0.1 Linux AMD64 and ARM64 agent images. See the [release SBOM index](https://example.invalid/oca-private/releases/download/v0.0.1/sboms.json).
+- [x] Publish and verify digest-matched SPDX SBOMs for the v0.0.1 Linux AMD64 and ARM64 agent images. See the [release SBOM index](https://github.com/Ansygroup/oca/releases/download/v0.0.1/sboms.json).
 - [ ] Configure `NGC_API_KEY` for the GitHub agent container checks and complete the separate release review and signing steps.
 - [x] Verify the MouseInfo, PyGetWindow, and Windows liblzma notices against the v0.0.1 release evidence and add them to controller package staging. [Controller notice review](third_party/inventories/controllers/V0.0.1_RELEASE_REVIEW.md#notice-corrections)
 - [ ] Obtain the browser-use-sdk 3.15.0 permission and copyright notice and resolve the PyMsgBox 2.0.1 license conflict with upstream.
