@@ -6,29 +6,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOCA VM Dashboard</title>
+  <title>OCA</title>
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div>
-        <h1>NOCA VM Dashboard</h1>
-      </div>
-      <div class="toolbar">
-        <label for="grid-selector">Grid</label>
-        <select id="grid-selector" aria-label="Choose dashboard grid density">
-          <option value="1x1">1x1</option>
-          <option value="2x2">2x2</option>
-          <option value="3x3">3x3</option>
-        </select>
-      </div>
+  <div class="wrap">
+    <header class="top">
+      <div class="mark"><span class="logo"><i></i></span>OCA</div>
+      <div id="clock" class="muted"></div>
     </header>
-    <main id="dashboard-grid" class="grid grid-1x1" aria-live="polite"></main>
-    <footer class="pagination">
-      <button id="prev-page" type="button">Previous</button>
-      <span id="page-indicator" class="pill"></span>
-      <button id="next-page" type="button">Next</button>
+
+    <section id="view-idle" class="hero">
+      <h1 id="greeting">Good evening.</h1>
+      <p class="sub">Your desktops are working.<br>Nothing here until you ask.</p>
+      <button id="status-pill" class="status" type="button"><span class="pulse"></span><span id="status-text">Checking desktops…</span></button>
+    </section>
+
+    <section id="view-all" class="panel" hidden>
+      <h2 class="ptitle">Everything</h2>
+      <p id="all-sub" class="psub"></p>
+      <div id="groups"></div>
+    </section>
+
+    <section id="view-live" class="panel wide" hidden>
+      <h2 id="live-title" class="ptitle">Desktop</h2>
+      <p class="psub">Watching OCA work · view only</p>
+      <div class="win">
+        <div class="winbar"><span class="tl r"></span><span class="tl y"></span><span class="tl g"></span><span id="live-addr" class="addr"></span><span class="live-dot">● live</span></div>
+        <div class="screen">
+          <div id="live-surface"></div>
+          <div id="live-status" class="screen-status">Connecting…</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="pill"><span class="ph">Tell OCA what to do…</span><span class="btn">Start</span></div>
+      <nav class="chips" aria-label="Views">
+        <button class="chip" data-view="live" type="button">Show me</button>
+        <button class="chip" data-view="all" type="button">Show everything</button>
+        <button class="chip" data-view="idle" type="button">Hide</button>
+      </nav>
     </footer>
   </div>
   <script src="/vendor/novnc/core/rfb.js"></script>
